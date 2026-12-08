@@ -20,3 +20,4 @@ Authenticated directory submissions, property search and property-category ratin
 The [Census boundary interface](../../../docs/census-geographies.md) exposes published layer records, name and GEOID search, individual GeoJSON features, and current point-in-polygon memberships at `GET /api/properties/{id}/geographies`. Each match identifies its independent geometry layer, dataset, GEOID, vintage and publisher.
 
 Property and landlord responses include current authorized listings with nullable `unit_label`, `bedrooms`, `bathrooms` and `monthly_usd_cents`, plus source, terms and expiration. A partner’s private unit and listing identifiers stay out of public responses. See [partner integration](../../../docs/partner-rental-listings.md).
+- Tenant property photo uploads, moderation, per-property gallery pagination and owner withdrawal use the [tenant photo API](../../../docs/tenant-photos.md). Review-linked images require both published review status and photo approval.
