@@ -1,0 +1,52 @@
+{
+  "state": "VA",
+  "catalog_coverage": {
+    "US Census": {
+      "geoid": "51087",
+      "name": "Henrico County",
+      "state": "Virginia"
+    },
+    "country": "us",
+    "state": "va",
+    "county": "Henrico"
+  },
+  "catalog_area": "henrico",
+  "catalog_layer": "county",
+  "catalog_path": "sources/us/va/henrico.json",
+  "catalog_evidence": "https://github.com/openaddresses/openaddresses/blob/08f2201b00b24894417d7b6c276f8e2c49a8d70a/sources/us/va/henrico.json",
+  "layer_type": "parcels",
+  "endpoint": "https://portal.henrico.gov/mapping/rest/services/Layers/Tax_Parcels/FeatureServer/0",
+  "ingestion_status": "discovery-only",
+  "intended_use": "parcel matching",
+  "publisher_update_frequency": "unknown",
+  "reuse": {
+    "clearance": "pending publisher terms review",
+    "catalog_license": {
+      "url": "https://henrico.gov/transparency/terms-of-use/",
+      "attribution": true,
+      "attribution name": "Henrico County GIS Office",
+      "share-alike": false,
+      "presumed": true,
+      "remarks": "https://henrico.gov/transparency/terms-of-use/"
+    },
+    "terms_url": "https://www.arcgis.com/home/item.html?id=a85abe5b714c4943b4f4530b6baf4ec8",
+    "publisher_terms_present": true,
+    "terms_excerpt": "Disclaimer: The County makes a variety of information and datasets (“Data”) available for download through this website, henrico.gov,"
+  },
+  "checked": "2026-12-07",
+  "title": "Tax Parcels",
+  "format": "ArcGIS REST JSON",
+  "publisher_host": "portal.henrico.gov",
+  "field_mapping": {
+    "pid": "GPIN"
+  },
+  "mapping_evidence": "Publisher layer fields checked against OpenAddresses",
+  "metadata_url": "https://portal.henrico.gov/mapping/rest/services/Layers/Tax_Parcels/FeatureServer/0?f=json",
+  "geometry_type": "esriGeometryPolygon",
+  "publisher_credit": null,
+  "publisher_evidence": "https://portal.henrico.gov/mapping/rest/services/Layers/Tax_Parcels/FeatureServer/0?f=json",
+  "count_evidence": "https://portal.henrico.gov/mapping/rest/services/Layers/Tax_Parcels/FeatureServer/0/query?f=json&where=1%3D1&returnCountOnly=true",
+  "upstream_rows": 116031,
+  "validation": "Public layer metadata, field mapping and positive count verified.",
+  "publisher_item": "https://www.arcgis.com/home/item.html?id=a85abe5b714c4943b4f4530b6baf4ec8"
+}
