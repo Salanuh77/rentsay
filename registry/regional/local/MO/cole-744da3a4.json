@@ -1,0 +1,61 @@
+{
+  "state": "MO",
+  "catalog_coverage": {
+    "US Census": {
+      "geoid": "29051",
+      "name": "Cole County",
+      "state": "Missouri"
+    },
+    "country": "us",
+    "state": "mo",
+    "county": "Cole"
+  },
+  "catalog_area": "cole",
+  "catalog_layer": "county",
+  "catalog_path": "sources/us/mo/cole.json",
+  "catalog_evidence": "https://github.com/openaddresses/openaddresses/blob/08f2201b00b24894417d7b6c276f8e2c49a8d70a/sources/us/mo/cole.json",
+  "layer_type": "addresses",
+  "endpoint": "https://services6.arcgis.com/rXa0aMElf2BPjgBA/arcgis/rest/services/Situs_Addr/FeatureServer/0",
+  "ingestion_status": "discovery-only",
+  "intended_use": "address geocoding only",
+  "publisher_update_frequency": "unknown",
+  "reuse": {
+    "clearance": "pending publisher terms review",
+    "catalog_license": {
+      "attribution": true,
+      "attribution name": "Cole County and City of Jefferson, Missouri (MidMoGIS)",
+      "presumed": true,
+      "remarks": "https://www.midmogis.org/digitaldata.html"
+    },
+    "terms_url": null,
+    "publisher_terms_present": false
+  },
+  "checked": "2026-12-07",
+  "title": "S_Addr",
+  "format": "ArcGIS REST JSON",
+  "publisher_host": "services6.arcgis.com",
+  "field_mapping": {
+    "number": "Number",
+    "street": [
+      "Direction",
+      "PreType",
+      "StreetName",
+      "Suffix",
+      "PostDirection"
+    ],
+    "city": "City",
+    "region": "State_",
+    "postcode": "Zip"
+  },
+  "mapping_evidence": "Publisher layer fields checked against OpenAddresses",
+  "metadata_url": "https://services6.arcgis.com/rXa0aMElf2BPjgBA/arcgis/rest/services/Situs_Addr/FeatureServer/0?f=json",
+  "geometry_type": "esriGeometryPoint",
+  "publisher_credit": "The following geographic data has been produced or supplied by the efforts of Cole County and the City of Jefferson.",
+  "publisher_evidence": "https://www.arcgis.com/sharing/rest/portals/rXa0aMElf2BPjgBA?f=json",
+  "publisher_organization": "City of Jefferson",
+  "publisher_portal_key": "jeffcitymogis",
+  "count_evidence": "https://services6.arcgis.com/rXa0aMElf2BPjgBA/arcgis/rest/services/Situs_Addr/FeatureServer/0/query?f=json&where=1%3D1&returnCountOnly=true",
+  "upstream_rows": 44430,
+  "validation": "Public layer metadata, field mapping and positive count verified.",
+  "publisher_item": "https://www.arcgis.com/home/item.html?id=875b34c522a94a0096cd2b57e4c5fa28"
+}
