@@ -1,0 +1,42 @@
+{
+  "state": "CA",
+  "catalog_coverage": {
+    "US Census": {
+      "geoid": "06009",
+      "name": "Calaveras County",
+      "state": "California"
+    },
+    "country": "us",
+    "state": "ca",
+    "county": "Calaveras"
+  },
+  "catalog_area": "calaveras",
+  "catalog_layer": "county",
+  "catalog_path": "sources/us/ca/calaveras.json",
+  "catalog_evidence": "https://github.com/openaddresses/openaddresses/blob/08f2201b00b24894417d7b6c276f8e2c49a8d70a/sources/us/ca/calaveras.json",
+  "layer_type": "parcels",
+  "endpoint": "https://gisportal.calaverascounty.gov/server/rest/services/PARCELS/MapServer/0",
+  "ingestion_status": "discovery-only",
+  "intended_use": "parcel matching",
+  "publisher_update_frequency": "unknown",
+  "reuse": {
+    "clearance": "pending publisher terms review",
+    "catalog_license": null,
+    "terms_url": null
+  },
+  "checked": "2026-12-07",
+  "title": "PARCELS",
+  "format": "ArcGIS REST JSON",
+  "publisher_host": "gisportal.calaverascounty.gov",
+  "field_mapping": {
+    "pid": "APN"
+  },
+  "mapping_evidence": "Publisher layer fields checked against OpenAddresses",
+  "metadata_url": "https://gisportal.calaverascounty.gov/server/rest/services/PARCELS/MapServer/0?f=json",
+  "geometry_type": "esriGeometryPolygon",
+  "publisher_credit": null,
+  "publisher_evidence": "https://gisportal.calaverascounty.gov/server/rest/services/PARCELS/MapServer/0?f=json",
+  "count_evidence": "https://gisportal.calaverascounty.gov/server/rest/services/PARCELS/MapServer/0/query?f=json&where=1%3D1&returnCountOnly=true",
+  "upstream_rows": 43450,
+  "validation": "Public layer metadata, field mapping and positive count verified."
+}
