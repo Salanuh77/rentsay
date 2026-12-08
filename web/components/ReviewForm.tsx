@@ -1,8 +1,8 @@
 "use client";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, Star, LockKeyhole } from "lucide-react";
-import { api } from "@/lib/client";
+import { api, ApiError } from "@/lib/client";
 import { label } from "@/lib/format.mjs";
 import type { Profile } from "@/lib/models";
 import { useSession } from "./Session";
@@ -17,10 +17,15 @@ export function ReviewForm({
   const session = useSession(),
     [rating, setRating] = useState(0),
     [busy, setBusy] = useState(false),
+    [expired, setExpired] = useState(false),
     [error, setError] = useState(""),
     [sent, setSent] = useState<number | null>(null),
     [start, setStart] = useState(""),
     [profile, setProfile] = useState(initial);
+  const alert = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (error) alert.current?.focus();
+  }, [error]);
   const path = "/landlords/" + profile.id;
   const month = new Date().toISOString().slice(0, 7);
   async function more() {
@@ -55,6 +60,17 @@ export function ReviewForm({
     for (const c of categories) if (f.get(c)) scores[c] = Number(f.get(c));
     setBusy(true);
     try {
+      if (expired) {
+        const current = await api<{ handle: string }>("/auth/me");
+        setExpired(false);
+        if (current.handle !== session.handle) {
+          session.setHandle(current.handle);
+          setError(
+            "The signed-in alias changed. Confirm the public alias before submitting your review.",
+          );
+          return;
+        }
+      }
       const r = await api<{ id: number }>(path + "/reviews", {
         rating,
         body: f.get("body"),
@@ -66,6 +82,7 @@ export function ReviewForm({
       });
       setSent(r.id);
     } catch (err) {
+      if (err instanceof ApiError && err.status === 401) setExpired(true);
       setError((err as Error).message);
     } finally {
       setBusy(false);
@@ -235,9 +252,23 @@ export function ReviewForm({
         </form>
       )}
       {(error || session.error) && (
-        <p role="alert" className="error">
+        <div ref={alert} tabIndex={-1} role="alert" className="error">
           {error || session.error}
-        </p>
+          {expired && (
+            <>
+              {" "}
+              Your draft stays in this tab.{" "}
+              <Link
+                href="/account?next=/account"
+                target="_blank"
+                rel="noopener"
+              >
+                Sign in in a new tab
+              </Link>
+              , then submit again.
+            </>
+          )}
+        </div>
       )}
     </div>
   );

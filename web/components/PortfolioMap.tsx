@@ -1,22 +1,25 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { Property } from "@/lib/models";
 export function PortfolioMap({ properties }: { properties: Property[] }) {
   const node = useRef<HTMLDivElement>(null);
   const [message, setMessage] = useState("");
+  const [attempt, setAttempt] = useState(0);
+  const rows = useMemo(
+    () =>
+      properties.filter(
+        (p) => Number.isFinite(p.lat) && Number.isFinite(p.lon),
+      ),
+    [properties],
+  );
   useEffect(() => {
+    setMessage("");
+    if (!rows.length) return;
     let active = true;
     let map: import("maplibre-gl").Map | undefined;
     async function show() {
       const ml = await import("maplibre-gl");
       if (!active || !node.current) return;
-      const rows = properties.filter(
-        (p) => Number.isFinite(p.lat) && Number.isFinite(p.lon),
-      );
-      if (!rows.length) {
-        setMessage("Coordinates unavailable for this page.");
-        return;
-      }
       map = new ml.Map({
         container: node.current,
         style:
@@ -59,7 +62,13 @@ export function PortfolioMap({ properties }: { properties: Property[] }) {
       active = false;
       map?.remove();
     };
-  }, [properties]);
+  }, [rows, attempt]);
+  if (!rows.length)
+    return (
+      <p className="smallNote" role="status">
+        Coordinates unavailable for this page.
+      </p>
+    );
   return (
     <div>
       <div
@@ -70,7 +79,14 @@ export function PortfolioMap({ properties }: { properties: Property[] }) {
       />
       {message && (
         <p className="smallNote" role="status">
-          {message}
+          {message}{" "}
+          <button
+            type="button"
+            className="textBtn"
+            onClick={() => setAttempt((v) => v + 1)}
+          >
+            Retry map
+          </button>
         </p>
       )}
     </div>

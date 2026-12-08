@@ -7,6 +7,7 @@ export type Summary = {
   property_count: number;
   city: string | null;
   state: string | null;
+  location_status?: "current" | "historical" | "upcoming" | "submitted" | null;
 };
 export type Stats = {
   landlords: number;
@@ -51,6 +52,7 @@ export type Review = {
   response: string | null;
 };
 export type Profile = Omit<Summary, "property_count" | "city" | "state"> & {
+  reviewable?: boolean;
   properties: Property[];
   reviews: Review[];
   violations: { description: string; issued: string; source_url?: string }[];

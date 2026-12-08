@@ -3,6 +3,7 @@ import { read } from "@/lib/server";
 import type { Profile } from "@/lib/models";
 import { ReviewForm } from "@/components/ReviewForm";
 import { ServiceState } from "@/components/ServiceState";
+import { canReview } from "@/lib/format.mjs";
 export const metadata = { title: "Write a tenant review" };
 export default async function Page({
   params,
@@ -19,7 +20,19 @@ export default async function Page({
   if (!profile.data || !categories.data)
     return (
       <div className="frame contentPage">
-        <ServiceState />
+        <ServiceState pageHeading />
+      </div>
+    );
+  if (!canReview(profile.data))
+    return (
+      <div className="frame contentPage">
+        <ServiceState
+          pageHeading
+          title="Rental relationship unconfirmed"
+          message="Tenant reviews require a documented landlord or management relationship."
+          href={"/requests?kind=correction&landlord=" + id}
+          label="Submit relationship evidence"
+        />
       </div>
     );
   return (

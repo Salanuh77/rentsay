@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { LocateFixed } from "lucide-react";
 import { states } from "@/lib/states.mjs";
@@ -22,6 +22,9 @@ export function Filters({
   const router = useRouter(),
     [error, setError] = useState(""),
     [radius, setRadius] = useState(radius_km || "25");
+  useEffect(() => {
+    setRadius(radius_km || "25");
+  }, [radius_km]);
   const go = (loc: string) =>
     router.push(
       discoverUrl({

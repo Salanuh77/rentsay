@@ -20,6 +20,12 @@ export function label(value) {
   const words = String(value || "").replaceAll("_", " ");
   return words ? words[0].toUpperCase() + words.slice(1) : "";
 }
+export function canReview(profile) {
+  return (
+    profile.reviewable ??
+    !["recorded owner", "leasing agent"].includes(profile.kind)
+  );
+}
 export function safeNext(value) {
   if (
     typeof value !== "string" ||

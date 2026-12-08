@@ -170,6 +170,7 @@ main {
   gap: 28px;
 }
 .nav nav > a {
+  align-self: stretch;
   display: flex;
   align-items: center;
   position: relative;
@@ -335,7 +336,8 @@ main {
   flex-direction: column;
   padding: 8px;
 }
-.suggestions a:hover {
+.suggestions a:hover,
+.suggestions [aria-selected="true"] {
   background: #f3f2f9;
   text-decoration: none;
 }
@@ -680,6 +682,16 @@ footer {
 .listTitle h2,
 .profileSection h2 {
   font-size: clamp(24px, 3vw, 34px);
+}
+.listTitle h2,
+.resultDetails h3,
+.propertyRow h3,
+.suggestions a {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.listTitle > a {
+  flex-shrink: 0;
 }
 .listTitle > a {
   font-size: 13px;
@@ -1106,10 +1118,10 @@ legend svg {
   }
   .nav {
     height: 62px;
-    gap: 16px;
+    gap: 8px;
   }
   .brand {
-    font-size: 21px;
+    font-size: 18px;
     gap: 6px;
   }
   .brandMark {
@@ -1316,6 +1328,9 @@ legend svg {
   }
 }
 @media (max-width: 370px) {
+  .navActions .writeBtn {
+    display: none;
+  }
   .brand {
     font-size: 18px;
   }

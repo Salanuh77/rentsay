@@ -14,7 +14,13 @@ import { PortfolioMap } from "@/components/PortfolioMap";
 import { ResponseForm } from "@/components/ResponseForm";
 import { ServiceState } from "@/components/ServiceState";
 import { read } from "@/lib/server";
-import { dateText, label, ratingText, safeSource } from "@/lib/format.mjs";
+import {
+  canReview,
+  dateText,
+  label,
+  ratingText,
+  safeSource,
+} from "@/lib/format.mjs";
 import type { Profile } from "@/lib/models";
 export default async function Page({
   params,
@@ -44,7 +50,7 @@ export default async function Page({
   if (!data)
     return (
       <div className="frame contentPage">
-        <ServiceState />
+        <ServiceState pageHeading />
       </div>
     );
   const cursor = (key: string, value: string, hash: string) => {
@@ -71,10 +77,12 @@ export default async function Page({
             {ratingText(data.rating, data.review_count)}
           </span>
         </div>
-        <Link className="button dark" href={"/landlords/" + id + "/review"}>
-          <PencilLine size={16} />
-          Write a review
-        </Link>
+        {canReview(data) && (
+          <Link className="button dark" href={"/landlords/" + id + "/review"}>
+            <PencilLine size={16} />
+            Write a review
+          </Link>
+        )}
       </div>
       <nav className="profileTabs" aria-label="Profile sections">
         <a href="#portfolio">Property portfolio</a>
@@ -164,9 +172,11 @@ export default async function Page({
             </span>
             <h2>Tenant reviews</h2>
           </div>
-          <Link href={"/landlords/" + id + "/review"} className="arrowLink">
-            Write a review <PencilLine size={15} />
-          </Link>
+          {canReview(data) && (
+            <Link href={"/landlords/" + id + "/review"} className="arrowLink">
+              Write a review <PencilLine size={15} />
+            </Link>
+          )}
         </div>
         {data.reviews?.length ? (
           data.reviews.map((r) => (
@@ -237,7 +247,11 @@ export default async function Page({
           <div className="emptyState">
             <Star size={25} />
             <h3>No published reviews on this page</h3>
-            <p>Share your experience renting from {data.name}.</p>
+            <p>
+              {canReview(data)
+                ? "Share your experience renting from " + data.name + "."
+                : "Tenant reviews require evidence of a rental or management relationship."}
+            </p>
           </div>
         )}
         {data.next_review_cursor && (

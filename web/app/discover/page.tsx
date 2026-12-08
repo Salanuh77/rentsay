@@ -49,7 +49,7 @@ export default async function Discover({
           : "Find documented landlords, housing authorities and managers by name or rental address."}
       </p>
       <div className="wideSearch">
-        <SearchBox initial={q} state={state} review={review} />
+        <SearchBox initial={q} cursor={cursor} {...filters} />
       </div>
       <div className="resultsGrid">
         <Filters {...filters} />
@@ -108,6 +108,9 @@ export default async function Discover({
                         <MapPin size={14} />
                         {[item.city, item.state].filter(Boolean).join(", ") ||
                           "Location unavailable"}
+                        {item.location_status &&
+                          item.location_status !== "current" &&
+                          " · " + label(item.location_status) + " relationship"}
                       </span>
                       <span>
                         <Layers3 size={14} />
