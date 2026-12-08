@@ -1,0 +1,45 @@
+{
+  "state": "CO",
+  "catalog_coverage": {
+    "US Census": {
+      "geoid": "08039",
+      "name": "Elbert County",
+      "state": "Colorado"
+    },
+    "country": "us",
+    "state": "co",
+    "county": "Elbert"
+  },
+  "catalog_area": "elbert",
+  "catalog_layer": "county",
+  "catalog_path": "sources/us/co/elbert.json",
+  "catalog_evidence": "https://github.com/openaddresses/openaddresses/blob/08f2201b00b24894417d7b6c276f8e2c49a8d70a/sources/us/co/elbert.json",
+  "layer_type": "parcels",
+  "endpoint": "https://maps.elbertcounty-co.gov/data/rest/services/Tax_Parcels_of_Elbert_County_Colorado/FeatureServer/14",
+  "ingestion_status": "discovery-only",
+  "intended_use": "parcel matching",
+  "publisher_update_frequency": "unknown",
+  "reuse": {
+    "clearance": "pending publisher terms review",
+    "catalog_license": null,
+    "terms_url": "https://www.arcgis.com/home/item.html?id=3eb305cbceb94a7385bd403be190a117",
+    "publisher_terms_present": true,
+    "terms_excerpt": "By entering this web site and using the materials or information contained herein, the user agrees that Geographic"
+  },
+  "checked": "2026-12-07",
+  "title": "Tax Parcels of Elbert County Colorado",
+  "format": "ArcGIS REST JSON",
+  "publisher_host": "maps.elbertcounty-co.gov",
+  "field_mapping": {
+    "pid": "parcelid"
+  },
+  "mapping_evidence": "Publisher layer fields checked against OpenAddresses",
+  "metadata_url": "https://maps.elbertcounty-co.gov/data/rest/services/Tax_Parcels_of_Elbert_County_Colorado/FeatureServer/14?f=json",
+  "geometry_type": "esriGeometryPolygon",
+  "publisher_credit": null,
+  "publisher_evidence": "https://maps.elbertcounty-co.gov/data/rest/services/Tax_Parcels_of_Elbert_County_Colorado/FeatureServer/14?f=json",
+  "count_evidence": "https://maps.elbertcounty-co.gov/data/rest/services/Tax_Parcels_of_Elbert_County_Colorado/FeatureServer/14/query?f=json&where=1%3D1&returnCountOnly=true",
+  "upstream_rows": 17917,
+  "validation": "Public layer metadata, field mapping and positive count verified.",
+  "publisher_item": "https://www.arcgis.com/home/item.html?id=3eb305cbceb94a7385bd403be190a117"
+}
