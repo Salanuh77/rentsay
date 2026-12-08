@@ -1,0 +1,44 @@
+{
+  "state": "WA",
+  "catalog_coverage": {
+    "US Census": {
+      "geoid": "53033",
+      "name": "King County",
+      "state": "Washington"
+    },
+    "country": "us",
+    "state": "wa",
+    "county": "King"
+  },
+  "catalog_area": "king",
+  "catalog_layer": "county",
+  "catalog_path": "sources/us/wa/king.json",
+  "catalog_evidence": "https://github.com/openaddresses/openaddresses/blob/08f2201b00b24894417d7b6c276f8e2c49a8d70a/sources/us/wa/king.json",
+  "layer_type": "parcels",
+  "endpoint": "https://gismaps.kingcounty.gov/arcgis/rest/services/Property/KingCo_Parcels/MapServer/0",
+  "ingestion_status": "discovery-only",
+  "intended_use": "parcel matching",
+  "publisher_update_frequency": "unknown",
+  "reuse": {
+    "clearance": "pending publisher terms review",
+    "catalog_license": {
+      "url": "https://www5.kingcounty.gov/sdc/addl_doc/KCGISCenterTermsAndConditions.pdf"
+    },
+    "terms_url": "https://www5.kingcounty.gov/sdc/addl_doc/KCGISCenterTermsAndConditions.pdf"
+  },
+  "checked": "2026-12-07",
+  "title": "King County parcels",
+  "format": "ArcGIS REST JSON",
+  "publisher_host": "gismaps.kingcounty.gov",
+  "field_mapping": {
+    "pid": "PIN"
+  },
+  "mapping_evidence": "Publisher layer fields checked against OpenAddresses",
+  "metadata_url": "https://gismaps.kingcounty.gov/arcgis/rest/services/Property/KingCo_Parcels/MapServer/0?f=json",
+  "geometry_type": "esriGeometryPolygon",
+  "publisher_credit": "King County Assessor's Office",
+  "publisher_evidence": "https://gismaps.kingcounty.gov/arcgis/rest/services/Property/KingCo_Parcels/MapServer/0?f=json",
+  "count_evidence": "https://gismaps.kingcounty.gov/arcgis/rest/services/Property/KingCo_Parcels/MapServer/0/query?f=json&where=1%3D1&returnCountOnly=true",
+  "upstream_rows": 639717,
+  "validation": "Public layer metadata, field mapping and positive count verified."
+}
