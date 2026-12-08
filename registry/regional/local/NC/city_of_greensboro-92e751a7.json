@@ -1,0 +1,50 @@
+{
+  "state": "NC",
+  "catalog_coverage": {
+    "US Census": {
+      "geoid": "3728000",
+      "name": "City of Greensboro",
+      "state": "North Carolina"
+    },
+    "country": "us",
+    "state": "nc",
+    "county": "Guilford",
+    "city": "Greensboro"
+  },
+  "catalog_area": "city_of_greensboro",
+  "catalog_layer": "city",
+  "catalog_path": "sources/us/nc/city_of_greensboro.json",
+  "catalog_evidence": "https://github.com/openaddresses/openaddresses/blob/08f2201b00b24894417d7b6c276f8e2c49a8d70a/sources/us/nc/city_of_greensboro.json",
+  "layer_type": "addresses",
+  "endpoint": "https://gis.greensboro-nc.gov/arcgis/rest/services/OpenGateCity/OpenGateCityLaunch/MapServer/0",
+  "ingestion_status": "discovery-only",
+  "intended_use": "address geocoding only",
+  "publisher_update_frequency": "unknown",
+  "reuse": {
+    "clearance": "pending publisher terms review",
+    "catalog_license": null,
+    "terms_url": null
+  },
+  "checked": "2026-12-07",
+  "title": "Address Points",
+  "format": "ArcGIS REST JSON",
+  "publisher_host": "gis.greensboro-nc.gov",
+  "field_mapping": {
+    "number": "AD_ST_NUM",
+    "street": [
+      "AD_ST_PFX",
+      "AD_ST_NAME",
+      "AD_ST_TYPE",
+      "AD_ST_SFX"
+    ],
+    "postcode": "ZIPCODE"
+  },
+  "mapping_evidence": "Publisher layer fields checked against OpenAddresses",
+  "metadata_url": "https://gis.greensboro-nc.gov/arcgis/rest/services/OpenGateCity/OpenGateCityLaunch/MapServer/0?f=json",
+  "geometry_type": "esriGeometryPoint",
+  "publisher_credit": null,
+  "publisher_evidence": "https://gis.greensboro-nc.gov/arcgis/rest/services/OpenGateCity/OpenGateCityLaunch/MapServer/0?f=json",
+  "count_evidence": "https://gis.greensboro-nc.gov/arcgis/rest/services/OpenGateCity/OpenGateCityLaunch/MapServer/0/query?f=json&where=1%3D1&returnCountOnly=true",
+  "upstream_rows": 196635,
+  "validation": "Public layer metadata, field mapping and positive count verified."
+}
