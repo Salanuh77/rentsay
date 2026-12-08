@@ -9,6 +9,7 @@ import (
 	"encoding/json"
 	"errors"
 	"github.com/Salanuh77/landlord-atlas/internal/catalog"
+	"github.com/Salanuh77/landlord-atlas/internal/readreplica"
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgconn"
 	"github.com/jackc/pgx/v5/pgxpool"
@@ -24,6 +25,7 @@ import (
 )
 
 type Config struct {
+	ReadReplicas      *readreplica.Set
 	AreaLookup        func(netip.Addr) (CityArea, bool)
 	Google            *GoogleProvider
 	EmailVerification bool
@@ -49,7 +51,7 @@ func (e failure) Error() string    { return e.message }
 func bad(message string) error     { return failure{400, message} }
 func invalid(message string) error { return failure{422, message} }
 
-func New(pool *pgxpool.Pool, cfg Config) http.Handler {
+func routeMux(pool *pgxpool.Pool, cfg Config) *http.ServeMux {
 	s := &Server{DB: pool, q: catalog.New(pool), cfg: cfg}
 	mux := http.NewServeMux()
 	for route, fn := range map[string]endpoint{
@@ -74,6 +76,14 @@ func New(pool *pgxpool.Pool, cfg Config) http.Handler {
 		cfg.Extend(mux, s)
 	}
 	mux.HandleFunc("/", handle(func(http.ResponseWriter, *http.Request) error { return failure{404, "Route not found."} }))
+	return mux
+}
+func New(pool *pgxpool.Pool, cfg Config) http.Handler {
+	mux := routeMux(pool, cfg)
+	var readers []*http.ServeMux
+	for _, p := range cfg.ReadReplicas.Pools() {
+		readers = append(readers, routeMux(p, cfg))
+	}
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("X-Content-Type-Options", "nosniff")
 		w.Header().Set("Cache-Control", "no-store")
@@ -95,7 +105,7 @@ func New(pool *pgxpool.Pool, cfg Config) http.Handler {
 		}
 		ctx, cancel := context.WithTimeout(r.Context(), 15*time.Second)
 		defer cancel()
-		mux.ServeHTTP(w, r.WithContext(ctx))
+		serveWithReaders(w, r.WithContext(ctx), mux, readers, cfg.ReadReplicas)
 	})
 }
 

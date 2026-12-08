@@ -19,7 +19,11 @@ func Open(ctx context.Context) (*pgxpool.Pool, error) {
 	cfg.MaxConns = 12
 	p, e := pgxpool.NewWithConfig(ctx, cfg)
 	if e == nil {
-		e = p.Ping(ctx)
+		var standby bool
+		e = p.QueryRow(ctx, "SELECT pg_is_in_recovery()").Scan(&standby)
+		if e == nil && standby {
+			e = fmt.Errorf("DATABASE_URL must point to the primary")
+		}
 		if e != nil {
 			p.Close()
 		}

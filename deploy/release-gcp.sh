@@ -29,6 +29,8 @@ docker compose -f compose.yaml -f deploy/compose.gcp.yaml config --quiet
 COMPOSE_PARALLEL_LIMIT=1 docker compose -f compose.yaml -f deploy/compose.gcp.yaml build api web
 compose=(docker compose -f compose.yaml -f deploy/compose.gcp.yaml)
 "${compose[@]}" up -d --wait db
+# External reader containers keep streaming if Compose replaces its primary container.
+bash deploy/replicas/install.sh --reattach-primary || echo "Replica bridge unavailable; API can serve from the primary" >&2
 "${compose[@]}" run --rm --no-deps migrate
 "${compose[@]}" run --rm --no-deps grants
 services=()

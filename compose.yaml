@@ -38,6 +38,9 @@ services:
     <<: *go
     restart: unless-stopped
     environment:
+      DATABASE_REPLICA_HOSTS: '${DATABASE_REPLICA_HOSTS:-}'
+      DATABASE_REPLICA_URLS: '${DATABASE_REPLICA_URLS:-}'
+      DATABASE_REPLICA_MAX_LAG_BYTES: '${DATABASE_REPLICA_MAX_LAG_BYTES:-1048576}'
       DATABASE_URL: postgres://atlas_api:${API_DB_PASSWORD}@db/atlas?sslmode=disable
       TRUSTED_PROXY_CIDRS: ${TRUSTED_PROXY_CIDRS:-}
       API_ADDR: 0.0.0.0:8787

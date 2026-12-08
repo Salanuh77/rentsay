@@ -4,8 +4,10 @@ import (
 	"context"
 	"errors"
 	"github.com/Salanuh77/landlord-atlas/internal/api"
+	"github.com/Salanuh77/landlord-atlas/internal/graph"
 	"github.com/Salanuh77/landlord-atlas/internal/mailnotify"
 	"github.com/Salanuh77/landlord-atlas/internal/ops"
+	"github.com/Salanuh77/landlord-atlas/internal/readreplica"
 	"github.com/Salanuh77/landlord-atlas/internal/runtime"
 	"log/slog"
 	"net/http"
@@ -26,11 +28,16 @@ func run() error {
 		return e
 	}
 	defer p.Close()
+	readers, e := readreplica.Environment(ctx, p)
+	if e != nil {
+		return e
+	}
+	defer readers.Close()
 	addr := os.Getenv("API_ADDR")
 	if addr == "" {
 		addr = "127.0.0.1:8787"
 	}
-	cfg := api.Config{CookieSecure: os.Getenv("COOKIE_SECURE") != "false", ModeratorToken: os.Getenv("MODERATOR_TOKEN"), PublicOrigin: os.Getenv("PUBLIC_ORIGIN"), Extend: ops.Register}
+	cfg := api.Config{ReadReplicas: readers, CookieSecure: os.Getenv("COOKIE_SECURE") != "false", ModeratorToken: os.Getenv("MODERATOR_TOKEN"), PublicOrigin: os.Getenv("PUBLIC_ORIGIN"), Extend: func(m *http.ServeMux, s *api.Server) { ops.Register(m, s); graph.Register(m, s.DB) }}
 	if path := os.Getenv("CITY_AREA_MMDB"); path != "" {
 		areas := &api.CityAreaFile{Path: path}
 		defer areas.Close()

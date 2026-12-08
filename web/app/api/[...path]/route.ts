@@ -42,6 +42,7 @@ async function forward(request: NextRequest, { params }: Params) {
     "content-type",
     "accept",
     "authorization",
+    "x-read-consistency",
     "sec-fetch-site",
     "origin",
   ]) {
