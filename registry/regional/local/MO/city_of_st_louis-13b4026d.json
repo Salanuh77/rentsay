@@ -1,0 +1,52 @@
+{
+  "state": "MO",
+  "catalog_coverage": {
+    "US Census": {
+      "geoid": "29510",
+      "name": "City of St. Louis",
+      "state": "Missouri"
+    },
+    "country": "us",
+    "state": "mo",
+    "city": "St. Louis"
+  },
+  "catalog_area": "city_of_st_louis",
+  "catalog_layer": "city",
+  "catalog_path": "sources/us/mo/city_of_st_louis.json",
+  "catalog_evidence": "https://github.com/openaddresses/openaddresses/blob/08f2201b00b24894417d7b6c276f8e2c49a8d70a/sources/us/mo/city_of_st_louis.json",
+  "layer_type": "addresses",
+  "endpoint": "https://maps6.stlouis-mo.gov/arcgis/rest/services/St_Louis_Parcels/MapServer/0",
+  "ingestion_status": "discovery-only",
+  "intended_use": "address geocoding only",
+  "publisher_update_frequency": "unknown",
+  "reuse": {
+    "clearance": "pending publisher terms review",
+    "catalog_license": null,
+    "terms_url": null
+  },
+  "checked": "2026-12-07",
+  "title": "PARCELS",
+  "format": "ArcGIS REST JSON",
+  "publisher_host": "maps6.stlouis-mo.gov",
+  "field_mapping": {
+    "number": [
+      "LowAddrNum",
+      "LowAddrSuf"
+    ],
+    "street": [
+      "StPreDir",
+      "StName",
+      "StType",
+      "StSufDir"
+    ],
+    "postcode": "ZIP"
+  },
+  "mapping_evidence": "Publisher layer fields checked against OpenAddresses",
+  "metadata_url": "https://maps6.stlouis-mo.gov/arcgis/rest/services/St_Louis_Parcels/MapServer/0?f=json",
+  "geometry_type": "esriGeometryPolygon",
+  "publisher_credit": null,
+  "publisher_evidence": "https://maps6.stlouis-mo.gov/arcgis/rest/services/St_Louis_Parcels/MapServer/0?f=json",
+  "count_evidence": "https://maps6.stlouis-mo.gov/arcgis/rest/services/St_Louis_Parcels/MapServer/0/query?f=json&where=1%3D1&returnCountOnly=true",
+  "upstream_rows": 134311,
+  "validation": "Public layer metadata, field mapping and positive count verified."
+}
