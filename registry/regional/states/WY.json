@@ -1,0 +1,47 @@
+{
+  "state": "WY",
+  "catalog_coverage": {
+    "US Census": {
+      "geoid": "56025",
+      "name": "Natrona County",
+      "state": "Wyoming"
+    },
+    "country": "us",
+    "state": "wy",
+    "county": "Natrona"
+  },
+  "catalog_area": "natrona",
+  "catalog_layer": "county",
+  "catalog_path": "sources/us/wy/natrona.json",
+  "catalog_evidence": "https://github.com/openaddresses/openaddresses/blob/08f2201b00b24894417d7b6c276f8e2c49a8d70a/sources/us/wy/natrona.json",
+  "layer_type": "parcels",
+  "endpoint": "https://maps.casperwy.gov/nrgisc/rest/services/Hub_Feature_Access/Assessor/FeatureServer/2",
+  "ingestion_status": "discovery-only",
+  "intended_use": "parcel matching",
+  "publisher_update_frequency": "unknown",
+  "reuse": {
+    "clearance": "pending publisher terms review",
+    "catalog_license": {
+      "attribution": true,
+      "attribution name": "Natrona Regional Geospatial Cooperative (NRGC)",
+      "presumed": true,
+      "remarks": "https://www.arcgis.com/sharing/rest/content/items/1dc1f6dafdc2467a866706f8d18c2b8e?f=json"
+    },
+    "terms_url": null
+  },
+  "checked": "2026-12-07",
+  "title": "PARCEL",
+  "format": "ArcGIS REST JSON",
+  "publisher_host": "maps.casperwy.gov",
+  "field_mapping": {
+    "pid": "GEOCODE"
+  },
+  "mapping_evidence": "Publisher layer fields checked against OpenAddresses",
+  "metadata_url": "https://maps.casperwy.gov/nrgisc/rest/services/Hub_Feature_Access/Assessor/FeatureServer/2?f=json",
+  "geometry_type": "esriGeometryPolygon",
+  "publisher_credit": "Natrona County Assessors office, Natrona County & City of Casper GIS depts, Bar Nunn, Evansville, Mills, Midwest, Edgerton & Premier Data Services.",
+  "publisher_evidence": "https://maps.casperwy.gov/nrgisc/rest/services/Hub_Feature_Access/Assessor/FeatureServer/2?f=json",
+  "count_evidence": "https://maps.casperwy.gov/nrgisc/rest/services/Hub_Feature_Access/Assessor/FeatureServer/2/query?f=json&where=1%3D1&returnCountOnly=true",
+  "upstream_rows": 42892,
+  "validation": "Public layer metadata, field mapping and positive count verified."
+}
