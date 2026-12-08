@@ -31,13 +31,16 @@ compose=(docker compose -f compose.yaml -f deploy/compose.gcp.yaml)
 "${compose[@]}" up -d --wait db
 # External reader containers keep streaming if Compose replaces its primary container.
 bash deploy/replicas/install.sh --reattach-primary || echo "Replica bridge unavailable; API can serve from the primary" >&2
-"${compose[@]}" run --rm --no-deps migrate
-"${compose[@]}" run --rm --no-deps grants
-services=()
-if [ "${2:-}" = "--stage" ]; then services=(objects web worker); fi
-docker compose -f compose.yaml -f deploy/compose.gcp.yaml up -d --no-build "${services[@]}"
+"${compose[@]}" run --rm -T --no-deps migrate
+"${compose[@]}" run --rm -T --no-deps grants
+# The schema and grants are ready. Starting each tier explicitly avoids running
+# their one-shot dependencies twice while the public containers are restarting.
+"${compose[@]}" up -d --no-build --no-deps objects
+"${compose[@]}" up -d --no-build --no-deps api worker
+"${compose[@]}" up -d --no-build --no-deps web
 
 if [ "${2:-}" != "--stage" ]; then
+  "${compose[@]}" up -d --no-build --no-deps edge
   if ! command -v cron >/dev/null; then
     apt-get update -qq
     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends cron
