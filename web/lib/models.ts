@@ -55,6 +55,7 @@ export type Review = {
   response: string | null;
 };
 export type Profile = Omit<Summary, "property_count" | "city" | "state"> & {
+  community_submitted?: boolean;
   reviewable?: boolean;
   properties: Property[];
   reviews: Review[];

@@ -19,8 +19,12 @@ try {
  const index=await publicAPI.request.get(new URL('/api/landlords?limit=1',origin).href);
  if(index.status()!==200) throw Error('Directory lookup failed before navigation');
  const first=(await index.json()).items[0];await publicAPI.close();
- const routes=[['home','/'],['directory','/discover'],['coverage','/coverage'],['empty','/discover?q=rent-say-unmatched-9z61'],['account','/account'],['request','/requests?kind=profile']];
+ const routes=[['home','/'],['directory','/discover'],['coverage','/coverage'],['state-sources','/coverage/MD'],['contribute','/contribute'],['empty','/discover?q=rent-say-unmatched-9z61'],['account','/account'],['request','/requests?kind=profile']];
  if(first) routes.push(['profile','/landlords/'+first.id],['review','/landlords/'+first.id+'/review']);
+ if(first){
+   const response=await fetch(new URL('/api/landlords/'+first.id,origin));
+   if(response.ok){const [property]=((await response.json()).properties||[]);if(property)routes.push(['property','/properties/'+property.id])}
+ }
  for(const width of [320,768,1365]){
   const ctx=await browser.newContext({viewport:{width,height:850},reducedMotion:'reduce'});
   for(const [label,path] of routes){

@@ -38,6 +38,7 @@ export default async function Page({
           Street address, city or ZIP code
           <input
             name="q"
+            maxLength={180}
             defaultValue={q}
             placeholder="Enter at least two characters"
           />
@@ -62,6 +63,13 @@ export default async function Page({
         <p className="smallNote">
           Search by address or choose a state to browse its property records.
         </p>
+      ) : response?.status === 400 ? (
+        <ServiceState
+          title="Check your property search"
+          message="Choose a listed state or enter an address, city or ZIP code of up to 180 characters."
+          href="/properties"
+          label="Reset property search"
+        />
       ) : !response?.data ? (
         <ServiceState />
       ) : response.data.items.length ? (

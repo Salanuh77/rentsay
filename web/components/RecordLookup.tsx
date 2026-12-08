@@ -36,7 +36,13 @@ export function RecordMatches({
       setStatus("Searching records…");
       setRequest(key);
       api<{ items: Result[] }>(
-        path + "?" + new URLSearchParams({ q: term.trim(), state, limit: "5" }),
+        path +
+          "?" +
+          new URLSearchParams({
+            q: Array.from(term.trim()).slice(0, 180).join(""),
+            state,
+            limit: "5",
+          }),
         undefined,
         abort.signal,
       )

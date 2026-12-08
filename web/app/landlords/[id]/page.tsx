@@ -73,6 +73,9 @@ export default async function Page({
         <div>
           <span className="eyebrow">{label(data.kind)}</span>
           <h1>{data.name}</h1>
+          {data.community_submitted && (
+            <p>Includes an approved community contribution.</p>
+          )}
           <span className="ratingLine">
             <Star size={16} />
             {ratingText(data.rating, data.review_count)}
@@ -95,7 +98,7 @@ export default async function Page({
           <div>
             <span className="eyebrow">
               <i className="stroke" />
-              Documented relationships
+              Property relationships
             </span>
             <h2>Property portfolio</h2>
           </div>
