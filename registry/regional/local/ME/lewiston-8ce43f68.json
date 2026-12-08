@@ -1,0 +1,53 @@
+{
+  "state": "ME",
+  "catalog_coverage": {
+    "country": "us",
+    "state": "me",
+    "city": "Lewiston",
+    "US Census": {
+      "geoid": "2338740",
+      "name": "Lewiston",
+      "state": "Maine"
+    }
+  },
+  "catalog_area": "lewiston",
+  "catalog_layer": "city",
+  "catalog_path": "sources/us/me/lewiston.json",
+  "catalog_evidence": "https://github.com/openaddresses/openaddresses/blob/08f2201b00b24894417d7b6c276f8e2c49a8d70a/sources/us/me/lewiston.json",
+  "layer_type": "addresses",
+  "endpoint": "https://maps2.lewistonmaine.gov/arcgis/rest/services/Public/AddressPointsNo_ID/FeatureServer/0",
+  "ingestion_status": "discovery-only",
+  "intended_use": "address geocoding only",
+  "publisher_update_frequency": "unknown",
+  "reuse": {
+    "clearance": "pending publisher terms review",
+    "catalog_license": {
+      "attribution": true,
+      "attribution name": "Lewiston, Maine",
+      "presumed": true,
+      "remarks": "https://www.ci.lewiston.me.us/FAQ.aspx?QID=138"
+    },
+    "terms_url": null
+  },
+  "checked": "2026-12-07",
+  "title": "LewGIS.SDE.LEW_address_points",
+  "format": "ArcGIS REST JSON",
+  "publisher_host": "maps2.lewistonmaine.gov",
+  "field_mapping": {
+    "number": "ADDRNO",
+    "street": [
+      "PRE_DIR",
+      "STREET_NM",
+      "SUFFIX",
+      "POST_DIR"
+    ]
+  },
+  "mapping_evidence": "Publisher layer fields checked against OpenAddresses",
+  "metadata_url": "https://maps2.lewistonmaine.gov/arcgis/rest/services/Public/AddressPointsNo_ID/FeatureServer/0?f=json",
+  "geometry_type": "esriGeometryPoint",
+  "publisher_credit": null,
+  "publisher_evidence": "https://maps2.lewistonmaine.gov/arcgis/rest/services/Public/AddressPointsNo_ID/FeatureServer/0?f=json",
+  "count_evidence": "https://maps2.lewistonmaine.gov/arcgis/rest/services/Public/AddressPointsNo_ID/FeatureServer/0/query?f=json&where=1%3D1&returnCountOnly=true",
+  "upstream_rows": 13064,
+  "validation": "Public layer metadata, field mapping and positive count verified."
+}
