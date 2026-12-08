@@ -1,0 +1,48 @@
+{
+  "state": "CO",
+  "catalog_coverage": {
+    "US Census": {
+      "geoid": "0807850",
+      "name": "City of Boulder",
+      "state": "Colorado"
+    },
+    "country": "us",
+    "state": "co",
+    "city": "Boulder"
+  },
+  "catalog_area": "city_of_boulder",
+  "catalog_layer": "city",
+  "catalog_path": "sources/us/co/city_of_boulder.json",
+  "catalog_evidence": "https://github.com/openaddresses/openaddresses/blob/08f2201b00b24894417d7b6c276f8e2c49a8d70a/sources/us/co/city_of_boulder.json",
+  "layer_type": "parcels",
+  "endpoint": "https://gis.bouldercolorado.gov/ags_svr1/rest/services/plan/Parcels/MapServer/0",
+  "ingestion_status": "discovery-only",
+  "intended_use": "parcel matching",
+  "publisher_update_frequency": "unknown",
+  "reuse": {
+    "clearance": "pending publisher terms review",
+    "catalog_license": {
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "text": "CC0 1.0 Universal (Public Domain Dedication)",
+      "attribution": false,
+      "attribution name": "City of Boulder",
+      "remarks": "https://open-data.bouldercolorado.gov/datasets/51d34a6c5c37405cbee54576c63253ee_0"
+    },
+    "terms_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "checked": "2026-12-07",
+  "title": "Parcels",
+  "format": "ArcGIS REST JSON",
+  "publisher_host": "gis.bouldercolorado.gov",
+  "field_mapping": {
+    "pid": "PARCELNUM"
+  },
+  "mapping_evidence": "Publisher layer fields checked against OpenAddresses",
+  "metadata_url": "https://gis.bouldercolorado.gov/ags_svr1/rest/services/plan/Parcels/MapServer/0?f=json",
+  "geometry_type": "esriGeometryPolygon",
+  "publisher_credit": null,
+  "publisher_evidence": "https://gis.bouldercolorado.gov/ags_svr1/rest/services/plan/Parcels/MapServer/0?f=json",
+  "count_evidence": "https://gis.bouldercolorado.gov/ags_svr1/rest/services/plan/Parcels/MapServer/0/query?f=json&where=1%3D1&returnCountOnly=true",
+  "upstream_rows": 41985,
+  "validation": "Public layer metadata, field mapping and positive count verified."
+}
