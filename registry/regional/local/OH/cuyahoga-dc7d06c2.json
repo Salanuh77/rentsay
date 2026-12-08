@@ -1,0 +1,48 @@
+{
+  "state": "OH",
+  "catalog_coverage": {
+    "US Census": {
+      "geoid": "39035",
+      "name": "Cuyahoga County",
+      "state": "Ohio"
+    },
+    "country": "us",
+    "state": "oh",
+    "county": "Cuyahoga"
+  },
+  "catalog_area": "cuyahoga",
+  "catalog_layer": "county",
+  "catalog_path": "sources/us/oh/cuyahoga.json",
+  "catalog_evidence": "https://github.com/openaddresses/openaddresses/blob/08f2201b00b24894417d7b6c276f8e2c49a8d70a/sources/us/oh/cuyahoga.json",
+  "layer_type": "addresses",
+  "endpoint": "https://gis.cuyahogacounty.gov/server/rest/services/NCGIDE/Addressing_Sites_Streets/FeatureServer/0",
+  "ingestion_status": "discovery-only",
+  "intended_use": "address geocoding only",
+  "publisher_update_frequency": "unknown",
+  "reuse": {
+    "clearance": "pending publisher terms review",
+    "catalog_license": "https://cuyahoga.maps.arcgis.com/home/index.html",
+    "terms_url": null,
+    "publisher_terms_present": false
+  },
+  "checked": "2026-12-07",
+  "title": "SiteAddress",
+  "format": "ArcGIS REST JSON",
+  "publisher_host": "gis.cuyahogacounty.gov",
+  "field_mapping": {
+    "number": "addrnum",
+    "street": "fullname",
+    "city": "municipality",
+    "region": "stateabbreviation",
+    "postcode": "Zip"
+  },
+  "mapping_evidence": "Publisher layer fields checked against OpenAddresses",
+  "metadata_url": "https://gis.cuyahogacounty.gov/server/rest/services/NCGIDE/Addressing_Sites_Streets/FeatureServer/0?f=json",
+  "geometry_type": "esriGeometryPoint",
+  "publisher_credit": null,
+  "publisher_evidence": "https://gis.cuyahogacounty.gov/server/rest/services/NCGIDE/Addressing_Sites_Streets/FeatureServer/0?f=json",
+  "count_evidence": "https://gis.cuyahogacounty.gov/server/rest/services/NCGIDE/Addressing_Sites_Streets/FeatureServer/0/query?f=json&where=1%3D1&returnCountOnly=true",
+  "upstream_rows": 508680,
+  "validation": "Public layer metadata, field mapping and positive count verified.",
+  "publisher_item": "https://www.arcgis.com/home/item.html?id=facc7d99a6ec40a5b01f5240455b9e6d"
+}
