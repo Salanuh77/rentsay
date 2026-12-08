@@ -1,0 +1,55 @@
+{
+  "state": "RI",
+  "catalog_coverage": {
+    "US Census": {
+      "geoid": "44",
+      "state": "Rhode Island"
+    },
+    "country": "us",
+    "state": "ri"
+  },
+  "catalog_area": "statewide",
+  "catalog_layer": "state",
+  "catalog_path": "sources/us/ri/statewide.json",
+  "catalog_evidence": "https://github.com/openaddresses/openaddresses/blob/08f2201b00b24894417d7b6c276f8e2c49a8d70a/sources/us/ri/statewide.json",
+  "layer_type": "addresses",
+  "endpoint": "https://services2.arcgis.com/S8zZg9pg23JUEexQ/arcgis/rest/services/FACILITY_AddressPoints_E911domains/FeatureServer/5",
+  "ingestion_status": "discovery-only",
+  "intended_use": "address geocoding only",
+  "publisher_update_frequency": "unknown",
+  "reuse": {
+    "clearance": "pending publisher terms review",
+    "catalog_license": {
+      "url": "https://www.arcgis.com/home/item.html?id=26c8df834cbb4aa49ed571ad35c5647f",
+      "text": "This dataset is provided 'as is.' The producer(s) of this dataset, contributors to this dataset, the Rhode Island Geographic Information System (RIGIS) consortium, the State of Rhode Island, and the University of Rhode Island do not make any warranties of any kind for this dataset, and are not liable for any loss or damage however and whenever caused by any use of this dataset. Please acknowledge both RIGIS and the primary producer(s) of this dataset in any derived products.",
+      "attribution": true,
+      "attribution name": "Rhode Island Geographic Information System (RIGIS) / RI E 9-1-1 and AK Associates",
+      "remarks": "https://www.arcgis.com/home/item.html?id=26c8df834cbb4aa49ed571ad35c5647f"
+    },
+    "terms_url": "https://www.arcgis.com/home/item.html?id=26c8df834cbb4aa49ed571ad35c5647f",
+    "publisher_terms_present": true,
+    "terms_excerpt": "These data are designed and maintained for RI E 9-1-1 mapping software. They are not intended for any"
+  },
+  "checked": "2026-12-07",
+  "title": "FACILITY_AddressPoints_E911_2026",
+  "format": "ArcGIS REST JSON",
+  "publisher_host": "services2.arcgis.com",
+  "field_mapping": {
+    "number": "addrnum",
+    "street": "fullname",
+    "city": "municipality",
+    "postcode": "zipcode"
+  },
+  "mapping_evidence": "Publisher layer fields checked against OpenAddresses",
+  "metadata_url": "https://services2.arcgis.com/S8zZg9pg23JUEexQ/arcgis/rest/services/FACILITY_AddressPoints_E911domains/FeatureServer/5?f=json",
+  "geometry_type": "esriGeometryPoint",
+  "publisher_credit": "RI E 9-1-1 and AK Associates",
+  "publisher_evidence": "https://www.arcgis.com/sharing/rest/portals/S8zZg9pg23JUEexQ?f=json",
+  "publisher_organization": "Environmental Data Center",
+  "publisher_portal_key": "edc",
+  "publisher_affiliation_evidence": "https://www.edc.uri.edu/",
+  "count_evidence": "https://services2.arcgis.com/S8zZg9pg23JUEexQ/arcgis/rest/services/FACILITY_AddressPoints_E911domains/FeatureServer/5/query?f=json&where=1%3D1&returnCountOnly=true",
+  "upstream_rows": 420441,
+  "validation": "Public layer metadata, field mapping and positive count verified.",
+  "publisher_item": "https://www.arcgis.com/home/item.html?id=26c8df834cbb4aa49ed571ad35c5647f"
+}
