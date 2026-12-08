@@ -1,6 +1,6 @@
 # Executable product specifications
 
-The feature files describe discovery by address and location, landlord identity, historical relationships, private tenancy evidence, pseudonymous review submission, moderation, staff responses and import recovery. Godog drives the production HTTP handler, database migrations, PostGIS queries and worker against a local fixture publisher.
+The feature files describe discovery by address and location, landlord identity, historical relationships, private tenancy evidence, pseudonymous reviews, directory contributions, property ratings, moderation, staff responses and import recovery. Godog drives the production HTTP handler, database migrations, PostGIS queries and worker against a local fixture publisher.
 
 Provide a dedicated disposable PostgreSQL database with PostGIS and pg_trgm available. Set `TEST_DATABASE_URL` to its connection string. The test user needs permission to create schemas and install either missing extension. Each scenario creates a unique schema, starts its own API server, and drops that schema at completion. The publisher fixtures never call government endpoints during tests.
 

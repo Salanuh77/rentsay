@@ -48,6 +48,8 @@ func TestTenantJourneys(t *testing.T) {
 		})
 		w.discoverySteps(sc)
 		w.reviewSteps(sc)
+		w.contributionSteps(sc)
+		w.propertyScoreSteps(sc)
 		w.accountSteps(sc)
 		w.ingestionSteps(sc)
 		w.identitySteps(sc)

@@ -9,3 +9,5 @@ The enabled S3 integration passed against the loopback SeaweedFS 4.57 store. Ano
 The Minneapolis municipal adapter tests passed, including exact and ambiguous matching, repeated imports, changed publisher snapshots and separation of processing dates from landlord-attributable issue dates. Go vet passed for the adapter, CLI, provider and acceptance packages.
 
 The SMTP client passed its four loopback relay cases. The transactional staff notification suite passed against an isolated database schema for all three moderation event types, rollback, activation, retry, permanent rejection and recipient rotation. The development route remains disabled with zero queued messages.
+
+The expanded Gherkin run passed all 52 scenarios and 309 steps in a 55.9-second acceptance package run with private object storage enabled. The additional scenarios cover approved community contributions, anonymous access, retry behavior, privacy, property scores and separate landlord ratings. Registry validation, state-detail HTTP integration, Go vet for the acceptance and coverage packages, and frontend TypeScript checking passed.
