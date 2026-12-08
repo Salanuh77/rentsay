@@ -35,7 +35,14 @@ test("Seattle housing amenities, tenant ratings and landlord reviews identify th
   expect(landlord).toBeTruthy();
   const cdp = await page.context().newCDPSession(page);
   const { product: browserVersion } = await cdp.send("Browser.getVersion");
-  await cdp.send("Runtime.enable");
+  await Promise.all([cdp.send("Runtime.enable"), cdp.send("Network.enable")]);
+  const serverErrors: string[] = [];
+  const origin = new URL(record.url()).origin;
+  cdp.on("Network.responseReceived", ({ response }) => {
+    const url = new URL(response.url);
+    if (url.origin === origin && response.status >= 500)
+      serverErrors.push(response.status + " " + url.pathname);
+  });
   const exceptions: string[] = [];
   cdp.on("Runtime.exceptionThrown", ({ exceptionDetails }) =>
     exceptions.push(exceptionDetails.text),
@@ -92,6 +99,7 @@ test("Seattle housing amenities, tenant ratings and landlord reviews identify th
     ),
   ).toBe(true);
   expect(exceptions).toEqual([]);
+  expect(serverErrors).toEqual([]);
   await info.attach("public-rental-verification", {
     contentType: "application/json",
     body: JSON.stringify({
@@ -104,6 +112,7 @@ test("Seattle housing amenities, tenant ratings and landlord reviews identify th
       renderedLandlordReviews: await page.locator("#reviews article").count(),
       viewport: page.viewportSize(),
       runtimeExceptions: exceptions.length,
+      serverErrors: serverErrors.length,
     }),
   });
 });
