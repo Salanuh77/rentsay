@@ -1,0 +1,42 @@
+{
+  "state": "IL",
+  "catalog_coverage": {
+    "US Census": {
+      "geoid": "17103",
+      "name": "Lee County",
+      "state": "Illinois"
+    },
+    "country": "us",
+    "state": "il",
+    "county": "Lee"
+  },
+  "catalog_area": "lee",
+  "catalog_layer": "county",
+  "catalog_path": "sources/us/il/lee.json",
+  "catalog_evidence": "https://github.com/openaddresses/openaddresses/blob/08f2201b00b24894417d7b6c276f8e2c49a8d70a/sources/us/il/lee.json",
+  "layer_type": "parcels",
+  "endpoint": "https://gis.leecountyil.gov/leecogis/rest/services/Parcel_Polygons/MapServer/0",
+  "ingestion_status": "discovery-only",
+  "intended_use": "parcel matching",
+  "publisher_update_frequency": "unknown",
+  "reuse": {
+    "clearance": "pending publisher terms review",
+    "catalog_license": null,
+    "terms_url": null
+  },
+  "checked": "2026-12-07",
+  "title": "Parcel Polygons",
+  "format": "ArcGIS REST JSON",
+  "publisher_host": "gis.leecountyil.gov",
+  "field_mapping": {
+    "pid": "dbo_gis_data_parcel_number"
+  },
+  "mapping_evidence": "Publisher layer fields checked against OpenAddresses",
+  "metadata_url": "https://gis.leecountyil.gov/leecogis/rest/services/Parcel_Polygons/MapServer/0?f=json",
+  "geometry_type": "esriGeometryPolygon",
+  "publisher_credit": null,
+  "publisher_evidence": "https://gis.leecountyil.gov/leecogis/rest/services/Parcel_Polygons/MapServer/0?f=json",
+  "count_evidence": "https://gis.leecountyil.gov/leecogis/rest/services/Parcel_Polygons/MapServer/0/query?f=json&where=1%3D1&returnCountOnly=true",
+  "upstream_rows": 29034,
+  "validation": "Public layer metadata, field mapping and positive count verified."
+}
