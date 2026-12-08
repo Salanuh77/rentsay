@@ -68,8 +68,10 @@ jobs:
             sleep 2
           done
           curl -fsS http://localhost:3000/api/health
-          curl -fsSL http://localhost:3000/ -o /tmp/rentsay-home.html
-          grep -q 'Discover landlords' /tmp/rentsay-home.html
+          target=$(curl -fsSL http://localhost:3000/ -o /tmp/rentsay-home.html -w '%{url_effective}')
+          test "$target" = http://localhost:3000/discover
+          grep -q '<main id="main">' /tmp/rentsay-home.html
+          grep -q 'name="q"' /tmp/rentsay-home.html
           python scripts/ci-compose-smoke.py
       - if: failure()
         run: docker compose logs --tail 60

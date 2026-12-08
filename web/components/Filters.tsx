@@ -25,6 +25,7 @@ export function Filters({
     [error, setError] = useState(""),
     [radius, setRadius] = useState(radius_km || "25");
   const [zipOpen, setZipOpen] = useState(false);
+  const [ready, setReady] = useState(false);
   const [zip, setZip] = useState("");
   const [busy, setBusy] = useState<"device" | "network" | "zip" | null>(null);
   const searchParams = useSearchParams();
@@ -49,6 +50,7 @@ export function Filters({
   useEffect(() => {
     radiusRef.current = radius_km || "25";
     setRadius(radiusRef.current);
+    setReady(true);
   }, [radius_km]);
   const go = (loc: string) =>
     router.push(
@@ -167,7 +169,7 @@ export function Filters({
       <h3>Search area</h3>
       <label>
         State
-        <select value={state} onChange={(e) => { cancel(); setBusy(null); go(e.target.value); }}>
+        <select disabled={!ready} value={state} onChange={(e) => { cancel(); setBusy(null); go(e.target.value); }}>
           <option value="">All states</option>
           {states.map(([, code, name]) => (
             <option value={code} key={code}>
@@ -179,6 +181,7 @@ export function Filters({
       <label>
         Search radius
         <select
+          disabled={!ready}
           value={radius}
           onChange={(e) => {
             radiusRef.current = e.target.value;
@@ -206,11 +209,11 @@ export function Filters({
           ))}
         </select>
       </label>
-      <button className="button light" onClick={nearby} disabled={busy === "device"}>
+      <button className="button light" onClick={nearby} disabled={!ready || busy === "device"}>
         <LocateFixed size={16} />
         Near me
       </button>
-      <button type="button" className="textBtn" onClick={approximate} disabled={busy === "network"}>Use my approximate city</button>
+      <button type="button" className="textBtn" onClick={approximate} disabled={!ready || busy === "network"}>Use my approximate city</button>
       <details className="locationHelp">
         <summary>How nearby search works</summary>
         <p>Near me asks your browser for a location. If you allow it and your device times out, RentSay uses your internet address to estimate a city. You can choose a ZIP code anytime.</p>
@@ -221,6 +224,7 @@ export function Filters({
         <button
           type="button"
           className="textBtn"
+          disabled={!ready}
           onClick={() => {
             showZip("");
           }}
