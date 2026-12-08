@@ -1,0 +1,50 @@
+{
+  "state": "NC",
+  "catalog_coverage": {
+    "US Census": {
+      "geoid": "37037",
+      "name": "Chatham County",
+      "state": "North Carolina"
+    },
+    "country": "us",
+    "state": "nc",
+    "county": "Chatham"
+  },
+  "catalog_area": "chatham",
+  "catalog_layer": "county",
+  "catalog_path": "sources/us/nc/chatham.json",
+  "catalog_evidence": "https://github.com/openaddresses/openaddresses/blob/08f2201b00b24894417d7b6c276f8e2c49a8d70a/sources/us/nc/chatham.json",
+  "layer_type": "addresses",
+  "endpoint": "https://gisservices.chathamcountync.gov/opendataagol/rest/services/Addressing/Chatham_AddressPoints/MapServer/0",
+  "ingestion_status": "discovery-only",
+  "intended_use": "address geocoding only",
+  "publisher_update_frequency": "unknown",
+  "reuse": {
+    "clearance": "pending publisher terms review",
+    "catalog_license": null,
+    "terms_url": null
+  },
+  "checked": "2026-12-07",
+  "title": "Address Points",
+  "format": "ArcGIS REST JSON",
+  "publisher_host": "gisservices.chathamcountync.gov",
+  "field_mapping": {
+    "number": "AddressNumber",
+    "street": [
+      "StreetPrefix",
+      "StreetName",
+      "StreetType",
+      "StreetSuffix"
+    ],
+    "city": "PostalCommunity",
+    "postcode": "ZipCode"
+  },
+  "mapping_evidence": "Publisher layer fields checked against OpenAddresses",
+  "metadata_url": "https://gisservices.chathamcountync.gov/opendataagol/rest/services/Addressing/Chatham_AddressPoints/MapServer/0?f=json",
+  "geometry_type": "esriGeometryPoint",
+  "publisher_credit": "Chatham County EOC, Chatham County, Chatham County GIS",
+  "publisher_evidence": "https://gisservices.chathamcountync.gov/opendataagol/rest/services/Addressing/Chatham_AddressPoints/MapServer/0?f=json",
+  "count_evidence": "https://gisservices.chathamcountync.gov/opendataagol/rest/services/Addressing/Chatham_AddressPoints/MapServer/0/query?f=json&where=1%3D1&returnCountOnly=true",
+  "upstream_rows": 50878,
+  "validation": "Public layer metadata, field mapping and positive count verified."
+}
