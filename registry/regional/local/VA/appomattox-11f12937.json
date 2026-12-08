@@ -1,0 +1,52 @@
+{
+  "state": "VA",
+  "catalog_coverage": {
+    "US Census": {
+      "geoid": "51011",
+      "name": "Appomattox County",
+      "state": "Virginia"
+    },
+    "country": "us",
+    "state": "va",
+    "county": "Appomattox"
+  },
+  "catalog_area": "appomattox",
+  "catalog_layer": "county",
+  "catalog_path": "sources/us/va/appomattox.json",
+  "catalog_evidence": "https://github.com/openaddresses/openaddresses/blob/08f2201b00b24894417d7b6c276f8e2c49a8d70a/sources/us/va/appomattox.json",
+  "layer_type": "parcels",
+  "endpoint": "https://services6.arcgis.com/wnL4os9xzGCi48td/arcgis/rest/services/Appomattox_WL_P/FeatureServer/12",
+  "ingestion_status": "discovery-only",
+  "intended_use": "parcel matching",
+  "publisher_update_frequency": "unknown",
+  "reuse": {
+    "clearance": "pending publisher terms review",
+    "catalog_license": {
+      "attribution": true,
+      "attribution name": "Appomattox County GIS",
+      "share-alike": false,
+      "presumed": true,
+      "remarks": "https://experience.arcgis.com/experience/dc7e850b09a64019a04398dadaba2729"
+    },
+    "terms_url": null,
+    "publisher_terms_present": false
+  },
+  "checked": "2026-12-07",
+  "title": "Parcels",
+  "format": "ArcGIS REST JSON",
+  "publisher_host": "services6.arcgis.com",
+  "field_mapping": {
+    "pid": "GIS_ACCOUNT"
+  },
+  "mapping_evidence": "Publisher layer fields checked against OpenAddresses",
+  "metadata_url": "https://services6.arcgis.com/wnL4os9xzGCi48td/arcgis/rest/services/Appomattox_WL_P/FeatureServer/12?f=json",
+  "geometry_type": "esriGeometryPolygon",
+  "publisher_credit": null,
+  "publisher_evidence": "https://www.arcgis.com/sharing/rest/portals/wnL4os9xzGCi48td?f=json",
+  "publisher_organization": "County of Appomattox ",
+  "publisher_portal_key": "Appomattoxva",
+  "count_evidence": "https://services6.arcgis.com/wnL4os9xzGCi48td/arcgis/rest/services/Appomattox_WL_P/FeatureServer/12/query?f=json&where=1%3D1&returnCountOnly=true",
+  "upstream_rows": 14181,
+  "validation": "Public layer metadata, field mapping and positive count verified.",
+  "publisher_item": "https://www.arcgis.com/home/item.html?id=f1a26e3f1b0045cbbad0456042964af7"
+}
