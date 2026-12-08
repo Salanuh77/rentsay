@@ -1028,7 +1028,6 @@ legend svg {
   margin: 15px 0;
   padding: 10px 14px;
   background: #f4f3f7;
-  border-left: 3px solid var(--violet);
 }
 .recordsGrid {
   margin: 15px 0;
@@ -1533,7 +1532,7 @@ legend svg {
 .authDivider {display:flex;align-items:center;gap:10px;color:var(--soft);font-size:13px;}
 .authDivider::before,.authDivider::after {content:"";height:1px;background:var(--line);flex:1;}
 .googleButton {justify-content:center;}
-.coverageExcerpt {margin:18px 0; padding:16px 20px; border-left:3px solid var(--violet); background:#f3f6f6;}
+.coverageExcerpt {margin:18px 0; padding:16px 20px; background:#f3f6f6;}
 .coverageExcerpt h3 {margin:0;}
 .coverageExcerpt p {margin:6px 0; color:var(--soft);}
 .portalStateLinks {display:flex;gap:6px 20px;flex-wrap:wrap;list-style:none;padding:0;}

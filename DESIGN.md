@@ -1,7 +1,7 @@
 ---
 version: alpha
 name: RentSay
-description: A photo-led rental directory for looking up a building and the landlord responsible during a tenancy.
+description: A landlord review directory with tenant experiences and photo albums of the buildings where they rented.
 colors:
   ground: "#ffffff"
   ink: "#27242b"
@@ -18,7 +18,7 @@ spacing: { sm: "8px", md: "16px", lg: "32px" }
 
 # RentSay
 
-Start with a place a renter recognizes. A street address captions each building photo. From there, show the documented rental relationship and tenant experiences. The directory opens on buildings. People appear in the context of a rental or when someone searches for a landlord.
+Discover opens with landlords. Introduce each by name, the rental buildings associated with them and what renters have shared. Locate the buildings in a city and caption each photo with its rental address. Keep personal contact details off the directory. Renters who know a building can also search by address.
 
 ## Directory and albums
 

@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useId, useState } from "react";
-import { Search, ArrowRight } from "lucide-react";
+import { Search } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { api } from "@/lib/client";
 import type { PropertyAddress, SearchData } from "@/lib/models";
@@ -225,7 +225,6 @@ export function SearchBox({
           ))}
         <button type="submit">
           Search
-          <ArrowRight size={16} />
         </button>
       </form>
       <ul
