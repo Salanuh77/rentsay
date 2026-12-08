@@ -1,0 +1,51 @@
+{
+  "state": "CT",
+  "catalog_coverage": {
+    "US Census": {
+      "geoid": "0973770",
+      "name": "City of Stonington",
+      "state": "Connecticut"
+    },
+    "country": "us",
+    "state": "ct",
+    "county": "New London County",
+    "city": "Stonington"
+  },
+  "catalog_area": "city_of_stonington",
+  "catalog_layer": "city",
+  "catalog_path": "sources/us/ct/city_of_stonington.json",
+  "catalog_evidence": "https://github.com/openaddresses/openaddresses/blob/08f2201b00b24894417d7b6c276f8e2c49a8d70a/sources/us/ct/city_of_stonington.json",
+  "layer_type": "addresses",
+  "endpoint": "https://gis.stonington-ct.gov/arcgis/rest/services/StoningtonOpenGov/MapServer/2",
+  "ingestion_status": "discovery-only",
+  "intended_use": "address geocoding only",
+  "publisher_update_frequency": "unknown",
+  "reuse": {
+    "clearance": "pending publisher terms review",
+    "catalog_license": {
+      "attribution": true,
+      "attribution name": "Town of Stonington, CT",
+      "presumed": true,
+      "remarks": "https://www.stonington-ct.gov/1637/GIS-Fees"
+    },
+    "terms_url": null
+  },
+  "checked": "2026-12-07",
+  "title": "Address Number",
+  "format": "ArcGIS REST JSON",
+  "publisher_host": "gis.stonington-ct.gov",
+  "field_mapping": {
+    "number": "ADDRNUM",
+    "street": "STREET",
+    "city": "ZN",
+    "postcode": "Zip"
+  },
+  "mapping_evidence": "Publisher layer fields checked against OpenAddresses",
+  "metadata_url": "https://gis.stonington-ct.gov/arcgis/rest/services/StoningtonOpenGov/MapServer/2?f=json",
+  "geometry_type": "esriGeometryPoint",
+  "publisher_credit": null,
+  "publisher_evidence": "https://gis.stonington-ct.gov/arcgis/rest/services/StoningtonOpenGov/MapServer/2?f=json",
+  "count_evidence": "https://gis.stonington-ct.gov/arcgis/rest/services/StoningtonOpenGov/MapServer/2/query?f=json&where=1%3D1&returnCountOnly=true",
+  "upstream_rows": 9416,
+  "validation": "Public layer metadata, field mapping and positive count verified."
+}
