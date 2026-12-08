@@ -106,3 +106,15 @@ test("a browser that never calls back stops its spinner and leaves ZIP usable", 
   await expect(near).toBeEnabled();
   await expect(page.getByRole("textbox", {name:"ZIP code", exact:true})).toBeVisible();
 });
+
+test("Near me automatically recovers a granted device timeout using the labeled city estimate", async ({context,page}) => {
+  await context.grantPermissions(["geolocation"]);
+  await page.addInitScript(() => Object.defineProperty(navigator, "geolocation", {value: {
+    getCurrentPosition(_: unknown, fail: PositionErrorCallback) { fail({code:3} as GeolocationPositionError); },
+  }}));
+  await page.route("**/api/location/area", route => route.fulfill({json:{city:"Boston",state:"MA",lat:42.36,lon:-71.06}}));
+  await page.goto("/discover?state=CA");
+  await page.getByRole("button", {name:"Near me",exact:true}).click();
+  await expect(page.getByText("Searching near Boston, MA (approximate).")).toBeVisible();
+  expect(new URL(page.url()).searchParams.has("state")).toBe(false);
+});

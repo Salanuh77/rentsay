@@ -80,10 +80,19 @@ export function Filters({
     }
     const ticket = start("device");
     setError("Finding your location…");
-    const expired = () => {
-      if (ticket === attempt.current)
-        showZip("Your device hasn’t returned a location. Use your approximate city or enter a ZIP code.");
-    };
+    async function recover(message: string) {
+      if (ticket !== attempt.current) return;
+      // A timeout can also mean the permission prompt is still open.
+      // Automatically use the city fallback only after a positive permission grant.
+      const permission = await navigator.permissions?.query({ name: "geolocation" }).catch(() => null);
+      if (ticket !== attempt.current) return;
+      if (permission?.state === "granted") {
+        await approximate();
+      } else {
+        showZip(message);
+      }
+    }
+    const expired = () => void recover("Your device hasn’t returned a location. Use your approximate city or enter a ZIP code.");
     // Permission prompts and some desktop providers can outlive the API timeout.
     deadline.current = setTimeout(expired, 24000);
     function locate(retry: boolean) {
@@ -95,11 +104,15 @@ export function Filters({
           if (ticket !== attempt.current) return;
           if (!retry && (reason?.code === 2 || reason?.code === 3)) {
             setError("Still locating you. You can use your approximate city or a ZIP code now.");
+            if (deadline.current !== null) clearTimeout(deadline.current);
+            deadline.current = setTimeout(expired, 12000);
             locate(true);
           } else if (reason?.code === 1) {
             showZip("Location permission is blocked. Allow location in site settings, use your approximate city or enter a ZIP code.");
           } else if (reason?.code === 3) {
             expired();
+          } else if (reason?.code === 2) {
+            void recover("Your device could not find a location. Use your approximate city or enter a ZIP code.");
           } else {
             showZip("Location could not be accessed. Use your approximate city or a ZIP code.");
           }
@@ -198,7 +211,7 @@ export function Filters({
         Near me
       </button>
       <button type="button" className="textBtn" onClick={approximate} disabled={busy === "network"}>Use my approximate city</button>
-      <small>City estimate uses your internet address. <a href="https://db-ip.com/" target="_blank" rel="noreferrer">IP geolocation by DB-IP</a>.</small>
+      <small>If you allow location and your device times out, Near me estimates your city from your internet address. <a href="https://db-ip.com/" target="_blank" rel="noreferrer">IP geolocation by DB-IP</a>.</small>
       {lat && searchParams.get("area") && <p>Searching near {searchParams.get("area")?.slice(0, 120)} (approximate).</p>}
       {!zipOpen && (
         <button
