@@ -30,7 +30,7 @@ Set S3_ENDPOINT (hostname and optional port), S3_REGION, S3_BUCKET, S3_ACCESS_KE
 
 ## Initial cost envelope
 
-For a low-traffic pilot, a 4 GiB shared VM is about $24/month. A $5 object-store allowance plus $5–15 for off-host backups brings the initial estimate to $34–44/month. At 8 GiB the VM alone is about $48; allow roughly $60–100/month for a larger regional deployment with backups. A national high-traffic service with tens or hundreds of millions of indexed properties needs workload measurements, more disk, replica capacity and a separate restore budget. A starting planning range is $150–500+ per month, with traffic and index size determining the actual figure. Domain costs, moderation, paid datasets and engineering labor are separate. [VM rates](https://www.digitalocean.com/pricing/droplets) · [Object storage rates](https://docs.digitalocean.com/products/spaces/details/pricing/)
+The dedicated Google Cloud pilot uses an E2 medium VM with a reserved IPv4 address, attached disk and daily snapshots. The approved low-traffic planning range is $30–45 per month. Actual charges depend on usage. Review database size, CPU, traffic and restore times before expanding. [GCP operating guide](gcp.md)
 
 ## Authorized partner and government feeds
 
