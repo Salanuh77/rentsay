@@ -1,0 +1,51 @@
+{
+  "state": "SC",
+  "catalog_coverage": {
+    "US Census": {
+      "geoid": "45017",
+      "name": "Calhoun County",
+      "state": "South Carolina"
+    },
+    "country": "us",
+    "state": "sc",
+    "county": "Calhoun"
+  },
+  "catalog_area": "calhoun",
+  "catalog_layer": "county",
+  "catalog_path": "sources/us/sc/calhoun.json",
+  "catalog_evidence": "https://github.com/openaddresses/openaddresses/blob/08f2201b00b24894417d7b6c276f8e2c49a8d70a/sources/us/sc/calhoun.json",
+  "layer_type": "parcels",
+  "endpoint": "https://services5.arcgis.com/B3Zo1xqTw8CidOoF/arcgis/rest/services/WebParcels/FeatureServer/0",
+  "ingestion_status": "discovery-only",
+  "intended_use": "parcel matching",
+  "publisher_update_frequency": "unknown",
+  "reuse": {
+    "clearance": "pending publisher terms review",
+    "catalog_license": {
+      "attribution": true,
+      "attribution name": "Calhoun County Assessor",
+      "presumed": true,
+      "remarks": "https://calhouncounty.sc.gov/departments/assessor"
+    },
+    "terms_url": null,
+    "publisher_terms_present": false
+  },
+  "checked": "2026-12-07",
+  "title": "WebParcels",
+  "format": "ArcGIS REST JSON",
+  "publisher_host": "services5.arcgis.com",
+  "field_mapping": {
+    "pid": "TMS"
+  },
+  "mapping_evidence": "Publisher layer fields checked against OpenAddresses",
+  "metadata_url": "https://services5.arcgis.com/B3Zo1xqTw8CidOoF/arcgis/rest/services/WebParcels/FeatureServer/0?f=json",
+  "geometry_type": "esriGeometryPolygon",
+  "publisher_credit": null,
+  "publisher_evidence": "https://www.arcgis.com/sharing/rest/portals/B3Zo1xqTw8CidOoF?f=json",
+  "publisher_organization": "Calhoun County GIS",
+  "publisher_portal_key": "calhouncountysc",
+  "count_evidence": "https://services5.arcgis.com/B3Zo1xqTw8CidOoF/arcgis/rest/services/WebParcels/FeatureServer/0/query?f=json&where=1%3D1&returnCountOnly=true",
+  "upstream_rows": 13905,
+  "validation": "Public layer metadata, field mapping and positive count verified.",
+  "publisher_item": "https://www.arcgis.com/home/item.html?id=a16a608ffa77410c8d39ee0ed385f089"
+}
