@@ -1,0 +1,42 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: rentsay-migrate-@@REVISION@@
+  namespace: rentsay
+spec:
+  backoffLimit: 1
+  activeDeadlineSeconds: 3600
+  ttlSecondsAfterFinished: 604800
+  template:
+    metadata:
+      labels: {app: rentsay-migrate}
+    spec:
+      restartPolicy: Never
+      automountServiceAccountToken: false
+      securityContext:
+        seccompProfile: {type: RuntimeDefault}
+        runAsUser: 65532
+        runAsGroup: 65532
+        fsGroup: 65532
+      volumes:
+        - name: db-ca
+          configMap: {name: rentsay-db-ca}
+      containers:
+        - name: migrate
+          image: "@@GO_IMAGE@@"
+          command: ["/usr/local/bin/migrate", "-apply-grants"]
+          env:
+            - name: DATABASE_URL
+              valueFrom:
+                secretKeyRef: {name: rentsay-owner-db, key: DATABASE_URL}
+          volumeMounts:
+            - {name: db-ca, mountPath: /etc/rentsay/db-ca, readOnly: true}
+          securityContext:
+            runAsNonRoot: true
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          resources:
+            requests: {cpu: 250m, memory: 512Mi, ephemeral-storage: 1Gi}
+            limits: {cpu: 1, memory: 1Gi, ephemeral-storage: 1Gi}

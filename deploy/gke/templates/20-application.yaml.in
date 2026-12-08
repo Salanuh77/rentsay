@@ -1,0 +1,249 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: rentsay-web, namespace: rentsay}
+spec:
+  revisionHistoryLimit: 3
+  selector:
+    matchLabels: {app: rentsay-web}
+  strategy:
+    type: RollingUpdate
+    rollingUpdate: {maxUnavailable: 0, maxSurge: 1}
+  template:
+    metadata:
+      labels: {app: rentsay-web}
+    spec:
+      terminationGracePeriodSeconds: 30
+      automountServiceAccountToken: false
+      securityContext:
+        seccompProfile: {type: RuntimeDefault}
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+      volumes:
+        - {name: temp, emptyDir: {sizeLimit: 64Mi}}
+        - {name: next-cache, emptyDir: {sizeLimit: 256Mi}}
+      containers:
+        - name: web
+          image: "@@WEB_IMAGE@@"
+          ports: [{name: http, containerPort: 3000}]
+          env:
+            - {name: HOSTNAME, value: "0.0.0.0"}
+            - {name: PORT, value: "3000"}
+            - {name: API_ORIGIN, value: "http://rentsay-api:8787"}
+            - {name: PUBLIC_ORIGIN, value: "https://@@HOST@@"}
+            - {name: TRUST_EDGE_XFF, value: "true"}
+            - name: MAPS_EMBED_BROWSER_KEY
+              valueFrom: {secretKeyRef: {name: rentsay-maps, key: MAPS_EMBED_BROWSER_KEY, optional: true}}
+          readinessProbe:
+            httpGet: {path: /favicon.ico, port: http}
+            periodSeconds: 10
+          livenessProbe:
+            tcpSocket: {port: http}
+            periodSeconds: 20
+          volumeMounts:
+            - {name: temp, mountPath: /tmp}
+            - {name: next-cache, mountPath: /app/.next/cache}
+          resources:
+            requests: {cpu: 250m, memory: 512Mi, ephemeral-storage: 1Gi}
+            limits: {cpu: 1, memory: 1Gi, ephemeral-storage: 1Gi}
+          securityContext:
+            runAsNonRoot: true
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: rentsay-api, namespace: rentsay}
+spec:
+  revisionHistoryLimit: 3
+  selector:
+    matchLabels: {app: rentsay-api}
+  strategy:
+    type: RollingUpdate
+    rollingUpdate: {maxUnavailable: 0, maxSurge: 1}
+  template:
+    metadata:
+      labels: {app: rentsay-api}
+    spec:
+      terminationGracePeriodSeconds: 30
+      automountServiceAccountToken: false
+      securityContext:
+        seccompProfile: {type: RuntimeDefault}
+        runAsUser: 65532
+        runAsGroup: 65532
+        fsGroup: 65532
+      volumes:
+        - name: db-ca
+          configMap: {name: rentsay-db-ca}
+      containers:
+        - name: api
+          image: "@@GO_IMAGE@@"
+          command: ["/usr/local/bin/api"]
+          ports: [{name: http, containerPort: 8787}]
+          env:
+            - name: DATABASE_URL
+              valueFrom:
+                secretKeyRef: {name: rentsay-api-db, key: DATABASE_URL}
+            - {name: API_ADDR, value: "0.0.0.0:8787"}
+            - {name: COOKIE_SECURE, value: "true"}
+            - {name: PUBLIC_ORIGIN, value: "https://@@HOST@@"}
+            - {name: TRUSTED_PROXY_CIDRS, value: "@@POD_CIDR@@"}
+            - name: MODERATOR_TOKEN
+              valueFrom: {secretKeyRef: {name: rentsay-moderator, key: MODERATOR_TOKEN}}
+            - name: AUTH_EMAIL_VERIFICATION
+              valueFrom: {secretKeyRef: {name: rentsay-account-mail, key: AUTH_EMAIL_VERIFICATION, optional: true}}
+          envFrom:
+            - secretRef: {name: rentsay-evidence, optional: true}
+            - secretRef: {name: rentsay-google, optional: true}
+          readinessProbe:
+            httpGet: {path: /api/health, port: http}
+            timeoutSeconds: 3
+            periodSeconds: 10
+          livenessProbe:
+            tcpSocket: {port: http}
+            periodSeconds: 20
+          volumeMounts:
+            - {name: db-ca, mountPath: /etc/rentsay/db-ca, readOnly: true}
+          resources:
+            requests: {cpu: 250m, memory: 512Mi, ephemeral-storage: 1Gi}
+            limits: {cpu: 1, memory: 1Gi, ephemeral-storage: 1Gi}
+          securityContext:
+            runAsNonRoot: true
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: rentsay-worker, namespace: rentsay}
+spec:
+  revisionHistoryLimit: 3
+  selector:
+    matchLabels: {app: rentsay-worker}
+  replicas: @@WORKERS@@
+  strategy: {type: Recreate}
+  template:
+    metadata:
+      labels: {app: rentsay-worker}
+    spec:
+      terminationGracePeriodSeconds: 60
+      automountServiceAccountToken: false
+      securityContext:
+        seccompProfile: {type: RuntimeDefault}
+        runAsUser: 65532
+        runAsGroup: 65532
+        fsGroup: 65532
+      volumes:
+        - name: db-ca
+          configMap: {name: rentsay-db-ca}
+      containers:
+        - name: worker
+          image: "@@GO_IMAGE@@"
+          command: ["/usr/local/bin/worker", "-external-nyc-scheduler"]
+          env:
+            - {name: PUBLIC_ORIGIN, value: "https://@@HOST@@"}
+            - name: AUTH_EMAIL_VERIFICATION
+              valueFrom: {secretKeyRef: {name: rentsay-account-mail, key: AUTH_EMAIL_VERIFICATION, optional: true}}
+            - name: DATABASE_URL
+              valueFrom:
+                secretKeyRef: {name: rentsay-worker-db, key: DATABASE_URL}
+          envFrom:
+            - secretRef: {name: rentsay-evidence, optional: true}
+            - secretRef: {name: rentsay-smtp, optional: true}
+          volumeMounts:
+            - {name: db-ca, mountPath: /etc/rentsay/db-ca, readOnly: true}
+          resources:
+            requests: {cpu: 500m, memory: 1Gi, ephemeral-storage: 1Gi}
+            limits: {cpu: 2, memory: 2Gi, ephemeral-storage: 1Gi}
+          securityContext:
+            runAsNonRoot: true
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: rentsay-web
+  namespace: rentsay
+  annotations:
+    cloud.google.com/neg: '{"ingress":true}'
+    cloud.google.com/backend-config: '{"default":"rentsay-web"}'
+spec:
+  type: ClusterIP
+  selector: {app: rentsay-web}
+  ports: [{name: http, port: 3000, targetPort: http}]
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: rentsay-api
+  namespace: rentsay
+spec:
+  type: ClusterIP
+  selector: {app: rentsay-api}
+  ports: [{name: http, port: 8787, targetPort: http}]
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata: {name: rentsay-api, namespace: rentsay}
+spec:
+  minReplicas: 1
+  maxReplicas: 4
+  scaleTargetRef: {apiVersion: apps/v1, kind: Deployment, name: rentsay-api}
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target: {type: Utilization, averageUtilization: 65}
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata: {name: rentsay-web, namespace: rentsay}
+spec:
+  minReplicas: 1
+  maxReplicas: 6
+  scaleTargetRef: {apiVersion: apps/v1, kind: Deployment, name: rentsay-web}
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target: {type: Utilization, averageUtilization: 65}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: rentsay-api-from-web, namespace: rentsay}
+spec:
+  podSelector: {matchLabels: {app: rentsay-api}}
+  policyTypes: [Ingress]
+  ingress:
+    - from: [{podSelector: {matchLabels: {app: rentsay-web}}}]
+      ports: [{protocol: TCP, port: 8787}]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: rentsay-web-from-google-edge, namespace: rentsay}
+spec:
+  podSelector: {matchLabels: {app: rentsay-web}}
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - ipBlock: {cidr: 35.191.0.0/16}
+        - ipBlock: {cidr: 130.211.0.0/22}
+      ports: [{protocol: TCP, port: 3000}]
+---
+apiVersion: cloud.google.com/v1
+kind: BackendConfig
+metadata: {name: rentsay-web, namespace: rentsay}
+spec:
+  timeoutSec: 30
+  healthCheck:
+    type: HTTP
+    port: 3000
+    requestPath: /favicon.ico
+  customRequestHeaders:
+    headers: ["X-Forwarded-For:{client_ip_address}"]

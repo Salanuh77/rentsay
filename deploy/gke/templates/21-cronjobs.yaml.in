@@ -1,0 +1,97 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata: {name: rentsay-violations, namespace: rentsay}
+spec:
+  schedule: "24 7 * * *"
+  timeZone: Etc/UTC
+  suspend: @@SUSPENDED@@
+  concurrencyPolicy: Forbid
+  startingDeadlineSeconds: 1800
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 2
+      activeDeadlineSeconds: 900
+      template:
+        metadata:
+          labels: {app: rentsay-violations}
+        spec:
+          restartPolicy: Never
+          automountServiceAccountToken: false
+          securityContext:
+            seccompProfile: {type: RuntimeDefault}
+            runAsUser: 65532
+            runAsGroup: 65532
+            fsGroup: 65532
+          volumes:
+            - name: db-ca
+              configMap: {name: rentsay-db-ca}
+          containers:
+            - name: import
+              image: "@@GO_IMAGE@@"
+              command: ["/usr/local/bin/import-minneapolis-violations"]
+              env:
+                - name: DATABASE_URL
+                  valueFrom:
+                    secretKeyRef: {name: rentsay-worker-db, key: DATABASE_URL}
+              volumeMounts:
+                - {name: db-ca, mountPath: /etc/rentsay/db-ca, readOnly: true}
+              resources:
+                requests: {cpu: 250m, memory: 512Mi, ephemeral-storage: 1Gi}
+                limits: {cpu: 1, memory: 1Gi, ephemeral-storage: 1Gi}
+              securityContext:
+                runAsNonRoot: true
+                allowPrivilegeEscalation: false
+                readOnlyRootFilesystem: true
+                capabilities:
+                  drop: ["ALL"]
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata: {name: rentsay-nyc, namespace: rentsay}
+spec:
+  schedule: "17 * * * *"
+  timeZone: Etc/UTC
+  suspend: @@SUSPENDED@@
+  concurrencyPolicy: Forbid
+  startingDeadlineSeconds: 1800
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 2
+      activeDeadlineSeconds: 3300
+      template:
+        metadata:
+          labels: {app: rentsay-nyc}
+        spec:
+          restartPolicy: Never
+          automountServiceAccountToken: false
+          securityContext:
+            seccompProfile: {type: RuntimeDefault}
+            runAsUser: 65532
+            runAsGroup: 65532
+            fsGroup: 65532
+          volumes:
+            - name: db-ca
+              configMap: {name: rentsay-db-ca}
+          containers:
+            - name: import
+              image: "@@GO_IMAGE@@"
+              command: ["/usr/local/bin/import-nyc-owners", "-if-due"]
+              env:
+                - name: DATABASE_URL
+                  valueFrom:
+                    secretKeyRef: {name: rentsay-worker-db, key: DATABASE_URL}
+              volumeMounts:
+                - {name: db-ca, mountPath: /etc/rentsay/db-ca, readOnly: true}
+              resources:
+                requests: {cpu: 250m, memory: 512Mi, ephemeral-storage: 1Gi}
+                limits: {cpu: 1, memory: 1Gi, ephemeral-storage: 1Gi}
+              securityContext:
+                runAsNonRoot: true
+                allowPrivilegeEscalation: false
+                readOnlyRootFilesystem: true
+                capabilities:
+                  drop: ["ALL"]
