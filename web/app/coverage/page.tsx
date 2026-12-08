@@ -1,0 +1,70 @@
+import Link from "next/link";
+import { ArrowUpRight, Database } from "lucide-react";
+import { read } from "@/lib/server";
+import { states } from "@/lib/states.mjs";
+import { dateText } from "@/lib/format.mjs";
+import type { Coverage } from "@/lib/models";
+import { ServiceState } from "@/components/ServiceState";
+export const metadata = { title: "United States coverage" };
+export default async function Page() {
+  const { data } = await read<{ items: Coverage[] }>("/coverage");
+  return (
+    <div className="frame contentPage">
+      <span className="eyebrow">
+        <i className="stroke" />
+        National atlas
+      </span>
+      <h1>Data coverage</h1>
+      <p className="lead">
+        Explore the public rental data available in each state. Source records
+        can overlap, and coverage varies by program and locality.
+      </p>
+      <div className="dataNotice">
+        <Database size={20} />
+        <p>
+          Source rows are counts reported by publishers. Indexed rows are
+          records processed by Landlord Atlas. Each profile links to the source
+          behind its property relationships.
+        </p>
+      </div>
+      {!data && (
+        <ServiceState message="State links remain available while coverage counts are offline." />
+      )}
+      <div className="tableScroll">
+        <table>
+          <caption className="srOnly">Coverage for all 50 states</caption>
+          <thead>
+            <tr>
+              <th>State</th>
+              <th>Sources</th>
+              <th>Source rows</th>
+              <th>Indexed rows</th>
+              <th>Last import</th>
+            </tr>
+          </thead>
+          <tbody>
+            {states.map(([, code, name]) => {
+              const r = data?.items.find((i) => i.state === code);
+              return (
+                <tr key={code}>
+                  <th scope="row">
+                    <Link href={"/discover?state=" + code}>
+                      {name}
+                      <ArrowUpRight size={13} />
+                    </Link>
+                  </th>
+                  <td>{r?.datasets ?? "—"}</td>
+                  <td>{r?.upstream_records.toLocaleString("en-US") ?? "—"}</td>
+                  <td>{r?.indexed_records.toLocaleString("en-US") ?? "—"}</td>
+                  <td>
+                    {r?.refreshed ? dateText(r.refreshed) : "Awaiting import"}
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+}

@@ -1,0 +1,44 @@
+"use client";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { PencilLine, UserRound } from "lucide-react";
+import { Brand } from "./Brand";
+export function Nav() {
+  const path = usePathname();
+  return (
+    <header className="siteHeader">
+      <div className="frame nav">
+        <Brand />
+        <nav aria-label="Main navigation">
+          <Link
+            aria-current={
+              path === "/" || path === "/discover" ? "page" : undefined
+            }
+            href="/discover"
+          >
+            Discover
+          </Link>
+          <Link
+            aria-current={path === "/coverage" ? "page" : undefined}
+            href="/coverage"
+          >
+            Coverage
+          </Link>
+        </nav>
+        <div className="navActions">
+          <Link className="button dark writeBtn" href="/discover?review=1">
+            <PencilLine size={16} />
+            Write a review
+          </Link>
+          <Link
+            className="accountIcon"
+            href="/account"
+            aria-label="Your account"
+          >
+            <UserRound size={19} />
+          </Link>
+        </div>
+      </div>
+    </header>
+  );
+}

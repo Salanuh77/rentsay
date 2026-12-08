@@ -1,0 +1,39 @@
+import type { Metadata } from "next";
+import "@fontsource-variable/dm-sans";
+import "@fontsource-variable/manrope";
+import "maplibre-gl/dist/maplibre-gl.css";
+import "./globals.css";
+import { Brand } from "@/components/Brand";
+import { Nav } from "@/components/Nav";
+import Link from "next/link";
+export const metadata: Metadata = {
+  title: {
+    default: "Landlord Atlas | Tenant reviews and rental records",
+    template: "%s | Landlord Atlas",
+  },
+  description:
+    "Search documented landlord and property management profiles, explore rental portfolios, and share your experience as a tenant.",
+};
+export default function Layout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en">
+      <body>
+        <a href="#main" className="skipLink">
+          Skip to content
+        </a>
+        <Nav />
+        <main id="main">{children}</main>
+        <footer>
+          <div className="frame footerInner">
+            <Brand />
+            <div>
+              <Link href="/discover">Directory</Link>
+              <Link href="/coverage">Data coverage</Link>
+              <Link href="/requests?kind=profile">Request a profile</Link>
+            </div>
+          </div>
+        </footer>
+      </body>
+    </html>
+  );
+}

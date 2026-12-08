@@ -1,0 +1,90 @@
+import { apiOrigin } from "@/lib/server";
+import { canForwardWrite } from "@/lib/origin.mjs";
+import { NextRequest } from "next/server";
+
+type Params = { params: Promise<{ path: string[] }> };
+async function forward(request: NextRequest, { params }: Params) {
+  const { path } = await params;
+  if (path.some((part) => !part || !/^[a-zA-Z0-9_-]+$/.test(part)))
+    return Response.json({ error: "Invalid API route." }, { status: 400 });
+  if (request.method !== "GET" && request.method !== "HEAD") {
+    const origin = request.headers.get("origin");
+    if (
+      !canForwardWrite(
+        origin,
+        request.headers.get("sec-fetch-site"),
+        request.headers.get("host"),
+        request.nextUrl.protocol,
+        process.env.PUBLIC_ORIGIN,
+      )
+    )
+      return Response.json(
+        { error: "Cross-origin submission denied." },
+        { status: 403 },
+      );
+  }
+  const headers = new Headers();
+  if (process.env.TRUST_EDGE_XFF === "true") {
+    const forwarded = request.headers.get("x-forwarded-for");
+    if (forwarded) headers.set("x-forwarded-for", forwarded);
+  }
+  for (const key of [
+    "cookie",
+    "content-type",
+    "accept",
+    "authorization",
+    "sec-fetch-site",
+    "origin",
+  ]) {
+    const value = request.headers.get(key);
+    if (value) headers.set(key, value);
+  }
+  const target =
+    apiOrigin() +
+    "/api/" +
+    path.map(encodeURIComponent).join("/") +
+    request.nextUrl.search;
+  try {
+    const upstream = await fetch(target, {
+      method: request.method,
+      headers,
+      body:
+        request.method === "GET" || request.method === "HEAD"
+          ? undefined
+          : request.body,
+      duplex: "half",
+      redirect: "manual",
+      cache: "no-store",
+      signal: AbortSignal.timeout(15000),
+    } as RequestInit);
+    const reply = new Headers({
+      "cache-control": "no-store",
+      "content-type":
+        upstream.headers.get("content-type") || "application/json",
+    });
+    reply.set("x-content-type-options", "nosniff");
+    for (const key of ["content-disposition", "content-security-policy"]) {
+      const value = upstream.headers.get(key);
+      if (value) reply.set(key, value);
+    }
+    if (upstream.headers.get("content-type")?.includes("application/pdf")) {
+      reply.set(
+        "content-disposition",
+        'attachment; filename="tenancy-evidence.pdf"',
+      );
+      reply.set("content-security-policy", "sandbox; default-src 'none'");
+    }
+    for (const cookie of upstream.headers.getSetCookie())
+      reply.append("set-cookie", cookie);
+    return new Response(upstream.body, {
+      status: upstream.status,
+      headers: reply,
+    });
+  } catch {
+    return Response.json(
+      { error: "The directory service is temporarily unavailable." },
+      { status: 503 },
+    );
+  }
+}
+export { forward as GET, forward as POST, forward as PATCH, forward as DELETE };
