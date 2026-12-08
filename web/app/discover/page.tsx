@@ -11,6 +11,7 @@ import {
 import { stateName } from "@/lib/states.mjs";
 import type { PropertyAddress, SearchData } from "@/lib/models";
 import { PropertyPhoto } from "@/components/PropertyPhoto";
+import { RentalImage } from "@/components/RentalImage";
 import { creditedPhotos } from "@/lib/photos.mjs";
 import { SearchBox } from "@/components/SearchBox";
 import { Filters } from "@/components/Filters";
@@ -76,8 +77,8 @@ export default async function Discover({
     group,
   }))
     if (value) query.set(key, value);
-  const pictured = buildings && !q && !lat && get("all") !== "1";
-  if (pictured || (!buildings && filters.has_photo))
+  const pictured = buildings && (!!filters.has_photo || (!state && !q && !lat));
+  if (pictured || filters.has_photo)
     query.set("has_photo", "1");
   const [buildingResponse, landlordResponse, featuredBuildings] =
     await Promise.all([
@@ -132,14 +133,10 @@ export default async function Discover({
       search: mode,
       has_photo: "",
     });
-  const seeAll =
-    discoverUrl({ ...filters, cursor: "", search: "address" }) + "&all=1";
+  const seeAll = discoverUrl({ ...filters, has_photo: "", cursor: "", search: "address" });
   const next =
     buildingResponse?.data?.next_cursor || landlordResponse?.data?.next_cursor;
-  const nextHref =
-    next &&
-    discoverUrl({ ...filters, cursor: next }) +
-      (buildings && !pictured && !q && !lat ? "&all=1" : "");
+  const nextHref = next && discoverUrl({ ...filters, cursor: next });
   const photosHref =
     "/properties?" +
     new URLSearchParams({
@@ -309,7 +306,7 @@ export default async function Discover({
                       className={photo ? styles.building : styles.address}
                     >
                       {photo ? (
-                        <PropertyPhoto
+                        <RentalImage
                           photo={photo}
                           property={property}
                           linked
@@ -317,18 +314,7 @@ export default async function Discover({
                           priority={index === 0}
                         />
                       ) : (
-                        <div>
-                          <h3>
-                            <Link href={"/properties/" + property.id}>
-                              {property.address}
-                            </Link>
-                          </h3>
-                          <p>
-                            {[property.city, property.state, property.zip]
-                              .filter(Boolean)
-                              .join(", ")}
-                          </p>
-                        </div>
+                        <RentalImage property={property} linked />
                       )}
                       {typeof property.distance_km === "number" && (
                         <small>
@@ -363,14 +349,19 @@ export default async function Discover({
               {landlordResponse.data.items.map((item) => {
                 const photoProperty = item.photo_property;
                 const photo = creditedPhotos(photoProperty?.photos)[0];
+                const place = photo && photoProperty ? photoProperty : item.representative_property;
                 const album =
                   item.album_url === "/landlords/" + item.id + "/photos"
                     ? item.album_url
                     : null;
                 return (
                   <article key={item.id} className={styles.profileRow}>
+                    <div className={styles.rowImage}>
+                      <RentalImage property={place} photo={photo} thumbnail linked showAddress={false} />
+                    </div>
                     <Link
                       className="resultCard"
+                      prefetch={false}
                       href={
                         "/landlords/" +
                         item.id +
@@ -414,22 +405,11 @@ export default async function Discover({
                         </small>
                       </div>
                     </Link>
-                    {album && photo && photoProperty && (
-                      <div className={styles.rowAlbum}>
-                        {featured?.id !== photoProperty.id && (
-                          <PropertyPhoto
-                            photo={photo}
-                            property={photoProperty}
-                            linked
-                          />
-                        )}
-                        <div>
-                          {photoProperty.relationship_status ===
-                            "historical" && (
-                            <small>Former {photoProperty.role}</small>
-                          )}
-                          <Link
-                            href={album}
+                    {place && <div className={styles.rowAlbum}>
+                      <Link prefetch={false} href={"/properties/" + place.id}>{place.address}</Link>
+                      {place.relationship_status === "historical" && <small>Former {place.role}</small>}
+                      {album && photo && (
+                          <Link prefetch={false} href={album}
                             aria-label={
                               "View photo album for " +
                               displayLandlordName(item.name, item.kind)
@@ -437,9 +417,8 @@ export default async function Discover({
                           >
                             View photo album
                           </Link>
-                        </div>
-                      </div>
-                    )}
+                      )}
+                    </div>}
                   </article>
                 );
               })}

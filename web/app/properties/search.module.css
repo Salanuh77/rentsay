@@ -50,7 +50,7 @@
 }
 .addressPhoto :global(.propertyPhoto) {
   display: grid;
-  grid-template-columns: 112px minmax(0, 1fr);
+  grid-template-columns: 144px minmax(0, 1fr);
   gap: 14px;
 }
 .addressPhoto :global(.photoFrame) {
@@ -78,7 +78,7 @@
     min-height: 41px;
   }
   .addressPhoto :global(.propertyPhoto) {
-    grid-template-columns: 85px minmax(0, 1fr);
+    grid-template-columns: 144px minmax(0, 1fr);
     gap: 10px;
   }
 }

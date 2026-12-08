@@ -1,7 +1,6 @@
 import Link from "next/link";
-import { AerialPhoto } from "./AerialPhoto";
 import { PropertyPhoto } from "./PropertyPhoto";
-import { aerialImageURL } from "@/lib/aerial.mjs";
+import { RentalImage } from "./RentalImage";
 import type { loadAlbum } from "@/lib/portfolio-album-data";
 import styles from "./portfolio-album.module.css";
 
@@ -27,10 +26,8 @@ export function PortfolioAlbumPreview({
       </section>
     );
   const exact = "url" in row;
-  const hasAerial = !exact && Boolean(aerialImageURL(row));
   return (
     <section className={styles.preview} aria-label="Portfolio photos">
-      {(exact || hasAerial) && (
         <div className={styles.previewImage}>
           {exact ? (
             <PropertyPhoto
@@ -39,10 +36,9 @@ export function PortfolioAlbumPreview({
               priority
             />
           ) : (
-            <AerialPhoto property={row} />
+            <RentalImage property={{...row, id: row.property_id}} />
           )}
         </div>
-      )}
       <div className={styles.previewText}>
         <h2>{exact ? "Portfolio photos" : "Mapped property views"}</h2>
         <Link href={"/properties/" + row.property_id}>{row.address}</Link>

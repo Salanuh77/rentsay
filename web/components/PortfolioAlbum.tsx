@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { PropertyPhoto } from "./PropertyPhoto";
 import { AerialPhoto } from "./AerialPhoto";
+import { RentalImage } from "./RentalImage";
 import { StreetView } from "./StreetView";
 import {
   addressGroups,
@@ -195,6 +196,7 @@ export function PortfolioAlbum({
           </div>
         ) : (
           <div className={styles.mapped} key={current.property_id}>
+            <RentalImage property={{...current, id: current.property_id}} streetOnly />
             <h3>Overhead imagery</h3>
             {aerialImageURL(current) ? (
               <AerialPhoto property={current} />

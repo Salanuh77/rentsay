@@ -11,3 +11,22 @@
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+.kind, .vicinity, .google {
+  display: block;
+  font: 500 13px/1.35 var(--body);
+  color: var(--ink);
+}
+.google {
+  color: #5e5e5e;
+  font: 400 13px/1.4 Arial, sans-serif;
+  white-space: nowrap;
+}
+.rentalFrame {
+  background: #edf0f1;
+  border: 1px solid var(--line);
+  text-align: center;
+  font: 400 13px/1.35 var(--body);
+}
+.rentalImage .rentalFrame img {
+  object-fit: contain;
+}

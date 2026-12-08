@@ -8,6 +8,7 @@ export type Summary = {
   photo_property?:
     (PropertyAddress & { role: string; relationship_status: string }) | null;
   album_url?: string | null;
+  representative_property?: (PropertyAddress & { role: string; relationship_status: string }) | null;
   city: string | null;
   state: string | null;
   location_status?: "current" | "historical" | "upcoming" | "submitted" | null;
@@ -84,7 +85,7 @@ export type SearchData = { items: Summary[]; next_cursor?: string };
 export type PropertyAddress = Pick<
   Property,
   "id" | "address" | "city" | "state" | "zip" | "photos"
->;
+> & Partial<Pick<Property, "lat" | "lon">>;
 export type RecordChoice = { id: number; title: string; subtitle: string };
 export type BuildingReview = Pick<
   Review,

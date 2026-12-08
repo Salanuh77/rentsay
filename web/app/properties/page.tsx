@@ -3,7 +3,7 @@ import { read } from "@/lib/server";
 import { states } from "@/lib/states.mjs";
 import type { PropertyAddress } from "@/lib/models";
 import { ServiceState } from "@/components/ServiceState";
-import { PropertyPhoto } from "@/components/PropertyPhoto";
+import { RentalImage } from "@/components/RentalImage";
 import { creditedPhotos } from "@/lib/photos.mjs";
 import {
   propertySearchContext,
@@ -111,7 +111,7 @@ export default async function Page({
                   const photo = creditedPhotos(p.photos)[0];
                   return (
                     photo && (
-                      <PropertyPhoto
+                      <RentalImage
                         key={p.id}
                         property={p}
                         photo={photo}
@@ -138,22 +138,14 @@ export default async function Page({
         <div className="photoDirectory">
           {response.data.items.map((p) => {
             const photo = creditedPhotos(p.photos)[0];
-            return photo ? (
-              <PropertyPhoto
+            return (
+              <RentalImage
                 key={p.id}
                 photo={photo}
                 property={p}
                 linked
                 showAlbum
               />
-            ) : (
-              <Link
-                key={p.id}
-                className="resultCard"
-                href={"/properties/" + p.id}
-              >
-                {p.address}
-              </Link>
             );
           })}
         </div>
@@ -161,24 +153,11 @@ export default async function Page({
         <div className={styles.addressList}>
           {response.data.items.map((p) => {
             const photo = creditedPhotos(p.photos)[0];
-            if (photo)
-              return (
+            return (
                 <div className={styles.addressPhoto} key={p.id}>
-                  <PropertyPhoto photo={photo} property={p} linked showAlbum />
+                  <RentalImage photo={photo} property={p} linked showAlbum thumbnail />
                 </div>
               );
-            return (
-              <Link
-                href={"/properties/" + p.id}
-                key={p.id}
-                className="resultCard"
-              >
-                <div className="resultDetails">
-                  <h3>{p.address}</h3>
-                  <p>{[p.city, p.state, p.zip].filter(Boolean).join(", ")}</p>
-                </div>
-              </Link>
-            );
           })}
         </div>
       ) : (

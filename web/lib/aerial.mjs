@@ -2,7 +2,7 @@ const continentalStates = new Set("AL AZ AR CA CO CT DE DC FL GA ID IL IN IA KS 
 export const imageryService = "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer";
 export const imageryCredit = "https://catalog.data.gov/dataset/national-agriculture-imagery-program-naip-imagery";
 
-export function aerialImageURL({ state, lat, lon }) {
+export function aerialImageURL({ state, lat, lon }, thumbnail = false) {
   if (!continentalStates.has(state) || !Number.isFinite(lat) || !Number.isFinite(lon)) return null;
   if (lat < 24 || lat > 50 || lon < -125 || lon > -66) return null;
   // Request a 192 by 108 metre crop, centered on the source's recorded point.
@@ -11,7 +11,7 @@ export function aerialImageURL({ state, lat, lon }) {
   const bbox = [lon - longitudeRadius, lat - latitudeRadius, lon + longitudeRadius, lat + latitudeRadius];
   const query = new URLSearchParams({
     bbox: bbox.map(value => value.toFixed(7)).join(","),
-    bboxSR: "4326", imageSR: "3857", size: "480,270", bandIds: "0,1,2", format: "jpg", f: "image"
+    bboxSR: "4326", imageSR: "3857", size: thumbnail ? "192,108" : "480,270", bandIds: "0,1,2", format: "jpg", f: "image"
   });
   return imageryService + "/exportImage?" + query;
 }

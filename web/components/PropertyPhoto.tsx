@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import type { PropertyAddress, PropertyPhoto as Photo } from "@/lib/models";
 import { safeSource } from "@/lib/format.mjs";
+import { thumbnailURL } from "@/lib/portfolio-album.mjs";
 import styles from "./PropertyPhoto.module.css";
 
 export function PropertyPhoto({
@@ -12,12 +13,18 @@ export function PropertyPhoto({
   linked = false,
   priority = false,
   showAlbum = false,
+  thumbnail = false,
+  showAddress = linked,
+  onUnavailable,
 }: {
   property: PropertyAddress & { album_landlord_id?: number | null };
   photo: Photo;
   linked?: boolean;
   priority?: boolean;
   showAlbum?: boolean;
+  thumbnail?: boolean;
+  showAddress?: boolean;
+  onUnavailable?: () => void;
 }) {
   const [failedURL, setFailedURL] = useState("");
   const alt = photo.caption || "Photograph of " + property.address;
@@ -27,24 +34,27 @@ export function PropertyPhoto({
     ) : (
       <img
         ref={(node) => {
-          if (node?.complete && node.naturalWidth === 0)
+          if (node?.complete && node.naturalWidth === 0) {
             setFailedURL(photo.url);
+            onUnavailable?.();
+          }
         }}
-        src={photo.url}
+        src={thumbnail ? thumbnailURL(photo.url) : photo.url}
         alt={alt}
         loading={priority ? "eager" : "lazy"}
         decoding="async"
         fetchPriority={priority ? "high" : "auto"}
         referrerPolicy="no-referrer"
-        onError={() => setFailedURL(photo.url)}
+        onError={() => { setFailedURL(photo.url); onUnavailable?.(); }}
       />
     );
   return (
-    <figure className="propertyPhoto">
+    <figure className="propertyPhoto" aria-label="Rental property image">
       {linked ? (
         <Link
           className="photoFrame"
           href={"/properties/" + property.id}
+          prefetch={false}
           aria-label={"View property at " + property.address}
         >
           {image}
@@ -53,8 +63,9 @@ export function PropertyPhoto({
         <div className="photoFrame">{image}</div>
       )}
       <figcaption>
-        {linked && (
-          <Link className="photoAddress" href={"/properties/" + property.id}>
+        {thumbnail && <strong className={styles.kind}>Building photo</strong>}
+        {linked && showAddress && (
+          <Link className="photoAddress" href={"/properties/" + property.id} prefetch={false}>
             {property.address}
             <span>
               {[property.city, property.state].filter(Boolean).join(", ")}

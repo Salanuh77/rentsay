@@ -15,6 +15,7 @@ import { ServiceState } from "@/components/ServiceState";
 import { PropertyPhoto } from "@/components/PropertyPhoto";
 import { StreetView } from "@/components/StreetView";
 import { AerialPhoto } from "@/components/AerialPhoto";
+import { RentalImage } from "@/components/RentalImage";
 import { creditedPhotos } from "@/lib/photos.mjs";
 import type { PropertyPhoto as Photo } from "@/lib/models";
 export const metadata = { title: "Rental property record" };
@@ -60,7 +61,10 @@ export default async function Page({
         <a href="#location"><MapPin size={16} /> Map and Street View</a>
       </nav>
       <div className="buildingMedia">
-      <StreetView key={data.id} property={data} embedKey={process.env.MAPS_EMBED_BROWSER_KEY} />
+      <div>
+        <RentalImage key={data.id} property={data} streetOnly />
+        <StreetView key={data.id} property={data} embedKey={process.env.MAPS_EMBED_BROWSER_KEY} />
+      </div>
       {photos.length > 0 && (
         <section
           className="profileSection photoSection"

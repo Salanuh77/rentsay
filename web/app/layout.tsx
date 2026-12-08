@@ -5,6 +5,7 @@ import "maplibre-gl/dist/maplibre-gl.css";
 import "./globals.css";
 import { Brand } from "@/components/Brand";
 import { Nav } from "@/components/Nav";
+import { MapsProvider } from "@/components/MapsBrowserKey";
 import Link from "next/link";
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.PUBLIC_ORIGIN || "http://localhost:3000"),
@@ -27,7 +28,9 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           Skip to content
         </a>
         <Nav />
-        <main id="main">{children}</main>
+        <main id="main">
+          <MapsProvider browserKey={process.env.MAPS_EMBED_BROWSER_KEY || ""}>{children}</MapsProvider>
+        </main>
         <footer>
           <div className="frame footerInner">
             <Brand />
@@ -37,6 +40,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               <Link href="/coverage">Data coverage</Link>
               <Link href="/contribute">Add a landlord or property</Link>
               <Link href="/privacy">Reviews and privacy</Link>
+              <Link href="/terms">Terms of use</Link>
               <Link href="/advertise">Advertise with RentSay</Link>
             </div>
           </div>
