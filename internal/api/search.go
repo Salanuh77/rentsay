@@ -159,13 +159,13 @@ const locationStatus = `CASE WHEN x.withdrawn_at IS NOT NULL OR x.effective_to<c
 
 const directoryCards = `SELECT jsonb_build_object('id',l.id,'name',l.name,'kind',l.kind,'rating',round(l.rating_sum::numeric/nullif(l.review_count,0),2),
  'review_count',l.review_count,'property_count',(SELECT count(DISTINCT x.property_id) FROM relationships x WHERE x.landlord_id=l.id AND ` + publicRelationship + ` AND ` + currentRelationship + `),
- 'city',pick.city,'state',pick.state,'location_status',pick.status,
+ 'city',pick.city,'state',pick.state,'location_status',pick.status,'representative_property',representative.item,
  'album_url',CASE WHEN pv.photo_id IS NOT NULL THEN '/landlords/'||l.id||'/photos' END,
  'photo_property',CASE WHEN pv.photo_id IS NOT NULL THEN jsonb_build_object('id',p.id,'address',p.address,'city',p.city,'state',p.state,'zip',p.zip,
  'role',pv.role,'relationship_status',pv.relationship_status,'photos',jsonb_build_array(jsonb_build_object(
  'id',ph.id,'url',ph.url,'source_url',ph.source_url,'address_evidence_url',ph.address_evidence_url,'license',ph.license,'license_url',ph.license_url,'caption',ph.caption,'attribution',ph.attribution))) END),
  pick.rank,pick.discovery_group,l.id FROM pick JOIN directory_landlords l ON l.id=pick.id
- LEFT JOIN photo_previews pv ON pv.landlord_id=l.id LEFT JOIN properties p ON p.id=pv.property_id LEFT JOIN property_photos ph ON ph.id=pv.photo_id
+ LEFT JOIN representative ON representative.landlord_id=l.id LEFT JOIN photo_previews pv ON pv.landlord_id=l.id LEFT JOIN properties p ON p.id=pv.property_id LEFT JOIN property_photos ph ON ph.id=pv.photo_id
  ORDER BY pick.rank DESC,pick.discovery_group,l.id`
 
 // Without the photo filter, restrict this lookup to the selected page. With the
@@ -207,13 +207,14 @@ func searchSQL(a searchArgs) (string, []any) {
 	}
 	scope := strings.Join(filters, " AND ")
 	prefix := "WITH "
-	projection := ", photo_previews AS (" + previewQuery(scope, "JOIN pick selected ON selected.id=x.landlord_id", pattern) + ") " + directoryCards
+	projection := ", photo_previews AS (" + previewQuery(scope, "JOIN pick selected ON selected.id=x.landlord_id", pattern) + ")"
 	pageFilters := []string{}
 	if a.HasPhoto {
 		prefix += "photo_previews AS MATERIALIZED (" + previewQuery(scope, "", pattern) + "), "
-		projection = " " + directoryCards
+		projection = ""
 		pageFilters = append(pageFilters, "id IN (SELECT landlord_id FROM photo_previews)")
 	}
+	projection += ", representative AS (" + representativePropertyQuery(scope, pattern) + ") " + directoryCards
 	if a.Group != "" {
 		pageFilters = append(pageFilters, "discovery_group="+b.add(discoveryGroups[a.Group]))
 	}

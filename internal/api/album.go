@@ -32,15 +32,17 @@ const albumPhotoQuery = albumPortfolio + `SELECT jsonb_build_object(` + albumAdd
  WHERE NOT EXISTS(SELECT FROM property_photos prior WHERE prior.property_id=ph.property_id AND prior.url=ph.url AND prior.id<ph.id AND prior.withdrawn_at IS NULL
  AND lower(prior.address)=lower(p.address) AND lower(prior.city)=lower(p.city) AND prior.state=p.state AND (prior.zip='' OR left(prior.zip,5)=left(p.zip,5)))
  AND (p.id,ph.id)>($2::bigint,$3::bigint) AND ($4='all' OR a.relationship_status=$4) ORDER BY p.id,ph.id LIMIT $5`
-const albumLocationQuery = albumPortfolio + `SELECT jsonb_build_object(` + albumAddressFields + `,
- 'id',p.id,'lat',ST_Y(p.point::geometry),'lon',ST_X(p.point::geometry),
- 'coordinate_precision',CASE WHEN parcel.status='matched' OR p.identity_key LIKE 'boston:parcel:%' THEN 'tax_lot' ELSE 'recorded_point' END,
+const validMappedPoint = `p.point IS NOT NULL
+ AND ST_Y(p.point::geometry) BETWEEN 18 AND 72 AND (ST_X(p.point::geometry) BETWEEN -180 AND -65 OR (p.state='AK' AND ST_X(p.point::geometry) BETWEEN 170 AND 180))`
+const mappedCoordinateMetadata = `'coordinate_precision',CASE WHEN parcel.status='matched' OR p.identity_key LIKE 'boston:parcel:%' THEN 'tax_lot' ELSE 'recorded_point' END,
  'coordinate_source_url',CASE WHEN parcel.status='matched' THEN 'https://data.cityofnewyork.us/resource/64uk-42ks.json?$select=bbl,latitude,longitude&bbl='||parcel.bbl
  WHEN p.identity_key LIKE 'boston:parcel:%' THEN 'https://data.boston.gov/dataset/property-assessment'
- WHEN p.identity_key LIKE 'usda-rd:project:%' THEN 'https://www.sc.egov.usda.gov/data/MFH_section_515.html' END),p.id,0::bigint
+ WHEN p.identity_key LIKE 'usda-rd:project:%' THEN 'https://www.sc.egov.usda.gov/data/MFH_section_515.html' END`
+const albumLocationQuery = albumPortfolio + `SELECT jsonb_build_object(` + albumAddressFields + `,
+ 'id',p.id,'lat',ST_Y(p.point::geometry),'lon',ST_X(p.point::geometry),
+ ` + mappedCoordinateMetadata + `),p.id,0::bigint
  FROM portfolio a JOIN sources s ON s.id=a.source_id JOIN properties p ON p.id=a.property_id LEFT JOIN nyc_hpd_parcels parcel ON parcel.property_id=p.id
- WHERE (p.id,0::bigint)>($2::bigint,$3::bigint) AND ($4='all' OR a.relationship_status=$4) AND p.point IS NOT NULL
- AND ST_Y(p.point::geometry) BETWEEN 18 AND 72 AND (ST_X(p.point::geometry) BETWEEN -180 AND -65 OR (p.state='AK' AND ST_X(p.point::geometry) BETWEEN 170 AND 180))
+ WHERE (p.id,0::bigint)>($2::bigint,$3::bigint) AND ($4='all' OR a.relationship_status=$4) AND (` + validMappedPoint + `)
  ORDER BY p.id LIMIT $5`
 
 type albumPage struct {
