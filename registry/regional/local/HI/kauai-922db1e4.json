@@ -1,0 +1,47 @@
+{
+  "state": "HI",
+  "catalog_coverage": {
+    "US Census": {
+      "geoid": "15007",
+      "name": "Kauai County",
+      "state": "Hawaii"
+    },
+    "country": "us",
+    "state": "hi",
+    "county": "kauai"
+  },
+  "catalog_area": "kauai",
+  "catalog_layer": "county",
+  "catalog_path": "sources/us/hi/kauai.json",
+  "catalog_evidence": "https://github.com/openaddresses/openaddresses/blob/08f2201b00b24894417d7b6c276f8e2c49a8d70a/sources/us/hi/kauai.json",
+  "layer_type": "parcels",
+  "endpoint": "https://services1.arcgis.com/0DaVqrPt2eyXUS9g/arcgis/rest/services/ALL_PARCELS_CPRS/FeatureServer/0",
+  "ingestion_status": "discovery-only",
+  "intended_use": "parcel matching",
+  "publisher_update_frequency": "unknown",
+  "reuse": {
+    "clearance": "pending publisher terms review",
+    "catalog_license": null,
+    "terms_url": "https://www.arcgis.com/home/item.html?id=7c33fd8248fc4c87a1b3a179810ec3b6",
+    "publisher_terms_present": true,
+    "terms_excerpt": "Disclaimer: Parcel and CPR boundaries are intended to provide a visual reference only and do not represent legal"
+  },
+  "checked": "2026-12-07",
+  "title": "ALL_Parcels_CPRs",
+  "format": "ArcGIS REST JSON",
+  "publisher_host": "services1.arcgis.com",
+  "field_mapping": {
+    "pid": "PARID"
+  },
+  "mapping_evidence": "Publisher layer fields checked against OpenAddresses",
+  "metadata_url": "https://services1.arcgis.com/0DaVqrPt2eyXUS9g/arcgis/rest/services/ALL_PARCELS_CPRS/FeatureServer/0?f=json",
+  "geometry_type": "esriGeometryPolygon",
+  "publisher_credit": "County of Kauai GIS, Real Property Division",
+  "publisher_evidence": "https://www.arcgis.com/sharing/rest/portals/0DaVqrPt2eyXUS9g?f=json",
+  "publisher_organization": "County of Kauai",
+  "publisher_portal_key": "KauaiGIS",
+  "count_evidence": "https://services1.arcgis.com/0DaVqrPt2eyXUS9g/arcgis/rest/services/ALL_PARCELS_CPRS/FeatureServer/0/query?f=json&where=1%3D1&returnCountOnly=true",
+  "upstream_rows": 30673,
+  "validation": "Public layer metadata, field mapping and positive count verified.",
+  "publisher_item": "https://www.arcgis.com/home/item.html?id=7c33fd8248fc4c87a1b3a179810ec3b6"
+}
