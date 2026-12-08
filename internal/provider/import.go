@@ -45,26 +45,12 @@ func validate(r Entry) error {
 	return e
 }
 func Import(ctx context.Context, p *pgxpool.Pool, l License, reader io.Reader) (int, error) {
-	if l.ID == "" || strings.ContainsAny(l.ID, "/ ") || l.Title == "" || !webURL(l.URL) || !webURL(l.Terms) {
-		return 0, fmt.Errorf("supply the authorized provider, source URL and rights URL")
-	}
 	tx, e := p.Begin(ctx)
 	if e != nil {
 		return 0, e
 	}
 	defer tx.Rollback(ctx)
-	var state bool
-	if e = tx.QueryRow(ctx, "SELECT EXISTS(SELECT FROM sources WHERE state=$1 AND enabled)", l.State).Scan(&state); e != nil {
-		return 0, e
-	}
-	if !state {
-		return 0, fmt.Errorf("unregistered state")
-	}
-	source := "provider/" + l.State + "/" + l.ID
-	if _, e = tx.Exec(ctx, "SELECT pg_advisory_xact_lock(hashtextextended($1,0))", source); e != nil {
-		return 0, e
-	}
-	_, e = tx.Exec(ctx, `INSERT INTO sources(id,state,feed,title,url,license_url,upstream_count,enabled,publisher_modified,checked,priority) VALUES($1,$2,'authorized-provider',$3,$4,$5,0,false,now(),current_date,99) ON CONFLICT(id) DO UPDATE SET title=excluded.title,url=excluded.url,license_url=excluded.license_url`, source, l.State, l.Title, l.URL, l.Terms)
+	source, e := PrepareSource(ctx, tx, l)
 	if e != nil {
 		return 0, e
 	}
