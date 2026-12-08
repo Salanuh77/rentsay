@@ -18,6 +18,7 @@ import (
 type searchArgs struct {
 	Query, State, City, ZIP string
 	Group                   string
+	HasPhoto                bool
 	Limit                   int
 	Lat, Lon, Radius        *float64
 	After                   *position
@@ -67,6 +68,9 @@ func (a searchArgs) scope() string {
 	if a.Group != "" {
 		args = append(args, a.Group)
 	}
+	if a.HasPhoto {
+		args = append(args, "has_photo=1")
+	}
 	fields, _ := json.Marshal(args)
 	sum := sha256.Sum256(fields)
 	return fmt.Sprintf("%x", sum[:12])
@@ -80,6 +84,13 @@ var discoveryGroups = map[string]int{"people": 0, "companies": 1, "authorities":
 
 func parseSearch(values url.Values) (searchArgs, error) {
 	a := searchArgs{Query: strings.TrimSpace(values.Get("q")), State: strings.ToUpper(strings.TrimSpace(values.Get("state"))), Limit: 16}
+	if values.Has("has_photo") {
+		v := values.Get("has_photo")
+		if len(values["has_photo"]) != 1 || v != "0" && v != "1" {
+			return a, bad("has_photo must be 1 or 0.")
+		}
+		a.HasPhoto = v == "1"
+	}
 	a.Group = values.Get("group")
 	if _, ok := discoveryGroups[a.Group]; a.Group != "" && !ok {
 		return a, bad("Choose people, companies, authorities or other.")
@@ -116,7 +127,7 @@ func parseSearch(values url.Values) (searchArgs, error) {
 	if e != nil {
 		return a, e
 	}
-	if a.After != nil && a.After.Scope != "" && a.After.Scope != a.scope() {
+	if a.After != nil && (a.HasPhoto || a.After.Scope != "") && a.After.Scope != a.scope() {
 		return a, bad("This cursor belongs to another search.")
 	}
 	return a, nil
@@ -148,8 +159,29 @@ const locationStatus = `CASE WHEN x.withdrawn_at IS NOT NULL OR x.effective_to<c
 
 const directoryCards = `SELECT jsonb_build_object('id',l.id,'name',l.name,'kind',l.kind,'rating',round(l.rating_sum::numeric/nullif(l.review_count,0),2),
  'review_count',l.review_count,'property_count',(SELECT count(DISTINCT x.property_id) FROM relationships x WHERE x.landlord_id=l.id AND ` + publicRelationship + ` AND ` + currentRelationship + `),
- 'city',pick.city,'state',pick.state,'location_status',pick.status),pick.rank,pick.discovery_group,l.id
- FROM pick JOIN directory_landlords l ON l.id=pick.id ORDER BY pick.rank DESC,pick.discovery_group,l.id`
+ 'city',pick.city,'state',pick.state,'location_status',pick.status,
+ 'album_url',CASE WHEN pv.photo_id IS NOT NULL THEN '/landlords/'||l.id||'/photos' END,
+ 'photo_property',CASE WHEN pv.photo_id IS NOT NULL THEN jsonb_build_object('id',p.id,'address',p.address,'city',p.city,'state',p.state,'zip',p.zip,
+ 'role',pv.role,'relationship_status',pv.relationship_status,'photos',jsonb_build_array(jsonb_build_object(
+ 'id',ph.id,'url',ph.url,'source_url',ph.source_url,'address_evidence_url',ph.address_evidence_url,'license',ph.license,'license_url',ph.license_url,'caption',ph.caption,'attribution',ph.attribution))) END),
+ pick.rank,pick.discovery_group,l.id FROM pick JOIN directory_landlords l ON l.id=pick.id
+ LEFT JOIN photo_previews pv ON pv.landlord_id=l.id LEFT JOIN properties p ON p.id=pv.property_id LEFT JOIN property_photos ph ON ph.id=pv.photo_id
+ ORDER BY pick.rank DESC,pick.discovery_group,l.id`
+
+// Without the photo filter, restrict this lookup to the selected page. With the
+// filter, its distinct landlord IDs are eligible *before* applying pagination.
+func previewQuery(scope, pageJoin, pattern string) string {
+	preference := ""
+	if pattern != "" {
+		preference = "(lower(p.address) LIKE " + pattern + " OR lower(p.city) LIKE " + pattern + ") DESC,"
+	}
+	return `SELECT DISTINCT ON(x.landlord_id) x.landlord_id,p.id AS property_id,ph.id AS photo_id,x.role,
+ CASE WHEN ` + currentRelationship + ` THEN 'current' ELSE 'historical' END AS relationship_status
+ FROM property_photos ph JOIN properties p ON ` + matchingPhotoSQL + ` JOIN relationships x ON x.property_id=p.id ` + pageJoin + `
+ WHERE ` + publicRelationship + ` AND (x.effective_from IS NULL OR x.effective_from<=current_date) AND ` + scope + `
+ ORDER BY x.landlord_id,(` + currentRelationship + `) DESC,` + preference + `p.id,` + albumRolePriority + `,
+ x.effective_from DESC NULLS LAST,x.observed_at DESC,x.id DESC,ph.id`
+}
 
 func (b *bindings) add(v any) string { *b = append(*b, v); return fmt.Sprintf("$%d", len(*b)) }
 func searchSQL(a searchArgs) (string, []any) {
@@ -174,25 +206,28 @@ func searchSQL(a searchArgs) (string, []any) {
 		filters = append(filters, "ST_DWithin(p.point,ST_SetSRID(ST_MakePoint("+b.add(*a.Lon)+","+b.add(*a.Lat)+"),4326)::geography,"+b.add(*a.Radius*1000)+")")
 	}
 	scope := strings.Join(filters, " AND ")
-	groupClause := ""
-	if a.Group != "" {
-		groupClause = " WHERE discovery_group=" + b.add(discoveryGroups[a.Group])
+	prefix := "WITH "
+	projection := ", photo_previews AS (" + previewQuery(scope, "JOIN pick selected ON selected.id=x.landlord_id", pattern) + ") " + directoryCards
+	pageFilters := []string{}
+	if a.HasPhoto {
+		prefix += "photo_previews AS MATERIALIZED (" + previewQuery(scope, "", pattern) + "), "
+		projection = " " + directoryCards
+		pageFilters = append(pageFilters, "id IN (SELECT landlord_id FROM photo_previews)")
 	}
-	cursor := ""
+	if a.Group != "" {
+		pageFilters = append(pageFilters, "discovery_group="+b.add(discoveryGroups[a.Group]))
+	}
 	if a.After != nil {
 		rank, id := b.add(a.After.Rank), b.add(a.After.ID)
 		group := "coalesce((SELECT discovery_group FROM directory_landlords WHERE id=" + id + "),0)"
 		if a.After.Group >= 0 {
 			group = b.add(a.After.Group)
 		}
-		cursor = " WHERE (rank<" + rank + " OR (rank=" + rank + " AND (discovery_group,id)>(" + group + "," + id + ")))"
+		pageFilters = append(pageFilters, "(rank<"+rank+" OR (rank="+rank+" AND (discovery_group,id)>("+group+","+id+")))")
 	}
-	if groupClause != "" {
-		if cursor != "" {
-			cursor += " AND " + strings.TrimPrefix(groupClause, " WHERE ")
-		} else {
-			cursor = groupClause
-		}
+	cursor := ""
+	if len(pageFilters) > 0 {
+		cursor = " WHERE " + strings.Join(pageFilters, " AND ")
 	}
 	// For a radius-only lookup, select mapped properties once. A correlated EXISTS can
 	// repeatedly scan the relationship table when PostGIS underestimates a dense area.
@@ -200,7 +235,7 @@ func searchSQL(a searchArgs) (string, []any) {
 		nearby := `SELECT DISTINCT ON(x.landlord_id) x.landlord_id AS id,0 AS rank,p.city,p.state,` + locationStatus + ` AS status
 		FROM properties p JOIN relationships x ON x.property_id=p.id WHERE ` + scope +
 			" ORDER BY x.landlord_id,(" + currentRelationship + ") DESC,x.id"
-		return "WITH nearby AS (" + nearby + "), ranked AS (SELECT nearby.*,l.discovery_group FROM nearby JOIN directory_landlords l ON l.id=nearby.id), pick AS (SELECT * FROM ranked" + cursor + " ORDER BY discovery_group,id LIMIT " + b.add(a.Limit+1) + ") " + directoryCards, b
+		return prefix + "nearby AS (" + nearby + "), ranked AS (SELECT nearby.*,l.discovery_group FROM nearby JOIN directory_landlords l ON l.id=nearby.id), pick AS (SELECT * FROM ranked" + cursor + " ORDER BY discovery_group,id LIMIT " + b.add(a.Limit+1) + ")" + projection, b
 	}
 	limited := a.State != "" || a.Lat != nil
 	parts := []string{}
@@ -232,10 +267,10 @@ func searchSQL(a searchArgs) (string, []any) {
 	if q != "" {
 		ranked = "SELECT m.id,m.rank,l.discovery_group FROM (SELECT id,max(rank) AS rank FROM candidates GROUP BY id) m JOIN directory_landlords l ON l.id=m.id"
 	}
-	sql := "WITH candidates AS (" + strings.Join(parts, " UNION ALL ") + "), ranked AS (" + ranked + "), page AS (SELECT * FROM ranked" + cursor + " ORDER BY rank DESC,discovery_group,id LIMIT " + b.add(a.Limit+1) + "), " +
+	sql := prefix + "candidates AS (" + strings.Join(parts, " UNION ALL ") + "), ranked AS (" + ranked + "), page AS (SELECT * FROM ranked" + cursor + " ORDER BY rank DESC,discovery_group,id LIMIT " + b.add(a.Limit+1) + "), " +
 		`pick AS (SELECT page.id,page.rank,page.discovery_group,loc.* FROM page LEFT JOIN LATERAL
  (SELECT p.city,p.state,` + locationStatus + ` AS status FROM relationships x JOIN properties p ON p.id=x.property_id WHERE x.landlord_id=page.id AND ` + scope +
-		" ORDER BY " + locationOrder + "(" + currentRelationship + ") DESC,x.id LIMIT 1) loc ON true) " + directoryCards
+		" ORDER BY " + locationOrder + "(" + currentRelationship + ") DESC,x.id LIMIT 1) loc ON true)" + projection
 	return sql, b
 }
 func (s *Server) search(w http.ResponseWriter, r *http.Request) error {

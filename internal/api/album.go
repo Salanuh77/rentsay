@@ -10,6 +10,8 @@ import (
 	"strings"
 )
 
+const albumRolePriority = `CASE x.role WHEN 'owner' THEN 1 WHEN 'landlord' THEN 2 WHEN 'housing authority' THEN 3 WHEN 'manager' THEN 4 WHEN 'recorded owner' THEN 5 ELSE 6 END`
+
 // Pick a single documented or approved association for each property, across the
 // entire portfolio. Former claims remain available without overstating a current role.
 const albumPortfolio = `WITH portfolio AS (
@@ -17,7 +19,7 @@ const albumPortfolio = `WITH portfolio AS (
  CASE WHEN ` + currentRelationship + ` THEN 'current' ELSE 'historical' END AS relationship_status
  FROM relationships x WHERE x.landlord_id=$1 AND x.property_id>=$2 AND ` + publicRelationship + ` AND (x.effective_from IS NULL OR x.effective_from<=current_date)
  ORDER BY x.property_id,(` + currentRelationship + `) DESC,
- CASE x.role WHEN 'owner' THEN 1 WHEN 'landlord' THEN 2 WHEN 'housing authority' THEN 3 WHEN 'manager' THEN 4 WHEN 'recorded owner' THEN 5 ELSE 6 END,
+ ` + albumRolePriority + `,
  x.effective_from DESC NULLS LAST,x.observed_at DESC,x.id DESC)
  `
 const albumAddressFields = `'property_id',p.id,'address',p.address,'city',p.city,'state',p.state,'zip',p.zip,'relationship_id',a.relationship_id,
