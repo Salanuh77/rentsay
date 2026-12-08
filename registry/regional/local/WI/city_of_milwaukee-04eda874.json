@@ -1,0 +1,42 @@
+{
+  "state": "WI",
+  "catalog_coverage": {
+    "US Census": {
+      "geoid": "5553000",
+      "name": "City of Milwaukee",
+      "state": "Wisconsin"
+    },
+    "country": "us",
+    "state": "wi",
+    "city": "Milwaukee"
+  },
+  "catalog_area": "city_of_milwaukee",
+  "catalog_layer": "city",
+  "catalog_path": "sources/us/wi/city_of_milwaukee.json",
+  "catalog_evidence": "https://github.com/openaddresses/openaddresses/blob/08f2201b00b24894417d7b6c276f8e2c49a8d70a/sources/us/wi/city_of_milwaukee.json",
+  "layer_type": "parcels",
+  "endpoint": "https://milwaukeemaps.milwaukee.gov/arcgis/rest/services/property/parcels_mprop/MapServer/2",
+  "ingestion_status": "discovery-only",
+  "intended_use": "parcel matching",
+  "publisher_update_frequency": "unknown",
+  "reuse": {
+    "clearance": "pending publisher terms review",
+    "catalog_license": null,
+    "terms_url": null
+  },
+  "checked": "2026-12-07",
+  "title": "Parcels - MPROP_full",
+  "format": "ArcGIS REST JSON",
+  "publisher_host": "milwaukeemaps.milwaukee.gov",
+  "field_mapping": {
+    "pid": "TAXKEY"
+  },
+  "mapping_evidence": "Publisher layer fields checked against OpenAddresses",
+  "metadata_url": "https://milwaukeemaps.milwaukee.gov/arcgis/rest/services/property/parcels_mprop/MapServer/2?f=json",
+  "geometry_type": "esriGeometryPolygon",
+  "publisher_credit": "Milwaukee DOA.ITMD.GIS",
+  "publisher_evidence": "https://milwaukeemaps.milwaukee.gov/arcgis/rest/services/property/parcels_mprop/MapServer/2?f=json",
+  "count_evidence": "https://milwaukeemaps.milwaukee.gov/arcgis/rest/services/property/parcels_mprop/MapServer/2/query?f=json&where=1%3D1&returnCountOnly=true",
+  "upstream_rows": 159950,
+  "validation": "Public layer metadata, field mapping and positive count verified."
+}
