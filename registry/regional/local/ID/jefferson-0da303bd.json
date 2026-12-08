@@ -1,0 +1,51 @@
+{
+  "state": "ID",
+  "catalog_coverage": {
+    "country": "us",
+    "state": "id",
+    "county": "Jefferson",
+    "US Census": {
+      "geoid": "16051",
+      "name": "Jefferson County",
+      "state": "Idaho"
+    }
+  },
+  "catalog_area": "jefferson",
+  "catalog_layer": "county",
+  "catalog_path": "sources/us/id/jefferson.json",
+  "catalog_evidence": "https://github.com/openaddresses/openaddresses/blob/08f2201b00b24894417d7b6c276f8e2c49a8d70a/sources/us/id/jefferson.json",
+  "layer_type": "parcels",
+  "endpoint": "https://services.arcgis.com/7iO9jzKTrQqVrA3p/arcgis/rest/services/Parcels/FeatureServer/0",
+  "ingestion_status": "discovery-only",
+  "intended_use": "parcel matching",
+  "publisher_update_frequency": "unknown",
+  "reuse": {
+    "clearance": "pending publisher terms review",
+    "catalog_license": {
+      "attribution": true,
+      "attribution name": "Jefferson County, Idaho",
+      "presumed": true,
+      "remarks": "https://www.jcgov.us/224/Geographic-Information-Systems-GIS-Mappi"
+    },
+    "terms_url": null,
+    "publisher_terms_present": false
+  },
+  "checked": "2026-12-07",
+  "title": "Parcels",
+  "format": "ArcGIS REST JSON",
+  "publisher_host": "services.arcgis.com",
+  "field_mapping": {
+    "pid": "PIN"
+  },
+  "mapping_evidence": "Publisher layer fields checked against OpenAddresses",
+  "metadata_url": "https://services.arcgis.com/7iO9jzKTrQqVrA3p/arcgis/rest/services/Parcels/FeatureServer/0?f=json",
+  "geometry_type": "esriGeometryPolygon",
+  "publisher_credit": null,
+  "publisher_evidence": "https://www.arcgis.com/sharing/rest/portals/7iO9jzKTrQqVrA3p?f=json",
+  "publisher_organization": "Jefferson County GIS",
+  "publisher_portal_key": "JeffGIS",
+  "count_evidence": "https://services.arcgis.com/7iO9jzKTrQqVrA3p/arcgis/rest/services/Parcels/FeatureServer/0/query?f=json&where=1%3D1&returnCountOnly=true",
+  "upstream_rows": 17982,
+  "validation": "Public layer metadata, field mapping and positive count verified.",
+  "publisher_item": "https://www.arcgis.com/home/item.html?id=544ab852b9c6412092e6983070922fc0"
+}
