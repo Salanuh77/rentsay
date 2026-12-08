@@ -1,0 +1,85 @@
+name: GCP overnight QA
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 6 * * *'
+permissions: {}
+concurrency:
+  group: gcp-rentsay-qa
+  cancel-in-progress: false
+jobs:
+  wake:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {contents: read, id-token: write}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: projects/1039993301470/locations/global/workloadIdentityPools/rentsay-qa/providers/github-main
+          project_id: rentsay-prod-297256085
+      - name: Start only the QA instance
+        run: |
+          vm='https://compute.googleapis.com/compute/v1/projects/rentsay-prod-297256085/zones/us-central1-a/instances/rentsay-qa'
+          token=$(gcloud auth print-access-token)
+          for attempt in $(seq 1 20); do
+            status=$(curl -fsS -H "Authorization: Bearer $token" "$vm" | jq -re .status)
+            case "$status" in
+              RUNNING|STAGING|PROVISIONING) exit 0 ;;
+              TERMINATED) curl -fsS -X POST -H "Authorization: Bearer $token" "$vm/start" | jq -re .name; exit 0 ;;
+            esac
+            sleep 5
+          done
+          exit 1
+  test:
+    needs: wake
+    runs-on: [self-hosted, rentsay-qa]
+    timeout-minutes: 70
+    permissions: {contents: read}
+    services:
+      postgres:
+        image: postgis/postgis:18-3.7
+        env: {POSTGRES_DB: rentsay_qa, POSTGRES_PASSWORD: qa-local-only}
+        ports: ['127.0.0.1:5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 3s --health-retries 20
+    env:
+      TEST_DATABASE_URL: postgres://postgres:qa-local-only@127.0.0.1:5432/rentsay_qa?sslmode=disable
+      PLAYWRIGHT_CHANNEL: chrome
+      RENTSAY_PILOT_ORIGIN: https://rentsay.com
+      CI: 'true'
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-go@v5
+        with: {go-version-file: go.mod, cache: false}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Run Go, PostGIS and Gherkin tests
+        run: go test -race -count=1 ./...
+      - name: Build the site and run JavaScript unit tests
+        working-directory: web
+        run: |
+          npm ci --no-fund
+          npm test
+          npm run build
+      - name: Exercise desktop and mobile flows in Google Chrome
+        working-directory: web
+        run: npm run test:e2e -- --reporter=list,html
+      - name: Exercise the live site in Google Chrome
+        if: success() || failure()
+        working-directory: web
+        run: npm run test:pilot -- --reporter=list
+      - name: Inspect accessibility, layout and runtime with Chrome DevTools
+        if: success() || failure()
+        run: node .agents/skills/rentsay-browser-qa/scripts/audit.mjs --url https://rentsay.com --out .local/qa-cdp
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gcp-chrome-qa
+          path: |
+            web/playwright-report/
+            .local/qa-cdp/
+            .local/pilot-playwright-results/
+          include-hidden-files: true
+          retention-days: 7
