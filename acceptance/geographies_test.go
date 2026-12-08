@@ -4,7 +4,44 @@ import (
 	"fmt"
 	"net/url"
 	"testing"
+
+	"github.com/cucumber/godog"
 )
+
+func (w *world) censusFixture() error {
+	_, err := w.pool.Exec(w.ctx, `INSERT INTO census_boundary_sources VALUES
+	 ('sample-state',2025,'state','us','cartographic','https://example.test/state',null,repeat('1',64),1,now(),now()),
+	 ('sample-place',2025,'place','us','cartographic','https://example.test/place',null,repeat('2',64),1,now(),now());
+	 INSERT INTO census_geographies(dataset,geoid,name,state_fips,state_code,geom) SELECT dataset,CASE WHEN layer='state' THEN '24' ELSE '2404000' END,
+	 'Sample area','24','MD',ST_Multi(ST_MakeEnvelope(-77,39,-76,40,4326)) FROM census_boundary_sources;
+	 INSERT INTO census_boundary_parts SELECT dataset,geoid,(ST_Dump(geom)).geom FROM census_geographies;
+	 UPDATE properties SET point=NULL WHERE identity_key='fixture:or'`)
+	return err
+}
+
+func (w *world) censusSteps(sc *godog.ScenarioContext) {
+	sc.Step("^published state and place polygons cover the Maryland rental point$", w.censusFixture)
+	sc.Step("^I look up the Maryland rental's Census areas$", func() error {
+		return w.call("GET", fmt.Sprintf("/properties/%d/geographies", w.mdProperty), nil, false)
+	})
+	sc.Step("^both overlapping areas retain their own GEOID and publisher vintage$", func() error {
+		rows, err := w.list("items")
+		if err != nil {
+			return err
+		}
+		seen := map[any]bool{}
+		for _, row := range rows {
+			if row["vintage"] != float64(2025) || row["source_url"] == nil {
+				return fmt.Errorf("missing boundary provenance: %v", row)
+			}
+			seen[row["geoid"]] = true
+		}
+		if len(seen) != 2 || !seen["24"] || !seen["2404000"] {
+			return fmt.Errorf("unexpected overlapping areas: %v", rows)
+		}
+		return nil
+	})
+}
 
 func TestCensusGeographyMemberships(t *testing.T) {
 	admin := testDatabase(t)
@@ -20,14 +57,7 @@ func TestCensusGeographyMemberships(t *testing.T) {
 	if err := w.fixture(); err != nil {
 		t.Fatal(err)
 	}
-	_, err := w.pool.Exec(w.ctx, `INSERT INTO census_boundary_sources VALUES
-	 ('sample-state',2025,'state','us','cartographic','https://example.test/state',null,repeat('1',64),1,now(),now()),
-	 ('sample-place',2025,'place','us','cartographic','https://example.test/place',null,repeat('2',64),1,now(),now());
-	 INSERT INTO census_geographies(dataset,geoid,name,state_fips,state_code,geom) SELECT dataset,CASE WHEN layer='state' THEN '24' ELSE '2404000' END,
-	 'Sample area','24','MD',ST_Multi(ST_MakeEnvelope(-77,39,-76,40,4326)) FROM census_boundary_sources;
-	 INSERT INTO census_boundary_parts SELECT dataset,geoid,(ST_Dump(geom)).geom FROM census_geographies;
-	 UPDATE properties SET point=NULL WHERE identity_key='fixture:or'`)
-	if err != nil {
+	if err := w.censusFixture(); err != nil {
 		t.Fatal(err)
 	}
 	get := func(path string, status int) {
