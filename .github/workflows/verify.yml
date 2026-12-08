@@ -40,8 +40,19 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
-      - run: npx playwright install --with-deps chromium
-      - run: npm run test:e2e
+      - run: npx playwright install-deps chromium
+      - run: google-chrome --version
+      - name: Run desktop and mobile Playwright journeys in Google Chrome
+        run: npm run test:e2e -- --reporter=list,html
+        env:
+          PLAYWRIGHT_CHANNEL: chrome
+          PLAYWRIGHT_HTML_OPEN: never
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: playwright-chrome-report
+          path: web/playwright-report/
+          retention-days: 7
   containers:
     runs-on: ubuntu-latest
     timeout-minutes: 20
