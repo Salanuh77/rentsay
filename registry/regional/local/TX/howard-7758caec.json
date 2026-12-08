@@ -1,0 +1,49 @@
+{
+  "state": "TX",
+  "catalog_coverage": {
+    "US Census": {
+      "geoid": "48227",
+      "name": "Howard County",
+      "state": "Texas"
+    },
+    "country": "us",
+    "state": "tx",
+    "county": "Howard"
+  },
+  "catalog_area": "howard",
+  "catalog_layer": "county",
+  "catalog_path": "sources/us/tx/howard.json",
+  "catalog_evidence": "https://github.com/openaddresses/openaddresses/blob/08f2201b00b24894417d7b6c276f8e2c49a8d70a/sources/us/tx/howard.json",
+  "layer_type": "parcels",
+  "endpoint": "https://services6.arcgis.com/T3dTslR6IXXsd0JO/ArcGIS/rest/services/HowardCADWebService/FeatureServer/0",
+  "ingestion_status": "discovery-only",
+  "intended_use": "parcel matching",
+  "publisher_update_frequency": "unknown",
+  "reuse": {
+    "clearance": "pending publisher terms review",
+    "catalog_license": {
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "text": "CC 0"
+    },
+    "terms_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "publisher_terms_present": false
+  },
+  "checked": "2026-12-07",
+  "title": "Parcels",
+  "format": "ArcGIS REST JSON",
+  "publisher_host": "services6.arcgis.com",
+  "field_mapping": {
+    "pid": "prop_id"
+  },
+  "mapping_evidence": "Publisher layer fields checked against OpenAddresses",
+  "metadata_url": "https://services6.arcgis.com/T3dTslR6IXXsd0JO/ArcGIS/rest/services/HowardCADWebService/FeatureServer/0?f=json",
+  "geometry_type": "esriGeometryPolygon",
+  "publisher_credit": null,
+  "publisher_evidence": "https://www.arcgis.com/sharing/rest/portals/T3dTslR6IXXsd0JO?f=json",
+  "publisher_organization": "Howard Central Appraisal District",
+  "publisher_portal_key": "howardcad",
+  "count_evidence": "https://services6.arcgis.com/T3dTslR6IXXsd0JO/ArcGIS/rest/services/HowardCADWebService/FeatureServer/0/query?f=json&where=1%3D1&returnCountOnly=true",
+  "upstream_rows": 20592,
+  "validation": "Public layer metadata, field mapping and positive count verified.",
+  "publisher_item": "https://www.arcgis.com/home/item.html?id=635ec208c6684b2b9f0f1de3eb3aa590"
+}
