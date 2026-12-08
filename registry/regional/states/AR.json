@@ -1,0 +1,47 @@
+{
+  "state": "AR",
+  "catalog_coverage": {
+    "US Census": {
+      "geoid": "05051",
+      "name": "Garland County",
+      "state": "Arkansas"
+    },
+    "country": "us",
+    "state": "ar",
+    "county": "Garland"
+  },
+  "catalog_area": "garland",
+  "catalog_layer": "county",
+  "catalog_path": "sources/us/ar/garland.json",
+  "catalog_evidence": "https://github.com/openaddresses/openaddresses/blob/08f2201b00b24894417d7b6c276f8e2c49a8d70a/sources/us/ar/garland.json",
+  "layer_type": "parcels",
+  "endpoint": "https://services1.arcgis.com/lCwVhIwyitVebu0v/ArcGIS/rest/services/GCParcels/FeatureServer/15",
+  "ingestion_status": "discovery-only",
+  "intended_use": "parcel matching",
+  "publisher_update_frequency": "unknown",
+  "reuse": {
+    "clearance": "pending publisher terms review",
+    "catalog_license": null,
+    "terms_url": "https://www.arcgis.com/home/item.html?id=761e9739582942ef84a6540818044d29",
+    "publisher_terms_present": true,
+    "terms_excerpt": "The data contained herein was compiled from various sources for the sole use and benefit of the City"
+  },
+  "checked": "2026-12-07",
+  "title": "Parcels",
+  "format": "ArcGIS REST JSON",
+  "publisher_host": "services1.arcgis.com",
+  "field_mapping": {
+    "pid": "PROPERTY_ID"
+  },
+  "mapping_evidence": "Publisher layer fields checked against OpenAddresses",
+  "metadata_url": "https://services1.arcgis.com/lCwVhIwyitVebu0v/ArcGIS/rest/services/GCParcels/FeatureServer/15?f=json",
+  "geometry_type": "esriGeometryPolygon",
+  "publisher_credit": null,
+  "publisher_evidence": "https://www.arcgis.com/sharing/rest/portals/lCwVhIwyitVebu0v?f=json",
+  "publisher_organization": "City of Hot Springs, AR",
+  "publisher_portal_key": "CHSMAPS",
+  "count_evidence": "https://services1.arcgis.com/lCwVhIwyitVebu0v/ArcGIS/rest/services/GCParcels/FeatureServer/15/query?f=json&where=1%3D1&returnCountOnly=true",
+  "upstream_rows": 76211,
+  "validation": "Public layer metadata, field mapping and positive count verified.",
+  "publisher_item": "https://www.arcgis.com/home/item.html?id=761e9739582942ef84a6540818044d29"
+}
