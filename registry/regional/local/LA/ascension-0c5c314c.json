@@ -1,0 +1,58 @@
+{
+  "state": "LA",
+  "catalog_coverage": {
+    "US Census": {
+      "geoid": "22005",
+      "name": "Ascension Parish",
+      "state": "Louisiana"
+    },
+    "country": "us",
+    "state": "la",
+    "county": "Ascension"
+  },
+  "catalog_area": "ascension",
+  "catalog_layer": "county",
+  "catalog_path": "sources/us/la/ascension.json",
+  "catalog_evidence": "https://github.com/openaddresses/openaddresses/blob/08f2201b00b24894417d7b6c276f8e2c49a8d70a/sources/us/la/ascension.json",
+  "layer_type": "addresses",
+  "endpoint": "https://gis.ascensionparishla.gov/server/rest/services/Base_Layers/Address/MapServer/416",
+  "ingestion_status": "discovery-only",
+  "intended_use": "address geocoding only",
+  "publisher_update_frequency": "unknown",
+  "reuse": {
+    "clearance": "pending publisher terms review",
+    "catalog_license": {
+      "attribution": true,
+      "attribution name": "Ascension Parish Government",
+      "presumed": true,
+      "remarks": "https://gis.ascensionparishla.gov/"
+    },
+    "terms_url": null,
+    "publisher_terms_present": false
+  },
+  "checked": "2026-12-07",
+  "title": "Address Points",
+  "format": "ArcGIS REST JSON",
+  "publisher_host": "gis.ascensionparishla.gov",
+  "field_mapping": {
+    "number": "ADDRNUM",
+    "street": [
+      "PREDIR",
+      "PRETYPE",
+      "ROADNAME",
+      "ROADTYPE",
+      "POSTDIR"
+    ],
+    "city": "CITY",
+    "postcode": "ZIP"
+  },
+  "mapping_evidence": "Publisher layer fields checked against OpenAddresses",
+  "metadata_url": "https://gis.ascensionparishla.gov/server/rest/services/Base_Layers/Address/MapServer/416?f=json",
+  "geometry_type": "esriGeometryPoint",
+  "publisher_credit": null,
+  "publisher_evidence": "https://gis.ascensionparishla.gov/server/rest/services/Base_Layers/Address/MapServer/416?f=json",
+  "count_evidence": "https://gis.ascensionparishla.gov/server/rest/services/Base_Layers/Address/MapServer/416/query?f=json&where=1%3D1&returnCountOnly=true",
+  "upstream_rows": 66871,
+  "validation": "Public layer metadata, field mapping and positive count verified.",
+  "publisher_item": "https://www.arcgis.com/home/item.html?id=668cafb976da4e33b8d841ce2df49504"
+}
