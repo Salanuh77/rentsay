@@ -6,6 +6,21 @@ import (
 )
 
 func (w *world) propertyScoreSteps(sc *godog.ScenarioContext) {
+	sc.Step("^the building shows ([0-9]+) published tenant experiences?$", func(count int) error {
+		rows, err := w.list("tenant_reviews")
+		if err != nil {
+			return err
+		}
+		if len(rows) != count {
+			return fmt.Errorf("expected %d public tenant experiences, got %d", count, len(rows))
+		}
+		for _, row := range rows {
+			if row["body"] == "" || row["handle"] == "" || row["landlord_id"] == nil || row["start_month"] != nil || row["account_id"] != nil {
+				return fmt.Errorf("building review lost its subject or exposed private fields")
+			}
+		}
+		return nil
+	})
 	sc.Step("^I score the Maryland building's noise ([0-9]+) and plumbing ([0-9]+) on my four-star landlord review$", func(noise, plumbing int) error {
 		p := w.reviewPayload()
 		p["property_scores"] = map[string]int{"noise": noise, "plumbing": plumbing}

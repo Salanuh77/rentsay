@@ -35,6 +35,12 @@ const propertyProfileSQL = `SELECT jsonb_build_object('id',p.id,'address',p.addr
  SELECT x.id rid,jsonb_build_object('landlord_id',l.id,'name',l.name,'role',x.role,'reviewable',` + tenantReviewRole + `,'verification',x.verification,'confidence',x.confidence,'source_title',s.title,'source_url',s.url,'effective_from',x.effective_from,'effective_to',x.effective_to,'observed_at',x.observed_at,'withdrawn_at',x.withdrawn_at) item
  FROM relationships x JOIN directory_landlords l ON l.id=x.landlord_id JOIN sources s ON s.id=x.source_id WHERE x.property_id=p.id AND ($3::bigint=0 OR x.landlord_id=$3) AND x.id>$2 ORDER BY x.id LIMIT 50) matches),'[]'),
  'next_relationship_cursor',(SELECT CASE WHEN count(*)>50 THEN (array_agg(id ORDER BY id))[50]::text END FROM (SELECT x.id FROM relationships x JOIN directory_landlords l ON l.id=x.landlord_id WHERE x.property_id=p.id AND ($3::bigint=0 OR x.landlord_id=$3) AND x.id>$2 ORDER BY x.id LIMIT 51) more),
+ 'tenant_reviews',coalesce((SELECT jsonb_agg(to_jsonb(v) ORDER BY id DESC) FROM (
+ SELECT r.id,r.landlord_id,l.name landlord_name,a.handle,r.rating,r.body,r.created_at,r.would_rent_again,
+ (SELECT body FROM landlord_responses WHERE review_id=r.id AND status='published') response
+ FROM reviews r JOIN directory_landlords l ON l.id=r.landlord_id JOIN accounts a ON a.id=r.account_id
+ WHERE r.property_id=p.id AND r.status='published' AND ($3::bigint=0 OR r.landlord_id=$3)
+ ORDER BY r.id DESC LIMIT 5) v),'[]'),
  'scores',coalesce((SELECT jsonb_agg(to_jsonb(v) ORDER BY category) FROM (SELECT ps.category,round(avg(ps.score),2) AS average,count(*) AS count FROM property_review_scores ps JOIN reviews r ON r.id=ps.review_id WHERE ps.property_id=p.id AND r.status='published' GROUP BY ps.category) v),'[]'),
  'community_submitted',EXISTS(SELECT FROM directory_submissions sub WHERE sub.property_id=p.id AND sub.status='approved'))
  FROM properties p LEFT JOIN nyc_hpd_parcels parcel ON parcel.property_id=p.id WHERE p.id=$1`

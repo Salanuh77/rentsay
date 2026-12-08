@@ -82,12 +82,25 @@ export default async function Page({
       {photos.length === 0 && <AerialPhoto property={data} />}
       </div>
       <section className="profileSection" id="tenant-experience">
+        <h2>What tenants say</h2>
+        {data.tenant_reviews?.length ? (
+          <div className="buildingReviews">
+            {data.tenant_reviews.map((review) => (
+              <article key={review.id}>
+                <div><strong>{review.handle}</strong> · {dateText(review.created_at)}</div>
+                <p><Star size={15} aria-hidden="true" /> {review.rating}/5 for <Link href={"/landlords/" + review.landlord_id + "#reviews"}>{review.landlord_name}</Link></p>
+                <p className="reviewBody">{review.body}</p>
+                <small>{review.would_rent_again ? "Would rent again" : "Would not rent again"}</small>
+                {review.response && <blockquote><strong>Landlord response</strong><p>{review.response}</p></blockquote>}
+                <Link className="arrowLink" href={"/requests?kind=report&landlord=" + review.landlord_id + "&review=" + review.id}>Report review</Link>
+              </article>
+            ))}
+          </div>
+        ) : <p className="muted">No tenant has published a review for this address yet.</p>}
+        <a href="#ownership" className="arrowLink">Find a landlord to review <ArrowUpRight size={15} /></a>
         <div className="sectionHead">
           <div>
-            <span className="eyebrow">
-              <i className="stroke" />
-              Tenant experience
-            </span>
+
             <h2>Property ratings</h2>
           </div>
         </div>

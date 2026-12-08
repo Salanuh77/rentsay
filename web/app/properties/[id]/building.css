@@ -17,3 +17,11 @@
 .rentalMap iframe {border:0;width:100%;height:clamp(230px,35vw,390px);border-radius:6px;}
 .rentalMapLinks { font-size:.9rem;margin-top:12px;text-decoration:underline;text-underline-offset:3px;}
 @media(max-width:760px){.buildingMedia{grid-template-columns:1fr;}}
+
+.buildingReviews { display:grid; gap:14px; margin:18px 0; }
+.buildingReviews article { border-left:3px solid var(--accent); background:white; padding:16px 20px; }
+.buildingReviews p { margin:.5rem 0; }
+.buildingReviews p svg { vertical-align:middle;color:var(--accent); }
+.buildingReviews p a { text-decoration:underline; }
+.buildingReviews article > a { display:block; margin-top:8px; }
+#tenant-experience > .sectionHead { margin-top:30px; }

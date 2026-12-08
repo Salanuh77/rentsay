@@ -83,7 +83,12 @@ export type PropertyAddress = Pick<
   "id" | "address" | "city" | "state" | "zip" | "photos"
 >;
 export type RecordChoice = { id: number; title: string; subtitle: string };
+export type BuildingReview = Pick<Review, "id" | "handle" | "rating" | "body" | "created_at" | "would_rent_again" | "response"> & {
+  landlord_id: number;
+  landlord_name: string;
+};
 export type PropertyProfile = PropertyAddress & {
+  tenant_reviews?: BuildingReview[];
   coordinate_precision?: string | null;
   coordinate_source_url?: string | null;
   lat?: number | null;

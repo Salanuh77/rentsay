@@ -8,17 +8,21 @@ Feature: Rate a property's conditions separately from the landlord
     Then the review is pending
     When I open the Maryland property
     Then the property has no published category scores
+    And the building shows 0 published tenant experiences
     When a moderator publishes my review
     And I open the Maryland property
     Then the property shows noise 2 and plumbing 5 from one published tenant each
+    And the building shows 1 published tenant experience
     When I open the other property
     Then the property has no published category scores
+    And the building shows 0 published tenant experiences
     When I open the Maryland landlord profile
     Then my public review shows my alias and four-star category score
     And my review links the property and separates its noise score from landlord maintenance
     When a moderator rejects my review
     And I open the Maryland property
     Then the property has no published category scores
+    And the building shows 0 published tenant experiences
 
   Scenario: Each property category counts only the tenants who answered it
     When I score the Maryland building's noise 2 and plumbing 5 on my four-star landlord review
