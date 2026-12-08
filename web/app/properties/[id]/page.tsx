@@ -59,6 +59,7 @@ export default async function Page({
       </header>
       <nav className="buildingLinks" aria-label="On this property page">
         <a href="#tenant-experience"><MessageSquare size={16} /> Tenant experience</a>
+        <a href="#amenities">Building amenities</a>
         <a href="#ownership"><Users size={16} /> Landlords and managers</a>
         <a href="#location"><MapPin size={16} /> Map and Street View</a>
       </nav>
@@ -87,6 +88,17 @@ export default async function Page({
       )}
       {photos.length === 0 && <AerialPhoto property={data} />}
       </div>
+      <section className="profileSection" id="amenities">
+        <h2>Building amenities</h2>
+        {data.amenity_facts?.length ? <ul className="amenityFacts">
+          {data.amenity_facts.map((fact) => <li key={fact.category + fact.source_url}>
+            <strong>{propertyCategoryLabel(fact.category)}</strong>
+            <p>{fact.detail}</p>
+            <small>{safeSource(fact.source_url) && <a href={safeSource(fact.source_url)!} target="_blank" rel="noreferrer">{fact.source_title}</a>} · Source record dated {dateText(fact.observed_at)}</small>
+          </li>)}
+        </ul> : <p className="muted">No sourced amenity details are available for this address yet.</p>}
+        <a className="arrowLink" href="#property-ratings">See tenant ratings</a>
+      </section>
       <section className="profileSection" id="tenant-experience">
         <h2>What tenants say</h2>
         {data.tenant_reviews?.length ? (
@@ -107,7 +119,7 @@ export default async function Page({
         <div className="sectionHead">
           <div>
 
-            <h2>Property ratings</h2>
+            <h2 id="property-ratings">Property ratings</h2>
           </div>
         </div>
         {data.scores?.length ? (
@@ -137,6 +149,7 @@ export default async function Page({
         )}
       </section>
       <section className="profileSection" id="ownership">
+        <Link className="arrowLink" href={"/coverage/geographies?property_id=" + id}>Geographies for this rental address</Link>
         <div className="sectionHead">
           <h2>Landlords and managers</h2>
           <Link

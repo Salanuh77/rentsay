@@ -17,12 +17,14 @@ const propertiesSQL = `SELECT jsonb_build_object('id',p.id,'relationship_id',x.i
  FROM relationships x JOIN properties p ON p.id=x.property_id JOIN sources s ON s.id=x.source_id LEFT JOIN nyc_hpd_parcels parcel ON parcel.property_id=p.id WHERE x.landlord_id=$1 AND x.id>$2 ORDER BY x.id LIMIT $3`
 const reviewsSQL = `SELECT jsonb_build_object('id',r.id,'handle',a.handle,'rating',r.rating,'body',r.body,'would_rent_again',r.would_rent_again,
  'created_at',r.created_at,'property_id',r.property_id,'scores',coalesce((SELECT jsonb_object_agg(category,score) FROM review_scores WHERE review_id=r.id),'{}'::jsonb),
+ 'property',CASE WHEN p.id IS NOT NULL THEN jsonb_build_object('id',p.id,'address',p.address,'city',p.city,'state',p.state,'zip',p.zip) END,
  'property_scores',coalesce((SELECT jsonb_object_agg(category,score) FROM property_review_scores WHERE review_id=r.id),'{}'::jsonb),
  'verified',EXISTS(SELECT FROM verification_records WHERE review_id=r.id AND verified),'response',(SELECT body FROM landlord_responses WHERE review_id=r.id AND status='published')),r.id
- FROM reviews r JOIN accounts a ON a.id=r.account_id WHERE r.landlord_id=$1 AND r.status='published' AND ($2::bigint=0 OR r.id<$2) ORDER BY r.id DESC LIMIT $3`
+ FROM reviews r JOIN accounts a ON a.id=r.account_id LEFT JOIN properties p ON p.id=r.property_id WHERE r.landlord_id=$1 AND r.status='published' AND ($2::bigint=0 OR r.id<$2) ORDER BY r.id DESC LIMIT $3`
 const responsibleRole = `x.verification IN ('verified','documented') AND x.role IN ('landlord','manager','owner','housing authority')`
-const publicRelationship = `(x.verification IN ('verified','documented') OR (x.verification='submitted' AND EXISTS(
+const PublicRelationshipSQL = `(x.verification IN ('verified','documented') OR (x.verification='submitted' AND EXISTS(
  SELECT FROM directory_submissions ds WHERE ds.relationship_id=x.id AND ds.status='approved')))`
+const publicRelationship = PublicRelationshipSQL
 const tenantReviewRole = publicRelationship + ` AND x.role IN ('landlord','manager','owner','housing authority')`
 
 const eligibilitySQL = `SELECT EXISTS(SELECT FROM relationships x WHERE x.landlord_id=l.id AND ` + tenantReviewRole + `) OR

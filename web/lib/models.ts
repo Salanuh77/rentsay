@@ -67,6 +67,7 @@ export type Review = {
   created_at: string;
   scores: Record<string, number>;
   property_id?: number | null;
+  property?: PropertyAddress | null;
   property_scores?: Record<string, number>;
   verified: boolean;
   response: string | null;
@@ -101,6 +102,7 @@ export type BuildingReview = Pick<
   landlord_name: string;
 };
 export type PropertyProfile = PropertyAddress & {
+  amenity_facts?: {category: string; detail: string; source_title: string; source_url: string; observed_at: string}[];
   tenant_reviews?: BuildingReview[];
   coordinate_precision?: string | null;
   coordinate_source_url?: string | null;

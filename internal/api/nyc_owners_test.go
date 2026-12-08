@@ -31,10 +31,10 @@ func TestNYCRegisteredIndividualOwners(t *testing.T) {
 		}
 		if strings.HasSuffix(r.URL.Path, "64uk-42ks.csv") {
 			geoCalls++
-			if r.URL.Query().Get("$select") != "bbl,latitude,longitude" {
+			if r.URL.Query().Get("$select") != "bbl,latitude,longitude,numbldgs,bldgclass,garagearea" {
 				t.Error("requested extra tax lot fields")
 			}
-			fmt.Fprint(w, "bbl,latitude,longitude\n3000010001.0000,40.70,-73.98\n3000010002,0,0\n")
+			fmt.Fprint(w, "bbl,latitude,longitude,numbldgs,bldgclass,garagearea\n3000010001.0000,40.70,-73.98,1,D4,250\n3000010002,0,0,2,C1,0\n")
 			return
 		}
 		fields := r.URL.Query().Get("$select")
@@ -83,6 +83,10 @@ func TestNYCRegisteredIndividualOwners(t *testing.T) {
 		t.Fatal(err)
 	}
 	mapped := fetchFixture(t, h, fmt.Sprintf("/api/properties/%d", matchedID))
+	facts := mapped["amenity_facts"].([]any)
+	if len(facts) != 2 || facts[0].(map[string]any)["category"] != "elevators" || !strings.HasSuffix(facts[0].(map[string]any)["source_url"].(string), "3000010001") || facts[0].(map[string]any)["observed_at"] == nil || !strings.Contains(facts[1].(map[string]any)["detail"].(string), "250 sq ft") {
+		t.Fatalf("unexpected sourced amenities: %v", facts)
+	}
 	if mapped["lat"] != 40.70 || mapped["lon"] != -73.98 || mapped["coordinate_precision"] != "tax_lot" || !strings.HasSuffix(mapped["coordinate_source_url"].(string), "3000010001") {
 		t.Fatal("invalid PLUTO provenance", mapped)
 	}

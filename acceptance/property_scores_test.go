@@ -6,6 +6,27 @@ import (
 )
 
 func (w *world) propertyScoreSteps(sc *godog.ScenarioContext) {
+	sc.Step("^I rate laundry 3 and internet 5 on my Maryland property review$", func() error {
+		payload := w.reviewPayload()
+		payload["property_scores"] = map[string]int{"laundry": 3, "internet": 5}
+		return w.submit(payload)
+	})
+	sc.Step("^my published amenity ratings identify the reviewed Maryland street address$", func() error {
+		reviews, e := w.list("reviews")
+		if e != nil {
+			return e
+		}
+		if len(reviews) != 1 {
+			return fmt.Errorf("expected one published review")
+		}
+		row := reviews[0]
+		place, _ := row["property"].(map[string]any)
+		scores, _ := row["property_scores"].(map[string]any)
+		if place["id"] != float64(w.mdProperty) || place["address"] != "110 Juniper Lane" || place["state"] != "MD" || scores["laundry"] != float64(3) || scores["internet"] != float64(5) || row["start_month"] != nil || row["end_month"] != nil {
+			return fmt.Errorf("unexpected public rental review %v", row)
+		}
+		return nil
+	})
 	sc.Step("^the building shows ([0-9]+) published tenant experiences?$", func(count int) error {
 		rows, err := w.list("tenant_reviews")
 		if err != nil {

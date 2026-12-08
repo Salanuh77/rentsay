@@ -89,114 +89,10 @@ export default async function Page({
       </div>
       <PortfolioAlbumPreview id={id} album={album} />
       <nav className="profileTabs" aria-label="Profile sections">
-        <a href="#reviews">Tenant reviews</a>
         <a href="#portfolio">Property portfolio</a>
+        <a href="#reviews">Tenant reviews</a>
         <a href="#records">Public records</a>
       </nav>
-      <section id="reviews" className="profileSection">
-        <div className="sectionHead">
-          <div>
-            <h2>Tenant reviews</h2>
-          </div>
-          {canReview(data) && (
-            <Link href={"/landlords/" + id + "/review"} className="arrowLink">
-              Write a review <PencilLine size={15} />
-            </Link>
-          )}
-        </div>
-        {data.reviews?.length ? (
-          data.reviews.map((r) => (
-            <article className="reviewCard" key={r.id}>
-              <div className="reviewBy">
-                <strong>{r.handle}</strong>
-                {r.verified && (
-                  <span>
-                    <ShieldCheck size={14} />
-                    Verified tenancy
-                  </span>
-                )}
-                <small>{dateText(r.created_at)}</small>
-              </div>
-              <p className="reviewStars"><strong>{r.rating} / 5</strong> landlord rating</p>
-              <p className="reviewBody">{r.body}</p>
-              <small>
-                {r.would_rent_again
-                  ? "Would rent again"
-                  : "Would not rent again"}
-              </small>
-              {r.scores && Object.keys(r.scores).length > 0 && (
-                <details>
-                  <summary>Category ratings</summary>
-                  <ul>
-                    {Object.entries(r.scores).map(([key, value]) => (
-                      <li key={key}>
-                        {label(key)} · {value}/5
-                      </li>
-                    ))}
-                  </ul>
-                </details>
-              )}
-              {r.property_id &&
-                r.property_scores &&
-                Object.keys(r.property_scores).length > 0 && (
-                  <details>
-                    <summary>Rental property ratings</summary>
-                    <ul>
-                      {Object.entries(r.property_scores).map(([key, value]) => (
-                        <li key={key}>
-                          {propertyCategoryLabel(key)} · {value}/5
-                        </li>
-                      ))}
-                    </ul>
-                    <Link href={"/properties/" + r.property_id}>
-                      View rated property
-                    </Link>
-                  </details>
-                )}
-              {r.response && (
-                <blockquote>
-                  <strong>Landlord response</strong>
-                  <p>{r.response}</p>
-                </blockquote>
-              )}
-              <div className="reviewLinks">
-                <Link
-                  href={
-                    "/requests?kind=report&landlord=" + id + "&review=" + r.id
-                  }
-                >
-                  Report review
-                </Link>
-                <Link
-                  href={
-                    "/requests?kind=dispute&landlord=" + id + "&review=" + r.id
-                  }
-                >
-                  Dispute review
-                </Link>
-              </div>
-              <ResponseForm review={r.id} />
-            </article>
-          ))
-        ) : (
-          <div className="emptyState">
-            <h3>{data.review_count === 0 ? (canReview(data) ? "Be the first to share a rental experience" : "No tenant reviews yet") : "No more reviews on this page"}</h3>
-            <p>
-              {canReview(data)
-                ? "How was it getting repairs, asking questions or renewing your lease?"
-                : "Tenant reviews require evidence of a rental or management relationship."}
-            </p>
-          </div>
-        )}
-        {data.next_review_cursor && (
-          <Link
-            className="arrowLink"
-            href={cursor("review_cursor", data.next_review_cursor, "reviews")}
-          >
-            More reviews
-          </Link>
-        )}
-      </section>
       <section id="portfolio" className="profileSection">
         <div className="sectionHead">
           <div>
@@ -273,6 +169,110 @@ export default async function Page({
           <p className="muted">
             No documented properties are available on this page.
           </p>
+        )}
+      </section>
+      <section id="reviews" className="profileSection">
+        <div className="sectionHead">
+          <div>
+            <h2>Tenant reviews</h2>
+          </div>
+          {canReview(data) && (
+            <Link href={"/landlords/" + id + "/review"} className="arrowLink">
+              Write a review <PencilLine size={15} />
+            </Link>
+          )}
+        </div>
+        {data.reviews?.length ? (
+          data.reviews.map((r) => (
+            <article className="reviewCard" key={r.id}>
+              <div className="reviewBy">
+                <strong>{r.handle}</strong>
+                {r.verified && (
+                  <span>
+                    <ShieldCheck size={14} />
+                    Verified tenancy
+                  </span>
+                )}
+                <small>{dateText(r.created_at)}</small>
+              </div>
+              <p className="reviewStars"><strong>{r.rating} / 5</strong> landlord rating</p>
+              {r.property_id && <p className="reviewRental">Rental reviewed · <Link href={"/properties/" + r.property_id}>
+                {r.property ? [r.property.address,r.property.city,r.property.state].filter(Boolean).join(", ") : "View rental address"}
+              </Link></p>}
+              <p className="reviewBody">{r.body}</p>
+              <small>
+                {r.would_rent_again
+                  ? "Would rent again"
+                  : "Would not rent again"}
+              </small>
+              {r.scores && Object.keys(r.scores).length > 0 && (
+                <details>
+                  <summary>Category ratings</summary>
+                  <ul>
+                    {Object.entries(r.scores).map(([key, value]) => (
+                      <li key={key}>
+                        {label(key)} · {value}/5
+                      </li>
+                    ))}
+                  </ul>
+                </details>
+              )}
+              {r.property_id &&
+                r.property_scores &&
+                Object.keys(r.property_scores).length > 0 && (
+                  <div className="reviewAmenityScores">
+                    <strong>Rental property ratings</strong>
+                    <ul>
+                      {Object.entries(r.property_scores).map(([key, value]) => (
+                        <li key={key}>
+                          {propertyCategoryLabel(key)} · {value}/5
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              {r.response && (
+                <blockquote>
+                  <strong>Landlord response</strong>
+                  <p>{r.response}</p>
+                </blockquote>
+              )}
+              <div className="reviewLinks">
+                <Link
+                  href={
+                    "/requests?kind=report&landlord=" + id + "&review=" + r.id
+                  }
+                >
+                  Report review
+                </Link>
+                <Link
+                  href={
+                    "/requests?kind=dispute&landlord=" + id + "&review=" + r.id
+                  }
+                >
+                  Dispute review
+                </Link>
+              </div>
+              <ResponseForm review={r.id} />
+            </article>
+          ))
+        ) : (
+          <div className="emptyState">
+            <h3>{data.review_count === 0 ? (canReview(data) ? "Be the first to share a rental experience" : "No tenant reviews yet") : "No more reviews on this page"}</h3>
+            <p>
+              {canReview(data)
+                ? "How was it getting repairs, asking questions or renewing your lease?"
+                : "Tenant reviews require evidence of a rental or management relationship."}
+            </p>
+          </div>
+        )}
+        {data.next_review_cursor && (
+          <Link
+            className="arrowLink"
+            href={cursor("review_cursor", data.next_review_cursor, "reviews")}
+          >
+            More reviews
+          </Link>
         )}
       </section>
       <section id="records" className="profileSection">

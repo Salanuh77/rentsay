@@ -113,6 +113,9 @@ function thumbnailLandlords() {
 const review = {
   id: 10,
   handle: "tenant_fixture",
+  property_id: 41,
+  property: {id:41,address:"12 Test Lane",city:"Test City",state:"NY",zip:"12345"},
+  property_scores: {laundry:3,internet:4},
   rating: 4,
   body: "A clear lease and consistent communication.",
   scores: { communication: 4 },
@@ -183,6 +186,7 @@ http
           "safety",
           "common_areas",
           "accessibility",
+          "laundry","parking","elevators","internet",
           "condition",
         ],
       };
@@ -213,7 +217,8 @@ http
             withdrawn_at: property.withdrawn_at,
           },
         ],
-        scores: [{ category: "noise", average: 4.5, count: 2 }],
+        amenity_facts: [{category:"elevators",detail:"The city classifies this building as an elevator apartment building.",source_title:"Fixture building register",source_url:"https://example.test/building/41",observed_at:"2026-01-01"}],
+        scores: [{ category: "noise", average: 4.5, count: 2 },{ category:"laundry",average:3,count:1 }],
       };
     else if (u.pathname === "/api/properties/42")
       payload = {

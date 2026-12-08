@@ -204,6 +204,7 @@ export function ReviewForm({
               Load more properties
             </button>
           )}
+          {propertyId && <p className="smallNote">The rental address and any amenity scores you share will appear with your published review.</p>}
           <fieldset>
             <legend>
               <LockKeyhole size={14} /> Private tenancy period
@@ -281,8 +282,8 @@ export function ReviewForm({
                 <summary>Property ratings (optional)</summary>
                 <p className="smallNote">
                   Rate the rental itself from 1 (very poor) to 5 (excellent).
-                  Published scores contribute to this address’s category
-                  averages.
+                  Score the amenities you used. Skip anything you did not use.
+                  Published ratings count toward this building’s averages.
                 </p>
                 <div className="categoryGrid">
                   {propertyCategories.map((c) => (

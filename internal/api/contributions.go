@@ -44,7 +44,7 @@ func (v *reviewInput) validate(now time.Time) (time.Time, time.Time, error) {
 	if len(v.PropertyScores) > 0 && v.PropertyID == nil {
 		return start, end, bad("Select a linked property to rate its features.")
 	}
-	if len(v.PropertyScores) > 8 {
+	if len(v.PropertyScores) > 12 {
 		return start, end, bad("Too many property categories.")
 	}
 	for _, score := range v.PropertyScores {

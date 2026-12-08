@@ -43,3 +43,14 @@ Feature: Rate a property's conditions separately from the landlord
     When I score property noise without selecting a building
     Then the service returns HTTP 400
     And no reviews are stored
+
+  Scenario: Moderated amenity ratings follow the original rental address on its landlord profile
+    When I rate laundry 3 and internet 5 on my Maryland property review
+    And I open the Maryland property
+    Then the property has no published category scores
+    When a moderator publishes my review
+    And I open the Maryland landlord profile
+    Then my published amenity ratings identify the reviewed Maryland street address
+    When a moderator rejects my review
+    And I open the Maryland property
+    Then the property has no published category scores

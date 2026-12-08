@@ -16,6 +16,9 @@ GRANT UPDATE(delivery_key,generation) ON staff_mail_route TO atlas_worker;
 GRANT SELECT,UPDATE,DELETE ON staff_mail_outbox TO atlas_worker;
 
 GRANT SELECT ON property_categories TO atlas_api;
+GRANT SELECT ON property_amenity_facts TO atlas_api;
+GRANT SELECT,INSERT,UPDATE,DELETE ON property_amenity_facts TO atlas_worker;
+GRANT SELECT,INSERT,UPDATE ON property_amenity_refreshes TO atlas_worker;
 GRANT SELECT,INSERT ON property_review_scores TO atlas_api;
 GRANT SELECT,INSERT,UPDATE ON directory_submissions TO atlas_api;
 GRANT SELECT ON property_photos TO atlas_api;

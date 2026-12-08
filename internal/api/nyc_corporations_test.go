@@ -101,7 +101,7 @@ func TestNYCParcelBudgetResumes(t *testing.T) {
 			return
 		}
 		downloads.Add(1)
-		fmt.Fprint(w, "bbl,latitude,longitude\n")
+		fmt.Fprint(w, "bbl,latitude,longitude,numbldgs,bldgclass,garagearea\n")
 	}))
 	defer mock.Close()
 	client := nychpd.Client{Base: mock.URL, HTTP: mock.Client()}

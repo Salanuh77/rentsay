@@ -119,6 +119,10 @@ const propertyLabels = {
   safety: "Safety",
   common_areas: "Common areas",
   accessibility: "Accessibility",
+  laundry: "Laundry facilities",
+  parking: "Parking",
+  elevators: "Elevators",
+  internet: "Internet service",
   condition: "Property condition",
 };
 export function propertyCategoryLabel(category) {

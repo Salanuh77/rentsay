@@ -1549,3 +1549,10 @@ legend svg {
 .locationHelp summary { color: var(--action); width: fit-content; }
 .locationHelp p { margin: 8px 0; }
 .locationHelp a { text-decoration: underline; }
+.amenityFacts { list-style:none; padding:0; margin:12px 0; }
+.amenityFacts li { padding:12px 0; border-bottom:1px solid var(--line); }
+.amenityFacts p, .reviewAmenityScores ul { margin:4px 0; }
+.amenityFacts small, .reviewRental { color:var(--soft); }
+.amenityFacts a, .reviewRental a { color:var(--action); text-decoration:underline; text-underline-offset:3px; }
+.reviewAmenityScores { margin:12px 0; }
+.reviewAmenityScores ul { padding-left:20px; }

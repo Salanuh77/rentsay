@@ -14,3 +14,5 @@ JSON, lowercase snake_case, base /api. Public reads are anonymous. Send JSON mut
 - Authenticated private evidence goes through optional private object storage. Source-only ownership and management are separate roles. Published reviews stay with their originally reviewed landlord.
 
 Authenticated directory submissions, property search and property-category rating endpoints use the [API reference](../../../docs/api.md). Approved community assertions preserve their submitted provenance; public property scores aggregate published reviews associated with that property.
+
+`GET /api/properties/{id}` includes `amenity_facts` with category, detail, source_title, source_url and observed_at. The separate scores array reflects only published property ratings. `GET /api/property-categories` includes laundry, parking, elevators, internet and accessibility. On `GET /api/landlords/{id}` each published review includes a nullable property with id, address, city, state and zip. Tenant months remain private. See [amenity sources](../../../docs/property-amenities.md).
