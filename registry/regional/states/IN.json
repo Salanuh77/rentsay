@@ -1,0 +1,43 @@
+{
+  "state": "IN",
+  "catalog_coverage": {
+    "US Census": {
+      "geoid": "18",
+      "state": "Indiana"
+    },
+    "country": "us",
+    "state": "in"
+  },
+  "catalog_area": "statewide",
+  "catalog_layer": "state",
+  "catalog_path": "sources/us/in/statewide.json",
+  "catalog_evidence": "https://github.com/openaddresses/openaddresses/blob/08f2201b00b24894417d7b6c276f8e2c49a8d70a/sources/us/in/statewide.json",
+  "layer_type": "parcels",
+  "endpoint": "https://gisdata.in.gov/server/rest/services/Hosted/Parcel_Boundaries_of_Indiana_Current/FeatureServer/0",
+  "ingestion_status": "discovery-only",
+  "intended_use": "parcel matching",
+  "publisher_update_frequency": "unknown",
+  "reuse": {
+    "clearance": "pending publisher terms review",
+    "catalog_license": null,
+    "terms_url": "https://www.arcgis.com/home/item.html?id=ce78e8017fcb479c81a06a6255cfcfa6",
+    "publisher_terms_present": true,
+    "terms_excerpt": "This data is a digital representation of real property legal descriptions, and is not intended to be used"
+  },
+  "checked": "2026-12-07",
+  "title": "Parcel Boundaries of Indiana Current",
+  "format": "ArcGIS REST JSON",
+  "publisher_host": "gisdata.in.gov",
+  "field_mapping": {
+    "pid": "state_parcel_id"
+  },
+  "mapping_evidence": "Publisher layer fields checked against OpenAddresses",
+  "metadata_url": "https://gisdata.in.gov/server/rest/services/Hosted/Parcel_Boundaries_of_Indiana_Current/FeatureServer/0?f=json",
+  "geometry_type": "esriGeometryPolygon",
+  "publisher_credit": null,
+  "publisher_evidence": "https://gisdata.in.gov/server/rest/services/Hosted/Parcel_Boundaries_of_Indiana_Current/FeatureServer/0?f=json",
+  "count_evidence": "https://gisdata.in.gov/server/rest/services/Hosted/Parcel_Boundaries_of_Indiana_Current/FeatureServer/0/query?f=json&where=1%3D1&returnCountOnly=true",
+  "upstream_rows": 3682675,
+  "validation": "Public layer metadata, field mapping and positive count verified.",
+  "publisher_item": "https://www.arcgis.com/home/item.html?id=ce78e8017fcb479c81a06a6255cfcfa6"
+}
