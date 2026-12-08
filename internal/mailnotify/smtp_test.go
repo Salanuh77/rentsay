@@ -50,6 +50,37 @@ type conversation struct {
 	rcpt                         string
 }
 
+func TestVerificationDeliveryIsIndependentFromStaff(t *testing.T) {
+	t.Setenv("AUTH_EMAIL_VERIFICATION", "true")
+	t.Setenv("SMTP_ENABLED", "false")
+	t.Setenv("SMTP_FROM", "from@example.invalid")
+	t.Setenv("SMTP_MODERATION_TO", "")
+	t.Setenv("SMTP_USERNAME", "")
+	t.Setenv("SMTP_PASSWORD", "")
+	cfg, err := VerificationEnvironment()
+	if err != nil || !cfg.Enabled {
+		t.Fatal("verification requires staff email configuration", err)
+	}
+	staff, err := Environment()
+	if err != nil || staff.Enabled {
+		t.Fatal("verification enabled staff notices", err)
+	}
+	host, port, roots, ch := fixtureRelay(t, true)
+	cfg.Host, cfg.Port = host, port
+	sender := Sender{Config: cfg, roots: roots}
+	link := "https://rentsay.example/account/verify#token=test-only"
+	if err := sender.SendVerification(context.Background(), "fixture", "tenant@example.invalid", link); err != nil {
+		t.Fatal(err)
+	}
+	received := <-ch
+	if !received.tls || received.rcpt != "TO:<tenant@example.invalid>" || !strings.Contains(received.message, link) || strings.Contains(received.message, "moderation queue") {
+		t.Fatal("incorrect verification email delivery")
+	}
+	if err := sender.SendVerification(context.Background(), "fixture", "a@example.invalid\r\nBcc: test@invalid", link); err == nil {
+		t.Fatal("invalid recipient accepted")
+	}
+}
+
 func fixtureRelay(t *testing.T, advertiseTLS bool) (host, port string, roots *x509.CertPool, captured <-chan conversation) {
 	t.Helper()
 	tlsSource := httptest.NewTLSServer(nil)

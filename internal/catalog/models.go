@@ -9,10 +9,34 @@ import (
 )
 
 type Account struct {
-	ID           int64              `json:"id"`
-	Handle       string             `json:"handle"`
-	PasswordHash string             `json:"password_hash"`
-	CreatedAt    pgtype.Timestamptz `json:"created_at"`
+	ID                   int64              `json:"id"`
+	Handle               string             `json:"handle"`
+	PasswordHash         pgtype.Text        `json:"password_hash"`
+	CreatedAt            pgtype.Timestamptz `json:"created_at"`
+	Email                pgtype.Text        `json:"email"`
+	EmailVerifiedAt      pgtype.Timestamptz `json:"email_verified_at"`
+	VerificationRequired bool               `json:"verification_required"`
+	GoogleSubject        pgtype.Text        `json:"google_subject"`
+}
+
+type AuthEmailChallenge struct {
+	AccountID int64              `json:"account_id"`
+	Email     string             `json:"email"`
+	Digest    []byte             `json:"digest"`
+	CreatedAt pgtype.Timestamptz `json:"created_at"`
+	ExpiresAt pgtype.Timestamptz `json:"expires_at"`
+	SentAt    pgtype.Timestamptz `json:"sent_at"`
+	Due       pgtype.Timestamptz `json:"due"`
+	Attempts  int32              `json:"attempts"`
+}
+
+type AuthGoogleAttempt struct {
+	StateDigest   []byte             `json:"state_digest"`
+	BrowserDigest []byte             `json:"browser_digest"`
+	Nonce         string             `json:"nonce"`
+	Verifier      string             `json:"verifier"`
+	ExpiresAt     pgtype.Timestamptz `json:"expires_at"`
+	LinkSession   []byte             `json:"link_session"`
 }
 
 type BusinessEntity struct {
@@ -291,9 +315,10 @@ type ReviewScore struct {
 }
 
 type Session struct {
-	Digest    []byte             `json:"digest"`
-	AccountID int64              `json:"account_id"`
-	Expires   pgtype.Timestamptz `json:"expires"`
+	Digest          []byte             `json:"digest"`
+	AccountID       int64              `json:"account_id"`
+	Expires         pgtype.Timestamptz `json:"expires"`
+	AuthenticatedAt pgtype.Timestamptz `json:"authenticated_at"`
 }
 
 type Source struct {

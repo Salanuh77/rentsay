@@ -44,6 +44,9 @@ services:
       COOKIE_SECURE: ${COOKIE_SECURE:-true}
       PUBLIC_ORIGIN: ${PUBLIC_ORIGIN:-http://localhost:3000}
       MODERATOR_TOKEN: ${MODERATOR_TOKEN:?Run scripts/configure.py first}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
+      AUTH_EMAIL_VERIFICATION: ${AUTH_EMAIL_VERIFICATION:-false}
       S3_ENDPOINT: ${S3_ENDPOINT:-}
       S3_ACCESS_KEY: ${S3_ACCESS_KEY:-}
       S3_SECRET_KEY: ${S3_SECRET_KEY:-}
@@ -58,6 +61,8 @@ services:
     command: ["worker"]
     environment:
       DATABASE_URL: postgres://atlas_worker:${WORKER_DB_PASSWORD}@db/atlas?sslmode=disable
+      AUTH_EMAIL_VERIFICATION: ${AUTH_EMAIL_VERIFICATION:-false}
+      PUBLIC_ORIGIN: ${PUBLIC_ORIGIN:-http://localhost:3000}
       SMTP_ENABLED: ${SMTP_ENABLED:-false}
       SMTP_HOST: ${SMTP_HOST:-smtp-relay.gmail.com}
       SMTP_PORT: ${SMTP_PORT:-587}

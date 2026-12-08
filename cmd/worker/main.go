@@ -3,6 +3,7 @@ package main
 import (
 	"context"
 	"flag"
+	"github.com/Salanuh77/landlord-atlas/internal/boston"
 	"github.com/Salanuh77/landlord-atlas/internal/ingest"
 	"github.com/Salanuh77/landlord-atlas/internal/mailnotify"
 	"github.com/Salanuh77/landlord-atlas/internal/nychpd"
@@ -51,6 +52,24 @@ func main() {
 	}
 	mailStopped := make(chan struct{})
 	go func() { defer close(mailStopped); mailnotify.Worker{DB: p, Config: mailConfig}.Run(ctx) }()
+	verificationStopped := make(chan struct{})
+	verificationConfig, err := mailnotify.VerificationEnvironment()
+	if err != nil {
+		log.Fatal(err)
+	}
+	verificationOrigin := ""
+	if verificationConfig.Enabled {
+		verificationOrigin, err = mailnotify.AccountOrigin(os.Getenv("PUBLIC_ORIGIN"))
+		if err != nil {
+			log.Fatal(err)
+		}
+	}
+	go func() {
+		defer close(verificationStopped)
+		if verificationConfig.Enabled {
+			mailnotify.VerificationWorker{DB: p, Origin: verificationOrigin, Sender: mailnotify.Sender{Config: verificationConfig}}.Run(ctx)
+		}
+	}()
 	photosStopped := make(chan struct{})
 	go func() {
 		defer close(photosStopped)
@@ -65,9 +84,13 @@ func main() {
 			nychpd.Run(ctx, p)
 		}
 	}()
+	bostonStopped := make(chan struct{})
+	go func() { defer close(bostonStopped); boston.Run(ctx, p) }()
 	w.Run(ctx, 3)
+	<-bostonStopped
 	<-nycStopped
 	<-photosStopped
 	<-mailStopped
+	<-verificationStopped
 	<-done
 }

@@ -34,7 +34,13 @@ To refresh from the configured publishers immediately, run `go run ./cmd/import-
 
 ## Tenant contributions
 
-Authenticate using JSON POST requests to `/api/auth/register` and `/api/auth/login`, both taking `handle` and `password`. Handles are case-insensitive, 3–30 ASCII letters, digits or underscores. Passwords are 12–72 UTF-8 bytes. The server returns the public handle and an HTTP-only SameSite=Lax session cookie. Sessions expire in 30 days. Use `GET /api/auth/me` and `POST /api/auth/logout` for session state and revocation.
+Use `GET /api/auth/options` to discover the enabled `google` and `email_verification` options. Password login and registration accept `handle` and `password`. Handles are case-insensitive, 3–30 ASCII letters, digits or underscores. Passwords are 12–72 UTF-8 bytes. When email verification is enabled, registration also requires a private `email`. It creates the session and queues a confirmation email in one transaction. Existing handle-only accounts retain their access.
+
+`POST /api/auth/register`, `POST /api/auth/login` and `GET /api/auth/me` return the account's `handle`, nullable private `email`, `email_verified`, `verification_required` and `google_linked`. Public reviews expose only the handle. Browser sessions use an HTTP-only SameSite=Lax cookie, expire in 30 days, and can be revoked via `POST /api/auth/logout`. New accounts requiring verification receive HTTP 403 for authenticated contributions until confirmation succeeds.
+
+A signed-in account can add or resend an unverified email through `POST /api/auth/email/request` with `{"email":"tenant@example.org"}`. HTTP 202 means the worker has a durable delivery request. Each request replaces the previous link. On the confirmation page, submit the fragment token to `POST /api/auth/email/verify` with `{"token":"…"}` while signed in to the same account. Tokens expire in 24 hours and can be used once. Confirmation signs the current browser into a new session and expires sessions issued before verification.
+
+For Google sign-in, navigate to `GET /api/auth/google/start`. The server exchanges the authorization code using PKCE and validates the signed Google ID token, issuer, audience, nonce and expiry. The Google subject identifies the account. A new Google account receives a random public handle. For Gmail and Google Workspace addresses, a verified Google claim establishes mailbox ownership. Other addresses can confirm through the site's email flow. Signed-in password users can connect Google to their current profile via `/api/auth/google/start?link=1` within 15 minutes of signing in. Successful linking preserves the original handle, contributions and reviews. Callback redirects stay on `/account`.
 
 Submit JSON to `POST /api/landlords/{id}/reviews` with a signed-in session.
 

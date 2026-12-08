@@ -27,6 +27,7 @@ var dummyHash = []byte("$2a$10$7EqJtq98hPqEX7fNZaFWoO5hHI9XZi6bTjQuP4iVn7W4o3nF.
 type credentials struct {
 	Handle   string
 	Password string
+	Email    string
 }
 
 func parseCredentials(r *http.Request) (credentials, error) {
@@ -113,7 +114,7 @@ func digestFor(r *http.Request) ([]byte, error) {
 	digest := sha256.Sum256(raw)
 	return digest[:], nil
 }
-func (s *Server) AccountID(r *http.Request) (int64, error) {
+func (s *Server) sessionID(r *http.Request) (int64, error) {
 	digest, e := digestFor(r)
 	if e != nil {
 		return 0, e
@@ -123,6 +124,22 @@ func (s *Server) AccountID(r *http.Request) (int64, error) {
 		return 0, failure{401, "Session expired. Sign in again."}
 	}
 	return id, e
+}
+
+// AccountID authorizes tenant contributions, including private evidence uploads.
+func (s *Server) AccountID(r *http.Request) (int64, error) {
+	id, e := s.sessionID(r)
+	if e != nil {
+		return 0, e
+	}
+	var restricted bool
+	if e = s.DB.QueryRow(r.Context(), "SELECT verification_required FROM accounts WHERE id=$1", id).Scan(&restricted); e != nil {
+		return 0, e
+	}
+	if restricted {
+		return 0, failure{403, "Verify your email before contributing."}
+	}
+	return id, nil
 }
 func issueSession(ctx context.Context, tx pgx.Tx, id int64) (string, error) {
 	token, digest, e := newToken()
@@ -138,8 +155,23 @@ func (s *Server) register(w http.ResponseWriter, r *http.Request) error {
 		return e
 	}
 	ctx := r.Context()
+	var email *string
+	if s.cfg.EmailVerification {
+		value, err := privateEmail(c.Email)
+		if err != nil {
+			return err
+		}
+		email = &value
+	} else if c.Email != "" {
+		return bad("Email verification is unavailable. Register with your handle and password.")
+	}
 	if e = s.allow(ctx, "register", s.peer(r), 12, time.Hour); e != nil {
 		return e
+	}
+	if email != nil {
+		if e = s.limitMail(ctx, *email); e != nil {
+			return e
+		}
 	}
 	hash, e := bcrypt.GenerateFromPassword([]byte(c.Password), bcrypt.DefaultCost)
 	if e != nil {
@@ -151,8 +183,13 @@ func (s *Server) register(w http.ResponseWriter, r *http.Request) error {
 	}
 	defer tx.Rollback(ctx)
 	var id int64
-	if e = tx.QueryRow(ctx, "INSERT INTO accounts(handle,password_hash) VALUES($1,$2) RETURNING id", c.Handle, string(hash)).Scan(&id); e != nil {
+	if e = tx.QueryRow(ctx, "INSERT INTO accounts(handle,password_hash,email,verification_required) VALUES($1,$2,$3,$4) RETURNING id", c.Handle, string(hash), email, s.cfg.EmailVerification).Scan(&id); e != nil {
 		return e
+	}
+	if email != nil {
+		if e = queueEmail(ctx, tx, id, *email); e != nil {
+			return e
+		}
 	}
 	token, e := issueSession(ctx, tx, id)
 	if e != nil {
@@ -162,7 +199,7 @@ func (s *Server) register(w http.ResponseWriter, r *http.Request) error {
 		return e
 	}
 	http.SetCookie(w, s.cookie(token, sessionDays*86400))
-	return send(w, 201, obj{"handle": c.Handle})
+	return send(w, 201, accountInfo{Handle: c.Handle, Email: email, VerificationRequired: s.cfg.EmailVerification})
 }
 func (s *Server) login(w http.ResponseWriter, r *http.Request) error {
 	c, e := parseCredentials(r)
@@ -178,7 +215,7 @@ func (s *Server) login(w http.ResponseWriter, r *http.Request) error {
 	}
 	var id int64
 	var hash []byte
-	e = s.DB.QueryRow(ctx, "SELECT id,password_hash FROM accounts WHERE handle=$1", c.Handle).Scan(&id, &hash)
+	e = s.DB.QueryRow(ctx, "SELECT id,password_hash FROM accounts WHERE handle=$1 AND password_hash IS NOT NULL", c.Handle).Scan(&id, &hash)
 	if errors.Is(e, pgx.ErrNoRows) {
 		hash = dummyHash
 	} else if e != nil {
@@ -200,18 +237,14 @@ func (s *Server) login(w http.ResponseWriter, r *http.Request) error {
 		return e
 	}
 	http.SetCookie(w, s.cookie(token, sessionDays*86400))
-	return send(w, 200, obj{"handle": c.Handle})
+	return s.sendAccount(w, r, id)
 }
 func (s *Server) me(w http.ResponseWriter, r *http.Request) error {
-	id, e := s.AccountID(r)
+	id, e := s.sessionID(r)
 	if e != nil {
 		return e
 	}
-	var handle string
-	if e = s.DB.QueryRow(r.Context(), "SELECT handle FROM accounts WHERE id=$1", id).Scan(&handle); e != nil {
-		return e
-	}
-	return send(w, 200, obj{"handle": handle})
+	return s.sendAccount(w, r, id)
 }
 func (s *Server) logout(w http.ResponseWriter, r *http.Request) error {
 	if digest, e := digestFor(r); e == nil {

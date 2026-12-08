@@ -22,12 +22,16 @@ type Config struct {
 }
 
 func Environment() (Config, error) {
+	return environment("SMTP_ENABLED", true)
+}
+func VerificationEnvironment() (Config, error) { return environment("AUTH_EMAIL_VERIFICATION", false) }
+func environment(flagName string, staff bool) (Config, error) {
 	c := Config{Host: os.Getenv("SMTP_HOST"), Port: os.Getenv("SMTP_PORT"), From: os.Getenv("SMTP_FROM"), To: os.Getenv("SMTP_MODERATION_TO"), Username: os.Getenv("SMTP_USERNAME"), Password: os.Getenv("SMTP_PASSWORD")}
-	raw := os.Getenv("SMTP_ENABLED")
+	raw := os.Getenv(flagName)
 	if raw != "" {
 		flag, err := strconv.ParseBool(raw)
 		if err != nil {
-			return c, fmt.Errorf("SMTP_ENABLED must be true or false")
+			return c, fmt.Errorf("%s must be true or false", flagName)
 		}
 		c.Enabled = flag
 	}
@@ -47,16 +51,17 @@ func Environment() (Config, error) {
 	if e != nil || n < 1 || n > 65535 {
 		return c, fmt.Errorf("invalid SMTP_PORT")
 	}
-	for _, v := range []string{c.From, c.To} {
-		a, e := mail.ParseAddress(v)
-		if e != nil || a.Address != v || a.Name != "" || strings.ContainsAny(v, "\r\n<>") || strings.IndexFunc(v, func(r rune) bool { return r > 127 }) != -1 {
-			return c, fmt.Errorf("SMTP_FROM and SMTP_MODERATION_TO must be single ASCII mailbox addresses")
-		}
+	if !validMailbox(c.From) || (staff && !validMailbox(c.To)) {
+		return c, fmt.Errorf("a required SMTP mailbox must be one ASCII address")
 	}
 	if (c.Username == "") != (c.Password == "") {
 		return c, fmt.Errorf("provide both SMTP_USERNAME and SMTP_PASSWORD or leave both empty for IP relay")
 	}
 	return c, nil
+}
+func validMailbox(v string) bool {
+	a, e := mail.ParseAddress(v)
+	return e == nil && a.Address == v && a.Name == "" && !strings.ContainsAny(v, "\r\n<>") && strings.IndexFunc(v, func(r rune) bool { return r > 127 }) < 0
 }
 func (c Config) routeKey() string {
 	if !c.Enabled {
@@ -71,7 +76,16 @@ type Sender struct {
 }
 
 func (s Sender) Send(ctx context.Context, id string) error {
+	return s.deliver(ctx, id, s.Config.To, "New moderation submission", "A submission has entered the moderation queue. Open your staff workspace to review pending items.")
+}
+func (s Sender) SendVerification(ctx context.Context, id, recipient, link string) error {
+	return s.deliver(ctx, id, recipient, "Verify your RentSay email", "Open this link while signed in to your RentSay account, then choose Verify email. The link expires within 24 hours.\r\n\r\n"+link+"\r\n\r\nIf you did not request this message, you can ignore it.")
+}
+func (s Sender) deliver(ctx context.Context, id, recipient, subject, body string) error {
 	c := s.Config
+	if !validMailbox(recipient) || !validMailbox(c.From) || strings.ContainsAny(id, "\r\n<>") {
+		return fmt.Errorf("invalid mail envelope")
+	}
 	if !c.Enabled {
 		return fmt.Errorf("SMTP disabled")
 	}
@@ -112,15 +126,14 @@ func (s Sender) Send(ctx context.Context, id string) error {
 	if e = client.Mail(c.From); e != nil {
 		return e
 	}
-	if e = client.Rcpt(c.To); e != nil {
+	if e = client.Rcpt(recipient); e != nil {
 		return e
 	}
 	writer, e := client.Data()
 	if e != nil {
 		return e
 	}
-	// Input is exclusively configured mailboxes, a database UUID and the current date.
-	message := "From: " + c.From + "\r\nTo: " + c.To + "\r\nDate: " + time.Now().UTC().Format(time.RFC1123Z) + "\r\nMessage-ID: <" + id + "@" + domain + ">\r\nSubject: New moderation submission\r\nMIME-Version: 1.0\r\nContent-Type: text/plain; charset=us-ascii\r\nAuto-Submitted: auto-generated\r\n\r\nA submission has entered the moderation queue. Open your staff workspace to review pending items.\r\n"
+	message := "From: " + c.From + "\r\nTo: " + recipient + "\r\nDate: " + time.Now().UTC().Format(time.RFC1123Z) + "\r\nMessage-ID: <" + id + "@" + domain + ">\r\nSubject: " + subject + "\r\nMIME-Version: 1.0\r\nContent-Type: text/plain; charset=us-ascii\r\nAuto-Submitted: auto-generated\r\n\r\n" + body + "\r\n"
 	if _, e = writer.Write([]byte(message)); e != nil {
 		return e
 	}

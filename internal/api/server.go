@@ -24,11 +24,13 @@ import (
 )
 
 type Config struct {
-	ModeratorToken string
-	CookieSecure   bool
-	PublicOrigin   string
-	TrustedProxies []netip.Prefix
-	Extend         func(*http.ServeMux, *Server)
+	Google            *GoogleProvider
+	EmailVerification bool
+	ModeratorToken    string
+	CookieSecure      bool
+	PublicOrigin      string
+	TrustedProxies    []netip.Prefix
+	Extend            func(*http.ServeMux, *Server)
 }
 type Server struct {
 	DB  *pgxpool.Pool
@@ -57,6 +59,8 @@ func New(pool *pgxpool.Pool, cfg Config) http.Handler {
 		"POST /api/submissions": s.submitDirectory, "GET /api/submissions/{id}": s.submissionProof, "GET /api/admin/submissions": s.admin(s.pendingSubmissions), "PATCH /api/admin/submissions/{id}": s.admin(s.decideSubmission),
 		"GET /api/landlords": s.search, "GET /api/landlords/{id}": s.profile,
 		"POST /api/auth/register": s.register, "POST /api/auth/login": s.login, "GET /api/auth/me": s.me, "POST /api/auth/logout": s.logout,
+		"GET /api/auth/options": s.authOptions, "GET /api/auth/google/start": s.googleStart, "GET /api/auth/google/callback": s.googleCallback,
+		"POST /api/auth/email/request": s.requestVerification, "POST /api/auth/email/verify": s.verifyEmail,
 		"POST /api/landlords/{id}/reviews": s.review, "POST /api/requests": s.request, "POST /api/reviews/{id}/response": s.response,
 		"GET /api/admin/queue": s.admin(s.queue), "PATCH /api/admin/reviews/{id}": s.admin(s.decide("reviews")),
 		"PATCH /api/admin/responses/{id}": s.admin(s.decide("responses")), "PATCH /api/admin/requests/{id}": s.admin(s.decide("requests")),

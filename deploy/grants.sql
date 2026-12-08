@@ -31,3 +31,5 @@ GRANT UPDATE(stopped_at,outbound_visits) ON sponsorships TO atlas_api;
 REVOKE ALL ON SEQUENCE sponsorship_inquiries_id_seq,sponsorships_id_seq FROM atlas_worker;
 
 GRANT SELECT,INSERT,UPDATE,DELETE ON housing_violations TO atlas_worker;
+GRANT SELECT,INSERT,UPDATE,DELETE ON auth_email_challenges,auth_google_attempts TO atlas_api;
+GRANT SELECT,UPDATE,DELETE ON auth_email_challenges TO atlas_worker;

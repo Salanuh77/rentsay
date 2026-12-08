@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"github.com/Salanuh77/landlord-atlas/internal/api"
+	"github.com/Salanuh77/landlord-atlas/internal/mailnotify"
 	"github.com/Salanuh77/landlord-atlas/internal/ops"
 	"github.com/Salanuh77/landlord-atlas/internal/runtime"
 	"log/slog"
@@ -11,6 +12,7 @@ import (
 	"net/netip"
 	"os"
 	"os/signal"
+	"strconv"
 	"strings"
 	"syscall"
 	"time"
@@ -29,6 +31,21 @@ func run() error {
 		addr = "127.0.0.1:8787"
 	}
 	cfg := api.Config{CookieSecure: os.Getenv("COOKIE_SECURE") != "false", ModeratorToken: os.Getenv("MODERATOR_TOKEN"), PublicOrigin: os.Getenv("PUBLIC_ORIGIN"), Extend: ops.Register}
+	cfg.Google, e = api.ConfigureGoogle(ctx, os.Getenv("GOOGLE_CLIENT_ID"), os.Getenv("GOOGLE_CLIENT_SECRET"), cfg.PublicOrigin)
+	if e != nil {
+		return e
+	}
+	if raw := os.Getenv("AUTH_EMAIL_VERIFICATION"); raw != "" {
+		cfg.EmailVerification, e = strconv.ParseBool(raw)
+		if e != nil {
+			return errors.New("AUTH_EMAIL_VERIFICATION must be true or false")
+		}
+	}
+	if cfg.EmailVerification {
+		if _, e = mailnotify.AccountOrigin(cfg.PublicOrigin); e != nil {
+			return e
+		}
+	}
 	for _, raw := range strings.Split(os.Getenv("TRUSTED_PROXY_CIDRS"), ",") {
 		if raw = strings.TrimSpace(raw); raw == "" {
 			continue
