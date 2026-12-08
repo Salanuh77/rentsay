@@ -1,12 +1,9 @@
 import Link from "next/link";
-import { BuildingsMark } from "./BuildingsMark";
 export function Brand() {
   return (
-    <Link href="/" className="brand" aria-label="Landlord Atlas home">
-      <BuildingsMark />
-      <span>
-        Landlord<span className="brandThin">Atlas</span>
-      </span>
+    <Link href="/" className="brand" aria-label="RentSay home">
+      <img src="/brand/rentsay-mark.svg" width="36" height="36" alt="" />
+      <span>RentSay</span>
     </Link>
   );
 }

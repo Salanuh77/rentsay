@@ -7,9 +7,14 @@ import { Brand } from "@/components/Brand";
 import { Nav } from "@/components/Nav";
 import Link from "next/link";
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.PUBLIC_ORIGIN || "http://localhost:3000"),
+  applicationName: "RentSay",
+  openGraph: {type:"website",siteName:"RentSay",title:"RentSay",description:"Landlord reviews and sourced rental property records.",images:[{url:"/brand/rentsay-social.png",width:1200,height:630,alt:"RentSay — tenant reviews and rental records"}]},
+  twitter: {card:"summary_large_image",title:"RentSay",images:["/brand/rentsay-social.png"]},
+  icons: {apple:"/brand/rentsay-touch.png"},
   title: {
-    default: "Landlord Atlas | Tenant reviews and rental records",
-    template: "%s | Landlord Atlas",
+    default: "RentSay | Tenant reviews and rental records",
+    template: "%s | RentSay",
   },
   description:
     "Search documented landlord and property management profiles, explore rental portfolios, and share your experience as a tenant.",

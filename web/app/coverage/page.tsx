@@ -23,7 +23,7 @@ export default async function Page() {
         <Database size={20} />
         <p>
           Source rows are counts reported by publishers. Indexed rows are
-          records processed by Landlord Atlas. Each profile links to the source
+          records processed by RentSay. Each profile links to the source
           behind its property relationships.
         </p>
       </div>
@@ -53,7 +53,11 @@ export default async function Page() {
                       <ArrowUpRight size={13} />
                     </Link>
                   </th>
-                  <td>{r?.datasets ?? "—"}</td>
+                  <td>
+                    <Link className="textBtn" href={"/coverage/" + code} aria-label={name + " data sources"}>
+                      {r ? r.datasets + " sources" : "View sources"}
+                    </Link>
+                  </td>
                   <td>{r?.upstream_records.toLocaleString("en-US") ?? "—"}</td>
                   <td>{r?.indexed_records.toLocaleString("en-US") ?? "—"}</td>
                   <td>
