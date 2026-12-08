@@ -1,0 +1,12 @@
+[Unit]
+Description=Restrict cloud metadata and local QA debugging endpoints by Unix user
+After=network.target docker.service
+Before=rentsay-lane@api.service rentsay-lane@frontend.service rentsay-lane@acceptance.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/lib/rentsay-lanes/firewall.sh
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

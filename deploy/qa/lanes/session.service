@@ -1,0 +1,32 @@
+[Unit]
+Description=RentSay persistent %i work session
+Requires=rentsay-lane-firewall.service
+After=rentsay-lane-firewall.service
+
+[Service]
+Type=simple
+User=rentsay-%i
+Group=rentsay-%i
+WorkingDirectory=/home/rentsay-%i/workspace
+Environment=HOME=/home/rentsay-%i
+Environment=TERM=xterm-256color
+RuntimeDirectory=rentsay-lane-%i
+RuntimeDirectoryMode=0700
+UMask=0077
+ExecStart=/usr/local/lib/rentsay-lanes/session.sh %i
+Restart=always
+RestartSec=2
+KillMode=control-group
+NoNewPrivileges=yes
+ProtectSystem=full
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+InaccessiblePaths=-/srv/rentsay/data -/opt/rentsay -/opt/rentsay-runner -/run/docker.sock -/run/containerd -/root
+CPUQuota=60%
+MemoryHigh=500M
+MemoryMax=700M
+TasksMax=384
+
+[Install]
+WantedBy=multi-user.target
