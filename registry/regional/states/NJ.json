@@ -1,0 +1,35 @@
+{
+  "state": "NJ",
+  "catalog_coverage": {
+    "US Census": {
+      "geoid": "34",
+      "state": "New Jersey"
+    },
+    "country": "us",
+    "state": "nj"
+  },
+  "catalog_area": "statewide",
+  "catalog_layer": "state",
+  "catalog_path": "sources/us/nj/statewide.json",
+  "catalog_evidence": "https://github.com/openaddresses/openaddresses/blob/08f2201b00b24894417d7b6c276f8e2c49a8d70a/sources/us/nj/statewide.json",
+  "layer_type": "parcels",
+  "endpoint": "https://geoapps.nj.gov/njgin/parcel/parcelsStatewide.gdb.zip",
+  "ingestion_status": "discovery-only",
+  "intended_use": "parcel matching",
+  "publisher_update_frequency": "unknown",
+  "reuse": {
+    "clearance": "pending publisher terms review",
+    "catalog_license": null,
+    "terms_url": null
+  },
+  "checked": "2026-12-07",
+  "format": "ZIP / gdb",
+  "publisher_evidence": "https://geoapps.nj.gov/njgin/parcel/parcelsStatewide.gdb.zip",
+  "publisher_host": "geoapps.nj.gov",
+  "field_mapping": {
+    "pid": "PAMS_PIN"
+  },
+  "mapping_evidence": "OpenAddresses catalog",
+  "validation": "Publisher returned ZIP signature; catalog mapping is unverified.",
+  "title": "parcelsStatewide.gdb"
+}
