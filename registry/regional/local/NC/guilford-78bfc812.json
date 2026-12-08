@@ -1,0 +1,56 @@
+{
+  "state": "NC",
+  "catalog_coverage": {
+    "US Census": {
+      "geoid": "37081",
+      "name": "Guilford County",
+      "state": "North Carolina"
+    },
+    "country": "us",
+    "state": "nc",
+    "county": "Guilford"
+  },
+  "catalog_area": "guilford",
+  "catalog_layer": "county",
+  "catalog_path": "sources/us/nc/guilford.json",
+  "catalog_evidence": "https://github.com/openaddresses/openaddresses/blob/08f2201b00b24894417d7b6c276f8e2c49a8d70a/sources/us/nc/guilford.json",
+  "layer_type": "addresses",
+  "endpoint": "https://gcgis.guilfordcountync.gov/arcgis/rest/services/SiteStructureAddressPoints/FeatureServer/0",
+  "ingestion_status": "discovery-only",
+  "intended_use": "address geocoding only",
+  "publisher_update_frequency": "unknown",
+  "reuse": {
+    "clearance": "pending publisher terms review",
+    "catalog_license": {
+      "attribution": true,
+      "attribution name": "Guilford County GIS",
+      "presumed": true,
+      "remarks": "https://www.guilfordcountync.gov/government/departments-and-agencies/information-technology/geographic-information-systems-gis"
+    },
+    "terms_url": null
+  },
+  "checked": "2026-12-07",
+  "title": "SiteStructureAddressPoints",
+  "format": "ArcGIS REST JSON",
+  "publisher_host": "gcgis.guilfordcountync.gov",
+  "field_mapping": {
+    "number": "Add_Number",
+    "street": [
+      "St_PreDir",
+      "St_Name",
+      "St_PosTyp",
+      "St_PosDir"
+    ],
+    "city": "Post_Comm",
+    "region": "State",
+    "postcode": "Post_Code"
+  },
+  "mapping_evidence": "Publisher layer fields checked against OpenAddresses",
+  "metadata_url": "https://gcgis.guilfordcountync.gov/arcgis/rest/services/SiteStructureAddressPoints/FeatureServer/0?f=json",
+  "geometry_type": "esriGeometryPoint",
+  "publisher_credit": null,
+  "publisher_evidence": "https://gcgis.guilfordcountync.gov/arcgis/rest/services/SiteStructureAddressPoints/FeatureServer/0?f=json",
+  "count_evidence": "https://gcgis.guilfordcountync.gov/arcgis/rest/services/SiteStructureAddressPoints/FeatureServer/0/query?f=json&where=1%3D1&returnCountOnly=true",
+  "upstream_rows": 360860,
+  "validation": "Public layer metadata, field mapping and positive count verified."
+}
