@@ -156,7 +156,8 @@
     "fields": {
       "address": "address",
       "latitude": "latitude",
-      "longitude": "longitude"
+      "longitude": "longitude",
+      "registration_expires": "expirationDate"
     },
     "city": "Minneapolis"
   }

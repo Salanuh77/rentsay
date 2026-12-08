@@ -53,13 +53,13 @@ func (w Worker) process(ctx context.Context, j Job) error {
 	if e = tx.QueryRow(ctx, "SELECT true FROM ingestion_jobs WHERE source_id=$1 AND token=$2::uuid FOR UPDATE", j.Source, j.Token).Scan(&owned); e != nil {
 		return e
 	}
-	_, e = tx.Exec(ctx, `CREATE TEMP TABLE stage(source text,external text,property text,identity_key text,name text,address text,city text,state text,zip text,role text,kind text,lat float8,lon float8,hash text,generation bigint) ON COMMIT DROP`)
+	_, e = tx.Exec(ctx, `CREATE TEMP TABLE stage(source text,external text,property text,identity_key text,name text,address text,city text,state text,zip text,role text,kind text,lat float8,lon float8,hash text,generation bigint,registration text,expires text) ON COMMIT DROP`)
 	if e != nil {
 		return e
 	}
-	_, e = tx.CopyFrom(ctx, pgx.Identifier{"stage"}, []string{"source", "external", "property", "identity_key", "name", "address", "city", "state", "zip", "role", "kind", "lat", "lon", "hash", "generation"}, pgx.CopyFromSlice(len(page.Rows), func(i int) ([]any, error) {
+	_, e = tx.CopyFrom(ctx, pgx.Identifier{"stage"}, []string{"source", "external", "property", "identity_key", "name", "address", "city", "state", "zip", "role", "kind", "lat", "lon", "hash", "generation", "registration", "expires"}, pgx.CopyFromSlice(len(page.Rows), func(i int) ([]any, error) {
 		r := page.Rows[i]
-		return []any{j.Source, r.External, r.Property, r.Identity, r.Name, r.Address, r.City, r.State, r.Zip, r.Role, r.Kind, r.Lat, r.Lon, r.Hash(), j.Generation}, nil
+		return []any{j.Source, r.External, r.Property, r.Identity, r.Name, r.Address, r.City, r.State, r.Zip, r.Role, r.Kind, r.Lat, r.Lon, r.Hash(), j.Generation, r.Registration, r.Expires}, nil
 	}))
 	if e != nil {
 		return e

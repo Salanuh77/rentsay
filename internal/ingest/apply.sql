@@ -22,3 +22,8 @@ ON CONFLICT(source_id,external_id,role) WHERE withdrawn_at IS NULL DO UPDATE SET
 INSERT INTO source_records(source_id,external_id,property_id,hash,seen_run)
 SELECT s.source,s.external,p.id,s.hash,s.generation FROM stage s JOIN properties p ON p.identity_key=s.property
 ON CONFLICT(source_id,external_id) DO UPDATE SET property_id=excluded.property_id,hash=excluded.hash,seen_run=excluded.seen_run;
+
+INSERT INTO rental_registrations(source_id,registration,property_id,expires)
+SELECT s.source,s.registration,p.id,nullif(s.expires,'')::date
+FROM stage s JOIN properties p ON p.identity_key=s.property WHERE s.registration<>''
+ON CONFLICT(source_id,registration) DO UPDATE SET property_id=excluded.property_id,expires=excluded.expires;

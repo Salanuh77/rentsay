@@ -19,6 +19,7 @@ import (
 type Record struct {
 	External, Property, Identity, Name, Address, City, State, Zip, Role, Kind string
 	Lat, Lon                                                                  *float64
+	Registration, Expires                                                     string
 }
 type Page struct {
 	Rows   []Record
@@ -82,6 +83,15 @@ func normalize(s registry.Source, a map[string]any) (Record, bool) {
 			return r, false
 		}
 		r.External = development + ":" + number + ":" + strings.ToUpper(r.Address)
+	}
+	if field := mapping["registration_expires"]; field != "" {
+		r.Registration = r.External
+		raw := clean(a[field])
+		if len(raw) >= 10 {
+			if date, e := time.Parse(time.DateOnly, raw[:10]); e == nil {
+				r.Expires = date.Format(time.DateOnly)
+			}
+		}
 	}
 	if f.Role == "owner" {
 		name := " " + strings.ToUpper(strings.ReplaceAll(r.Name, ".", "")) + " "
