@@ -1,0 +1,60 @@
+{
+  "state": "OH",
+  "catalog_coverage": {
+    "US Census": {
+      "geoid": "39055",
+      "name": "Geauga County",
+      "state": "Ohio"
+    },
+    "country": "us",
+    "state": "oh",
+    "county": "Geauga"
+  },
+  "catalog_area": "geauga",
+  "catalog_layer": "county",
+  "catalog_path": "sources/us/oh/geauga.json",
+  "catalog_evidence": "https://github.com/openaddresses/openaddresses/blob/08f2201b00b24894417d7b6c276f8e2c49a8d70a/sources/us/oh/geauga.json",
+  "layer_type": "addresses",
+  "endpoint": "https://gcgis.geauga.oh.gov/arcgis/rest/services/ServiceLayersForNewWorld/FeatureServer/16",
+  "ingestion_status": "discovery-only",
+  "intended_use": "address geocoding only",
+  "publisher_update_frequency": "unknown",
+  "reuse": {
+    "clearance": "pending publisher terms review",
+    "catalog_license": {
+      "attribution": true,
+      "attribution name": "Geauga County Auditor",
+      "presumed": true,
+      "remarks": "https://auditor.geauga.oh.gov/geographic-information-gis/"
+    },
+    "terms_url": null
+  },
+  "checked": "2026-12-07",
+  "title": "Parcels",
+  "format": "ArcGIS REST JSON",
+  "publisher_host": "gcgis.geauga.oh.gov",
+  "field_mapping": {
+    "number": {
+      "function": "regexp",
+      "field": "LOCATION_A",
+      "pattern": "^([0-9]+)( .*)",
+      "replace": "$1"
+    },
+    "street": {
+      "function": "regexp",
+      "field": "LOCATION_A",
+      "pattern": "^(?:[0-9]+ )(.*)",
+      "replace": "$1"
+    },
+    "city": "LOCATION_C",
+    "postcode": "LOCATION_Z"
+  },
+  "mapping_evidence": "Publisher layer fields checked against OpenAddresses",
+  "metadata_url": "https://gcgis.geauga.oh.gov/arcgis/rest/services/ServiceLayersForNewWorld/FeatureServer/16?f=json",
+  "geometry_type": "esriGeometryPolygon",
+  "publisher_credit": null,
+  "publisher_evidence": "https://gcgis.geauga.oh.gov/arcgis/rest/services/ServiceLayersForNewWorld/FeatureServer/16?f=json",
+  "count_evidence": "https://gcgis.geauga.oh.gov/arcgis/rest/services/ServiceLayersForNewWorld/FeatureServer/16/query?f=json&where=1%3D1&returnCountOnly=true",
+  "upstream_rows": 51486,
+  "validation": "Public layer metadata, field mapping and positive count verified."
+}
