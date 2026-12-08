@@ -1,0 +1,47 @@
+{
+  "state": "HI",
+  "catalog_coverage": {
+    "US Census": {
+      "geoid": "15003",
+      "name": "City and County of Honolulu",
+      "state": "Hawaii"
+    },
+    "country": "us",
+    "state": "hi",
+    "county": "honolulu",
+    "city": "honolulu"
+  },
+  "catalog_area": "honolulu",
+  "catalog_layer": "city",
+  "catalog_path": "sources/us/hi/honolulu.json",
+  "catalog_evidence": "https://github.com/openaddresses/openaddresses/blob/08f2201b00b24894417d7b6c276f8e2c49a8d70a/sources/us/hi/honolulu.json",
+  "layer_type": "parcels",
+  "endpoint": "https://services.arcgis.com/tNJpAOha4mODLkXz/ArcGIS/rest/services/Cadastral_2020/FeatureServer/1",
+  "ingestion_status": "discovery-only",
+  "intended_use": "parcel matching",
+  "publisher_update_frequency": "unknown",
+  "reuse": {
+    "clearance": "pending publisher terms review",
+    "catalog_license": null,
+    "terms_url": null,
+    "publisher_terms_present": false
+  },
+  "checked": "2026-12-07",
+  "title": "Tax",
+  "format": "ArcGIS REST JSON",
+  "publisher_host": "services.arcgis.com",
+  "field_mapping": {
+    "pid": "parcel_uid"
+  },
+  "mapping_evidence": "Publisher layer fields checked against OpenAddresses",
+  "metadata_url": "https://services.arcgis.com/tNJpAOha4mODLkXz/ArcGIS/rest/services/Cadastral_2020/FeatureServer/1?f=json",
+  "geometry_type": "esriGeometryPolygon",
+  "publisher_credit": "Honolulu Land Information System (Holis), Department of and Permitting, City and County of Honolulu",
+  "publisher_evidence": "https://www.arcgis.com/sharing/rest/portals/tNJpAOha4mODLkXz?f=json",
+  "publisher_organization": "City & County of Honolulu GIS",
+  "publisher_portal_key": "cchnl",
+  "count_evidence": "https://services.arcgis.com/tNJpAOha4mODLkXz/ArcGIS/rest/services/Cadastral_2020/FeatureServer/1/query?f=json&where=1%3D1&returnCountOnly=true",
+  "upstream_rows": 171983,
+  "validation": "Public layer metadata, field mapping and positive count verified.",
+  "publisher_item": "https://www.arcgis.com/home/item.html?id=81d1dadbfd4c4514b0808e97642378a6"
+}
