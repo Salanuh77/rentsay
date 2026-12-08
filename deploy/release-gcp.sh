@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# Use a vetted git archive. Local credentials and test fixtures never cross the release boundary as runtime data.
+set -euo pipefail
+test "$(id -u)" = 0
+: "${1:?Pass the public hostname}"
+host=$1
+case "$host" in *[!a-zA-Z0-9.-]*|'') exit 2;; esac
+cd /opt/rentsay
+umask 077
+settings=/srv/rentsay/data/runtime.env
+if [ ! -f "$settings" ]; then
+ python3 - "$settings" "$host" <<'PY'
+from pathlib import Path
+from secrets import token_hex
+import sys
+path,host=sys.argv[1:]
+secrets={k:token_hex(32) for k in ["POSTGRES_PASSWORD","API_DB_PASSWORD","WORKER_DB_PASSWORD","MODERATOR_TOKEN","S3_ACCESS_KEY","S3_SECRET_KEY"]}
+secrets.update(SITE_HOST=host,PUBLIC_ORIGIN="https://"+host,COOKIE_SECURE="true",S3_ENDPOINT="objects:8333",S3_BUCKET="rentsay-private",S3_REGION="us-east-1",S3_TLS="false")
+Path(path).write_text("".join(k+"="+v+"\n" for k,v in secrets.items()))
+PY
+fi
+if ! grep -Fxq "SITE_HOST=$host" "$settings"; then echo "Update SITE_HOST and PUBLIC_ORIGIN in runtime.env together before switching domains" >&2; exit 1; fi
+ln -sfn "$settings" .env
+docker compose -f compose.yaml -f deploy/compose.gcp.yaml config --quiet
+# Build one image at a time on the small pilot machine.
+COMPOSE_PARALLEL_LIMIT=1 docker compose -f compose.yaml -f deploy/compose.gcp.yaml build api web
+docker compose -f compose.yaml -f deploy/compose.gcp.yaml up -d --no-build
