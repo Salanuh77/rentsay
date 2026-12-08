@@ -9,17 +9,21 @@ import (
 	"strconv"
 )
 
-const propertiesSQL = `SELECT jsonb_build_object('id',p.id,'relationship_id',r.id,'address',p.address,'city',p.city,'state',p.state,'zip',p.zip,
- 'lat',ST_Y(p.point::geometry),'lon',ST_X(p.point::geometry),'role',r.role,'verification',r.verification,'confidence',r.confidence,'source_url',s.url,
- 'source_title',s.title,'source_terms_url',s.license_url,'source_record_id',r.external_id,'observed_at',r.observed_at,'withdrawn_at',r.withdrawn_at,'effective_from',r.effective_from,'effective_to',r.effective_to),r.id
- FROM relationships r JOIN properties p ON p.id=r.property_id JOIN sources s ON s.id=r.source_id WHERE r.landlord_id=$1 AND r.id>$2 ORDER BY r.id LIMIT $3`
+const propertiesSQL = `SELECT jsonb_build_object('id',p.id,'relationship_id',x.id,'address',p.address,'city',p.city,'state',p.state,'zip',p.zip,
+ 'lat',ST_Y(p.point::geometry),'lon',ST_X(p.point::geometry),'role',x.role,'reviewable',` + tenantReviewRole + `,'verification',x.verification,'confidence',x.confidence,'source_url',s.url,
+ 'source_title',s.title,'source_terms_url',s.license_url,'source_record_id',CASE WHEN s.enabled THEN x.external_id END,'observed_at',x.observed_at,'withdrawn_at',x.withdrawn_at,'effective_from',x.effective_from,'effective_to',x.effective_to),x.id
+ FROM relationships x JOIN properties p ON p.id=x.property_id JOIN sources s ON s.id=x.source_id WHERE x.landlord_id=$1 AND x.id>$2 ORDER BY x.id LIMIT $3`
 const reviewsSQL = `SELECT jsonb_build_object('id',r.id,'handle',a.handle,'rating',r.rating,'body',r.body,'would_rent_again',r.would_rent_again,
- 'created_at',r.created_at,'scores',coalesce((SELECT jsonb_object_agg(category,score) FROM review_scores WHERE review_id=r.id),'{}'::jsonb),
+ 'created_at',r.created_at,'property_id',r.property_id,'scores',coalesce((SELECT jsonb_object_agg(category,score) FROM review_scores WHERE review_id=r.id),'{}'::jsonb),
+ 'property_scores',coalesce((SELECT jsonb_object_agg(category,score) FROM property_review_scores WHERE review_id=r.id),'{}'::jsonb),
  'verified',EXISTS(SELECT FROM verification_records WHERE review_id=r.id AND verified),'response',(SELECT body FROM landlord_responses WHERE review_id=r.id AND status='published')),r.id
  FROM reviews r JOIN accounts a ON a.id=r.account_id WHERE r.landlord_id=$1 AND r.status='published' AND ($2::bigint=0 OR r.id<$2) ORDER BY r.id DESC LIMIT $3`
 const responsibleRole = `x.verification IN ('verified','documented') AND x.role IN ('landlord','manager','owner','housing authority')`
+const publicRelationship = `(x.verification IN ('verified','documented') OR (x.verification='submitted' AND EXISTS(
+ SELECT FROM directory_submissions ds WHERE ds.relationship_id=x.id AND ds.status='approved')))`
+const tenantReviewRole = publicRelationship + ` AND x.role IN ('landlord','manager','owner','housing authority')`
 
-const eligibilitySQL = `SELECT EXISTS(SELECT FROM relationships x WHERE x.landlord_id=l.id AND ` + responsibleRole + `) OR
+const eligibilitySQL = `SELECT EXISTS(SELECT FROM relationships x WHERE x.landlord_id=l.id AND ` + tenantReviewRole + `) OR
  (l.kind NOT IN ('recorded owner','leasing agent') AND NOT EXISTS(SELECT FROM relationships x WHERE x.landlord_id=l.id))
  FROM landlords l WHERE l.id=$1`
 
@@ -57,8 +61,11 @@ func (s *Server) profile(w http.ResponseWriter, r *http.Request) error {
 	if e != nil {
 		return e
 	}
-	var reviewable bool
+	var reviewable, communitySubmitted bool
 	if e = tx.QueryRow(ctx, eligibilitySQL, id).Scan(&reviewable); e != nil {
+		return e
+	}
+	if e = tx.QueryRow(ctx, "SELECT EXISTS(SELECT FROM directory_submissions WHERE landlord_id=$1 AND status='approved')", id).Scan(&communitySubmitted); e != nil {
 		return e
 	}
 	var rating *float64
@@ -74,7 +81,7 @@ func (s *Server) profile(w http.ResponseWriter, r *http.Request) error {
 	if e != nil {
 		return e
 	}
-	out := obj{"id": id, "name": l.Name, "kind": l.Kind, "rating": rating, "reviewable": reviewable, "review_count": l.ReviewCount, "properties": props, "reviews": reviews, "next_property_cursor": pnext, "next_review_cursor": rnext}
+	out := obj{"id": id, "name": l.Name, "kind": l.Kind, "rating": rating, "reviewable": reviewable, "community_submitted": communitySubmitted, "review_count": l.ReviewCount, "properties": props, "reviews": reviews, "next_property_cursor": pnext, "next_review_cursor": rnext}
 	for key, sql := range map[string]string{"violations": violationsSQL, "listings": listingsSQL} {
 		rows, e := tx.Query(ctx, sql, id)
 		if e != nil {

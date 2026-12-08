@@ -1,0 +1,128 @@
+package api
+
+import (
+	"encoding/json"
+	"net/http"
+	"strconv"
+	"strings"
+	"unicode/utf8"
+)
+
+func (s *Server) propertyCategories(w http.ResponseWriter, r *http.Request) error {
+	rows, e := s.DB.Query(r.Context(), "SELECT slug FROM property_categories ORDER BY slug")
+	if e != nil {
+		return e
+	}
+	defer rows.Close()
+	list := []string{}
+	for rows.Next() {
+		var slug string
+		if e = rows.Scan(&slug); e != nil {
+			return e
+		}
+		list = append(list, slug)
+	}
+	if e = rows.Err(); e != nil {
+		return e
+	}
+	return send(w, 200, obj{"items": list})
+}
+
+const propertyProfileSQL = `SELECT jsonb_build_object('id',p.id,'address',p.address,'city',p.city,'state',p.state,'zip',p.zip,
+ 'lat',ST_Y(p.point::geometry),'lon',ST_X(p.point::geometry),
+ 'relationships',coalesce((SELECT jsonb_agg(item ORDER BY rid) FROM (
+ SELECT x.id rid,jsonb_build_object('landlord_id',l.id,'name',l.name,'role',x.role,'reviewable',` + tenantReviewRole + `,'verification',x.verification,'confidence',x.confidence,'source_title',s.title,'source_url',s.url,'effective_from',x.effective_from,'effective_to',x.effective_to,'observed_at',x.observed_at,'withdrawn_at',x.withdrawn_at) item
+ FROM relationships x JOIN landlords l ON l.id=x.landlord_id JOIN sources s ON s.id=x.source_id WHERE x.property_id=p.id AND ($3::bigint=0 OR x.landlord_id=$3) AND x.id>$2 ORDER BY x.id LIMIT 50) matches),'[]'),
+ 'next_relationship_cursor',(SELECT CASE WHEN count(*)>50 THEN (array_agg(id ORDER BY id))[50]::text END FROM (SELECT id FROM relationships WHERE property_id=p.id AND ($3::bigint=0 OR landlord_id=$3) AND id>$2 ORDER BY id LIMIT 51) more),
+ 'scores',coalesce((SELECT jsonb_agg(to_jsonb(v) ORDER BY category) FROM (SELECT ps.category,round(avg(ps.score),2) AS average,count(*) AS count FROM property_review_scores ps JOIN reviews r ON r.id=ps.review_id WHERE ps.property_id=p.id AND r.status='published' GROUP BY ps.category) v),'[]'),
+ 'community_submitted',EXISTS(SELECT FROM directory_submissions sub WHERE sub.property_id=p.id AND sub.status='approved'))
+ FROM properties p WHERE p.id=$1`
+
+func (s *Server) propertyProfile(w http.ResponseWriter, r *http.Request) error {
+	id, e := idParam(r)
+	if e != nil {
+		return e
+	}
+	var after int64
+	if raw := r.URL.Query().Get("relationship_cursor"); raw != "" {
+		after, e = idValue(raw)
+		if e != nil {
+			return e
+		}
+	}
+	var data json.RawMessage
+	var landlord int64
+	if raw := r.URL.Query().Get("landlord_id"); raw != "" {
+		landlord, e = idValue(raw)
+		if e != nil {
+			return e
+		}
+	}
+	if e = s.DB.QueryRow(r.Context(), propertyProfileSQL, id, after, landlord).Scan(&data); e != nil {
+		return e
+	}
+	return send(w, 200, data)
+}
+func (s *Server) properties(w http.ResponseWriter, r *http.Request) error {
+	params := r.URL.Query()
+	query := strings.TrimSpace(params.Get("q"))
+	state := strings.ToUpper(strings.TrimSpace(params.Get("state")))
+	n := 20
+	if utf8.RuneCountInString(query) > 180 || (state == "" && utf8.RuneCountInString(query) < 2) {
+		return bad("Enter at least two search characters or choose a state.")
+	}
+	if state != "" && (len(state) != 2 || !strings.Contains(stateCodes, " "+state+" ")) {
+		return bad("Invalid state code.")
+	}
+	if raw := params.Get("limit"); raw != "" {
+		v, e := strconv.Atoi(raw)
+		if e != nil || v < 1 || v > 100 {
+			return bad("limit must be between 1 and 100.")
+		}
+		n = v
+	}
+	var after int64
+	if raw := params.Get("cursor"); raw != "" {
+		var e error
+		after, e = idValue(raw)
+		if e != nil {
+			return e
+		}
+	}
+	var args bindings
+	filters := []string{"id>" + args.add(after)}
+	if state != "" {
+		filters = append(filters, "state="+args.add(state))
+	}
+	if query != "" {
+		pattern := args.add(like(query))
+		filters = append(filters, "(lower(address) LIKE "+pattern+" OR lower(city) LIKE "+pattern+" OR zip="+args.add(query)+")")
+	}
+	sql := `SELECT jsonb_build_object('id',id,'address',address,'city',city,'state',state,'zip',zip),id FROM properties WHERE ` + strings.Join(filters, " AND ") + " ORDER BY id LIMIT " + args.add(n+1)
+	rows, e := s.DB.Query(r.Context(), sql, args...)
+	if e != nil {
+		return e
+	}
+	defer rows.Close()
+	items := []json.RawMessage{}
+	var last int64
+	var next *string
+	for rows.Next() {
+		var data json.RawMessage
+		var id int64
+		if e = rows.Scan(&data, &id); e != nil {
+			return e
+		}
+		if len(items) == n {
+			v := strconv.FormatInt(last, 10)
+			next = &v
+			break
+		}
+		items = append(items, data)
+		last = id
+	}
+	if e = rows.Err(); e != nil {
+		return e
+	}
+	return send(w, 200, obj{"items": items, "next_cursor": next})
+}

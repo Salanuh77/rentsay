@@ -118,7 +118,7 @@ const locationStatus = `CASE WHEN x.withdrawn_at IS NOT NULL OR x.effective_to<c
  WHEN x.effective_from>current_date THEN 'upcoming' WHEN x.verification='submitted' THEN 'submitted' ELSE 'current' END`
 
 const directoryCards = `SELECT jsonb_build_object('id',l.id,'name',l.name,'kind',l.kind,'rating',round(l.rating_sum::numeric/nullif(l.review_count,0),2),
- 'review_count',l.review_count,'property_count',(SELECT count(DISTINCT x.property_id) FROM relationships x WHERE x.landlord_id=l.id AND x.verification IN ('verified','documented') AND ` + currentRelationship + `),
+ 'review_count',l.review_count,'property_count',(SELECT count(DISTINCT x.property_id) FROM relationships x WHERE x.landlord_id=l.id AND ` + publicRelationship + ` AND ` + currentRelationship + `),
  'city',pick.city,'state',pick.state,'location_status',pick.status),pick.rank,l.id
  FROM pick JOIN landlords l ON l.id=pick.id ORDER BY pick.rank DESC,l.id`
 

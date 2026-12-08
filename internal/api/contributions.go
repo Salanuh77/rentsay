@@ -11,13 +11,14 @@ import (
 )
 
 type reviewInput struct {
-	PropertyID *int64         `json:"property_id"`
-	StartMonth string         `json:"start_month"`
-	EndMonth   string         `json:"end_month"`
-	Rating     int            `json:"rating"`
-	Body       string         `json:"body"`
-	Again      *bool          `json:"would_rent_again"`
-	Scores     map[string]int `json:"scores"`
+	PropertyID     *int64         `json:"property_id"`
+	StartMonth     string         `json:"start_month"`
+	EndMonth       string         `json:"end_month"`
+	Rating         int            `json:"rating"`
+	Body           string         `json:"body"`
+	Again          *bool          `json:"would_rent_again"`
+	Scores         map[string]int `json:"scores"`
+	PropertyScores map[string]int `json:"property_scores"`
 }
 
 func textLength(s string, min, max int) bool {
@@ -39,6 +40,17 @@ func (v *reviewInput) validate(now time.Time) (time.Time, time.Time, error) {
 	}
 	if len(v.Scores) > 10 {
 		return start, end, bad("Too many rating categories.")
+	}
+	if len(v.PropertyScores) > 0 && v.PropertyID == nil {
+		return start, end, bad("Select a linked property to rate its features.")
+	}
+	if len(v.PropertyScores) > 8 {
+		return start, end, bad("Too many property categories.")
+	}
+	for _, score := range v.PropertyScores {
+		if score < 1 || score > 5 {
+			return start, end, bad("Property ratings must be 1–5.")
+		}
 	}
 	for _, score := range v.Scores {
 		if score < 1 || score > 5 {
@@ -86,7 +98,7 @@ func (s *Server) review(w http.ResponseWriter, r *http.Request) error {
 		return invalid("This profile has no documented rental responsibility.")
 	}
 	if v.PropertyID != nil {
-		e = tx.QueryRow(ctx, `SELECT EXISTS(SELECT FROM relationships x WHERE landlord_id=$1 AND property_id=$2 AND `+responsibleRole+`
+		e = tx.QueryRow(ctx, `SELECT EXISTS(SELECT FROM relationships x WHERE landlord_id=$1 AND property_id=$2 AND `+tenantReviewRole+`
  AND (effective_from IS NULL OR effective_from<($4::date+interval '1 month')) AND (effective_to IS NULL OR effective_to>=$3::date)
  AND (withdrawn_at IS NULL OR withdrawn_at::date>=$3::date))`, id, *v.PropertyID, start, end).Scan(&exists)
 		if e != nil {
@@ -114,6 +126,15 @@ func (s *Server) review(w http.ResponseWriter, r *http.Request) error {
 		}
 		if cmd.RowsAffected() != 1 {
 			return bad("Unknown review category.")
+		}
+	}
+	for category, score := range v.PropertyScores {
+		tag, e := tx.Exec(ctx, "INSERT INTO property_review_scores(review_id,property_id,category,score) SELECT $1,$2,slug,$4 FROM property_categories WHERE slug=$3", reviewID, *v.PropertyID, category, score)
+		if e != nil {
+			return e
+		}
+		if tag.RowsAffected() != 1 {
+			return bad("Unknown property rating category.")
 		}
 	}
 	if e = tx.Commit(ctx); e != nil {
