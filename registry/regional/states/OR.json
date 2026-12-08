@@ -1,0 +1,47 @@
+{
+  "state": "OR",
+  "catalog_coverage": {
+    "US Census": {
+      "geoid": "41029",
+      "name": "Jackson County",
+      "state": "Oregon"
+    },
+    "country": "us",
+    "state": "or",
+    "county": "Jackson"
+  },
+  "catalog_area": "jackson",
+  "catalog_layer": "county",
+  "catalog_path": "sources/us/or/jackson.json",
+  "catalog_evidence": "https://github.com/openaddresses/openaddresses/blob/08f2201b00b24894417d7b6c276f8e2c49a8d70a/sources/us/or/jackson.json",
+  "layer_type": "parcels",
+  "endpoint": "https://jcportal.jacksoncountyor.gov/server/rest/services/Property/Taxlots/FeatureServer/2",
+  "ingestion_status": "discovery-only",
+  "intended_use": "parcel matching",
+  "publisher_update_frequency": "unknown",
+  "reuse": {
+    "clearance": "pending publisher terms review",
+    "catalog_license": {
+      "url": "https://creativecommons.org/licenses/by/4.0/",
+      "text": "CC BY 4.0",
+      "attribution": true,
+      "attribution name": "Jackson County, Oregon GIS"
+    },
+    "terms_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "checked": "2026-12-07",
+  "title": "Taxlots",
+  "format": "ArcGIS REST JSON",
+  "publisher_host": "jcportal.jacksoncountyor.gov",
+  "field_mapping": {
+    "pid": "MAPLOT"
+  },
+  "mapping_evidence": "Publisher layer fields checked against OpenAddresses",
+  "metadata_url": "https://jcportal.jacksoncountyor.gov/server/rest/services/Property/Taxlots/FeatureServer/2?f=json",
+  "geometry_type": "esriGeometryPolygon",
+  "publisher_credit": null,
+  "publisher_evidence": "https://jcportal.jacksoncountyor.gov/server/rest/services/Property/Taxlots/FeatureServer/2?f=json",
+  "count_evidence": "https://jcportal.jacksoncountyor.gov/server/rest/services/Property/Taxlots/FeatureServer/2/query?f=json&where=1%3D1&returnCountOnly=true",
+  "upstream_rows": 104753,
+  "validation": "Public layer metadata, field mapping and positive count verified."
+}
