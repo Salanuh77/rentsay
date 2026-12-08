@@ -1,0 +1,42 @@
+{
+  "state": "FL",
+  "catalog_coverage": {
+    "US Census": {
+      "geoid": "12005",
+      "name": "Bay County",
+      "state": "Florida"
+    },
+    "country": "us",
+    "state": "fl",
+    "county": "Bay"
+  },
+  "catalog_area": "bay",
+  "catalog_layer": "county",
+  "catalog_path": "sources/us/fl/bay.json",
+  "catalog_evidence": "https://github.com/openaddresses/openaddresses/blob/08f2201b00b24894417d7b6c276f8e2c49a8d70a/sources/us/fl/bay.json",
+  "layer_type": "parcels",
+  "endpoint": "https://gis.baycountyfl.gov/arcgis/rest/services/BayView/BayView/MapServer/2",
+  "ingestion_status": "discovery-only",
+  "intended_use": "parcel matching",
+  "publisher_update_frequency": "unknown",
+  "reuse": {
+    "clearance": "pending publisher terms review",
+    "catalog_license": null,
+    "terms_url": null
+  },
+  "checked": "2026-12-07",
+  "title": "Parcels",
+  "format": "ArcGIS REST JSON",
+  "publisher_host": "gis.baycountyfl.gov",
+  "field_mapping": {
+    "pid": "A1RENUM"
+  },
+  "mapping_evidence": "Publisher layer fields checked against OpenAddresses",
+  "metadata_url": "https://gis.baycountyfl.gov/arcgis/rest/services/BayView/BayView/MapServer/2?f=json",
+  "geometry_type": "esriGeometryPolygon",
+  "publisher_credit": null,
+  "publisher_evidence": "https://gis.baycountyfl.gov/arcgis/rest/services/BayView/BayView/MapServer/2?f=json",
+  "count_evidence": "https://gis.baycountyfl.gov/arcgis/rest/services/BayView/BayView/MapServer/2/query?f=json&where=1%3D1&returnCountOnly=true",
+  "upstream_rows": 134882,
+  "validation": "Public layer metadata, field mapping and positive count verified."
+}
