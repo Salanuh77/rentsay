@@ -1,0 +1,58 @@
+{
+  "state": "IA",
+  "catalog_coverage": {
+    "US Census": {
+      "geoid": "19103",
+      "name": "Johnson County",
+      "state": "Iowa"
+    },
+    "country": "us",
+    "state": "ia",
+    "county": "Johnson"
+  },
+  "catalog_area": "johnson",
+  "catalog_layer": "county",
+  "catalog_path": "sources/us/ia/johnson.json",
+  "catalog_evidence": "https://github.com/openaddresses/openaddresses/blob/08f2201b00b24894417d7b6c276f8e2c49a8d70a/sources/us/ia/johnson.json",
+  "layer_type": "addresses",
+  "endpoint": "https://gis.johnsoncountyiowa.gov/arcgis/rest/services/Parcels_AddressPoints_Roads_IC/FeatureServer/0",
+  "ingestion_status": "discovery-only",
+  "intended_use": "address geocoding only",
+  "publisher_update_frequency": "unknown",
+  "reuse": {
+    "clearance": "pending publisher terms review",
+    "catalog_license": null,
+    "terms_url": null
+  },
+  "checked": "2026-12-07",
+  "title": "Site_Addresses",
+  "format": "ArcGIS REST JSON",
+  "publisher_host": "gis.johnsoncountyiowa.gov",
+  "field_mapping": {
+    "number": [
+      "AddNum_Pre",
+      "Add_Number",
+      "AddNum_Suf"
+    ],
+    "street": [
+      "StN_PreMod",
+      "StN_PreDir",
+      "StN_PreTyp",
+      "StreetName",
+      "StN_PosType",
+      "StN_PosDir",
+      "StN_PosMod"
+    ],
+    "city": "Post_Comm",
+    "district": "County",
+    "postcode": "Post_Code"
+  },
+  "mapping_evidence": "Publisher layer fields checked against OpenAddresses",
+  "metadata_url": "https://gis.johnsoncountyiowa.gov/arcgis/rest/services/Parcels_AddressPoints_Roads_IC/FeatureServer/0?f=json",
+  "geometry_type": "esriGeometryPoint",
+  "publisher_credit": null,
+  "publisher_evidence": "https://gis.johnsoncountyiowa.gov/arcgis/rest/services/Parcels_AddressPoints_Roads_IC/FeatureServer/0?f=json",
+  "count_evidence": "https://gis.johnsoncountyiowa.gov/arcgis/rest/services/Parcels_AddressPoints_Roads_IC/FeatureServer/0/query?f=json&where=1%3D1&returnCountOnly=true",
+  "upstream_rows": 83716,
+  "validation": "Public layer metadata, field mapping and positive count verified."
+}
