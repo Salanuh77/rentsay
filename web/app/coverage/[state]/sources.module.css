@@ -1,0 +1,11 @@
+.intro { color: var(--soft); margin: 8px 0 18px; }
+.sources th, .sources td { white-space: normal; }
+.sourceLink { color: var(--ink); text-decoration: underline; text-underline-offset: .18em; }
+.sourceLink svg { vertical-align: middle; margin-left: .2em; }
+.candidates { list-style: none; margin: 0; padding: 0; }
+.candidates li { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; padding: 16px 0; border-top: 1px solid var(--line); }
+.candidates h3 { margin: 0 0 3px; font-size: 1rem; }
+.candidates p { margin: 0; }
+.candidates small { color: var(--soft); }
+.candidates li > div { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 580px) { .candidates li { grid-template-columns: 1fr; gap: 6px; } }
