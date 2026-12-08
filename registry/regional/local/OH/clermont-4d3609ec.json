@@ -1,0 +1,52 @@
+{
+  "state": "OH",
+  "catalog_coverage": {
+    "US Census": {
+      "geoid": "39025",
+      "name": "Clermont County",
+      "state": "Ohio"
+    },
+    "country": "us",
+    "state": "oh",
+    "county": "Clermont"
+  },
+  "catalog_area": "clermont",
+  "catalog_layer": "county",
+  "catalog_path": "sources/us/oh/clermont.json",
+  "catalog_evidence": "https://github.com/openaddresses/openaddresses/blob/08f2201b00b24894417d7b6c276f8e2c49a8d70a/sources/us/oh/clermont.json",
+  "layer_type": "addresses",
+  "endpoint": "https://maps.clermontcountyohio.gov/server/rest/services/WMAS/AddressPoint/MapServer/0",
+  "ingestion_status": "discovery-only",
+  "intended_use": "address geocoding only",
+  "publisher_update_frequency": "unknown",
+  "reuse": {
+    "clearance": "pending publisher terms review",
+    "catalog_license": {
+      "url": "https://gis.clermontcountyohio.gov/security-and-privacy-policy",
+      "attribution": false,
+      "attribution name": "Clermont County GIS"
+    },
+    "terms_url": "https://gis.clermontcountyohio.gov/security-and-privacy-policy"
+  },
+  "checked": "2026-12-07",
+  "title": "Address_Points",
+  "format": "ArcGIS REST JSON",
+  "publisher_host": "maps.clermontcountyohio.gov",
+  "field_mapping": {
+    "number": "ADDR_NO",
+    "street": [
+      "PRE_DIR",
+      "STREETNAME",
+      "STR_TYPE"
+    ],
+    "city": "CITY"
+  },
+  "mapping_evidence": "Publisher layer fields checked against OpenAddresses",
+  "metadata_url": "https://maps.clermontcountyohio.gov/server/rest/services/WMAS/AddressPoint/MapServer/0?f=json",
+  "geometry_type": "esriGeometryPoint",
+  "publisher_credit": null,
+  "publisher_evidence": "https://maps.clermontcountyohio.gov/server/rest/services/WMAS/AddressPoint/MapServer/0?f=json",
+  "count_evidence": "https://maps.clermontcountyohio.gov/server/rest/services/WMAS/AddressPoint/MapServer/0/query?f=json&where=1%3D1&returnCountOnly=true",
+  "upstream_rows": 90877,
+  "validation": "Public layer metadata, field mapping and positive count verified."
+}
