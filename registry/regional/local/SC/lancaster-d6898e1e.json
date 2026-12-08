@@ -1,0 +1,47 @@
+{
+  "state": "SC",
+  "catalog_coverage": {
+    "US Census": {
+      "geoid": "45057",
+      "name": "Lancaster County",
+      "state": "South Carolina"
+    },
+    "country": "us",
+    "state": "sc",
+    "county": "Lancaster"
+  },
+  "catalog_area": "lancaster",
+  "catalog_layer": "county",
+  "catalog_path": "sources/us/sc/lancaster.json",
+  "catalog_evidence": "https://github.com/openaddresses/openaddresses/blob/08f2201b00b24894417d7b6c276f8e2c49a8d70a/sources/us/sc/lancaster.json",
+  "layer_type": "parcels",
+  "endpoint": "https://services3.arcgis.com/rJcpRneDUBgTeCT3/ArcGIS/rest/services/LC_Parcels/FeatureServer/0",
+  "ingestion_status": "discovery-only",
+  "intended_use": "parcel matching",
+  "publisher_update_frequency": "unknown",
+  "reuse": {
+    "clearance": "pending publisher terms review",
+    "catalog_license": null,
+    "terms_url": "https://www.arcgis.com/home/item.html?id=b5fa8b324eb24c66801c9558fbc3fdeb",
+    "publisher_terms_present": true,
+    "terms_excerpt": "All Lancaster County, SC GIS data is expressly provided “AS IS” and “WITH ALL FAULTS”. The County makes"
+  },
+  "checked": "2026-12-07",
+  "title": "LC_Parcels",
+  "format": "ArcGIS REST JSON",
+  "publisher_host": "services3.arcgis.com",
+  "field_mapping": {
+    "pid": "PIN"
+  },
+  "mapping_evidence": "Publisher layer fields checked against OpenAddresses",
+  "metadata_url": "https://services3.arcgis.com/rJcpRneDUBgTeCT3/ArcGIS/rest/services/LC_Parcels/FeatureServer/0?f=json",
+  "geometry_type": "esriGeometryPolygon",
+  "publisher_credit": null,
+  "publisher_evidence": "https://www.arcgis.com/sharing/rest/portals/rJcpRneDUBgTeCT3?f=json",
+  "publisher_organization": "Lancaster County GIS",
+  "publisher_portal_key": "LANCOGIS",
+  "count_evidence": "https://services3.arcgis.com/rJcpRneDUBgTeCT3/ArcGIS/rest/services/LC_Parcels/FeatureServer/0/query?f=json&where=1%3D1&returnCountOnly=true",
+  "upstream_rows": 56548,
+  "validation": "Public layer metadata, field mapping and positive count verified.",
+  "publisher_item": "https://www.arcgis.com/home/item.html?id=b5fa8b324eb24c66801c9558fbc3fdeb"
+}
