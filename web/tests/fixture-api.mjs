@@ -1,5 +1,37 @@
 // Process-local fixtures for browser tests. Production builds do not import this file.
 import http from "node:http";
+const accounts = new Map([
+  [
+    "1",
+    {
+      handle: "fixture_renter",
+      email: null,
+      email_verified: false,
+      verification_required: false,
+    },
+  ],
+  [
+    "google",
+    {
+      handle: "renter_google_fixture",
+      google_linked: true,
+      email: "google@example.test",
+      email_verified: true,
+      verification_required: false,
+    },
+  ],
+]);
+const tokens = new Map();
+function fixtureSession(req) {
+  return accounts.get(
+    (req.headers.cookie || "").match(/(?:^|;\s*)fixture_auth=([^;]+)/)?.[1],
+  );
+}
+async function bodyJSON(req) {
+  let value = "";
+  for await (const chunk of req) value += chunk;
+  return JSON.parse(value || "{}");
+}
 const landlord = {
   id: 7,
   name: "Fixture Housing Cooperative",
@@ -129,10 +161,11 @@ http
       };
     else if (u.pathname === "/api/properties")
       payload = {
-        items:
-          u.searchParams.get("has_photo") === "1" &&
-          u.searchParams.get("state") &&
-          u.searchParams.get("state") !== "NY"
+        items: u.searchParams.get("q")?.includes("Missing")
+          ? []
+          : u.searchParams.get("has_photo") === "1" &&
+              u.searchParams.get("state") &&
+              u.searchParams.get("state") !== "NY"
             ? []
             : [property],
         next_cursor: null,
@@ -181,12 +214,13 @@ http
         role: "manager",
         approved_at: "2026-01-01T00:00:00Z",
       };
-    else if (u.pathname === "/api/submissions" && req.method === "POST")
-      write(req.headers.cookie?.includes("fixture_auth=1") ? 201 : 401, {
-        id: 73,
-        status: "pending",
-      });
-    else if (u.pathname === "/api/stats")
+    else if (u.pathname === "/api/submissions" && req.method === "POST") {
+      const account = fixtureSession(req);
+      if (!account) write(401, { error: "Sign in." });
+      else if (account.verification_required)
+        write(403, { error: "Verify your email address." });
+      else write(201, { id: 73, status: "pending" });
+    } else if (u.pathname === "/api/stats")
       payload = { landlords: 10, properties: 55, states: 50, reviews: 1 };
     else if (u.pathname === "/api/coverage/NY")
       payload = {
@@ -280,19 +314,108 @@ http
       };
     } else if (u.pathname === "/api/categories")
       payload = { items: ["communication", "maintenance"] };
-    else if (u.pathname === "/api/auth/me")
-      req.headers.cookie?.includes("fixture_auth=1")
-        ? write(200, { handle: "fixture_renter" })
-        : write(401, { error: "Sign in." });
-    else if (
+    else if (u.pathname === "/api/auth/options")
+      payload = { google: true, email_verification: true };
+    else if (u.pathname === "/api/auth/google/start") {
+      const current = (req.headers.cookie || "").match(
+        /(?:^|;\s*)fixture_auth=([^;]+)/,
+      )?.[1];
+      if (
+        u.searchParams.get("link") === "1" &&
+        req.headers.cookie?.includes("fixture_old_session=1")
+      ) {
+        res.writeHead(303, { location: "/account?auth_error=reauth" });
+        res.end();
+        return;
+      }
+      const state =
+        u.searchParams.get("link") === "1" && accounts.has(current)
+          ? "link_" + current
+          : "fixture";
+      res.writeHead(303, {
+        location: "https://accounts.google.com/o/oauth2/v2/auth?state=fixture",
+        "set-cookie":
+          "fixture_google_state=" + state + "; Path=/; HttpOnly; SameSite=Lax",
+      });
+      res.end();
+      return;
+    } else if (u.pathname === "/api/auth/google/callback") {
+      const state = (req.headers.cookie || "").match(
+        /(?:^|;\s*)fixture_google_state=([^;]+)/,
+      )?.[1];
+      const current = (req.headers.cookie || "").match(
+        /(?:^|;\s*)fixture_auth=([^;]+)/,
+      )?.[1];
+      const linking = state === "link_" + current && accounts.has(current);
+      const ok =
+        (state === "fixture" || linking) &&
+        u.searchParams.get("code") === "accepted";
+      if (ok && linking) {
+        const a = accounts.get(current);
+        a.google_linked = true;
+        a.email_verified = true;
+        a.verification_required = false;
+      }
+      res.writeHead(303, {
+        location: ok ? "/account" : "/account?auth_error=google",
+        "set-cookie": ok
+          ? [
+              "fixture_google_state=; Max-Age=0; Path=/",
+              "fixture_auth=" +
+                (linking ? current : "google") +
+                "; Path=/; HttpOnly; SameSite=Lax",
+            ]
+          : ["fixture_google_state=; Max-Age=0; Path=/"],
+      });
+      res.end();
+      return;
+    } else if (
+      u.pathname === "/api/auth/me" ||
+      u.pathname === "/api/auth/email/request" ||
+      u.pathname === "/api/auth/email/verify"
+    ) {
+      const account = fixtureSession(req);
+      if (!account) write(401, { error: "Sign in." });
+      else if (u.pathname === "/api/auth/me") payload = account;
+      else if (u.pathname === "/api/auth/email/request") {
+        const { email } = await bodyJSON(req);
+        account.email = email;
+        tokens.set(account.handle, "resent-" + account.handle);
+        write(202, { status: "queued" });
+      } else {
+        const { token } = await bodyJSON(req);
+        if (!token || token !== tokens.get(account.handle))
+          write(400, { error: "This link is invalid or expired." });
+        else {
+          account.email_verified = true;
+          account.verification_required = false;
+          tokens.delete(account.handle);
+          payload = { status: "verified" };
+        }
+      }
+    } else if (u.pathname === "/api/auth/logout") {
+      res.setHeader("Set-Cookie", "fixture_auth=; Max-Age=0; Path=/");
+      payload = {};
+    } else if (
       u.pathname === "/api/auth/login" ||
       u.pathname === "/api/auth/register"
     ) {
+      const { handle, email } = await bodyJSON(req);
+      if (u.pathname.endsWith("/register")) {
+        accounts.set(handle, {
+          handle,
+          email,
+          email_verified: false,
+          verification_required: true,
+        });
+        tokens.set(handle, "initial-" + handle);
+      }
+      const id = accounts.has(handle) ? handle : "1";
       res.setHeader(
         "Set-Cookie",
-        "fixture_auth=1; Path=/; HttpOnly; SameSite=Lax",
+        "fixture_auth=" + id + "; Path=/; HttpOnly; SameSite=Lax",
       );
-      payload = { handle: "fixture_renter" };
+      payload = accounts.get(id);
     } else if (u.pathname === "/api/landlords/7/reviews") {
       let body = "";
       for await (const chunk of req) body += chunk;

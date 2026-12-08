@@ -6,7 +6,8 @@ import { api, ApiError } from "@/lib/client";
 import { canRateRelationship, label } from "@/lib/format.mjs";
 import { propertyCategoryLabel } from "@/lib/submissions.mjs";
 import type { Profile, PropertyAddress } from "@/lib/models";
-import { useSession } from "./Session";
+import { useSession, type SessionAccount } from "./Session";
+import { VerificationGate } from "./VerificationGate";
 import { EvidenceUpload } from "./EvidenceUpload";
 export function ReviewForm({
   initial,
@@ -82,10 +83,10 @@ export function ReviewForm({
     setBusy(true);
     try {
       if (expired) {
-        const current = await api<{ handle: string }>("/auth/me");
+        const current = await api<SessionAccount>("/auth/me");
         setExpired(false);
         if (current.handle !== session.handle) {
-          session.setHandle(current.handle);
+          session.setAccount(current);
           setError(
             "The signed-in alias changed. Confirm the public alias before submitting your review.",
           );
@@ -149,6 +150,8 @@ export function ReviewForm({
             Sign in or create an account
           </Link>
         </div>
+      ) : session.account?.verification_required ? (
+        <VerificationGate next={reviewPath} />
       ) : (
         <form className="formPanel" onSubmit={submit}>
           <p>

@@ -19,3 +19,9 @@ The root URL opens Discover with the original search and filter parameters. The 
 Discover offers direct filters for individual landlords, companies and housing authorities. Selecting a group preserves the active search and location and restarts pagination. Opening a profile and returning retains the selected group.
 
 Local businesses can submit private inquiries at `/advertise`. Eligible paid sponsorships appear beside geographically matched Discover results. Clicks use the approved sponsor referral endpoint. The public pilot suite opens the inquiry form without submitting data.
+
+The account page reads Google and email availability from `GET /api/auth/options`. It supports alias/password sign-in, Google consent, explicit Google linking to an existing alias, private email verification and resend. Verification links open `/account/verify` with the token in the fragment. Confirmation requires the requesting account and an explicit click. A renter returning after sign-in can resume their original contribution.
+
+Set `PUBLIC_ORIGIN` to the HTTPS site origin and configure `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` on the Go API. Register the exact redirect URI `<PUBLIC_ORIGIN>/api/auth/google/callback` in Google Cloud. Email verification requires `AUTH_EMAIL_VERIFICATION=true` on the API and worker, the same public origin and a running worker with `SMTP_HOST`, `SMTP_PORT` and `SMTP_FROM`. Configure `SMTP_USERNAME` and `SMTP_PASSWORD` when the mail relay uses authentication. The web service uses its existing server-side API origin.
+
+An empty property search offers an editable, moderated missing-property submission and an overview of the selected state's public sources. Address, city or ZIP queries and the selected state persist through sign-in. The application reconstructs the return link from recognized local property search parameters. A photo-only search first offers all matching address records.

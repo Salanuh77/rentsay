@@ -25,6 +25,8 @@ async function forward(request: NextRequest, { params }: Params) {
   }
   const headers = new Headers();
   const sponsorVisit = /^sponsorships\/[1-9]\d*\/visit$/.test(path.join("/"));
+  const googleStart = path.join("/") === "auth/google/start";
+  const googleCallback = path.join("/") === "auth/google/callback";
   if (sponsorVisit) {
     for (const key of ["sec-purpose", "purpose"]) {
       const value = request.headers.get(key);
@@ -70,6 +72,27 @@ async function forward(request: NextRequest, { params }: Params) {
         upstream.headers.get("content-type") || "application/json",
     });
     reply.set("x-content-type-options", "nosniff");
+    if (googleStart || googleCallback) {
+      reply.set("referrer-policy", "no-referrer");
+      if (upstream.status >= 300 && upstream.status < 400) {
+        const location = upstream.headers.get("location") || "";
+        const url = URL.parse(location);
+        const valid = googleStart
+          ? (request.nextUrl.searchParams.get("link") === "1" &&
+              location === "/account?auth_error=reauth") ||
+            (url?.origin === "https://accounts.google.com" &&
+              !url.username &&
+              !url.password &&
+              url.pathname === "/o/oauth2/v2/auth")
+          : ["/account", "/account?auth_error=google"].includes(location);
+        if (!valid)
+          return Response.json(
+            { error: "Google sign-in could not be completed." },
+            { status: 502 },
+          );
+        reply.set("location", location);
+      }
+    }
     if (sponsorVisit && upstream.status >= 300 && upstream.status < 400) {
       const location = URL.parse(upstream.headers.get("location") || "");
       if (
@@ -97,10 +120,15 @@ async function forward(request: NextRequest, { params }: Params) {
     }
     for (const cookie of upstream.headers.getSetCookie())
       reply.append("set-cookie", cookie);
-    return new Response(upstream.body, {
-      status: upstream.status,
-      headers: reply,
-    });
+    return new Response(
+      (googleStart || googleCallback) && reply.has("location")
+        ? null
+        : upstream.body,
+      {
+        status: upstream.status,
+        headers: reply,
+      },
+    );
   } catch {
     return Response.json(
       { error: "The directory service is temporarily unavailable." },

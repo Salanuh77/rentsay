@@ -7,6 +7,8 @@ export default function Privacy() {
     <h1>Reviews and privacy</h1>
     <h2>What readers see</h2>
     <p>Your public handle appears with your published review, ratings and whether you would rent from the landlord again. Choose a handle that you are comfortable sharing. Leave names of other tenants, unit numbers, phone numbers and private correspondence out of your review.</p>
+    <h2>Account sign-in</h2>
+    <p>When you verify an email address or use Google sign-in, RentSay keeps your email private. Your public alias identifies your contributions.</p>
     <h2>What staff review</h2>
     <p>Staff review submissions before publication. Your tenancy months help associate the review with the right landlord. Those dates stay private. Property ratings appear as category averages and counts on the property's page after publication.</p>
     <h2>Optional proof of tenancy</h2>

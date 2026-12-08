@@ -6,6 +6,12 @@ import type { PropertyAddress } from "@/lib/models";
 import { ServiceState } from "@/components/ServiceState";
 import { PropertyPhoto } from "@/components/PropertyPhoto";
 import { creditedPhotos } from "@/lib/photos.mjs";
+import {
+  propertySearchContext,
+  propertySearchUrl,
+  contributionUrl,
+} from "@/lib/submissions.mjs";
+import { PropertySearchCoverage } from "@/components/PropertySearchCoverage";
 export const metadata = { title: "Find a rental property" };
 export default async function Page({
   searchParams,
@@ -23,6 +29,13 @@ export default async function Page({
     cursor = String(params.cursor || "");
   const query = new URLSearchParams({ q, state, limit: "24" });
   const photosOnly = params.has_photo === "1";
+  const coverageState = states.find(([, code]) => code === state);
+  const searchContext = propertySearchContext({
+    from: "property-search",
+    q,
+    state,
+    has_photo: params.has_photo,
+  });
   if (photosOnly) query.set("has_photo", "1");
   if (cursor) query.set("cursor", cursor);
   const searching = q.length >= 2 || !!state || photosOnly;
@@ -79,6 +92,16 @@ export default async function Page({
           Only properties with photos
         </label>
       </form>
+      {(!response?.data || response.data.items.length > 0) && (
+        <p className="smallNote">
+          Coverage depends on local rental records.{" "}
+          <Link href={coverageState ? "/coverage/" + state : "/coverage"}>
+            {coverageState
+              ? "View sources for " + coverageState[2]
+              : "Compare coverage by state"}
+          </Link>
+        </p>
+      )}
       {!searching ? (
         <p className="smallNote">
           Search by address or choose a state to browse its property records.
@@ -129,12 +152,31 @@ export default async function Page({
           ))}
         </div>
       ) : (
-        <ServiceState
-          title="No matching rental properties"
-          message="Try another spelling, city or ZIP code, or submit the rental address for review."
-          href="/contribute?mode=property"
-          label="Add a rental property"
-        />
+        <>
+          <ServiceState
+            title={
+              photosOnly
+                ? "No matching photographed properties"
+                : "No matching rental properties"
+            }
+            message={
+              photosOnly
+                ? "Some indexed rentals have no published photograph. Check all property records for this area."
+                : "This search found no indexed rental address. Try another spelling or send the missing property for review."
+            }
+            href={
+              photosOnly
+                ? propertySearchUrl({ q, state })
+                : contributionUrl("property", null, null, searchContext)
+            }
+            label={
+              photosOnly
+                ? "Search all property records"
+                : "Report a missing property"
+            }
+          />
+          <PropertySearchCoverage state={state} />
+        </>
       )}
       {response?.data?.next_cursor && (
         <Link
@@ -152,9 +194,13 @@ export default async function Page({
           Next properties <ArrowRight size={16} />
         </Link>
       )}
-      <p className="smallNote">
-        <Link href="/contribute?mode=property">Add a landlord or property</Link>
-      </p>
+      {(!response?.data || response.data.items.length > 0) && (
+        <p className="smallNote">
+          <Link href="/contribute?mode=property">
+            Add a landlord or property
+          </Link>
+        </p>
+      )}
     </div>
   );
 }

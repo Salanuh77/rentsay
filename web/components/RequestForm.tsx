@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { api } from "@/lib/client";
 import { useSession } from "./Session";
+import { VerificationGate } from "./VerificationGate";
 const kinds: Record<string, string> = {
   profile: "Request a profile",
   correction: "Request a correction",
@@ -77,6 +78,8 @@ export function RequestForm({
             Sign in
           </Link>
         </div>
+      ) : session.account?.verification_required ? (
+        <VerificationGate next={back} />
       ) : (
         <form className="formPanel" onSubmit={submit}>
           <label>

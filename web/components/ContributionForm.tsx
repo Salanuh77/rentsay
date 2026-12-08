@@ -1,13 +1,16 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { useSession } from "./Session";
+import { useSession, type SessionAccount } from "./Session";
+import { VerificationGate } from "./VerificationGate";
 import { ExistingRecord, RecordMatches } from "./RecordLookup";
 import { api, ApiError } from "@/lib/client";
 import {
   submissionModes,
   submissionPayload,
   contributionUrl,
+  propertyDraft,
+  propertySearchUrl,
 } from "@/lib/submissions.mjs";
 import { states } from "@/lib/states.mjs";
 import { label } from "@/lib/format.mjs";
@@ -34,18 +37,22 @@ export function ContributionForm({
   initialMode,
   initialLandlord,
   initialProperty,
+  searchContext,
 }: {
   initialMode: ContributionMode;
   initialLandlord: RecordChoice | null;
   initialProperty: RecordChoice | null;
+  searchContext: { q: string; state: string; has_photo: string } | null;
 }) {
   const session = useSession(),
     [mode, setMode] = useState(initialMode),
     [landlord, setLandlord] = useState(initialLandlord),
     [property, setProperty] = useState(initialProperty);
+  const draft = propertyDraft(searchContext),
+    back = searchContext ? propertySearchUrl(searchContext) : "/discover";
   const [name, setName] = useState(""),
-    [address, setAddress] = useState(""),
-    [state, setState] = useState(""),
+    [address, setAddress] = useState(draft.address),
+    [state, setState] = useState(draft.state),
     [busy, setBusy] = useState(false),
     [error, setError] = useState(""),
     [expired, setExpired] = useState(false),
@@ -59,7 +66,7 @@ export function ContributionForm({
     if (saved) confirmation.current?.focus();
   }, [saved]);
   const shape = submissionModes[mode],
-    returnTo = contributionUrl(mode, landlord?.id, property?.id);
+    returnTo = contributionUrl(mode, landlord?.id, property?.id, searchContext);
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setError("");
@@ -72,10 +79,10 @@ export function ContributionForm({
         property?.id,
       );
       if (expired) {
-        const user = await api<{ handle: string }>("/auth/me");
+        const user = await api<SessionAccount>("/auth/me");
         setExpired(false);
         if (user.handle !== session.handle) {
-          session.setHandle(user.handle);
+          session.setAccount(user);
           setError(
             "Your signed-in alias changed. Check the alias before submitting.",
           );
@@ -92,8 +99,8 @@ export function ContributionForm({
   }
   return (
     <div className="narrow contentPage">
-      <Link className="back" href="/discover">
-        ← Landlord directory
+      <Link className="back" href={back}>
+        {searchContext ? "← Property search" : "← Landlord directory"}
       </Link>
       <span className="eyebrow">
         <i className="stroke" />
@@ -114,8 +121,10 @@ export function ContributionForm({
             Moderators check supporting information and existing records before
             publishing a contribution.
           </p>
-          <Link className="arrowLink" href="/discover">
-            Return to directory
+          <Link className="arrowLink" href={back}>
+            {searchContext
+              ? "Return to property search"
+              : "Return to directory"}
           </Link>
         </div>
       ) : (
@@ -153,6 +162,8 @@ export function ContributionForm({
                   Sign in to contribute
                 </Link>
               </>
+            ) : session.account?.verification_required ? (
+              <VerificationGate next={returnTo} />
             ) : (
               <form className="contributionFields" onSubmit={submit}>
                 <small>
@@ -226,7 +237,12 @@ export function ContributionForm({
                         />
                         <label>
                           City
-                          <input name="city" required maxLength={100} />
+                          <input
+                            name="city"
+                            required
+                            maxLength={100}
+                            defaultValue={draft.city}
+                          />
                         </label>
                         <div className="pair">
                           <label>
@@ -249,6 +265,7 @@ export function ContributionForm({
                             ZIP code
                             <input
                               name="zip"
+                              defaultValue={draft.zip}
                               required
                               pattern="[0-9]{5}(-[0-9]{4})?"
                               maxLength={10}

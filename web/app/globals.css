@@ -1549,3 +1549,11 @@ legend svg {
 
 .streetImagery { display: grid; justify-items: start; gap: .5rem; max-width: 640px; margin: .6rem 0 1.25rem; }
 .streetImagery iframe { border: 0; width: 100%; height: clamp(220px, 55vw, 340px); border-radius: 8px; }
+.accountSection {margin-top:16px;}
+.accountFields {display:grid;gap:14px;}
+.authDivider {display:flex;align-items:center;gap:10px;color:var(--soft);font-size:13px;}
+.authDivider::before,.authDivider::after {content:"";height:1px;background:var(--line);flex:1;}
+.googleButton {justify-content:center;}
+.coverageExcerpt {margin:18px 0; padding:16px 20px; border-left:3px solid var(--violet); background:#f1f0f4;}
+.coverageExcerpt h3 {margin:0;}
+.coverageExcerpt p {margin:6px 0; color:var(--soft);}

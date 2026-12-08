@@ -6,6 +6,9 @@ import {
   contributionUrl,
   submissionPayload,
   propertyCategoryLabel,
+  propertySearchContext,
+  propertySearchUrl,
+  propertyDraft,
 } from "../lib/submissions.mjs";
 function fields(extra = {}) {
   return new URLSearchParams({
@@ -121,5 +124,45 @@ test("the API controls eligibility for submitted relationships", () => {
       reviewable: false,
     }),
     false,
+  );
+});
+test("a missing rental keeps its address or ZIP, selected state and a local search return", () => {
+  const search = propertySearchContext({
+    from: "property-search",
+    q: " 12 Missing Lane ",
+    state: "NY",
+    next: "https://outside.example",
+  });
+  assert.deepEqual(propertyDraft(search), {
+    address: "12 Missing Lane",
+    city: "",
+    state: "NY",
+    zip: "",
+  });
+  assert.equal(
+    propertySearchUrl(search),
+    "/properties?q=12+Missing+Lane&state=NY",
+  );
+  assert.equal(
+    contributionUrl("property", null, null, search),
+    "/contribute?mode=property&from=property-search&q=12+Missing+Lane&state=NY",
+  );
+  assert.equal(propertyDraft({ q: "12345-6789" }).zip, "12345-6789");
+  assert.equal(propertyDraft({ q: "Albany" }).city, "Albany");
+  assert.equal(
+    propertySearchContext({ from: "external", q: "test", state: "NY" }),
+    null,
+  );
+  assert.equal(
+    propertySearchContext({ from: "property-search", q: "a".repeat(181) }),
+    null,
+  );
+  assert.equal(
+    propertySearchContext({
+      from: "property-search",
+      q: "city",
+      state: "//outside.example",
+    }).state,
+    "",
   );
 });
