@@ -1,0 +1,60 @@
+package main
+
+import (
+	"context"
+	"errors"
+	"github.com/Salanuh77/landlord-atlas/internal/api"
+	"github.com/Salanuh77/landlord-atlas/internal/ops"
+	"github.com/Salanuh77/landlord-atlas/internal/runtime"
+	"log/slog"
+	"net/http"
+	"net/netip"
+	"os"
+	"os/signal"
+	"strings"
+	"syscall"
+	"time"
+)
+
+func run() error {
+	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
+	defer stop()
+	p, e := runtime.Open(ctx)
+	if e != nil {
+		return e
+	}
+	defer p.Close()
+	addr := os.Getenv("API_ADDR")
+	if addr == "" {
+		addr = "127.0.0.1:8787"
+	}
+	cfg := api.Config{CookieSecure: os.Getenv("COOKIE_SECURE") != "false", ModeratorToken: os.Getenv("MODERATOR_TOKEN"), PublicOrigin: os.Getenv("PUBLIC_ORIGIN"), Extend: ops.Register}
+	for _, raw := range strings.Split(os.Getenv("TRUSTED_PROXY_CIDRS"), ",") {
+		if raw = strings.TrimSpace(raw); raw == "" {
+			continue
+		}
+		prefix, err := netip.ParsePrefix(raw)
+		if err != nil {
+			return err
+		}
+		cfg.TrustedProxies = append(cfg.TrustedProxies, prefix)
+	}
+	srv := &http.Server{Addr: addr, Handler: api.New(p, cfg), ReadHeaderTimeout: 5 * time.Second, ReadTimeout: 20 * time.Second, WriteTimeout: 25 * time.Second, IdleTimeout: 60 * time.Second, MaxHeaderBytes: 32 << 10}
+	done := make(chan error, 1)
+	go func() { done <- srv.ListenAndServe() }()
+	slog.Info("API listening", "address", addr)
+	select {
+	case e := <-done:
+		return e
+	case <-ctx.Done():
+	}
+	shutdown, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+	defer cancel()
+	return srv.Shutdown(shutdown)
+}
+func main() {
+	if e := run(); e != nil && !errors.Is(e, http.ErrServerClosed) {
+		slog.Error("API stopped", "error", e)
+		os.Exit(1)
+	}
+}
