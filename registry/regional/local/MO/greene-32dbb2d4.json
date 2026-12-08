@@ -1,0 +1,48 @@
+{
+  "state": "MO",
+  "catalog_coverage": {
+    "US Census": {
+      "geoid": "29077",
+      "name": "Greene County",
+      "state": "Missouri"
+    },
+    "country": "us",
+    "state": "mo",
+    "county": "Greene"
+  },
+  "catalog_area": "greene",
+  "catalog_layer": "county",
+  "catalog_path": "sources/us/mo/greene.json",
+  "catalog_evidence": "https://github.com/openaddresses/openaddresses/blob/08f2201b00b24894417d7b6c276f8e2c49a8d70a/sources/us/mo/greene.json",
+  "layer_type": "addresses",
+  "endpoint": "https://maps.springfieldmo.gov/arcgis/rest/services/Maps/OpenData/MapServer/0",
+  "ingestion_status": "discovery-only",
+  "intended_use": "address geocoding only",
+  "publisher_update_frequency": "unknown",
+  "reuse": {
+    "clearance": "pending publisher terms review",
+    "catalog_license": null,
+    "terms_url": null
+  },
+  "checked": "2026-12-07",
+  "title": "Address Points (Situs)",
+  "format": "ArcGIS REST JSON",
+  "publisher_host": "maps.springfieldmo.gov",
+  "field_mapping": {
+    "number": [
+      "PRIM_NUM",
+      "SUB_NUM"
+    ],
+    "city": "CITY",
+    "region": "STATE",
+    "postcode": "ZIP5"
+  },
+  "mapping_evidence": "Publisher layer fields checked against OpenAddresses",
+  "metadata_url": "https://maps.springfieldmo.gov/arcgis/rest/services/Maps/OpenData/MapServer/0?f=json",
+  "geometry_type": "esriGeometryPoint",
+  "publisher_credit": "City of Springfield GIS",
+  "publisher_evidence": "https://maps.springfieldmo.gov/arcgis/rest/services/Maps/OpenData/MapServer/0?f=json",
+  "count_evidence": "https://maps.springfieldmo.gov/arcgis/rest/services/Maps/OpenData/MapServer/0/query?f=json&where=1%3D1&returnCountOnly=true",
+  "upstream_rows": 131388,
+  "validation": "Public layer metadata, field mapping and positive count verified."
+}
