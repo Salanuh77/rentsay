@@ -118,7 +118,10 @@ test("renter finds the rental from its portfolio, sees per-category count, and r
   page,
 }) => {
   await page.goto("/landlords/7");
-  await page.getByRole("link", { name: "12 Test Lane", exact: true }).click();
+  await page
+    .locator("#portfolio")
+    .getByRole("link", { name: "12 Test Lane", exact: true })
+    .click();
   await expect(
     page.getByRole("heading", { name: "12 Test Lane" }),
   ).toBeVisible();
