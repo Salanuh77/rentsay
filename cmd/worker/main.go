@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	"flag"
 	"github.com/Salanuh77/landlord-atlas/internal/ingest"
 	"github.com/Salanuh77/landlord-atlas/internal/mailnotify"
 	"github.com/Salanuh77/landlord-atlas/internal/nychpd"
@@ -16,6 +17,8 @@ import (
 )
 
 func main() {
+	externalNYC := flag.Bool("external-nyc-scheduler", false, "delegate the NYC HPD and PLUTO schedule to an external job")
+	flag.Parse()
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
 	p, e := runtime.Open(ctx)
@@ -56,7 +59,12 @@ func main() {
 		photos.Run(ctx)
 	}()
 	nycStopped := make(chan struct{})
-	go func() { defer close(nycStopped); nychpd.Run(ctx, p) }()
+	go func() {
+		defer close(nycStopped)
+		if !*externalNYC {
+			nychpd.Run(ctx, p)
+		}
+	}()
 	w.Run(ctx, 3)
 	<-nycStopped
 	<-photosStopped

@@ -1,4 +1,4 @@
-// Package nychpd imports public rental registrations and explicitly typed individual owners.
+// Package nychpd imports NYC rental registrations and their explicitly typed owners.
 package nychpd
 
 import (
@@ -21,6 +21,7 @@ const PublicHost = "https://data.cityofnewyork.us"
 const contacts = "feu5-w2e2"
 const registrations = "tesw-yqqr"
 const contactFields = "registrationcontactid,registrationid,type,firstname,middleinitial,lastname"
+const corporateFields = "registrationcontactid,registrationid,type,corporationname"
 const registrationFields = "registrationid,buildingid,boro,boroid,block,lot,housenumber,streetname,zip,lastregistrationdate,registrationenddate"
 
 type Client struct {
@@ -33,6 +34,7 @@ type record struct {
 	Registration string `json:"registrationid"`
 	Building     string `json:"buildingid"`
 	Type         string `json:"type"`
+	Corporation  string `json:"corporationname"`
 	First        string `json:"firstname"`
 	Middle       string `json:"middleinitial"`
 	Last         string `json:"lastname"`
@@ -48,8 +50,8 @@ type record struct {
 }
 
 type Entry struct {
-	Key, External, Building, Name, Address, City, ZIP, Start, End string
-	BBL                                                           *int64
+	Key, External, Building, Name, Kind, Address, City, ZIP, Start, End string
+	BBL                                                                 *int64
 }
 type Snapshot struct {
 	Modified time.Time
@@ -177,9 +179,9 @@ func parcelID(b record) *int64 {
 	n := boro*1000000000 + block*10000 + lot
 	return &n
 }
-func combine(c, b record, day string) (Entry, bool) {
+func combine(c, b record, day string, scope ownerScope) (Entry, bool) {
 	city := map[string]string{"MANHATTAN": "New York", "BRONX": "Bronx", "BROOKLYN": "Brooklyn", "QUEENS": "Queens", "STATEN ISLAND": "Staten Island"}[strings.ToUpper(clean(b.Borough))]
-	if c.Type != "IndividualOwner" || c.Registration == "" || c.Registration != b.Registration || clean(c.First) == "" || clean(c.Last) == "" || clean(b.Number) == "" || clean(b.Street) == "" || city == "" || len(b.Start) < 10 || len(b.End) < 10 {
+	if c.Type != scope.role || c.Registration == "" || c.Registration != b.Registration || clean(b.Number) == "" || clean(b.Street) == "" || city == "" || len(b.Start) < 10 || len(b.End) < 10 {
 		return Entry{}, false
 	}
 	for _, id := range []string{c.Contact, c.Registration, b.Building} {
@@ -195,13 +197,31 @@ func combine(c, b record, day string) (Entry, bool) {
 	if _, err := time.Parse(time.DateOnly, end); err != nil || start > day || end < day {
 		return Entry{}, false
 	}
-	name := clean(c.First + " " + c.Middle + " " + c.Last)
+	var name, kind, prefix string
+	if scope.role == "CorporateOwner" {
+		name, kind, prefix = clean(c.Corporation), "recorded owner", "nyc-hpd:company:"
+		if name == "" {
+			return Entry{}, false
+		}
+		legalName := strings.ReplaceAll(strings.ToUpper(name), ".", "")
+		switch {
+		case strings.HasSuffix(legalName, " LLC"), strings.HasSuffix(legalName, " LIMITED LIABILITY COMPANY"):
+			kind = "LLC"
+		case strings.HasSuffix(legalName, " INC"), strings.HasSuffix(legalName, " INCORPORATED"), strings.HasSuffix(legalName, " CORP"), strings.HasSuffix(legalName, " CORPORATION"):
+			kind = "corporation"
+		}
+	} else {
+		if clean(c.First) == "" || clean(c.Last) == "" {
+			return Entry{}, false
+		}
+		name, kind, prefix = clean(c.First+" "+c.Middle+" "+c.Last), "individual", "nyc-hpd:contact:"
+	}
 	fingerprint := sha256.Sum256([]byte(strings.ToUpper(name)))
 	external := c.Registration + "/" + c.Contact
-	return Entry{Key: fmt.Sprintf("nyc-hpd:contact:%s:%x", external, fingerprint[:12]), External: external + "/" + b.Building, Building: "nyc-hpd:building:" + b.Building, Name: name, Address: clean(b.Number + " " + b.Street), City: city, ZIP: clean(b.ZIP), Start: start, End: end, BBL: parcelID(b)}, true
+	return Entry{Key: fmt.Sprintf("%s%s:%x", prefix, external, fingerprint[:12]), External: external + "/" + b.Building, Building: "nyc-hpd:building:" + b.Building, Name: name, Kind: kind, Address: clean(b.Number + " " + b.Street), City: city, ZIP: clean(b.ZIP), Start: start, End: end, BBL: parcelID(b)}, true
 }
 
-func (c Client) Fetch(ctx context.Context, now time.Time) (Snapshot, error) {
+func (c Client) fetch(ctx context.Context, now time.Time, scope ownerScope) (Snapshot, error) {
 	zone, err := time.LoadLocation("America/New_York")
 	if err != nil {
 		return Snapshot{}, err
@@ -212,7 +232,7 @@ func (c Client) Fetch(ctx context.Context, now time.Time) (Snapshot, error) {
 	g, groupCtx := errgroup.WithContext(ctx)
 	g.Go(func() error {
 		var err error
-		owners, cv, err = c.records(groupCtx, contacts, contactFields, "type='IndividualOwner'", "registrationcontactid")
+		owners, cv, err = c.records(groupCtx, contacts, scope.fields, "type='"+scope.role+"'", "registrationcontactid")
 		return err
 	})
 	g.Go(func() error {
@@ -233,7 +253,7 @@ func (c Client) Fetch(ctx context.Context, now time.Time) (Snapshot, error) {
 	conflictingParcels := make(map[string]bool)
 	for _, owner := range owners {
 		for _, building := range addresses[owner.Registration] {
-			v, ok := combine(owner, building, day)
+			v, ok := combine(owner, building, day, scope)
 			if !ok {
 				continue
 			}
@@ -269,7 +289,7 @@ func (c Client) Fetch(ctx context.Context, now time.Time) (Snapshot, error) {
 		}
 	}
 	if len(out.Entries) == 0 {
-		return Snapshot{}, fmt.Errorf("no active registered individual owners matched")
+		return Snapshot{}, fmt.Errorf("no current %s contacts matched registered buildings", scope.role)
 	}
 	return out, nil
 }

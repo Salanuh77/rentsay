@@ -15,6 +15,7 @@ import (
 
 func main() {
 	coordinatesOnly := flag.Bool("coordinates-only", false, "refresh pending or changed PLUTO parcel locations")
+	ifDue := flag.Bool("if-due", false, "honor the daily HPD freshness interval before processing parcel coordinates")
 	flag.Parse()
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
@@ -33,7 +34,7 @@ func main() {
 		log.Printf("Matched %d refreshed PLUTO parcels", n)
 		return
 	}
-	if err = nychpd.Import(ctx, db); err != nil {
+	if err = nychpd.Import(ctx, db, !*ifDue); err != nil {
 		log.Fatal(err)
 	}
 }

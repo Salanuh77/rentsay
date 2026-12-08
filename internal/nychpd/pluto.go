@@ -19,6 +19,9 @@ import (
 
 const pluto = "64uk-42ks"
 
+// Twenty publisher requests per run keep initial citywide geocoding bounded.
+const parcelBudget = 6000
+
 type point struct{ lat, lon float64 }
 
 func (c Client) parcelPoints(ctx context.Context, batch []int64) (map[int64]point, error) {
@@ -95,7 +98,7 @@ func Coordinates(ctx context.Context, p *pgxpool.Pool, c Client) (int, error) {
 	if err != nil {
 		return 0, err
 	}
-	rows, err := conn.Query(ctx, "SELECT DISTINCT bbl FROM nyc_hpd_parcels WHERE bbl IS NOT NULL AND pluto_updated<$1 ORDER BY bbl", version)
+	rows, err := conn.Query(ctx, "SELECT DISTINCT bbl FROM nyc_hpd_parcels WHERE bbl IS NOT NULL AND pluto_updated<$1 ORDER BY bbl LIMIT $2", version, parcelBudget)
 	if err != nil {
 		return 0, err
 	}

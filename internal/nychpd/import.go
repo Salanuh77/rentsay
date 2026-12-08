@@ -2,6 +2,7 @@ package nychpd
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"log"
 	"net/http"
@@ -11,12 +12,28 @@ import (
 	"github.com/jackc/pgx/v5/pgxpool"
 )
 
-const sourceID = "NY/nyc-hpd-individual-owners"
 const sourcePage = "https://www.nyc.gov/site/hpd/about/open-data.page"
 const termsPage = "https://data.cityofnewyork.us/stories/s/Terms-of-Use/k9k7-3cje"
 
+type ownerScope struct {
+	id, role, title, fields string
+}
+
+var individuals = ownerScope{"NY/nyc-hpd-individual-owners", "IndividualOwner", "NYC HPD individual-owner rental registrations", contactFields}
+var corporations = ownerScope{"NY/nyc-hpd-corporate-owners", "CorporateOwner", "NYC HPD corporate-owner rental registrations", corporateFields}
+
 // Refresh keeps the previous published version if either city feed changes or fails.
 func Refresh(ctx context.Context, p *pgxpool.Pool, c Client, force bool) (int, error) {
+	return refresh(ctx, p, c, force, individuals)
+}
+
+// RefreshCorporations publishes only organizations explicitly identified as rental owners.
+func RefreshCorporations(ctx context.Context, p *pgxpool.Pool, c Client, force bool) (int, error) {
+	return refresh(ctx, p, c, force, corporations)
+}
+
+func refresh(ctx context.Context, p *pgxpool.Pool, c Client, force bool, scope ownerScope) (int, error) {
+	sourceID := scope.id
 	conn, err := p.Acquire(ctx)
 	if err != nil {
 		return 0, err
@@ -39,7 +56,7 @@ func Refresh(ctx context.Context, p *pgxpool.Pool, c Client, force bool) (int, e
 			return 0, err
 		}
 	}
-	s, err := c.Fetch(ctx, time.Now())
+	s, err := c.fetch(ctx, time.Now(), scope)
 	if err != nil {
 		return 0, err
 	}
@@ -48,7 +65,7 @@ func Refresh(ctx context.Context, p *pgxpool.Pool, c Client, force bool) (int, e
 		return 0, err
 	}
 	defer tx.Rollback(ctx)
-	if err = save(ctx, tx, s); err != nil {
+	if err = save(ctx, tx, s, scope); err != nil {
 		return 0, err
 	}
 	var imported int
@@ -58,29 +75,31 @@ func Refresh(ctx context.Context, p *pgxpool.Pool, c Client, force bool) (int, e
 	return imported, tx.Commit(ctx)
 }
 
-func save(ctx context.Context, tx pgx.Tx, s Snapshot) error {
+func save(ctx context.Context, tx pgx.Tx, s Snapshot, scope ownerScope) error {
+	sourceID := scope.id
 	_, err := tx.Exec(ctx, `INSERT INTO sources(id,state,feed,title,url,license_url,upstream_count,enabled,publisher_modified,checked,priority)
- VALUES($1,'NY','nyc-hpd','NYC HPD individual-owner rental registrations',$2,$3,$4,true,$5,current_date,5)
- ON CONFLICT(id) DO UPDATE SET upstream_count=excluded.upstream_count,publisher_modified=excluded.publisher_modified,checked=current_date`, sourceID, sourcePage, termsPage, s.Total, s.Modified)
+ VALUES($1,'NY','nyc-hpd',$6,$2,$3,$4,true,$5,current_date,5)
+ ON CONFLICT(id) DO UPDATE SET upstream_count=excluded.upstream_count,publisher_modified=excluded.publisher_modified,checked=current_date`, sourceID, sourcePage, termsPage, s.Total, s.Modified, scope.title)
 	if err != nil {
 		return err
 	}
-	_, err = tx.Exec(ctx, `CREATE TEMP TABLE hpd_input(identity_key text NOT NULL,external_id text PRIMARY KEY,building text NOT NULL,name text NOT NULL,address text NOT NULL,city text NOT NULL,zip text NOT NULL,starts text NOT NULL,ends text NOT NULL,bbl bigint) ON COMMIT DROP`)
+	_, err = tx.Exec(ctx, `CREATE TEMP TABLE hpd_input(identity_key text NOT NULL,external_id text PRIMARY KEY,building text NOT NULL,name text NOT NULL,kind text NOT NULL,address text NOT NULL,city text NOT NULL,zip text NOT NULL,starts text NOT NULL,ends text NOT NULL,bbl bigint) ON COMMIT DROP`)
 	if err != nil {
 		return err
 	}
-	_, err = tx.CopyFrom(ctx, pgx.Identifier{"hpd_input"}, []string{"identity_key", "external_id", "building", "name", "address", "city", "zip", "starts", "ends", "bbl"}, pgx.CopyFromSlice(len(s.Entries), func(i int) ([]any, error) {
+	_, err = tx.CopyFrom(ctx, pgx.Identifier{"hpd_input"}, []string{"identity_key", "external_id", "building", "name", "kind", "address", "city", "zip", "starts", "ends", "bbl"}, pgx.CopyFromSlice(len(s.Entries), func(i int) ([]any, error) {
 		r := s.Entries[i]
-		return []any{r.Key, r.External, r.Building, r.Name, r.Address, r.City, r.ZIP, r.Start, r.End, r.BBL}, nil
+		return []any{r.Key, r.External, r.Building, r.Name, r.Kind, r.Address, r.City, r.ZIP, r.Start, r.End, r.BBL}, nil
 	}))
 	if err != nil {
 		return err
 	}
-	_, err = tx.Exec(ctx, `INSERT INTO properties(identity_key,address,city,state,zip)
+	_, err = tx.Exec(ctx, `ANALYZE hpd_input;
+ INSERT INTO properties(identity_key,address,city,state,zip)
  SELECT DISTINCT ON(building) building,address,city,'NY',zip FROM hpd_input ORDER BY building,starts DESC,external_id
  ON CONFLICT(identity_key) DO UPDATE SET address=excluded.address,city=excluded.city,state=excluded.state,zip=excluded.zip,updated_at=now()
  WHERE (properties.address,properties.city,properties.zip) IS DISTINCT FROM (excluded.address,excluded.city,excluded.zip);
- INSERT INTO landlords(identity_key,name,kind) SELECT DISTINCT identity_key,name,'individual' FROM hpd_input WHERE hpd_discloses_name(name) ORDER BY identity_key
+ INSERT INTO landlords(identity_key,name,kind) SELECT DISTINCT ON (identity_key) identity_key,name,kind FROM hpd_input WHERE hpd_discloses_name(name) ORDER BY identity_key,name
  ON CONFLICT(identity_key) DO UPDATE SET name=excluded.name WHERE landlords.name<>excluded.name;
  CREATE TEMP TABLE hpd_edges ON COMMIT DROP AS SELECT i.external_id,l.id AS landlord_id,p.id AS property_id,i.starts::date AS starts,i.ends::date AS ends FROM hpd_input i JOIN directory_landlords l USING(identity_key) JOIN properties p ON p.identity_key=i.building;
  CREATE UNIQUE INDEX ON hpd_edges(external_id);
@@ -126,15 +145,10 @@ func Run(ctx context.Context, p *pgxpool.Pool) {
 	defer ticker.Stop()
 	for {
 		runCtx, cancel := context.WithTimeout(ctx, 30*time.Minute)
-		count, err := Refresh(runCtx, p, OfficialClient(), false)
-		if err == nil {
-			_, err = Coordinates(runCtx, p, OfficialClient())
-		}
+		err := Import(runCtx, p, false)
 		cancel()
 		if err != nil && ctx.Err() == nil {
 			log.Printf("NYC HPD rental owners: %v", err)
-		} else if count > 0 {
-			log.Printf("Refreshed %d NYC HPD rental owner registrations", count)
 		}
 		select {
 		case <-ctx.Done():
@@ -144,15 +158,24 @@ func Run(ctx context.Context, p *pgxpool.Pool) {
 	}
 }
 
-func Import(ctx context.Context, p *pgxpool.Pool) error {
-	n, err := Refresh(ctx, p, OfficialClient(), true)
-	if err != nil {
-		return fmt.Errorf("NYC HPD: %w", err)
+func Import(ctx context.Context, p *pgxpool.Pool, force bool) error {
+	c := OfficialClient()
+	var failures []error
+	for _, scope := range []ownerScope{individuals, corporations} {
+		n, err := refresh(ctx, p, c, force, scope)
+		if err != nil {
+			failures = append(failures, fmt.Errorf("NYC HPD %s: %w", scope.role, err))
+			continue
+		}
+		if n > 0 {
+			log.Printf("Imported %d NYC HPD %s registrations", n, scope.role)
+		}
 	}
-	log.Printf("Imported %d active individual-owner records (zero if another refresh holds the lease)", n)
-	m, err := Coordinates(ctx, p, OfficialClient())
-	if err == nil {
+	m, err := Coordinates(ctx, p, c)
+	if err != nil {
+		failures = append(failures, fmt.Errorf("NYC PLUTO parcels: %w", err))
+	} else {
 		log.Printf("Matched %d refreshed PLUTO parcels", m)
 	}
-	return err
+	return errors.Join(failures...)
 }
