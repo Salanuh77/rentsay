@@ -74,3 +74,38 @@ test("geographic imagery is labeled and street view waits for an explicit action
     page.getByRole("link", { name: "View property relationships" }),
   ).toHaveAttribute("href", "/landlords/9#portfolio");
 });
+
+test("pagination retries without losing the selected photo or interrupting a return to an earlier image", async ({
+  page,
+}) => {
+  let attempts = 0;
+  let release!: () => void;
+  const gate = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  await page.route("**/api/landlords/7/photos?**", async (route) => {
+    attempts++;
+    if (attempts === 1) return route.fulfill({ status: 503 });
+    await gate;
+    return route.continue();
+  });
+  await page.goto("/landlords/7/photos");
+  const viewer = page.getByRole("region", { name: "Property photo viewer" });
+  const next = viewer.getByRole("button", { name: "Next photo" });
+  await next.click();
+  await next.click();
+  await expect(
+    page.getByRole("alert", { name: "" }).filter({ hasText: "Try again" }),
+  ).toBeVisible();
+  await expect(viewer.getByRole("img", { name: /Courtyard/ })).toBeVisible();
+  await next.click();
+  await expect.poll(() => attempts).toBe(2);
+  await viewer.getByRole("button", { name: "Previous photo" }).click();
+  release();
+  await expect(
+    page.getByRole("button", { name: /Show photo 3/ }),
+  ).toBeVisible();
+  await expect(
+    viewer.getByRole("img", { name: /façade photographed at 12/ }),
+  ).toBeVisible();
+});

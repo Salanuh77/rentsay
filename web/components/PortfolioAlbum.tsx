@@ -73,7 +73,8 @@ export function PortfolioAlbum({
       if (page.next_cursor === cursor) throw Error();
       setRows([...rows, ...additions]);
       setCursor(page.next_cursor);
-      if (advance && additions.length) select(rows.length);
+      if (advance && additions.length)
+        select((index) => (index === rows.length - 1 ? rows.length : index));
     } catch {
       if (!controller.signal.aborted) setFailed(true);
     } finally {
