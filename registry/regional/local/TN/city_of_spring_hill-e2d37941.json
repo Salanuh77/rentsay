@@ -1,0 +1,59 @@
+{
+  "state": "TN",
+  "catalog_coverage": {
+    "US Census": {
+      "geoid": "4770580",
+      "name": "City of Spring Hill",
+      "state": "Tennessee"
+    },
+    "country": "us",
+    "state": "tn",
+    "city": "Spring Hill"
+  },
+  "catalog_area": "city_of_spring_hill",
+  "catalog_layer": "city",
+  "catalog_path": "sources/us/tn/city_of_spring_hill.json",
+  "catalog_evidence": "https://github.com/openaddresses/openaddresses/blob/08f2201b00b24894417d7b6c276f8e2c49a8d70a/sources/us/tn/city_of_spring_hill.json",
+  "layer_type": "addresses",
+  "endpoint": "https://services1.arcgis.com/tF0XsRR9ptiKNVW2/arcgis/rest/services/SiteAddressPoint_SpringHill_view/FeatureServer/28",
+  "ingestion_status": "discovery-only",
+  "intended_use": "address geocoding only",
+  "publisher_update_frequency": "unknown",
+  "reuse": {
+    "clearance": "pending publisher terms review",
+    "catalog_license": {
+      "attribution": true,
+      "attribution name": "City of Spring Hill, TN",
+      "presumed": true,
+      "remarks": "https://www.springhilltn.org/697/GIS"
+    },
+    "terms_url": null,
+    "publisher_terms_present": false
+  },
+  "checked": "2026-12-07",
+  "title": "SiteAddressPoint_SpringHill",
+  "format": "ArcGIS REST JSON",
+  "publisher_host": "services1.arcgis.com",
+  "field_mapping": {
+    "number": "ADDR_HN",
+    "street": [
+      "ADDR_SN",
+      "ADDR_ST",
+      "ADDR_SD"
+    ],
+    "city": "CITY",
+    "region": "State",
+    "postcode": "ZIP"
+  },
+  "mapping_evidence": "Publisher layer fields checked against OpenAddresses",
+  "metadata_url": "https://services1.arcgis.com/tF0XsRR9ptiKNVW2/arcgis/rest/services/SiteAddressPoint_SpringHill_view/FeatureServer/28?f=json",
+  "geometry_type": "esriGeometryPoint",
+  "publisher_credit": null,
+  "publisher_evidence": "https://www.arcgis.com/sharing/rest/portals/tF0XsRR9ptiKNVW2?f=json",
+  "publisher_organization": "City of Spring Hill",
+  "publisher_portal_key": "SH-TN",
+  "count_evidence": "https://services1.arcgis.com/tF0XsRR9ptiKNVW2/arcgis/rest/services/SiteAddressPoint_SpringHill_view/FeatureServer/28/query?f=json&where=1%3D1&returnCountOnly=true",
+  "upstream_rows": 28490,
+  "validation": "Public layer metadata, field mapping and positive count verified.",
+  "publisher_item": "https://www.arcgis.com/home/item.html?id=c35c01967f4a40ebb65aa8f8dedf0be2"
+}
