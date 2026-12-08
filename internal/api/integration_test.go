@@ -31,7 +31,9 @@ func sandboxDB(t *testing.T) *pgxpool.Pool {
 		t.Fatal(e)
 	}
 	t.Cleanup(admin.Close)
-	if _, e = admin.Exec(ctx, "CREATE EXTENSION IF NOT EXISTS postgis WITH SCHEMA public; CREATE EXTENSION IF NOT EXISTS pg_trgm WITH SCHEMA public"); e != nil {
+	// Use the acceptance suite's transaction lock while both test processes
+	// initialize a fresh database. IF NOT EXISTS alone races in pg_extension.
+	if _, e = admin.Exec(ctx, "SELECT pg_advisory_xact_lock(9745023); CREATE EXTENSION IF NOT EXISTS postgis WITH SCHEMA public; CREATE EXTENSION IF NOT EXISTS pg_trgm WITH SCHEMA public"); e != nil {
 		t.Fatal(e)
 	}
 	var b [12]byte
