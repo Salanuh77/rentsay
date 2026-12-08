@@ -1,0 +1,59 @@
+{
+  "state": "KS",
+  "catalog_coverage": {
+    "US Census": {
+      "geoid": "20045",
+      "name": "Douglas County",
+      "state": "Kansas"
+    },
+    "country": "us",
+    "state": "ks",
+    "county": "Douglas"
+  },
+  "catalog_area": "douglas",
+  "catalog_layer": "county",
+  "catalog_path": "sources/us/ks/douglas.json",
+  "catalog_evidence": "https://github.com/openaddresses/openaddresses/blob/08f2201b00b24894417d7b6c276f8e2c49a8d70a/sources/us/ks/douglas.json",
+  "layer_type": "addresses",
+  "endpoint": "https://services.arcgis.com/8O9UlSTnqjKptoda/arcgis/rest/services/Address_Point/FeatureServer/0",
+  "ingestion_status": "discovery-only",
+  "intended_use": "address geocoding only",
+  "publisher_update_frequency": "unknown",
+  "reuse": {
+    "clearance": "pending publisher terms review",
+    "catalog_license": null,
+    "terms_url": "https://www.arcgis.com/home/item.html?id=0e4a33c0f05e483284f046c220b8f0c0",
+    "publisher_terms_present": true,
+    "terms_excerpt": "DISCLAIMER OF USE OF PUBLIC RECORD INFORMATION OR DATA The public record, including information in a digital or"
+  },
+  "checked": "2026-12-07",
+  "title": "Address Point",
+  "format": "ArcGIS REST JSON",
+  "publisher_host": "services.arcgis.com",
+  "field_mapping": {
+    "number": [
+      "HNO",
+      "HNS"
+    ],
+    "street": [
+      "PRD",
+      "RD",
+      "STS"
+    ],
+    "city": "MUNI",
+    "district": "COUNTY",
+    "region": "STATE",
+    "postcode": "ZIP"
+  },
+  "mapping_evidence": "Publisher layer fields checked against OpenAddresses",
+  "metadata_url": "https://services.arcgis.com/8O9UlSTnqjKptoda/arcgis/rest/services/Address_Point/FeatureServer/0?f=json",
+  "geometry_type": "esriGeometryPoint",
+  "publisher_credit": "Douglas County, Kansas, GIS division; City of Lawrence, KS, GIS department; City of Lawrence Planning and Development Services. Kansas NG9-1-1 GIS Data Model Version 2.0",
+  "publisher_evidence": "https://www.arcgis.com/sharing/rest/portals/8O9UlSTnqjKptoda?f=json",
+  "publisher_organization": "City of Lawrence, Kansas",
+  "publisher_portal_key": "lawrenceks",
+  "count_evidence": "https://services.arcgis.com/8O9UlSTnqjKptoda/arcgis/rest/services/Address_Point/FeatureServer/0/query?f=json&where=1%3D1&returnCountOnly=true",
+  "upstream_rows": 63258,
+  "validation": "Public layer metadata, field mapping and positive count verified.",
+  "publisher_item": "https://www.arcgis.com/home/item.html?id=0e4a33c0f05e483284f046c220b8f0c0"
+}
