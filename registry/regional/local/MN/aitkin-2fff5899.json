@@ -1,0 +1,42 @@
+{
+  "state": "MN",
+  "catalog_coverage": {
+    "US Census": {
+      "geoid": "27001",
+      "name": "Aitkin County",
+      "state": "Minnesota"
+    },
+    "country": "us",
+    "state": "mn",
+    "county": "Aitkin"
+  },
+  "catalog_area": "aitkin",
+  "catalog_layer": "county",
+  "catalog_path": "sources/us/mn/aitkin.json",
+  "catalog_evidence": "https://github.com/openaddresses/openaddresses/blob/08f2201b00b24894417d7b6c276f8e2c49a8d70a/sources/us/mn/aitkin.json",
+  "layer_type": "parcels",
+  "endpoint": "https://gisweb.co.aitkin.mn.us/arcgis/rest/services/ParcelSearch/MapServer/0",
+  "ingestion_status": "discovery-only",
+  "intended_use": "parcel matching",
+  "publisher_update_frequency": "unknown",
+  "reuse": {
+    "clearance": "pending publisher terms review",
+    "catalog_license": null,
+    "terms_url": null
+  },
+  "checked": "2026-12-07",
+  "title": "Parcels",
+  "format": "ArcGIS REST JSON",
+  "publisher_host": "gisweb.co.aitkin.mn.us",
+  "field_mapping": {
+    "pid": "PRCL_NBR"
+  },
+  "mapping_evidence": "Publisher layer fields checked against OpenAddresses",
+  "metadata_url": "https://gisweb.co.aitkin.mn.us/arcgis/rest/services/ParcelSearch/MapServer/0?f=json",
+  "geometry_type": "esriGeometryPolygon",
+  "publisher_credit": null,
+  "publisher_evidence": "https://gisweb.co.aitkin.mn.us/arcgis/rest/services/ParcelSearch/MapServer/0?f=json",
+  "count_evidence": "https://gisweb.co.aitkin.mn.us/arcgis/rest/services/ParcelSearch/MapServer/0/query?f=json&where=1%3D1&returnCountOnly=true",
+  "upstream_rows": 42956,
+  "validation": "Public layer metadata, field mapping and positive count verified."
+}
