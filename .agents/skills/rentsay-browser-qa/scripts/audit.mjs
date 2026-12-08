@@ -22,7 +22,11 @@ try {
  const routes=[['home','/'],['directory','/discover'],['atlas','/atlas'],['advertise','/advertise'],['photo-directory','/properties?has_photo=1'],['coverage','/coverage'],['state-sources','/coverage/MD'],['contribute','/contribute'],['empty','/discover?q=rent-say-unmatched-9z61'],['account','/account'],['request','/requests?kind=profile']];
  routes.push(['california','/discover?state=CA'],['companies','/discover?group=companies']);
  const photographed=await fetch(new URL('/api/properties?has_photo=1&limit=1',origin));
- if(photographed.ok){const photo=(await photographed.json()).items?.[0];if(photo)routes.push(['photographed-property','/properties/'+photo.id])}
+ if(photographed.ok){
+   const photo=(await photographed.json()).items?.[0];
+   if(photo)routes.push(['photographed-property','/properties/'+photo.id]);
+   if(photo?.album_landlord_id)routes.push(['landlord-photo-album','/landlords/'+photo.album_landlord_id+'/photos']);
+ }
  if(first) routes.push(['profile','/landlords/'+first.id],['review','/landlords/'+first.id+'/review']);
  if(first){
    const response=await fetch(new URL('/api/landlords/'+first.id,origin));
