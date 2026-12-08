@@ -27,7 +27,7 @@ export function StreetView({ property, embedKey }: { property: Location; embedKe
   return (
     <section className="rentalMap" aria-label={"Street imagery near " + address} id="location">
       <h2>Map and Street View</h2>
-      <p className="muted">{point ? "Explore the address and the nearest available outdoor panorama." : "Find this address on Google Maps. Street View needs a confirmed map location."}</p>
+      <p className="muted">{point ? "Explore the address and the nearest available outdoor panorama." : "Look up this rental address on Google Maps."}</p>
       {embedKey && <div className="rentalMapModes" aria-label="Google map views">
         <button type="button" disabled={!ready} aria-pressed={view === "place"} onClick={() => setView("place")}><MapPin size={16} />Show property map</button>
         {point && <button type="button" disabled={!ready} aria-pressed={view === "streetview"} onClick={() => setView("streetview")}><PersonStanding size={17} />Show nearby street view</button>}

@@ -16,6 +16,7 @@ import { PropertyPhoto } from "@/components/PropertyPhoto";
 import { StreetView } from "@/components/StreetView";
 import { AerialPhoto } from "@/components/AerialPhoto";
 import { RentalImage } from "@/components/RentalImage";
+import { aerialImageURL } from "@/lib/aerial.mjs";
 import { creditedPhotos } from "@/lib/photos.mjs";
 import type { PropertyPhoto as Photo } from "@/lib/models";
 export const metadata = { title: "Rental property record" };
@@ -43,6 +44,7 @@ export default async function Page({
       </div>
     );
   const photos: Photo[] = creditedPhotos(data.photos);
+  const hasAerial = Boolean(aerialImageURL({state: data.state, lat: data.lat, lon: data.lon}));
   return (
     <div className="frame contentPage profile">
       <Link className="back" href="/properties">
@@ -62,7 +64,7 @@ export default async function Page({
       </nav>
       <div className="buildingMedia">
       <div>
-        <RentalImage key={data.id} property={data} streetOnly />
+        <RentalImage key={data.id} property={data} streetOnly={hasAerial || photos.length > 0} />
         <StreetView key={data.id} property={data} embedKey={process.env.MAPS_EMBED_BROWSER_KEY} />
       </div>
       {photos.length > 0 && (
