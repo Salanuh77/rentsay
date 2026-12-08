@@ -1,0 +1,10 @@
+{
+  "state": "MT",
+  "feed": "assisted-multifamily",
+  "publisher_item": "https://www.arcgis.com/home/item.html?id=f4721da932a94b218bdb5a861fd7429e",
+  "publisher_modified": "2026-10-25T22:04:27+00:00",
+  "checked": "2026-12-07",
+  "upstream_records": 116,
+  "where": "STD_ST='MT' AND (IS_HOSPITAL_IND='N' AND IS_NURSING_HOME_IND='N' AND TOTAL_ASSISTED_UNIT_COUNT > 0)",
+  "enabled": true
+}
