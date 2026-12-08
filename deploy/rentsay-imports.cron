@@ -5,3 +5,5 @@ PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 37 6 3 * * root /usr/bin/flock -n /run/lock/rentsay-city-area.lock /usr/bin/python3 /opt/rentsay/deploy/refresh-city-area.py 2>&1 | /usr/bin/logger -t rentsay-city-area
 
 24 7 * * * root /usr/bin/flock -n /run/lock/rentsay-violations.lock /bin/bash /opt/rentsay/deploy/refresh-violations.sh 2>&1 | /usr/bin/logger -t rentsay-violations
+
+17 8 9 * * root /usr/bin/flock -n /run/lock/rentsay-census.lock /bin/bash /opt/rentsay/deploy/refresh-census.sh 2>&1 | /usr/bin/logger -t rentsay-census

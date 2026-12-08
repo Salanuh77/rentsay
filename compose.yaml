@@ -78,6 +78,13 @@ services:
       S3_TLS: ${S3_TLS:-true}
     depends_on:
       grants: {condition: service_completed_successfully}
+  census:
+    profiles: ["imports"]
+    build: ./tools/census
+    environment:
+      DATABASE_URL: postgres://atlas_worker:${WORKER_DB_PASSWORD}@db/atlas?sslmode=disable
+    depends_on:
+      db: {condition: service_healthy}
   web:
     build: ./web
     restart: unless-stopped

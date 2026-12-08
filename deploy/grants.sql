@@ -1,4 +1,6 @@
 GRANT SELECT ON sources,landlords,properties,relationships,landlord_aliases,reviews,review_scores,review_categories,rental_listings,housing_violations,verified_representatives,verification_records,landlord_responses,moderation_reports,moderation_audit,accounts,sessions,rate_buckets,entity_candidates TO atlas_api;
+GRANT SELECT, INSERT ON landlord_ids TO atlas_api,atlas_worker;
+REVOKE UPDATE ON landlord_ids FROM atlas_api,atlas_worker;
 GRANT INSERT,UPDATE,DELETE ON accounts,sessions,rate_buckets,review_scores,reviews,moderation_reports,landlord_responses,verified_representatives,verification_records,entity_candidates TO atlas_api;
 GRANT INSERT,UPDATE ON sources,landlords,properties,relationships TO atlas_api;
 GRANT INSERT ON moderation_audit TO atlas_api;
@@ -36,3 +38,5 @@ REVOKE ALL ON SEQUENCE sponsorship_inquiries_id_seq,sponsorships_id_seq FROM atl
 GRANT SELECT,INSERT,UPDATE,DELETE ON housing_violations TO atlas_worker;
 GRANT SELECT,INSERT,UPDATE,DELETE ON auth_email_challenges,auth_google_attempts TO atlas_api;
 GRANT SELECT,UPDATE,DELETE ON auth_email_challenges TO atlas_worker;
+GRANT SELECT ON census_boundary_sources,census_geographies,census_boundary_parts,property_census_geographies TO atlas_api;
+GRANT SELECT,INSERT,UPDATE,DELETE ON census_boundary_sources,census_geographies,census_boundary_parts TO atlas_worker;

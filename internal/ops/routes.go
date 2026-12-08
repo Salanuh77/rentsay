@@ -71,6 +71,11 @@ func reason(v string) bool { return len(strings.TrimSpace(v)) >= 8 && len(v) <= 
 func Register(m *http.ServeMux, a *api.Server) {
 	s := service{api: a, bucket: privateobjects.Configured()}
 	m.HandleFunc("GET /api/coverage/{state}", wrap(s.stateCoverage))
+	m.HandleFunc("GET /api/geographies/layers", wrap(s.censusLayers))
+	m.HandleFunc("GET /api/geographies/shape", wrap(s.censusShape))
+	m.HandleFunc("GET /api/geographies", wrap(s.censusSearch))
+	m.HandleFunc("GET /api/geographies/{dataset}/{geoid}", wrap(s.censusShape))
+	m.HandleFunc("GET /api/properties/{id}/geographies", wrap(s.censusMemberships))
 	m.HandleFunc("GET /api/landlords/{id}/linked", wrap(s.linked))
 	m.HandleFunc("POST /api/reviews/{id}/evidence", wrap(s.upload))
 	for pattern, fn := range map[string]route{"GET /api/admin/ingestion": s.monitor, "GET /api/admin/evidence/{id}": s.document, "PATCH /api/admin/evidence/{id}": s.verify, "GET /api/admin/landlords/{id}/candidates": s.candidates, "POST /api/admin/identities": s.decideIdentity, "POST /api/admin/relationships": s.relationship, "POST /api/admin/representatives": s.representative} {

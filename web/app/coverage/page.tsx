@@ -17,6 +17,7 @@ export default async function Page() {
       </span>
       <h1>Data coverage</h1>
       <Link className="arrowLink" href="/atlas">Open the national atlas <ArrowUpRight size={15}/></Link>
+      <Link className="arrowLink" href="/coverage/geographies">Browse Census boundary coverage <ArrowUpRight size={15}/></Link>
       <p className="lead">
         Explore the public rental data available in each state. Source records
         can overlap, and coverage varies by program and locality.
