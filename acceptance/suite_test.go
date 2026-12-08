@@ -54,6 +54,7 @@ func TestTenantJourneys(t *testing.T) {
 		w.contributionSteps(sc)
 		w.propertyScoreSteps(sc)
 		w.partnerListingSteps(sc)
+		w.partnerListingSteps(sc)
 		w.sponsorshipSteps(sc)
 		w.accountSteps(sc)
 		w.verificationSteps(sc)
