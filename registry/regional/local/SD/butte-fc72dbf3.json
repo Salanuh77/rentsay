@@ -1,0 +1,55 @@
+{
+  "state": "SD",
+  "catalog_coverage": {
+    "US Census": {
+      "geoid": "46019",
+      "name": "Butte County",
+      "state": "South Dakota"
+    },
+    "country": "us",
+    "state": "sd",
+    "county": "Butte"
+  },
+  "catalog_area": "butte",
+  "catalog_layer": "county",
+  "catalog_path": "sources/us/sd/butte.json",
+  "catalog_evidence": "https://github.com/openaddresses/openaddresses/blob/08f2201b00b24894417d7b6c276f8e2c49a8d70a/sources/us/sd/butte.json",
+  "layer_type": "addresses",
+  "endpoint": "https://services5.arcgis.com/mdEJo5v0fnzDS3yR/arcgis/rest/services/Structures_and_Access_PUBLIC/FeatureServer/0",
+  "ingestion_status": "discovery-only",
+  "intended_use": "address geocoding only",
+  "publisher_update_frequency": "unknown",
+  "reuse": {
+    "clearance": "pending publisher terms review",
+    "catalog_license": null,
+    "terms_url": null,
+    "publisher_terms_present": false
+  },
+  "checked": "2026-12-07",
+  "title": "Structures",
+  "format": "ArcGIS REST JSON",
+  "publisher_host": "services5.arcgis.com",
+  "field_mapping": {
+    "number": "ADRS_NUM",
+    "street": [
+      "PRE_DIR",
+      "STRT_NM",
+      "STRT_NM_SFX",
+      "POST_DIR"
+    ],
+    "city": "NEW_CITY",
+    "region": "NEW_ST",
+    "postcode": "NEW_ZIP"
+  },
+  "mapping_evidence": "Publisher layer fields checked against OpenAddresses",
+  "metadata_url": "https://services5.arcgis.com/mdEJo5v0fnzDS3yR/arcgis/rest/services/Structures_and_Access_PUBLIC/FeatureServer/0?f=json",
+  "geometry_type": "esriGeometryPoint",
+  "publisher_credit": null,
+  "publisher_evidence": "https://www.arcgis.com/sharing/rest/portals/mdEJo5v0fnzDS3yR?f=json",
+  "publisher_organization": "Butte County Sheriff's Office",
+  "publisher_portal_key": "BCSOSD",
+  "count_evidence": "https://services5.arcgis.com/mdEJo5v0fnzDS3yR/arcgis/rest/services/Structures_and_Access_PUBLIC/FeatureServer/0/query?f=json&where=1%3D1&returnCountOnly=true",
+  "upstream_rows": 6664,
+  "validation": "Public layer metadata, field mapping and positive count verified.",
+  "publisher_item": "https://www.arcgis.com/home/item.html?id=c79795e3da284951a5cea821b86a882c"
+}
