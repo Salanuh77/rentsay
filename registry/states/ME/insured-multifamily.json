@@ -1,0 +1,10 @@
+{
+  "state": "ME",
+  "feed": "insured-multifamily",
+  "publisher_item": "https://www.arcgis.com/home/item.html?id=8047154d02664441acb2b1e8881cdad3",
+  "publisher_modified": "2026-10-25T22:02:31+00:00",
+  "checked": "2026-12-07",
+  "upstream_records": 24,
+  "where": "STD_ST='ME' AND (IS_HOSPITAL_IND='N' AND IS_NURSING_HOME_IND='N' AND IS_BOARD_AND_CARE_IND='N' AND IS_ASSISTED_LIVING_IND='N' AND TOTAL_ASSISTED_UNIT_COUNT > 0)",
+  "enabled": true
+}
