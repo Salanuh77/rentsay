@@ -1,0 +1,77 @@
+name: landlord-atlas
+x-go: &go
+  build: .
+  image: landlord-atlas-go:local
+services:
+  db:
+    image: postgis/postgis:18-3.7
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: atlas
+      POSTGRES_USER: atlas_owner
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run scripts/configure.py first}
+      API_DB_PASSWORD: ${API_DB_PASSWORD:?Run scripts/configure.py first}
+      WORKER_DB_PASSWORD: ${WORKER_DB_PASSWORD:?Run scripts/configure.py first}
+    volumes:
+      - pgdata:/var/lib/postgresql
+      - ./deploy/init-roles.sh:/docker-entrypoint-initdb.d/20-atlas-roles.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U atlas_owner -d atlas"]
+      interval: 5s
+      timeout: 3s
+      retries: 25
+  migrate:
+    <<: *go
+    command: ["migrate"]
+    environment:
+      DATABASE_URL: postgres://atlas_owner:${POSTGRES_PASSWORD}@db/atlas?sslmode=disable
+    depends_on:
+      db: {condition: service_healthy}
+  grants:
+    image: postgis/postgis:18-3.7
+    environment: {PGPASSWORD: "${POSTGRES_PASSWORD}"}
+    volumes: ["./deploy/grants.sql:/grants.sql:ro"]
+    command: ["psql","-h","db","-U","atlas_owner","-d","atlas","-v","ON_ERROR_STOP=1","-f","/grants.sql"]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+  api:
+    <<: *go
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgres://atlas_api:${API_DB_PASSWORD}@db/atlas?sslmode=disable
+      API_ADDR: 0.0.0.0:8787
+      COOKIE_SECURE: ${COOKIE_SECURE:-true}
+      PUBLIC_ORIGIN: ${PUBLIC_ORIGIN:-http://localhost:3000}
+      MODERATOR_TOKEN: ${MODERATOR_TOKEN:?Run scripts/configure.py first}
+      S3_ENDPOINT: ${S3_ENDPOINT:-}
+      S3_ACCESS_KEY: ${S3_ACCESS_KEY:-}
+      S3_SECRET_KEY: ${S3_SECRET_KEY:-}
+      S3_BUCKET: ${S3_BUCKET:-}
+      S3_REGION: ${S3_REGION:-}
+      S3_TLS: ${S3_TLS:-true}
+    depends_on:
+      grants: {condition: service_completed_successfully}
+  worker:
+    <<: *go
+    restart: unless-stopped
+    command: ["worker"]
+    environment:
+      DATABASE_URL: postgres://atlas_worker:${WORKER_DB_PASSWORD}@db/atlas?sslmode=disable
+      S3_ENDPOINT: ${S3_ENDPOINT:-}
+      S3_ACCESS_KEY: ${S3_ACCESS_KEY:-}
+      S3_SECRET_KEY: ${S3_SECRET_KEY:-}
+      S3_BUCKET: ${S3_BUCKET:-}
+      S3_REGION: ${S3_REGION:-}
+      S3_TLS: ${S3_TLS:-true}
+    depends_on:
+      grants: {condition: service_completed_successfully}
+  web:
+    build: ./web
+    restart: unless-stopped
+    ports: ["127.0.0.1:3000:3000"]
+    environment:
+      API_ORIGIN: http://api:8787
+      PUBLIC_ORIGIN: ${PUBLIC_ORIGIN:-http://localhost:3000}
+    depends_on: [api]
+volumes:
+  pgdata: {}
