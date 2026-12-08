@@ -1,0 +1,42 @@
+{
+  "state": "WA",
+  "catalog_coverage": {
+    "US Census": {
+      "geoid": "5335275",
+      "name": "City of Kennewick",
+      "state": "Washington"
+    },
+    "country": "us",
+    "state": "wa",
+    "city": "Kennewick"
+  },
+  "catalog_area": "city_of_kennewick",
+  "catalog_layer": "city",
+  "catalog_path": "sources/us/wa/city_of_kennewick.json",
+  "catalog_evidence": "https://github.com/openaddresses/openaddresses/blob/08f2201b00b24894417d7b6c276f8e2c49a8d70a/sources/us/wa/city_of_kennewick.json",
+  "layer_type": "parcels",
+  "endpoint": "https://maps.ci.kennewick.wa.us/server/rest/services/Public/AllGISLayers/FeatureServer/17",
+  "ingestion_status": "discovery-only",
+  "intended_use": "parcel matching",
+  "publisher_update_frequency": "unknown",
+  "reuse": {
+    "clearance": "pending publisher terms review",
+    "catalog_license": null,
+    "terms_url": null
+  },
+  "checked": "2026-12-07",
+  "title": "Parcel",
+  "format": "ArcGIS REST JSON",
+  "publisher_host": "maps.ci.kennewick.wa.us",
+  "field_mapping": {
+    "pid": "CountyTaxID"
+  },
+  "mapping_evidence": "Publisher layer fields checked against OpenAddresses",
+  "metadata_url": "https://maps.ci.kennewick.wa.us/server/rest/services/Public/AllGISLayers/FeatureServer/17?f=json",
+  "geometry_type": "esriGeometryPolygon",
+  "publisher_credit": null,
+  "publisher_evidence": "https://maps.ci.kennewick.wa.us/server/rest/services/Public/AllGISLayers/FeatureServer/17?f=json",
+  "count_evidence": "https://maps.ci.kennewick.wa.us/server/rest/services/Public/AllGISLayers/FeatureServer/17/query?f=json&where=1%3D1&returnCountOnly=true",
+  "upstream_rows": 28683,
+  "validation": "Public layer metadata, field mapping and positive count verified."
+}
