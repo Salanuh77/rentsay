@@ -83,6 +83,8 @@ services:
       grants: {condition: service_completed_successfully}
   census:
     profiles: ["imports"]
+    cpus: 0.75
+    mem_limit: 768m
     build: ./tools/census
     environment:
       DATABASE_URL: postgres://atlas_worker:${WORKER_DB_PASSWORD}@db/atlas?sslmode=disable
