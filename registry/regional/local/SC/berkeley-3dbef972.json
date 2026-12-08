@@ -1,0 +1,42 @@
+{
+  "state": "SC",
+  "catalog_coverage": {
+    "US Census": {
+      "geoid": "45015",
+      "name": "Berkeley County",
+      "state": "South Carolina"
+    },
+    "country": "us",
+    "state": "sc",
+    "county": "Berkeley"
+  },
+  "catalog_area": "berkeley",
+  "catalog_layer": "county",
+  "catalog_path": "sources/us/sc/berkeley.json",
+  "catalog_evidence": "https://github.com/openaddresses/openaddresses/blob/08f2201b00b24894417d7b6c276f8e2c49a8d70a/sources/us/sc/berkeley.json",
+  "layer_type": "parcels",
+  "endpoint": "https://gis.berkeleycountysc.gov/arcgis/rest/services/mobile/mobile_map/MapServer/3",
+  "ingestion_status": "discovery-only",
+  "intended_use": "parcel matching",
+  "publisher_update_frequency": "unknown",
+  "reuse": {
+    "clearance": "pending publisher terms review",
+    "catalog_license": null,
+    "terms_url": null
+  },
+  "checked": "2026-12-07",
+  "title": "Parcel Lines",
+  "format": "ArcGIS REST JSON",
+  "publisher_host": "gis.berkeleycountysc.gov",
+  "field_mapping": {
+    "pid": "ParcelID"
+  },
+  "mapping_evidence": "Publisher layer fields checked against OpenAddresses",
+  "metadata_url": "https://gis.berkeleycountysc.gov/arcgis/rest/services/mobile/mobile_map/MapServer/3?f=json",
+  "geometry_type": "esriGeometryPolygon",
+  "publisher_credit": null,
+  "publisher_evidence": "https://gis.berkeleycountysc.gov/arcgis/rest/services/mobile/mobile_map/MapServer/3?f=json",
+  "count_evidence": "https://gis.berkeleycountysc.gov/arcgis/rest/services/mobile/mobile_map/MapServer/3/query?f=json&where=1%3D1&returnCountOnly=true",
+  "upstream_rows": 123512,
+  "validation": "Public layer metadata, field mapping and positive count verified."
+}
