@@ -1,0 +1,61 @@
+{
+  "state": "IA",
+  "catalog_coverage": {
+    "US Census": {
+      "geoid": "19113",
+      "name": "Linn County",
+      "state": "Iowa"
+    },
+    "country": "us",
+    "state": "ia",
+    "county": "Linn"
+  },
+  "catalog_area": "linn",
+  "catalog_layer": "county",
+  "catalog_path": "sources/us/ia/linn.json",
+  "catalog_evidence": "https://github.com/openaddresses/openaddresses/blob/08f2201b00b24894417d7b6c276f8e2c49a8d70a/sources/us/ia/linn.json",
+  "layer_type": "addresses",
+  "endpoint": "https://services.arcgis.com/i14SLLmXo7Hn9vNc/arcgis/rest/services/RealEstateAddress/FeatureServer/0",
+  "ingestion_status": "discovery-only",
+  "intended_use": "address geocoding only",
+  "publisher_update_frequency": "unknown",
+  "reuse": {
+    "clearance": "pending publisher terms review",
+    "catalog_license": {
+      "text": "No person shall sell, give, reproduce, or receive for the purpose of selling or offering for sale, any portion of the data provided herein. Linn County makes every effort to produce and publish the most current and accurate information possible. Linn County assumes no liability whatsoever associated with the use or misuse of such data, and disclaims any representation or warranty as to the accuracy and currency of the data.",
+      "attribution": true,
+      "attribution name": "Linn County, Iowa GIS",
+      "remarks": "https://www.arcgis.com/home/item.html?id=35d933c16f1b4eae92d09b344709adf4"
+    },
+    "terms_url": "https://www.arcgis.com/home/item.html?id=35d933c16f1b4eae92d09b344709adf4",
+    "publisher_terms_present": true,
+    "terms_excerpt": "Disclaimer No person shall sell, give, reproduce, or receive for the purpose of selling or offering for sale,"
+  },
+  "checked": "2026-12-07",
+  "title": "RealEstateAddress",
+  "format": "ArcGIS REST JSON",
+  "publisher_host": "services.arcgis.com",
+  "field_mapping": {
+    "number": "HOUSENO",
+    "street": [
+      "PREDIR",
+      "PRETYPE",
+      "NAME",
+      "SUFTYPE",
+      "SUFDIR"
+    ],
+    "city": "CITY",
+    "postcode": "ZIP"
+  },
+  "mapping_evidence": "Publisher layer fields checked against OpenAddresses",
+  "metadata_url": "https://services.arcgis.com/i14SLLmXo7Hn9vNc/arcgis/rest/services/RealEstateAddress/FeatureServer/0?f=json",
+  "geometry_type": "esriGeometryPoint",
+  "publisher_credit": null,
+  "publisher_evidence": "https://www.arcgis.com/sharing/rest/portals/i14SLLmXo7Hn9vNc?f=json",
+  "publisher_organization": "Linn County Iowa GIS",
+  "publisher_portal_key": "linncounty-gis",
+  "count_evidence": "https://services.arcgis.com/i14SLLmXo7Hn9vNc/arcgis/rest/services/RealEstateAddress/FeatureServer/0/query?f=json&where=1%3D1&returnCountOnly=true",
+  "upstream_rows": 104184,
+  "validation": "Public layer metadata, field mapping and positive count verified.",
+  "publisher_item": "https://www.arcgis.com/home/item.html?id=35d933c16f1b4eae92d09b344709adf4"
+}
