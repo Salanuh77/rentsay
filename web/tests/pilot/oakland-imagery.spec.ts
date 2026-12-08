@@ -133,3 +133,24 @@ test("Oakland Street View waits for the renter and then renders Google panorama 
     }),
   ).toBeVisible();
 });
+test("Oakland property map opens at the requested address and keeps its Google attribution", async ({ page, request }) => {
+  await openOaklandProperty(page, request);
+  const region = page.getByRole("region", { name: /Street imagery near 1621 Harrison St/i });
+  const external = region.getByRole("link", { name: "Open address in Google Maps" });
+  const address = new URL((await external.getAttribute("href"))!);
+  expect(address.searchParams.get("query")).toMatch(/1621 Harrison St.*Oakland.*CA/i);
+  await expect(region.locator("iframe")).toHaveCount(0);
+  const button = region.getByRole("button", { name: "Show property map" });
+  if (!await button.count()) {
+    expect(new URL(page.url()).hostname).toMatch(/^(localhost|127\.0\.0\.1)$/);
+    return;
+  }
+  const accepted = page.waitForResponse(response => {
+    const url = new URL(response.url());
+    return url.hostname === "www.google.com" && url.pathname === "/maps/embed/v1/place" && response.ok();
+  });
+  await button.click();
+  await accepted;
+  await expect(region.getByTitle(/Google map of 1621 Harrison St/i)).toBeVisible();
+  await expect(button).toHaveAttribute("aria-pressed", "true");
+});

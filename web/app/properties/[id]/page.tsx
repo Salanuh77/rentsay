@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { MapPin, ArrowLeft, ArrowUpRight, Star } from "lucide-react";
+import "./building.css";
+import { MessageSquare, Users, MapPin, ArrowLeft, ArrowUpRight, Star } from "lucide-react";
 import { read } from "@/lib/server";
 import {
   canRateRelationship,
@@ -47,19 +48,19 @@ export default async function Page({
         <ArrowLeft size={15} />
         Property records
       </Link>
-      <div className="profileHeader">
-        <span className="entityIcon big">
-          <MapPin size={30} />
-        </span>
-        <div>
-          <span className="eyebrow">Rental property</span>
-          <h1>{data.address}</h1>
-          <p>{[data.city, data.state, data.zip].filter(Boolean).join(" · ")}</p>
-          {data.community_submitted && (
-            <small>Includes an approved community contribution.</small>
-          )}
-        </div>
-      </div>
+      <header className="buildingHead">
+        <span className="eyebrow">Rental property</span>
+        <h1>{data.address}</h1>
+        <p>{[data.city, data.state, data.zip].filter(Boolean).join(", ")}</p>
+        {data.community_submitted && <small>Includes an approved community contribution.</small>}
+      </header>
+      <nav className="buildingLinks" aria-label="On this property page">
+        <a href="#tenant-experience"><MessageSquare size={16} /> Tenant experience</a>
+        <a href="#ownership"><Users size={16} /> Landlords and managers</a>
+        <a href="#location"><MapPin size={16} /> Map and Street View</a>
+      </nav>
+      <div className="buildingMedia">
+      <StreetView key={data.id} property={data} embedKey={process.env.MAPS_EMBED_BROWSER_KEY} />
       {photos.length > 0 && (
         <section
           className="profileSection photoSection"
@@ -78,9 +79,9 @@ export default async function Page({
           </div>
         </section>
       )}
-      <AerialPhoto property={data} />
-      <StreetView key={data.id} property={data} embedKey={process.env.MAPS_EMBED_BROWSER_KEY} />
-      <section className="profileSection">
+      {photos.length === 0 && <AerialPhoto property={data} />}
+      </div>
+      <section className="profileSection" id="tenant-experience">
         <div className="sectionHead">
           <div>
             <span className="eyebrow">
@@ -116,7 +117,7 @@ export default async function Page({
           <p className="emptyState">No published property ratings yet.</p>
         )}
       </section>
-      <section className="profileSection">
+      <section className="profileSection" id="ownership">
         <div className="sectionHead">
           <h2>Landlords and managers</h2>
           <Link
@@ -204,6 +205,7 @@ export default async function Page({
           </Link>
         )}
       </section>
+      {photos.length > 0 && <AerialPhoto property={data} />}
     </div>
   );
 }
