@@ -4,6 +4,10 @@ RentSay links existing rental coordinates to independently published polygons. A
 
 The default annual reference is the Census Bureau's 2025 national cartographic release. Its 1:500,000 polygons are simplified and clipped along coastlines. This is suitable for approximate directory coverage. Parcel ownership and legal district determinations require their respective authoritative records. The 2025 state file includes DC, American Samoa, Guam, the Northern Mariana Islands, Puerto Rico and the United States Virgin Islands. Each other layer has its own geographic coverage. [Census cartographic boundary files](https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.2025.html)
 
+## Published national coverage
+
+On December 8, 2026, the production registry reported **434,488 geographic records across eight national layers**. The 2025 release contributed 56 states and equivalents, 3,235 counties and equivalents, 32,629 places, 36,360 county subdivisions, 935 metropolitan and micropolitan areas, 85,184 census tracts and 242,298 block groups. The 2020 release contributed 33,791 ZIP Code Tabulation Areas. A record counts one area in one layer. The online registry lists each source file and its last successful import. [Live layer counts and vintages](https://rentsay.com/api/geographies/layers)
+
 ## Import jobs
 
 The pilot also schedules national county subdivisions, metropolitan and micropolitan areas, ZIP Code Tabulation Areas, tracts and block groups for 08:17 UTC on the tenth of each month. Each source commits independently. The job defers the next layer if the shared data disk has less than 6 GiB free. The public layer registry reports which imports have completed. [Live source registry](https://rentsay.com/api/geographies/layers)
