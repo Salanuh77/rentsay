@@ -1,0 +1,61 @@
+{
+  "state": "OK",
+  "catalog_coverage": {
+    "US Census": {
+      "geoid": "4052500",
+      "name": "City of Norman",
+      "state": "Oklahoma"
+    },
+    "country": "us",
+    "state": "ok",
+    "county": "Cleveland",
+    "city": "Norman"
+  },
+  "catalog_area": "city_of_norman",
+  "catalog_layer": "city",
+  "catalog_path": "sources/us/ok/city_of_norman.json",
+  "catalog_evidence": "https://github.com/openaddresses/openaddresses/blob/08f2201b00b24894417d7b6c276f8e2c49a8d70a/sources/us/ok/city_of_norman.json",
+  "layer_type": "addresses",
+  "endpoint": "https://services.arcgis.com/rt1leD4Hj3sLGHNL/arcgis/rest/services/Address_Points/FeatureServer/1",
+  "ingestion_status": "discovery-only",
+  "intended_use": "address geocoding only",
+  "publisher_update_frequency": "unknown",
+  "reuse": {
+    "clearance": "pending publisher terms review",
+    "catalog_license": {
+      "attribution": true,
+      "attribution name": "City of Norman GIS Services Division",
+      "presumed": true,
+      "remarks": "https://www.normanok.gov/your-government/departments/information-technology/conditions-and-use-policy"
+    },
+    "terms_url": "https://www.arcgis.com/home/item.html?id=a7f99d4e1349448ba1ba192246cad483",
+    "publisher_terms_present": true,
+    "terms_excerpt": "All data are provided as is, with all faults, and without warranty of any kind, expressed or implied,"
+  },
+  "checked": "2026-12-07",
+  "title": "Address Points",
+  "format": "ArcGIS REST JSON",
+  "publisher_host": "services.arcgis.com",
+  "field_mapping": {
+    "number": "Address",
+    "street": [
+      "PreDir",
+      "Street",
+      "StreetType",
+      "SufDir"
+    ],
+    "city": "City",
+    "postcode": "Zipcode"
+  },
+  "mapping_evidence": "Publisher layer fields checked against OpenAddresses",
+  "metadata_url": "https://services.arcgis.com/rt1leD4Hj3sLGHNL/arcgis/rest/services/Address_Points/FeatureServer/1?f=json",
+  "geometry_type": "esriGeometryPoint",
+  "publisher_credit": "City of Norman GIS Services Division",
+  "publisher_evidence": "https://www.arcgis.com/sharing/rest/portals/rt1leD4Hj3sLGHNL?f=json",
+  "publisher_organization": "City of Norman",
+  "publisher_portal_key": "normanok",
+  "count_evidence": "https://services.arcgis.com/rt1leD4Hj3sLGHNL/arcgis/rest/services/Address_Points/FeatureServer/1/query?f=json&where=1%3D1&returnCountOnly=true",
+  "upstream_rows": 66424,
+  "validation": "Public layer metadata, field mapping and positive count verified.",
+  "publisher_item": "https://www.arcgis.com/home/item.html?id=a7f99d4e1349448ba1ba192246cad483"
+}
