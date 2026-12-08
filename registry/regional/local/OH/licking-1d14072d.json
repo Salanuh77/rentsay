@@ -1,0 +1,56 @@
+{
+  "state": "OH",
+  "catalog_coverage": {
+    "US Census": {
+      "geoid": "39089",
+      "name": "Licking County",
+      "state": "Ohio"
+    },
+    "country": "us",
+    "state": "oh",
+    "county": "Licking"
+  },
+  "catalog_area": "licking",
+  "catalog_layer": "county",
+  "catalog_path": "sources/us/oh/licking.json",
+  "catalog_evidence": "https://github.com/openaddresses/openaddresses/blob/08f2201b00b24894417d7b6c276f8e2c49a8d70a/sources/us/oh/licking.json",
+  "layer_type": "addresses",
+  "endpoint": "https://gis.lickingcounty.gov/server/rest/services/Engineer/AddressPoints/FeatureServer/1",
+  "ingestion_status": "discovery-only",
+  "intended_use": "address geocoding only",
+  "publisher_update_frequency": "unknown",
+  "reuse": {
+    "clearance": "pending publisher terms review",
+    "catalog_license": {
+      "attribution": true,
+      "attribution name": "Licking County GIS",
+      "presumed": true,
+      "remarks": "https://gis.lickingcounty.gov/server/rest/services/Engineer/AddressPoints/FeatureServer/1"
+    },
+    "terms_url": null
+  },
+  "checked": "2026-12-07",
+  "title": "Full Street Address",
+  "format": "ArcGIS REST JSON",
+  "publisher_host": "gis.lickingcounty.gov",
+  "field_mapping": {
+    "number": "ADDR_NUM",
+    "street": [
+      "PRE_DIR",
+      "PRE_TYPE",
+      "STR_NAME",
+      "STR_TYPE",
+      "SUF_DIR"
+    ],
+    "city": "POSTALCITY",
+    "postcode": "ZIP"
+  },
+  "mapping_evidence": "Publisher layer fields checked against OpenAddresses",
+  "metadata_url": "https://gis.lickingcounty.gov/server/rest/services/Engineer/AddressPoints/FeatureServer/1?f=json",
+  "geometry_type": "esriGeometryPoint",
+  "publisher_credit": null,
+  "publisher_evidence": "https://gis.lickingcounty.gov/server/rest/services/Engineer/AddressPoints/FeatureServer/1?f=json",
+  "count_evidence": "https://gis.lickingcounty.gov/server/rest/services/Engineer/AddressPoints/FeatureServer/1/query?f=json&where=1%3D1&returnCountOnly=true",
+  "upstream_rows": 86257,
+  "validation": "Public layer metadata, field mapping and positive count verified."
+}
