@@ -29,6 +29,12 @@ type EntityCandidate struct {
 	Status     string  `json:"status"`
 }
 
+type EvidenceCleanup struct {
+	ObjectKey string             `json:"object_key"`
+	Due       pgtype.Timestamptz `json:"due"`
+	Attempts  int32              `json:"attempts"`
+}
+
 type HousingViolation struct {
 	ID          int64       `json:"id"`
 	PropertyID  int64       `json:"property_id"`
@@ -50,6 +56,16 @@ type IngestionJob struct {
 	Error        pgtype.Text        `json:"error"`
 	Etag         pgtype.Text        `json:"etag"`
 	LastModified pgtype.Text        `json:"last_modified"`
+}
+
+type IngestionPage struct {
+	SourceID     string `json:"source_id"`
+	CursorID     int64  `json:"cursor_id"`
+	Mapping      string `json:"mapping"`
+	Etag         string `json:"etag"`
+	LastModified string `json:"last_modified"`
+	Page         []byte `json:"page"`
+	SeenRun      int64  `json:"seen_run"`
 }
 
 type Landlord struct {
@@ -131,6 +147,7 @@ type RentalListing struct {
 	SourceID   string      `json:"source_id"`
 	Url        string      `json:"url"`
 	Expires    pgtype.Date `json:"expires"`
+	ExternalID pgtype.Text `json:"external_id"`
 }
 
 type RentalRegistration struct {
