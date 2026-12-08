@@ -6,13 +6,13 @@ mode=${1:?usage: install.sh qa|live}
 case "$mode:$(hostname -s)" in qa:rentsay-qa|live:rentsay-web) ;; *) echo "wrong host for mode"; exit 1;; esac
 here=$(cd "$(dirname "$0")" && pwd)
 export DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=l
-packages=(tmux iptables)
+packages=(tmux iptables python3 util-linux)
 if [[ $mode == qa ]]; then packages+=(xvfb xauth xdotool scrot python3-websocket); command -v google-chrome >/dev/null; fi
 apt-get -o DPkg::Lock::Timeout=180 install -y --no-install-recommends "${packages[@]}" >/dev/null
 install -d -m 0755 /usr/local/lib/rentsay-lanes
 install -m 0755 "$here/firewall.sh" "$here/session.sh" /usr/local/lib/rentsay-lanes/
 install -m 0755 "$here/operator.sh" /usr/local/bin/rentsay-lane
-if [[ -f "$here/job.py" ]]; then install -m 0755 "$here/job.py" /usr/local/bin/rentsay-lane-job; fi
+install -m 0755 "$here/job.py" /usr/local/bin/rentsay-lane-job
 printf '%s\n' "$mode" >/usr/local/lib/rentsay-lanes/mode
 install -m 0644 "$here/firewall.service" /etc/systemd/system/rentsay-lane-firewall.service
 install -m 0644 "$here/session.service" /etc/systemd/system/rentsay-lane@.service
@@ -30,6 +30,7 @@ for lane in api frontend acceptance; do
   install -d -m 0700 -o "$user" -g "$user" "$home/workspace"
 done
 if [[ $mode == qa ]]; then
+  install -m 0755 "$here/check-property.py" /usr/local/lib/rentsay-lanes/check-property.py
   install -m 0755 "$here/desktop.py" /usr/local/bin/rentsay-lane-desktop
   if id rentsayqa >/dev/null 2>&1; then
     # The private runner checkout and registration must be inaccessible to lane users.
