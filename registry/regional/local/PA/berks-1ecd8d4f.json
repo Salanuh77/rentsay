@@ -1,0 +1,51 @@
+{
+  "state": "PA",
+  "catalog_coverage": {
+    "US Census": {
+      "geoid": "42011",
+      "name": "Berks County",
+      "state": "Pennsylvania"
+    },
+    "country": "us",
+    "state": "pa",
+    "county": "Berks"
+  },
+  "catalog_area": "berks",
+  "catalog_layer": "county",
+  "catalog_path": "sources/us/pa/berks.json",
+  "catalog_evidence": "https://github.com/openaddresses/openaddresses/blob/08f2201b00b24894417d7b6c276f8e2c49a8d70a/sources/us/pa/berks.json",
+  "layer_type": "parcels",
+  "endpoint": "https://services3.arcgis.com/dGYe1jDYrTw1wwpc/arcgis/rest/services/Berks_County_Parcels_V2/FeatureServer/2",
+  "ingestion_status": "discovery-only",
+  "intended_use": "parcel matching",
+  "publisher_update_frequency": "unknown",
+  "reuse": {
+    "clearance": "pending publisher terms review",
+    "catalog_license": {
+      "attribution": true,
+      "attribution name": "Berks County GIS",
+      "presumed": true,
+      "remarks": "https://opendata.berkspa.gov/datasets/berks::berks-county-parcels"
+    },
+    "terms_url": null,
+    "publisher_terms_present": false
+  },
+  "checked": "2026-12-07",
+  "title": "Berks_Parcels",
+  "format": "ArcGIS REST JSON",
+  "publisher_host": "services3.arcgis.com",
+  "field_mapping": {
+    "pid": "PIN"
+  },
+  "mapping_evidence": "Publisher layer fields checked against OpenAddresses",
+  "metadata_url": "https://services3.arcgis.com/dGYe1jDYrTw1wwpc/arcgis/rest/services/Berks_County_Parcels_V2/FeatureServer/2?f=json",
+  "geometry_type": "esriGeometryPolygon",
+  "publisher_credit": "County of Berks",
+  "publisher_evidence": "https://www.arcgis.com/sharing/rest/portals/dGYe1jDYrTw1wwpc?f=json",
+  "publisher_organization": "County of Berks",
+  "publisher_portal_key": "berks",
+  "count_evidence": "https://services3.arcgis.com/dGYe1jDYrTw1wwpc/arcgis/rest/services/Berks_County_Parcels_V2/FeatureServer/2/query?f=json&where=1%3D1&returnCountOnly=true",
+  "upstream_rows": 156938,
+  "validation": "Public layer metadata, field mapping and positive count verified.",
+  "publisher_item": "https://www.arcgis.com/home/item.html?id=12aed52fffd644308f3c58556b2308b4"
+}
