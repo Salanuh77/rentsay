@@ -5,10 +5,12 @@ test("switching search types and landlord groups retains an approximate area unt
 }) => {
   await page.goto("/discover?lat=40&lon=-73&radius_km=25&area=Testville");
   await page.getByRole("link", { name: "Landlord name", exact: true }).click();
+  await expect(page).toHaveURL(url => url.searchParams.get("search") === "landlord");
   await page
     .getByRole("navigation", { name: "Landlord type" })
     .getByRole("link", { name: "Companies" })
     .click();
+  await expect(page).toHaveURL(url => url.searchParams.get("group") === "companies");
   const params = new URL(page.url()).searchParams;
   expect(params.get("area")).toBe("Testville");
   expect(params.get("search")).toBe("landlord");
