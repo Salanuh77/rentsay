@@ -24,6 +24,10 @@ ln -sfn "$settings" .env
 docker compose -f compose.yaml -f deploy/compose.gcp.yaml config --quiet
 # Build one image at a time on the small pilot machine.
 COMPOSE_PARALLEL_LIMIT=1 docker compose -f compose.yaml -f deploy/compose.gcp.yaml build api web
+compose=(docker compose -f compose.yaml -f deploy/compose.gcp.yaml)
+"${compose[@]}" up -d --wait db
+"${compose[@]}" run --rm --no-deps migrate
+"${compose[@]}" run --rm --no-deps grants
 services=()
 if [ "${2:-}" = "--stage" ]; then services=(objects web worker); fi
 docker compose -f compose.yaml -f deploy/compose.gcp.yaml up -d --no-build "${services[@]}"

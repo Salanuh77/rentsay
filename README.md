@@ -2,6 +2,8 @@
 
 A landlord and property-manager directory for tenants. Search a name, address, ZIP, city or state to find a person's or organization's sourced rental relationships. A profile combines its property map, role and source history, published tenant reviews, verified replies, official violations and authorized listings when available.
 
+[Open the RentSay pilot](https://rentsay.136-65-97-184.sslip.io)
+
 ## Run the app
 
 With Docker and Compose installed, run these commands from the repository root.
@@ -19,7 +21,7 @@ The Windows workspace used for the initial build also has a native installation.
 
 The active registry includes five government housing datasets scoped across the 50 states, plus Minneapolis active rental licenses. The nationwide feeds cover public, assisted, insured-assisted and tax-credit housing. Minneapolis records identify the rental owner of record. The application keeps source observations, effective dates and verification status distinct. [Source registry](docs/source-registry.md)
 
-Reviews are tied to the entity reviewed during a tenancy, including after changes of owner or manager. A pseudonymous account can submit a review, request a missing profile or report a correction. Reviews and representative replies enter a staff queue. An optional private S3-compatible bucket accepts redacted tenancy proof. Staff endpoints support confirmation, replies, correction resolution and evidence-backed identity decisions. [API reference](docs/api.md)
+Reviews are tied to the entity reviewed during a tenancy, including after changes of owner or manager. Renters can create a pseudonymous account, submit a landlord or rental property, propose an owner or manager relationship and report corrections. A review can also score noise, pests, heating and cooling, plumbing, safety, common areas, accessibility and overall condition for the rental address. Staff approval publishes community submissions and reviews. Reviews and representative replies enter a staff queue. An optional private S3-compatible bucket accepts redacted tenancy proof. Staff endpoints support confirmation, replies, correction resolution and evidence-backed identity decisions. [API reference](docs/api.md)
 
 ## Project layout
 
@@ -43,4 +45,11 @@ npx playwright install chromium
 npm run test:e2e
 ```
 
-Set TEST_DATABASE_URL to a disposable PostgreSQL database with extension and schema-creation privileges to execute the database-backed cases. GitHub Actions provisions it, runs the race detector, tests desktop and mobile browser flows and starts a fresh Compose stack. Public hosting, human moderation staffing and production backup storage are operator choices. [Operations guide](docs/operations.md)
+Set TEST_DATABASE_URL to a disposable PostgreSQL database with extension and schema-creation privileges to execute the database-backed cases. GitHub Actions provisions it, runs the race detector, tests desktop and mobile browser flows and starts a fresh Compose stack. The Google Cloud pilot uses a persistent data disk with scheduled snapshots. Moderators review tenant submissions before publication. [Operations guide](docs/operations.md)
+
+## Operator and QA references
+
+- [GCP deployment and custom domain](docs/gcp.md)
+- [Google Workspace SMTP relay](docs/smtp.md)
+- [Chrome DevTools and Playwright bug-hunting skill](.agents/skills/rentsay-browser-qa/SKILL.md)
+- [Browser regression findings](docs/web-bug-hunt.md) and [API bug fixes](docs/api-bug-hunt.md)
