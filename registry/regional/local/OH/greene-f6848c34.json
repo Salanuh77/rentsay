@@ -1,0 +1,57 @@
+{
+  "state": "OH",
+  "catalog_coverage": {
+    "US Census": {
+      "geoid": "39057",
+      "name": "Greene County",
+      "state": "Ohio"
+    },
+    "country": "us",
+    "state": "oh",
+    "county": "Greene"
+  },
+  "catalog_area": "greene",
+  "catalog_layer": "county",
+  "catalog_path": "sources/us/oh/greene.json",
+  "catalog_evidence": "https://github.com/openaddresses/openaddresses/blob/08f2201b00b24894417d7b6c276f8e2c49a8d70a/sources/us/oh/greene.json",
+  "layer_type": "addresses",
+  "endpoint": "https://gis.greenecountyohio.gov/webgis2/rest/services/OpenData/OpenData/MapServer/5",
+  "ingestion_status": "discovery-only",
+  "intended_use": "address geocoding only",
+  "publisher_update_frequency": "unknown",
+  "reuse": {
+    "clearance": "pending publisher terms review",
+    "catalog_license": {
+      "attribution": true,
+      "attribution name": "Greene County GIS",
+      "presumed": true,
+      "remarks": "https://www.greenecountyohio.gov/249/GIS"
+    },
+    "terms_url": null
+  },
+  "checked": "2026-12-07",
+  "title": "Addresses",
+  "format": "ArcGIS REST JSON",
+  "publisher_host": "gis.greenecountyohio.gov",
+  "field_mapping": {
+    "number": "HOUSENUM",
+    "street": [
+      "ST_PREFIX",
+      "ST_NAME",
+      "ST_TYPE",
+      "ST_SUFFIX"
+    ],
+    "city": "MUNI",
+    "district": "COUNTY",
+    "region": "STATE",
+    "postcode": "ZIPCODE"
+  },
+  "mapping_evidence": "Publisher layer fields checked against OpenAddresses",
+  "metadata_url": "https://gis.greenecountyohio.gov/webgis2/rest/services/OpenData/OpenData/MapServer/5?f=json",
+  "geometry_type": "esriGeometryPoint",
+  "publisher_credit": null,
+  "publisher_evidence": "https://gis.greenecountyohio.gov/webgis2/rest/services/OpenData/OpenData/MapServer/5?f=json",
+  "count_evidence": "https://gis.greenecountyohio.gov/webgis2/rest/services/OpenData/OpenData/MapServer/5/query?f=json&where=1%3D1&returnCountOnly=true",
+  "upstream_rows": 83559,
+  "validation": "Public layer metadata, field mapping and positive count verified."
+}
