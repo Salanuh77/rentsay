@@ -89,88 +89,10 @@ export default async function Page({
       </div>
       <PortfolioAlbumPreview id={id} album={album} />
       <nav className="profileTabs" aria-label="Profile sections">
-        <a href="#portfolio">Property portfolio</a>
         <a href="#reviews">Tenant reviews</a>
+        <a href="#portfolio">Property portfolio</a>
         <a href="#records">Public records</a>
       </nav>
-      <section id="portfolio" className="profileSection">
-        <div className="sectionHead">
-          <div>
-            <h2>Property portfolio</h2>
-          </div>
-          <Link
-            className="arrowLink"
-            href={"/contribute?mode=add-rental&landlord=" + id}
-          >
-            Suggest a rental property <ArrowUpRight size={15} />
-          </Link>
-        </div>
-        {data.properties?.length > 0 ? (
-          <>
-            <PortfolioMap properties={data.properties} />
-            <div className="propertyList">
-              {data.properties.map((r, i) => (
-                <article key={r.id + "-" + i} className="propertyRow">
-                  <MapPin size={19} />
-                  <div>
-                    <h3>
-                      <Link href={"/properties/" + r.id}>{r.address}</Link>
-                    </h3>
-                    <p>
-                      {[r.city, [r.state, r.zip].filter(Boolean).join(" ")].filter(Boolean).join(", ")}
-                    </p>
-                    <small>
-                      {label(r.role)} ({label(r.verification)})
-                      {r.withdrawn_at ? " · Historical relationship" : ""}
-                    </small>
-                    {(r.effective_from || r.effective_to) && (
-                      <small>
-                        Effective{" "}
-                        {r.effective_from
-                          ? dateText(r.effective_from)
-                          : "start unknown"}{" "}
-                        –{" "}
-                        {r.effective_to
-                          ? dateText(r.effective_to)
-                          : "end unknown"}
-                      </small>
-                    )}
-                  </div>
-                  <div className="sourceMeta">
-                    {safeSource(r.source_url) && (
-                      <a
-                        href={safeSource(r.source_url)!}
-                        target="_blank"
-                        rel="noreferrer"
-                      >
-                        {r.source_title || "Publisher source"}
-                        <ArrowUpRight size={13} />
-                      </a>
-                    )}
-                    <small>Observed {dateText(r.observed_at)}</small>
-                  </div>
-                </article>
-              ))}
-            </div>
-            {data.next_property_cursor && (
-              <Link
-                href={cursor(
-                  "property_cursor",
-                  data.next_property_cursor,
-                  "portfolio",
-                )}
-                className="arrowLink"
-              >
-                More properties
-              </Link>
-            )}
-          </>
-        ) : (
-          <p className="muted">
-            No documented properties are available on this page.
-          </p>
-        )}
-      </section>
       <section id="reviews" className="profileSection">
         <div className="sectionHead">
           <div>
@@ -258,10 +180,10 @@ export default async function Page({
           ))
         ) : (
           <div className="emptyState">
-            <h3>No published reviews on this page</h3>
+            <h3>{data.review_count === 0 ? (canReview(data) ? "Be the first to share a rental experience" : "No tenant reviews yet") : "No more reviews on this page"}</h3>
             <p>
               {canReview(data)
-                ? "Share your experience renting from " + data.name + "."
+                ? "How was it getting repairs, asking questions or renewing your lease?"
                 : "Tenant reviews require evidence of a rental or management relationship."}
             </p>
           </div>
@@ -273,6 +195,84 @@ export default async function Page({
           >
             More reviews
           </Link>
+        )}
+      </section>
+      <section id="portfolio" className="profileSection">
+        <div className="sectionHead">
+          <div>
+            <h2>Property portfolio</h2>
+          </div>
+          <Link
+            className="arrowLink"
+            href={"/contribute?mode=add-rental&landlord=" + id}
+          >
+            Suggest a rental property <ArrowUpRight size={15} />
+          </Link>
+        </div>
+        {data.properties?.length > 0 ? (
+          <>
+            <PortfolioMap properties={data.properties} />
+            <div className="propertyList">
+              {data.properties.map((r, i) => (
+                <article key={r.id + "-" + i} className="propertyRow">
+                  <MapPin size={19} />
+                  <div>
+                    <h3>
+                      <Link href={"/properties/" + r.id}>{r.address}</Link>
+                    </h3>
+                    <p>
+                      {[r.city, [r.state, r.zip].filter(Boolean).join(" ")].filter(Boolean).join(", ")}
+                    </p>
+                    <small>
+                      {label(r.role)} ({label(r.verification)})
+                      {r.withdrawn_at ? " · Historical relationship" : ""}
+                    </small>
+                    {(r.effective_from || r.effective_to) && (
+                      <small>
+                        Effective{" "}
+                        {r.effective_from
+                          ? dateText(r.effective_from)
+                          : "start unknown"}{" "}
+                        –{" "}
+                        {r.effective_to
+                          ? dateText(r.effective_to)
+                          : "end unknown"}
+                      </small>
+                    )}
+                  </div>
+                  <div className="sourceMeta">
+                    {safeSource(r.source_url) && (
+                      <a
+                        href={safeSource(r.source_url)!}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        {r.source_title || "Publisher source"}
+                        <ArrowUpRight size={13} />
+                      </a>
+                    )}
+                    <small>Observed {dateText(r.observed_at)}</small>
+                  </div>
+                </article>
+              ))}
+            </div>
+            {data.next_property_cursor && (
+              <Link
+                href={cursor(
+                  "property_cursor",
+                  data.next_property_cursor,
+                  "portfolio",
+                )}
+                className="arrowLink"
+              >
+                More properties
+              </Link>
+            )}
+          </>
+        ) : (
+          <p className="muted">
+            No documented properties are available on this page.
+          </p>
         )}
       </section>
       <section id="records" className="profileSection">
