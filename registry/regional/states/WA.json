@@ -1,0 +1,45 @@
+{
+  "state": "WA",
+  "catalog_coverage": {
+    "US Census": {
+      "geoid": "53",
+      "state": "Washington"
+    },
+    "country": "us",
+    "state": "wa"
+  },
+  "catalog_area": "statewide",
+  "catalog_layer": "state",
+  "catalog_path": "sources/us/wa/statewide.json",
+  "catalog_evidence": "https://github.com/openaddresses/openaddresses/blob/08f2201b00b24894417d7b6c276f8e2c49a8d70a/sources/us/wa/statewide.json",
+  "layer_type": "parcels",
+  "endpoint": "https://services.arcgis.com/jsIt88o09Q0r1j8h/arcgis/rest/services/Current_Parcels/FeatureServer/0",
+  "ingestion_status": "discovery-only",
+  "intended_use": "parcel matching",
+  "publisher_update_frequency": "unknown",
+  "reuse": {
+    "clearance": "pending publisher terms review",
+    "catalog_license": null,
+    "terms_url": "https://www.arcgis.com/home/item.html?id=2b603a599a0842a3b2284c04c8927f35",
+    "publisher_terms_present": true,
+    "terms_excerpt": "The Washington State Geoportal provides this product/service for informational purposes only. The Geoportal did not produce it for,"
+  },
+  "checked": "2026-12-07",
+  "title": "Parcels_2026",
+  "format": "ArcGIS REST JSON",
+  "publisher_host": "services.arcgis.com",
+  "field_mapping": {
+    "pid": "PARCEL_ID_NR"
+  },
+  "mapping_evidence": "Publisher layer fields checked against OpenAddresses",
+  "metadata_url": "https://services.arcgis.com/jsIt88o09Q0r1j8h/arcgis/rest/services/Current_Parcels/FeatureServer/0?f=json",
+  "geometry_type": "esriGeometryPolygon",
+  "publisher_credit": "Washington Technology Solutions (WaTech), Washington State Counties",
+  "publisher_evidence": "https://www.arcgis.com/sharing/rest/portals/jsIt88o09Q0r1j8h?f=json",
+  "publisher_organization": "Washington State Geospatial Portal",
+  "publisher_portal_key": "wa-geoservices",
+  "count_evidence": "https://services.arcgis.com/jsIt88o09Q0r1j8h/arcgis/rest/services/Current_Parcels/FeatureServer/0/query?f=json&where=1%3D1&returnCountOnly=true",
+  "upstream_rows": 3321859,
+  "validation": "Public layer metadata, field mapping and positive count verified.",
+  "publisher_item": "https://www.arcgis.com/home/item.html?id=2b603a599a0842a3b2284c04c8927f35"
+}
