@@ -1,0 +1,46 @@
+{
+  "state": "ND",
+  "catalog_coverage": {
+    "US Census": {
+      "geoid": "38015",
+      "name": "Burleigh County",
+      "state": "North Dakota"
+    },
+    "country": "us",
+    "state": "nd",
+    "county": "Burleigh"
+  },
+  "catalog_area": "burleigh",
+  "catalog_layer": "county",
+  "catalog_path": "sources/us/nd/burleigh.json",
+  "catalog_evidence": "https://github.com/openaddresses/openaddresses/blob/08f2201b00b24894417d7b6c276f8e2c49a8d70a/sources/us/nd/burleigh.json",
+  "layer_type": "parcels",
+  "endpoint": "https://services1.arcgis.com/XxHmL09eFqJWI0gE/ArcGIS/rest/services/CenCom_Parcels/FeatureServer/1",
+  "ingestion_status": "discovery-only",
+  "intended_use": "parcel matching",
+  "publisher_update_frequency": "unknown",
+  "reuse": {
+    "clearance": "pending publisher terms review",
+    "catalog_license": null,
+    "terms_url": null,
+    "publisher_terms_present": false
+  },
+  "checked": "2026-12-07",
+  "title": "CenCom_Parcels",
+  "format": "ArcGIS REST JSON",
+  "publisher_host": "services1.arcgis.com",
+  "field_mapping": {
+    "pid": "PARCEL_ID"
+  },
+  "mapping_evidence": "Publisher layer fields checked against OpenAddresses",
+  "metadata_url": "https://services1.arcgis.com/XxHmL09eFqJWI0gE/ArcGIS/rest/services/CenCom_Parcels/FeatureServer/1?f=json",
+  "geometry_type": "esriGeometryPolygon",
+  "publisher_credit": null,
+  "publisher_evidence": "https://www.arcgis.com/sharing/rest/portals/XxHmL09eFqJWI0gE?f=json",
+  "publisher_organization": "City of Bismarck, ND",
+  "publisher_portal_key": "Bismarck",
+  "count_evidence": "https://services1.arcgis.com/XxHmL09eFqJWI0gE/ArcGIS/rest/services/CenCom_Parcels/FeatureServer/1/query?f=json&where=1%3D1&returnCountOnly=true",
+  "upstream_rows": 71969,
+  "validation": "Public layer metadata, field mapping and positive count verified.",
+  "publisher_item": "https://www.arcgis.com/home/item.html?id=88c5a5065d9d40dcb570cab96e33a557"
+}
