@@ -1,0 +1,51 @@
+{
+  "state": "AR",
+  "catalog_coverage": {
+    "US Census": {
+      "geoid": "05009",
+      "name": "Boone County",
+      "state": "Arkansas"
+    },
+    "country": "us",
+    "state": "ar",
+    "county": "Boone"
+  },
+  "catalog_area": "boone",
+  "catalog_layer": "county",
+  "catalog_path": "sources/us/ar/boone.json",
+  "catalog_evidence": "https://github.com/openaddresses/openaddresses/blob/08f2201b00b24894417d7b6c276f8e2c49a8d70a/sources/us/ar/boone.json",
+  "layer_type": "addresses",
+  "endpoint": "https://services1.arcgis.com/GkTTq9BaSPUnctWP/ArcGIS/rest/services/BC_Points/FeatureServer/0",
+  "ingestion_status": "discovery-only",
+  "intended_use": "address geocoding only",
+  "publisher_update_frequency": "unknown",
+  "reuse": {
+    "clearance": "pending publisher terms review",
+    "catalog_license": null,
+    "terms_url": null,
+    "publisher_terms_present": false
+  },
+  "checked": "2026-12-07",
+  "title": "BC_Points",
+  "format": "ArcGIS REST JSON",
+  "publisher_host": "services1.arcgis.com",
+  "field_mapping": {
+    "number": [
+      "ADR_NUM",
+      "ADR_NUM_SU"
+    ],
+    "city": "ADR_CITY",
+    "postcode": "ADR_ZIP5"
+  },
+  "mapping_evidence": "Publisher layer fields checked against OpenAddresses",
+  "metadata_url": "https://services1.arcgis.com/GkTTq9BaSPUnctWP/ArcGIS/rest/services/BC_Points/FeatureServer/0?f=json",
+  "geometry_type": "esriGeometryPoint",
+  "publisher_credit": null,
+  "publisher_evidence": "https://www.arcgis.com/sharing/rest/portals/GkTTq9BaSPUnctWP?f=json",
+  "publisher_organization": "Boone County 911 Mapping",
+  "publisher_portal_key": "Boone-911",
+  "count_evidence": "https://services1.arcgis.com/GkTTq9BaSPUnctWP/ArcGIS/rest/services/BC_Points/FeatureServer/0/query?f=json&where=1%3D1&returnCountOnly=true",
+  "upstream_rows": 21090,
+  "validation": "Public layer metadata, field mapping and positive count verified.",
+  "publisher_item": "https://www.arcgis.com/home/item.html?id=66919c2c7b614e24b09a95ce61ea5d90"
+}
