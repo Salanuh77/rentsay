@@ -34,7 +34,7 @@ export default async function Page() {
         <p>Find housing programs by state and see which cities they serve.</p>
         <ul className="portalStateLinks">
           {states.filter(([, code]) => portals.some((portal) => portal.state === code)).map(([, code, name]) =>
-            <li key={code}><Link className="arrowLink" href={"/coverage/" + code + "#rental-openings"}>{name}<ArrowUpRight size={14} aria-hidden="true" /></Link></li>
+            <li key={code}><Link className="arrowLink" href={"/coverage/" + code + "#rental-openings"} aria-label={name + " rental openings and waitlists"}>{name}<ArrowUpRight size={14} aria-hidden="true" /></Link></li>
           )}
         </ul>
       </section>

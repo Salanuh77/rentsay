@@ -1,0 +1,230 @@
+.page {
+  padding-top: clamp(20px, 3vw, 42px);
+}
+.hero {
+  background: #eeefe8;
+  border: 1px solid #d9ddcf;
+  border-radius: 24px;
+  display: grid;
+  align-items: stretch;
+}
+.withPhoto {
+  grid-template-columns: minmax(0, 1.19fr) minmax(0, 0.81fr);
+}
+.heroCopy {
+  min-width: 0;
+  padding: clamp(26px, 3.7vw, 60px);
+}
+.kicker {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font: 650 11px var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #515943;
+}
+.kicker > span {
+  width: 24px;
+  height: 3px;
+  background: #b65b32;
+}
+.hero h1 {
+  font-size: clamp(44px, 5.5vw, 82px);
+  line-height: 1.02;
+  letter-spacing: -0.065em;
+  font-weight: 740;
+  margin: 21px 0 15px;
+  max-width: 13ch;
+}
+.hero h1 em {
+  font-style: normal;
+  color: #9c4626;
+}
+.intro {
+  max-width: 45ch;
+  color: #505655;
+  font-size: clamp(16px, 1.4vw, 19px);
+  line-height: 1.48;
+}
+.searchArea {
+  max-width: 670px;
+  margin-top: 24px;
+}
+.modes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 9px;
+}
+.modes a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 650;
+}
+.modes a[aria-current] {
+  background: #fff;
+  border-color: #bec4b6;
+}
+.searchArea :global(.mainSearch) {
+  border-radius: 10px;
+  border-color: #a9b1a2;
+}
+.searchArea :global(.mainSearch button) {
+  background: var(--ink);
+  color: white;
+}
+.quickLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin-top: 12px;
+  font-size: 12px;
+  font-weight: 550;
+  color: #50565a;
+}
+.quickLinks a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.feature {
+  min-width: 0;
+  border-radius: 0 23px 23px 0;
+  background: var(--navy);
+  color: white;
+  overflow: hidden;
+  display: flex;
+}
+.feature :global(.propertyPhoto) {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.feature :global(.photoFrame) {
+  flex: 1;
+  min-height: 190px;
+  border-radius: 0;
+  aspect-ratio: auto;
+}
+.feature :global(.photoFrame img) {
+  object-fit: cover;
+}
+.feature :global(figcaption) {
+  padding: 14px 22px 16px;
+  gap: 6px;
+}
+.feature :global(.photoAddress) {
+  font-size: 19px;
+}
+.feature :global(.photoAddress span),
+.feature :global(.photoCredit) {
+  color: #e1dfeb;
+}
+.sectionHeading {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin: clamp(30px, 4vw, 55px) 0 20px;
+}
+.sectionHeading h2 {
+  font-size: clamp(27px, 3.1vw, 43px);
+}
+.results {
+  margin-top: 0;
+  gap: clamp(18px, 2.6vw, 38px);
+}
+.results :global(.listTitle h3) {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.results :global(.filterCard) {
+  background: #f5f5ed;
+  border-color: #dedfd2;
+}
+.results :global(.resultCard) {
+  border-radius: 13px;
+  border-color: #d4d6d0;
+}
+.results :global(.resultCard:hover) {
+  border-color: #878b80;
+  background: #fffef8;
+}
+.results :global(.entityIcon) {
+  border-radius: 50%;
+  background: #e9e8ef;
+}
+@media (max-width: 780px) {
+  .withPhoto {
+    grid-template-columns: 1fr;
+  }
+  .hero {
+    border-radius: 17px;
+  }
+  .hero h1 {
+    font-size: clamp(38px, 8vw, 61px);
+    max-width: 16ch;
+    margin: 12px 0;
+  }
+  .heroCopy {
+    padding: clamp(19px, 4.5vw, 32px);
+  }
+  .searchArea {
+    margin-top: 17px;
+  }
+  .feature {
+    border-radius: 0 0 16px 16px;
+  }
+  .feature :global(.propertyPhoto) {
+    display: grid;
+    grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+    align-items: stretch;
+    gap: 0;
+  }
+  .feature :global(.photoFrame) {
+    height: 100%;
+    min-height: 112px;
+    aspect-ratio: auto;
+  }
+  .feature :global(figcaption) {
+    padding: 13px 16px;
+    align-content: center;
+    gap: 4px;
+  }
+  .feature :global(.photoAddress) {
+    font-size: 16px;
+  }
+  .sectionHeading {
+    margin: 25px 0 14px;
+  }
+}
+@media (max-width: 380px) {
+  .heroCopy {
+    padding: 16px;
+  }
+  .hero h1 {
+    font-size: 35px;
+  }
+  .modes a {
+    padding: 5px;
+    font-size: 12px;
+  }
+  .searchArea :global(.mainSearch) {
+    padding-left: 8px;
+    gap: 6px;
+  }
+  .searchArea :global(.mainSearch button svg) {
+    display: none;
+  }
+  .searchArea :global(.mainSearch button) {
+    padding: 10px;
+  }
+  .feature :global(figcaption) {
+    padding: 11px;
+  }
+}

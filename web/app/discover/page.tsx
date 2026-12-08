@@ -6,7 +6,6 @@ import {
   MapPin,
   Star,
   Layers3,
-  Camera,
   UserRound,
   Landmark,
 } from "lucide-react";
@@ -20,7 +19,8 @@ import { SearchBox } from "@/components/SearchBox";
 import { Filters } from "@/components/Filters";
 import { ServiceState } from "@/components/ServiceState";
 import { SponsoredPlacement } from "@/components/SponsoredPlacement";
-export const metadata = { title: "Discover landlords" };
+import styles from "./discovery.module.css";
+export const metadata = { title: "Buildings and landlord reviews" };
 const groups = [
   ["", "All"],
   ["people", "Individual landlords"],
@@ -45,7 +45,26 @@ export default async function Discover({
   const group = groups.some(([key]) => key === get("group"))
     ? get("group")
     : "";
-  const filters = { q, state, group, review, lat, lon, radius_km };
+  const search = get("search");
+  const area = lat && lon ? get("area").slice(0, 120) : "";
+  const filters = {
+    q,
+    state,
+    group,
+    review,
+    lat,
+    lon,
+    radius_km,
+    search,
+    area,
+  };
+  const addressMode =
+    !review &&
+    (search === "address" ||
+      (search !== "landlord" && !q && !group && !lat && !cursor));
+  function modeHref(mode: string) {
+    return discoverUrl({ ...filters, cursor, search: mode });
+  }
   const query = new URLSearchParams();
   for (const [k, v] of Object.entries({
     q,
@@ -81,30 +100,65 @@ export default async function Discover({
         item.city?.toLowerCase() === q.trim().toLowerCase(),
     )?.city || "";
   return (
-    <div className="frame contentPage">
+    <div className={"frame contentPage " + styles.page}>
       <div
-        className={"discoverHeader" + (feature && photo ? " withPhoto" : "")}
+        className={
+          styles.hero + (feature && photo ? " " + styles.withPhoto : "")
+        }
       >
-        <div className="discoverIntro">
-          <span className="eyebrow">
-            <i className="stroke" />
-            Landlord directory
+        <div className={styles.heroCopy}>
+          <span className={styles.kicker}>
+            <span aria-hidden="true" />{" "}
+            {review ? "Tenant reviews" : "Rental research"}
           </span>
           <h1>
-            {review ? "Choose a profile to review" : "Discover landlords"}
+            {review ? (
+              "Choose a profile to review"
+            ) : (
+              <>
+                Know who you’re <em>renting from.</em>
+              </>
+            )}
           </h1>
-          <p className="lead">
+          <p className={styles.intro}>
             {review
               ? "Find the landlord or management company responsible during your tenancy."
-              : "Search by landlord name, rental address, city or ZIP code."}
+              : "Look up a building, see who’s behind it and read what fellow renters experienced."}
           </p>
-          <div className="wideSearch">
-            <SearchBox initial={q} cursor={cursor} {...filters} />
-            <p className="smallNote">
-              <Link href={"/properties?" + new URLSearchParams({ q, state })}>
-                Search rental property records
-              </Link>
-              {" · "}
+          <div className={styles.searchArea}>
+            {!review && (
+              <nav aria-label="Search type" className={styles.modes}>
+                <Link
+                  href={modeHref("address")}
+                  aria-current={addressMode ? "page" : undefined}
+                  scroll={false}
+                >
+                  <MapPin size={15} />
+                  Building address
+                </Link>
+                <Link
+                  href={modeHref("landlord")}
+                  aria-current={!addressMode ? "page" : undefined}
+                  scroll={false}
+                >
+                  <UserRound size={15} />
+                  Landlord name
+                </Link>
+              </nav>
+            )}
+            <SearchBox
+              key={String(addressMode)}
+              initial={q}
+              cursor={cursor}
+              {...filters}
+              property={addressMode}
+              placeholder={
+                addressMode
+                  ? "Street address, city or ZIP code"
+                  : "Landlord or management company"
+              }
+            />
+            <div className={styles.quickLinks}>
               <Link
                 href={
                   "/properties?" +
@@ -117,19 +171,28 @@ export default async function Discover({
               >
                 Browse properties with photos
               </Link>
-            </p>
+              <Link href="/coverage#state-openings">
+                Rental openings and waitlists
+              </Link>
+            </div>
           </div>
         </div>
         {feature && photo && (
-          <aside className="discoveryPhoto" aria-label="Photographed property">
-            <span className="eyebrow">
-              <Camera size={14} /> Property photograph
-            </span>
+          <aside
+            className={"discoveryPhoto " + styles.feature}
+            aria-label="Photographed property"
+          >
             <PropertyPhoto photo={photo} property={feature} linked priority />
           </aside>
         )}
       </div>
-      <div className="resultsGrid">
+      <div className={styles.sectionHeading}>
+        <h2>Explore landlords</h2>
+        <Link className="arrowLink" href="/atlas">
+          View the atlas <ArrowRight size={15} />
+        </Link>
+      </div>
+      <div className={"resultsGrid " + styles.results}>
         <div className="discoverySide">
           <Filters {...filters} />
           {!review && /^[A-Z]{2}$/.test(state) && (
@@ -139,18 +202,18 @@ export default async function Discover({
           )}
         </div>
         <section>
-          <div className="listTitle">
-            <h2>
-              {q
-                ? "Results for “" + q + "”"
-                : state
-                  ? "Profiles in " + stateName(state)
-                  : "Landlord profiles"}
-            </h2>
-            {(q || state || lat || group) && (
-              <Link href={discoverUrl({ review })}>Clear filters</Link>
-            )}
-          </div>
+          {(q || state || lat || group) && (
+            <div className="listTitle">
+              <h3>
+                {q
+                  ? "Results for “" + q + "”"
+                  : state
+                    ? "Profiles in " + stateName(state)
+                    : "Landlord profiles"}
+              </h3>
+              <Link href={discoverUrl({ review, search })}>Clear filters</Link>
+            </div>
+          )}
           <nav className="landlordGroups" aria-label="Landlord type">
             {groups.map(([key, name]) => (
               <Link

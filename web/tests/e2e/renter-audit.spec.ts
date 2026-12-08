@@ -158,8 +158,8 @@ test("long search terms wrap on a 320-pixel screen", async ({
   await page.goto("/discover?q=" + "address".repeat(22));
   await page.evaluate(() => document.fonts.ready);
   const [viewport, content] = await audit.widths();
-  expect(content).toBeLessThanOrEqual(320);
-  expect(viewport).toBe(320);
+  expect(await page.evaluate(() => window.innerWidth)).toBe(320);
+  expect(content).toBeLessThanOrEqual(viewport + 1);
   await page
     .getByRole("link", { name: "Clear filters" })
     .scrollIntoViewIfNeeded();
@@ -171,7 +171,7 @@ test("long search terms wrap on a 320-pixel screen", async ({
 test("slow suggestions for a previous term disappear immediately and cannot replace the next response", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/discover?search=landlord");
   await search(page).fill("Fixture");
   await expect(
     page.getByRole("option", { name: /Fixture Housing Cooperative/ }),

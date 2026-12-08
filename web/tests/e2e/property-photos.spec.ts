@@ -22,7 +22,10 @@ test("the root preserves filters and opens Discover without an onboarding screen
   await page.goto("/?q=Fixture&state=NY");
   await expect(page).toHaveURL(/\/discover\?q=Fixture&state=NY$/);
   await expect(
-    page.getByRole("heading", { name: "Discover landlords", exact: true }),
+    page.getByRole("heading", {
+      name: "Know who you’re renting from.",
+      exact: true,
+    }),
   ).toBeVisible();
   await page.getByRole("link", { name: /Fixture Housing Cooperative/ }).click();
   await page

@@ -19,7 +19,10 @@ test("a renter can open a live directory result and return to the list", async (
   await page.goto("/");
   await expect(page).toHaveURL(/\/discover$/);
   await expect(
-    page.getByRole("heading", { name: "Discover landlords", exact: true }),
+    page.getByRole("heading", {
+      name: "Know who you’re renting from.",
+      exact: true,
+    }),
   ).toBeVisible();
   const result = page.locator(".resultCard").first();
   const name = await result.getByRole("heading").innerText();

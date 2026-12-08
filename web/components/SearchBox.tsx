@@ -3,8 +3,15 @@ import { useEffect, useId, useState } from "react";
 import { Search, ArrowRight } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { api } from "@/lib/client";
-import type { SearchData } from "@/lib/models";
+import type { PropertyAddress, SearchData } from "@/lib/models";
 import { discoverUrl } from "@/lib/format.mjs";
+import { propertySearchUrl } from "@/lib/submissions.mjs";
+type Suggestion = {
+  id: number;
+  name: string;
+  city?: string | null;
+  state?: string | null;
+};
 export function SearchBox({
   initial = "",
   state = "",
@@ -13,8 +20,11 @@ export function SearchBox({
   lat = "",
   lon = "",
   radius_km = "",
+  search = "",
+  area = "",
   cursor = "",
   placeholder = "Landlord, company or rental address",
+  property = false,
 }: {
   initial?: string;
   state?: string;
@@ -23,11 +33,14 @@ export function SearchBox({
   lat?: string;
   lon?: string;
   radius_km?: string;
+  search?: string;
+  area?: string;
   cursor?: string;
   placeholder?: string;
+  property?: boolean;
 }) {
   const [q, setQ] = useState(initial),
-    [suggestions, setSuggestions] = useState<SearchData["items"]>([]),
+    [suggestions, setSuggestions] = useState<Suggestion[]>([]),
     [focus, setFocus] = useState(false),
     [open, setOpen] = useState(false),
     [active, setActive] = useState(-1);
@@ -35,6 +48,7 @@ export function SearchBox({
   const expanded = open && focus && suggestions.length > 0;
   const router = useRouter();
   function target(id: number) {
+    if (property) return "/properties/" + id;
     const back = discoverUrl({
       q,
       state,
@@ -43,6 +57,8 @@ export function SearchBox({
       lat,
       lon,
       radius_km,
+      search,
+      area,
       cursor: q.trim() === initial.trim() ? cursor : "",
     });
     return (
@@ -55,26 +71,38 @@ export function SearchBox({
   }
   useEffect(() => setQ(initial), [initial]);
   useEffect(() => {
-    if (!focus || q.trim().length < 3) {
+    if (!focus || q.trim().length < (property ? 2 : 3)) {
       setSuggestions([]);
       return;
     }
     const c = new AbortController();
     const t = setTimeout(() => {
-      api<SearchData>(
-        "/landlords?" +
-          new URLSearchParams({
-            q: q.trim(),
-            state,
-            ...(group ? { group } : {}),
-            limit: "4",
-            ...(lat ? { lat, lon, radius_km } : {}),
-          }),
-        undefined,
-        c.signal,
-      )
-        .then((d) => {
-          if (!c.signal.aborted) setSuggestions(d.items || []);
+      const params = new URLSearchParams({
+        q: q.trim(),
+        state,
+        ...(!property && group ? { group } : {}),
+        limit: "4",
+        ...(!property && lat ? { lat, lon, radius_km } : {}),
+      });
+      const results = property
+        ? api<{ items: PropertyAddress[] }>(
+            "/properties?" + params,
+            undefined,
+            c.signal,
+          ).then((d) =>
+            d.items.map((p) => ({
+              id: p.id,
+              name: p.address,
+              city: p.city,
+              state: p.state,
+            })),
+          )
+        : api<SearchData>("/landlords?" + params, undefined, c.signal).then(
+            (d) => d.items,
+          );
+      results
+        .then((items) => {
+          if (!c.signal.aborted) setSuggestions(items);
         })
         .catch(() => {
           if (!c.signal.aborted) setSuggestions([]);
@@ -84,7 +112,7 @@ export function SearchBox({
       clearTimeout(t);
       c.abort();
     };
-  }, [q, state, group, focus, lat, lon, radius_km]);
+  }, [q, state, group, focus, lat, lon, radius_km, property]);
   return (
     <div
       className="searchWrap"
@@ -97,7 +125,7 @@ export function SearchBox({
       }}
     >
       <form
-        action="/discover"
+        action={property ? "/properties" : "/discover"}
         className="mainSearch"
         onSubmit={(e) => {
           e.preventDefault();
@@ -107,7 +135,19 @@ export function SearchBox({
             return;
           }
           router.push(
-            discoverUrl({ q, state, group, review, lat, lon, radius_km }),
+            property
+              ? propertySearchUrl({ q, state })
+              : discoverUrl({
+                  q,
+                  state,
+                  group,
+                  review,
+                  lat,
+                  lon,
+                  radius_km,
+                  search,
+                  area,
+                }),
           );
         }}
       >
@@ -120,8 +160,14 @@ export function SearchBox({
           aria-activedescendant={
             expanded && active >= 0 ? listId + "-" + active : undefined
           }
-          aria-label="Search by landlord, company or address"
+          aria-label={
+            property
+              ? "Search by street address, city or ZIP code"
+              : "Search by landlord, company or address"
+          }
           name="q"
+          maxLength={180}
+          minLength={property ? 2 : undefined}
           autoComplete="off"
           placeholder={placeholder}
           value={q}
@@ -161,9 +207,20 @@ export function SearchBox({
         />
         {state && <input type="hidden" name="state" value={state} />}{" "}
         {review && <input type="hidden" name="review" value="1" />}
-        {group && <input type="hidden" name="group" value={group} />}
-        {lat &&
-          Object.entries({ lat, lon, radius_km }).map(([name, value]) => (
+        {!property && group && (
+          <input type="hidden" name="group" value={group} />
+        )}
+        {!property && search === "landlord" && (
+          <input type="hidden" name="search" value="landlord" />
+        )}
+        {!property &&
+          lat &&
+          Object.entries({
+            lat,
+            lon,
+            radius_km,
+            ...(area ? { area } : {}),
+          }).map(([name, value]) => (
             <input key={name} type="hidden" name={name} value={value} />
           ))}
         <button type="submit">
@@ -176,7 +233,9 @@ export function SearchBox({
         id={listId}
         role="listbox"
         className="suggestions"
-        aria-label="Suggested profiles"
+        aria-label={
+          property ? "Suggested rental properties" : "Suggested profiles"
+        }
       >
         {suggestions.map((s, index) => (
           <li key={s.id} role="presentation">

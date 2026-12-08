@@ -19,7 +19,13 @@ export function Nav() {
             Discover
           </Link>
           <Link
-            aria-current={path === "/coverage" ? "page" : undefined}
+            href="/properties"
+            aria-current={path.startsWith("/properties") ? "page" : undefined}
+          >
+            Find a building
+          </Link>
+          <Link
+            aria-current={path.startsWith("/coverage") ? "page" : undefined}
             href="/coverage"
           >
             Coverage
