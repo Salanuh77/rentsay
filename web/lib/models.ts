@@ -1,0 +1,61 @@
+export type Summary = {
+  id: number;
+  name: string;
+  kind: string;
+  rating: number | null;
+  review_count: number;
+  property_count: number;
+  city: string | null;
+  state: string | null;
+};
+export type Stats = {
+  landlords: number;
+  properties: number;
+  states: number;
+  reviews: number;
+};
+export type Coverage = {
+  state: string;
+  datasets: number;
+  upstream_records: number;
+  indexed_records: number;
+  refreshed: string | null;
+};
+export type Property = {
+  id: number;
+  address: string;
+  city: string;
+  state: string;
+  zip: string;
+  lat: number | null;
+  lon: number | null;
+  role: string;
+  verification: string;
+  confidence: number;
+  source_url: string;
+  source_title: string;
+  observed_at: string;
+  withdrawn_at: string | null;
+  effective_from: string | null;
+  effective_to: string | null;
+};
+export type Review = {
+  id: number;
+  handle: string;
+  rating: number;
+  body: string;
+  would_rent_again: boolean;
+  created_at: string;
+  scores: Record<string, number>;
+  verified: boolean;
+  response: string | null;
+};
+export type Profile = Omit<Summary, "property_count" | "city" | "state"> & {
+  properties: Property[];
+  reviews: Review[];
+  violations: { description: string; issued: string; source_url?: string }[];
+  listings: { url: string; expires: string }[];
+  next_property_cursor?: string;
+  next_review_cursor?: string;
+};
+export type SearchData = { items: Summary[]; next_cursor?: string };

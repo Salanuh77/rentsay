@@ -1,0 +1,62 @@
+export function ratingText(rating, count) {
+  if (rating == null || !count) return "No reviews yet";
+  return (
+    Number(rating).toFixed(1) +
+    " · " +
+    count.toLocaleString("en-US") +
+    (count === 1 ? " review" : " reviews")
+  );
+}
+export function dateText(value) {
+  if (!value || Number.isNaN(Date.parse(value))) return "Date unavailable";
+  return new Intl.DateTimeFormat("en-US", {
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+    timeZone: "UTC",
+  }).format(new Date(value));
+}
+export function label(value) {
+  const words = String(value || "").replaceAll("_", " ");
+  return words ? words[0].toUpperCase() + words.slice(1) : "";
+}
+export function safeNext(value) {
+  if (
+    typeof value !== "string" ||
+    !value.startsWith("/") ||
+    /[\\\u0000-\u001F]/.test(value) ||
+    value.startsWith("//")
+  )
+    return "/";
+  return value;
+}
+export function safeSource(value) {
+  try {
+    const u = new URL(value);
+    return u.protocol === "https:" || u.protocol === "http:" ? u.href : null;
+  } catch {
+    return null;
+  }
+}
+export function discoverUrl({
+  q = "",
+  state = "",
+  cursor = "",
+  review = false,
+  lat = "",
+  lon = "",
+  radius_km = "",
+} = {}) {
+  const params = new URLSearchParams();
+  for (const [k, v] of Object.entries({
+    q,
+    state,
+    cursor,
+    lat,
+    lon,
+    radius_km,
+  }))
+    if (String(v).trim()) params.set(k, String(v).trim());
+  if (review) params.set("review", "1");
+  return "/discover" + (params.size ? "?" + params : "");
+}
