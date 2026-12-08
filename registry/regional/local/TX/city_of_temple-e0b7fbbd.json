@@ -1,0 +1,43 @@
+{
+  "state": "TX",
+  "catalog_coverage": {
+    "US Census": {
+      "geoid": "4872176",
+      "name": "City of Temple",
+      "state": "Texas"
+    },
+    "country": "us",
+    "state": "tx",
+    "county": "Bell",
+    "city": "Temple"
+  },
+  "catalog_area": "city_of_temple",
+  "catalog_layer": "city",
+  "catalog_path": "sources/us/tx/city_of_temple.json",
+  "catalog_evidence": "https://github.com/openaddresses/openaddresses/blob/08f2201b00b24894417d7b6c276f8e2c49a8d70a/sources/us/tx/city_of_temple.json",
+  "layer_type": "parcels",
+  "endpoint": "https://arcgiswap02.ci.temple.tx.us/arcgiswap02/rest/services/Base/Parcels/MapServer/0",
+  "ingestion_status": "discovery-only",
+  "intended_use": "parcel matching",
+  "publisher_update_frequency": "unknown",
+  "reuse": {
+    "clearance": "pending publisher terms review",
+    "catalog_license": null,
+    "terms_url": null
+  },
+  "checked": "2026-12-07",
+  "title": "Parcels",
+  "format": "ArcGIS REST JSON",
+  "publisher_host": "arcgiswap02.ci.temple.tx.us",
+  "field_mapping": {
+    "pid": "PROP_ID"
+  },
+  "mapping_evidence": "Publisher layer fields checked against OpenAddresses",
+  "metadata_url": "https://arcgiswap02.ci.temple.tx.us/arcgiswap02/rest/services/Base/Parcels/MapServer/0?f=json",
+  "geometry_type": "esriGeometryPolygon",
+  "publisher_credit": null,
+  "publisher_evidence": "https://arcgiswap02.ci.temple.tx.us/arcgiswap02/rest/services/Base/Parcels/MapServer/0?f=json",
+  "count_evidence": "https://arcgiswap02.ci.temple.tx.us/arcgiswap02/rest/services/Base/Parcels/MapServer/0/query?f=json&where=1%3D1&returnCountOnly=true",
+  "upstream_rows": 44011,
+  "validation": "Public layer metadata, field mapping and positive count verified."
+}
