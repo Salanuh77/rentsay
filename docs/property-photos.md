@@ -11,7 +11,7 @@ Two complementary sources feed the same PostgreSQL photo table.
 
 The worker reads the Wikimedia API in batches of 20 files and requests current file metadata and publisher-generated 960-pixel previews. It accepts supported versions of CC BY, CC BY-SA and CC0 and retains the artist or publisher's requested attribution. The photo itself loads from Wikimedia. No Commons account or commercial image key is required.
 
-A discovery caption must identify a building, its city and a street address. The street and locality must match one government-backed property identity in PostgreSQL. Statewide categories additionally require the caption to name the matching city and state together. Apartment names, category names and nearby coordinates alone cannot establish the match. Address ranges, interiors, neighborhoods and uncertain subjects enter a private research queue. The evidence link shows the precise municipal rental license or HUD address query. Automated discovery uses current imported city licensing, HUD public housing building, multifamily and tax-credit rows. Existing reviewed files stay in their original collection.
+A discovery caption must identify a building, its city and a street address. The street and locality must match one government-backed property identity in PostgreSQL. Statewide categories additionally require the caption to name the matching city and state together. Apartment names, category names and nearby coordinates alone cannot establish the match. Address ranges, interiors, neighborhoods and uncertain subjects enter a private research queue. The evidence link shows the precise municipal rental license or HUD address query. Automated discovery uses imported Minneapolis licenses, HUD addresses, current New York City HPD building registrations and Boston assessed apartment parcels. NYC evidence links return building fields, and Boston evidence links return parcel and site-address fields. Existing reviewed files stay in their original collection.
 
 The first nationwide pass on December 7, 2026 completed all 94 geographic jobs and assessed 4,642 file records. Sixteen automatically matched photos joined 18 reviewed photographs. Together they covered 30 distinct buildings in California, Colorado, Minnesota, New York, Ohio, Washington and Wisconsin. Eligibility depends on the evidence available for each specific property.
 
@@ -44,3 +44,7 @@ WHERE disposition = 'review' ORDER BY publisher, file_id LIMIT 100;
 ```
 
 Reviewing a queued file requires independent evidence of the specific depicted property and a supported reuse license. To approve it, add the checked file and evidence to a reviewed seed collection and run its refresh. Preserve each source's primary address proof and the original attribution.
+
+## Landlord albums
+
+Each verified photograph belongs to a rental address. A landlord album collects photographs through documented or approved rental relationships. Photos of the Ogden Apartment Hotel in Minneapolis include the building, entrance and exterior sign. The album captions retain the dates available from each photographer. Building detail photos can predate the current rental relationship. Nearby Street View and credited aerial imagery have separate labels. [Ogden Apartment Hotel photographs](https://commons.wikimedia.org/wiki/Category:Ogden_Apartment_Hotel)

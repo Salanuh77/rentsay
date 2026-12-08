@@ -2,7 +2,9 @@ package propertyphotos
 
 import (
 	"encoding/json"
+	"net/url"
 	"os"
+	"strings"
 	"testing"
 )
 
@@ -66,4 +68,19 @@ func TestSingleBuildingEvidence(t *testing.T) {
 			}
 		}
 	})
+}
+
+func TestBostonPhotoProofShowsOnlyTheAssessedSite(t *testing.T) {
+	const dataset = "https://data.boston.gov/dataset/property-assessment/resource/assessment-fixture"
+	link, e := url.Parse(bostonPhotoProof(dataset, "000123"))
+	if e != nil {
+		t.Fatal(e)
+	}
+	q := link.Query()
+	if q.Get("resource_id") != "assessment-fixture" || q.Get("filters") != `{"PID":"000123"}` || strings.Contains(q.Get("fields"), "OWNER") || !strings.Contains(q.Get("fields"), "ST_NAME") {
+		t.Fatal("incomplete or overbroad site evidence:", link)
+	}
+	if bostonPhotoProof("https://example.invalid/assessment", "000123") != "" {
+		t.Fatal("accepted an unrelated publisher")
+	}
 }

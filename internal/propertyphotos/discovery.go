@@ -261,9 +261,15 @@ func cityRentalIndex(ctx context.Context, db *pgxpool.Pool, c cityCatalog) (addr
 	if e != nil {
 		return nil, e
 	}
-	rows, e := db.Query(ctx, `SELECT p.identity_key,p.address,p.city,p.state,coalesce(p.zip,''),s.feed,r.external_id
+	rows, e := db.Query(ctx, `SELECT p.identity_key,p.address,p.city,p.state,coalesce(p.zip,''),s.feed,r.external_id,s.url
  FROM properties p JOIN source_records r ON r.property_id=p.id JOIN sources s ON s.id=r.source_id
- WHERE p.state=$1 AND ($2='' OR lower(p.city)=lower($2)) AND s.feed IN ('minneapolis-licenses','assisted-multifamily','insured-multifamily','public-buildings','tax-credit') ORDER BY s.feed,r.external_id`, c.state, c.city)
+ WHERE p.state=$1 AND ($2='' OR lower(p.city)=lower($2)) AND s.feed IN ('minneapolis-licenses','assisted-multifamily','insured-multifamily','public-buildings','tax-credit','boston-assessment')
+ UNION ALL
+ SELECT DISTINCT p.identity_key,p.address,p.city,p.state,coalesce(p.zip,''),'nyc-registration',split_part(p.identity_key,':',3),''
+ FROM rental_registrations rr JOIN properties p ON p.id=rr.property_id
+ WHERE $1='NY' AND p.state='NY' AND rr.expires>=current_date AND p.identity_key LIKE 'nyc-hpd:building:%'
+ AND ($2='' OR lower(p.city)=lower($2) OR lower($2)='new york')
+ ORDER BY 6,7`, c.state, c.city)
 	if e != nil {
 		return nil, e
 	}
@@ -271,12 +277,22 @@ func cityRentalIndex(ctx context.Context, db *pgxpool.Pool, c cityCatalog) (addr
 	index := addressIndex{}
 	for rows.Next() {
 		var r rentalEvidence
-		var feed, external string
-		if e = rows.Scan(&r.propertyKey, &r.address, &r.city, &r.state, &r.zip, &feed, &external); e != nil {
+		var feed, external, dataset string
+		if e = rows.Scan(&r.propertyKey, &r.address, &r.city, &r.state, &r.zip, &feed, &external, &dataset); e != nil {
 			return nil, e
 		}
-		if layer := layers[feed]; layer != "" {
-			r.evidence = addressProof(layer, feed, r.address, r.city, r.state, external)
+		switch feed {
+		case "boston-assessment":
+			r.evidence = bostonPhotoProof(dataset, external)
+		case "nyc-registration":
+			params := url.Values{"buildingid": {external}, "$select": {"buildingid,boro,housenumber,streetname,zip,registrationenddate"}}
+			r.evidence = "https://data.cityofnewyork.us/resource/tesw-yqqr.json?" + params.Encode()
+		default:
+			if layer := layers[feed]; layer != "" {
+				r.evidence = addressProof(layer, feed, r.address, r.city, r.state, external)
+			}
+		}
+		if r.evidence != "" {
 			index.add(r)
 		}
 	}
@@ -351,4 +367,16 @@ func classifyImage(c cityCatalog, p commonsPage, index addressIndex, reviewed ma
 	r.Reason = "single subject and exact government rental address"
 	r.Candidate = &v
 	return r
+}
+
+// Cite the assessed premises with a field-limited municipal query.
+func bostonPhotoProof(dataset, parcel string) string {
+	const prefix = "https://data.boston.gov/dataset/property-assessment/resource/"
+	id, ok := strings.CutPrefix(dataset, prefix)
+	if !ok || strings.ContainsAny(id, "/?#") || id == "" || parcel == "" {
+		return ""
+	}
+	filters, _ := json.Marshal(map[string]string{"PID": parcel})
+	params := url.Values{"resource_id": {id}, "fields": {"PID,ST_NUM,ST_ALPHA,ST_NUM2,ST_NAME,CITY,ZIP_CODE"}, "filters": {string(filters)}, "limit": {"1"}}
+	return "https://data.boston.gov/api/3/action/datastore_search?" + params.Encode()
 }
