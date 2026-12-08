@@ -1,0 +1,59 @@
+{
+  "state": "NM",
+  "catalog_coverage": {
+    "US Census": {
+      "geoid": "35027",
+      "name": "Lincoln",
+      "state": "New Mexico"
+    },
+    "country": "us",
+    "state": "nm",
+    "county": "Lincoln"
+  },
+  "catalog_area": "lincoln",
+  "catalog_layer": "county",
+  "catalog_path": "sources/us/nm/lincoln.json",
+  "catalog_evidence": "https://github.com/openaddresses/openaddresses/blob/08f2201b00b24894417d7b6c276f8e2c49a8d70a/sources/us/nm/lincoln.json",
+  "layer_type": "addresses",
+  "endpoint": "https://services7.arcgis.com/4LbiazNcRaSJw3X0/arcgis/rest/services/Lincoln_County_Address_Whole/FeatureServer/0",
+  "ingestion_status": "discovery-only",
+  "intended_use": "address geocoding only",
+  "publisher_update_frequency": "unknown",
+  "reuse": {
+    "clearance": "pending publisher terms review",
+    "catalog_license": {
+      "attribution": true,
+      "attribution name": "NM911 Program",
+      "presumed": true
+    },
+    "terms_url": null,
+    "publisher_terms_present": false
+  },
+  "checked": "2026-12-07",
+  "title": "full_county_address_01132026",
+  "format": "ArcGIS REST JSON",
+  "publisher_host": "services7.arcgis.com",
+  "field_mapping": {
+    "number": "ADD_NUMBER",
+    "street": [
+      "STR_DIR",
+      "STR_PRETYP",
+      "STR_NAME",
+      "STR_SUFFIX",
+      "POST_DIR"
+    ],
+    "city": "MSAG_COM",
+    "postcode": "ZIPCODE"
+  },
+  "mapping_evidence": "Publisher layer fields checked against OpenAddresses",
+  "metadata_url": "https://services7.arcgis.com/4LbiazNcRaSJw3X0/arcgis/rest/services/Lincoln_County_Address_Whole/FeatureServer/0?f=json",
+  "geometry_type": "esriGeometryPoint",
+  "publisher_credit": null,
+  "publisher_evidence": "https://www.arcgis.com/sharing/rest/portals/4LbiazNcRaSJw3X0?f=json",
+  "publisher_organization": "County of Lincoln",
+  "publisher_portal_key": "LCNMPlanning",
+  "count_evidence": "https://services7.arcgis.com/4LbiazNcRaSJw3X0/arcgis/rest/services/Lincoln_County_Address_Whole/FeatureServer/0/query?f=json&where=1%3D1&returnCountOnly=true",
+  "upstream_rows": 23975,
+  "validation": "Public layer metadata, field mapping and positive count verified.",
+  "publisher_item": "https://www.arcgis.com/home/item.html?id=6f4f19d3c7004dc399b67769c65f549d"
+}
