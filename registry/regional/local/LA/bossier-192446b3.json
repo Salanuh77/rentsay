@@ -1,0 +1,59 @@
+{
+  "state": "LA",
+  "catalog_coverage": {
+    "country": "us",
+    "state": "la",
+    "county": "Bossier",
+    "US Census": {
+      "geoid": "22015",
+      "name": "Bossier Parish",
+      "state": "Louisiana"
+    }
+  },
+  "catalog_area": "bossier",
+  "catalog_layer": "parish",
+  "catalog_path": "sources/us/la/bossier.json",
+  "catalog_evidence": "https://github.com/openaddresses/openaddresses/blob/08f2201b00b24894417d7b6c276f8e2c49a8d70a/sources/us/la/bossier.json",
+  "layer_type": "addresses",
+  "endpoint": "https://services1.arcgis.com/jh7pbmmfSzUSNziy/ArcGIS/rest/services/Parish_Address/FeatureServer/0",
+  "ingestion_status": "discovery-only",
+  "intended_use": "address geocoding only",
+  "publisher_update_frequency": "unknown",
+  "reuse": {
+    "clearance": "pending publisher terms review",
+    "catalog_license": {
+      "attribution": true,
+      "attribution name": "Bossier Parish GIS Department",
+      "presumed": true,
+      "remarks": "https://www.bossierparishla.gov/police-jury/divisions/geographic-information-system-(gis)/maps"
+    },
+    "terms_url": null,
+    "publisher_terms_present": false
+  },
+  "checked": "2026-12-07",
+  "title": "E911_Address",
+  "format": "ArcGIS REST JSON",
+  "publisher_host": "services1.arcgis.com",
+  "field_mapping": {
+    "number": "E911_NUMBE",
+    "street": [
+      "PREDIR",
+      "NAME",
+      "SUFDIR",
+      "POSTDIR"
+    ],
+    "city": "City_code",
+    "postcode": "Zip_code"
+  },
+  "mapping_evidence": "Publisher layer fields checked against OpenAddresses",
+  "metadata_url": "https://services1.arcgis.com/jh7pbmmfSzUSNziy/ArcGIS/rest/services/Parish_Address/FeatureServer/0?f=json",
+  "geometry_type": "esriGeometryPoint",
+  "publisher_credit": "JERRY GOULD",
+  "publisher_evidence": "https://www.arcgis.com/sharing/rest/portals/jh7pbmmfSzUSNziy?f=json",
+  "publisher_organization": "City of Bossier City",
+  "publisher_portal_key": "Bossier-City",
+  "count_evidence": "https://services1.arcgis.com/jh7pbmmfSzUSNziy/ArcGIS/rest/services/Parish_Address/FeatureServer/0/query?f=json&where=1%3D1&returnCountOnly=true",
+  "upstream_rows": 56052,
+  "validation": "Public layer metadata, field mapping and positive count verified.",
+  "publisher_item": "https://www.arcgis.com/home/item.html?id=fe2b866bbb30450ab9f2463620a32ac6"
+}
