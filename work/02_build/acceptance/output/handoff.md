@@ -8,4 +8,8 @@ The [adapter tests](../../../../internal/ingest/adapter_test.go) replay a real H
 
 The repeatable load benchmark uses 400 synthetic managers and 4,000 synthetic properties. A four-worker, eight-iteration local smoke benchmark exercised all three query paths. It establishes execution on a small fixture. Production traffic capacity and national-scale latency require measurements with representative deployment data.
 
-The acceptance suite explicitly disables the private object endpoint and exercises its unavailable response. The release lane owns the enabled S3-compatible storage check.
+The Gherkin suite explicitly disables private storage in its unavailable-storage scenario. A separate [opt-in integration test](../../../../acceptance/evidence_storage_test.go) exercises the production routes, S3 service and deletion worker against the local private bucket. The [development launcher](../../../../scripts/start-evidence.ps1) starts the loopback SeaweedFS process. Load the gitignored environment before starting the API and worker.
+
+The [Minneapolis importer](../../../../docs/municipal-violations.md) has its own publisher fixtures and [property association tests](../../../../acceptance/municipal_test.go). Two real imports of the November 8–December 7, 2026 processing window produced the same 498 property-level observations.
+
+The [Google Workspace relay configuration](../../../../docs/smtp.md) describes opt-in staff moderation notices. [SMTP tests](../../../../internal/mailnotify/smtp_test.go) negotiate TLS on loopback. [Outbox tests](../../../../acceptance/mailnotify_test.go) use a test schema and a synthetic delivery callback.

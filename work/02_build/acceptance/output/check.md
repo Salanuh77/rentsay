@@ -3,3 +3,9 @@ pass
 December 7, 2026. All 43 Gherkin scenarios and 234 steps passed with the real API routes and an isolated PostgreSQL/PostGIS schema per scenario. The full run took 40.4 seconds. A separate rerun of representative approval and response publication passed after that scenario switched to the staff approval API.
 
 The offline ingestion and registry tests passed. Go vet passed for the acceptance, ingestion and registry packages. The normalization benchmark and the three parallel HTTP search benchmarks completed locally.
+
+The enabled S3 integration passed against the loopback SeaweedFS 4.57 store. Anonymous and tenant document reads were denied, the authorized staff download matched the uploaded bytes, classification updated the public badge, and the deletion worker removed the object and its queue entry. All listeners were bound to 127.0.0.1.
+
+The Minneapolis municipal adapter tests passed, including exact and ambiguous matching, repeated imports, changed publisher snapshots and separation of processing dates from landlord-attributable issue dates. Go vet passed for the adapter, CLI, provider and acceptance packages.
+
+The SMTP client passed its four loopback relay cases. The transactional staff notification suite passed against an isolated database schema for all three moderation event types, rollback, activation, retry, permanent rejection and recipient rotation. The development route remains disabled with zero queued messages.
