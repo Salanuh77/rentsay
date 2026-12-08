@@ -1,0 +1,46 @@
+{
+  "state": "MN",
+  "catalog_coverage": {
+    "US Census": {
+      "geoid": "27011",
+      "name": "Big Stone County",
+      "state": "Minnesota"
+    },
+    "country": "us",
+    "state": "mn",
+    "county": "Big Stone"
+  },
+  "catalog_area": "big_stone",
+  "catalog_layer": "county",
+  "catalog_path": "sources/us/mn/big_stone.json",
+  "catalog_evidence": "https://github.com/openaddresses/openaddresses/blob/08f2201b00b24894417d7b6c276f8e2c49a8d70a/sources/us/mn/big_stone.json",
+  "layer_type": "parcels",
+  "endpoint": "https://gis.bigstonecounty.gov/arcgis/rest/services/Assessor/TaxParcels/FeatureServer/0",
+  "ingestion_status": "discovery-only",
+  "intended_use": "parcel matching",
+  "publisher_update_frequency": "unknown",
+  "reuse": {
+    "clearance": "pending publisher terms review",
+    "catalog_license": {
+      "text": "Indemnification",
+      "attribution": false,
+      "share-alike": false
+    },
+    "terms_url": null
+  },
+  "checked": "2026-12-07",
+  "title": "Tax Parcel",
+  "format": "ArcGIS REST JSON",
+  "publisher_host": "gis.bigstonecounty.gov",
+  "field_mapping": {
+    "pid": "PARCEL_NUMBER"
+  },
+  "mapping_evidence": "Publisher layer fields checked against OpenAddresses",
+  "metadata_url": "https://gis.bigstonecounty.gov/arcgis/rest/services/Assessor/TaxParcels/FeatureServer/0?f=json",
+  "geometry_type": "esriGeometryPolygon",
+  "publisher_credit": null,
+  "publisher_evidence": "https://gis.bigstonecounty.gov/arcgis/rest/services/Assessor/TaxParcels/FeatureServer/0?f=json",
+  "count_evidence": "https://gis.bigstonecounty.gov/arcgis/rest/services/Assessor/TaxParcels/FeatureServer/0/query?f=json&where=1%3D1&returnCountOnly=true",
+  "upstream_rows": 7897,
+  "validation": "Public layer metadata, field mapping and positive count verified."
+}
