@@ -1,0 +1,106 @@
+package api
+
+import (
+	"context"
+	"encoding/json"
+	"github.com/jackc/pgx/v5"
+	"net/http"
+	"strconv"
+)
+
+const propertiesSQL = `SELECT jsonb_build_object('id',p.id,'relationship_id',r.id,'address',p.address,'city',p.city,'state',p.state,'zip',p.zip,
+ 'lat',ST_Y(p.point::geometry),'lon',ST_X(p.point::geometry),'role',r.role,'verification',r.verification,'confidence',r.confidence,'source_url',s.license_url,
+ 'source_title',s.title,'observed_at',r.observed_at,'withdrawn_at',r.withdrawn_at,'effective_from',r.effective_from,'effective_to',r.effective_to),r.id
+ FROM relationships r JOIN properties p ON p.id=r.property_id JOIN sources s ON s.id=r.source_id WHERE r.landlord_id=$1 AND r.id>$2 ORDER BY r.id LIMIT $3`
+const reviewsSQL = `SELECT jsonb_build_object('id',r.id,'handle',a.handle,'rating',r.rating,'body',r.body,'would_rent_again',r.would_rent_again,
+ 'created_at',r.created_at,'scores',coalesce((SELECT jsonb_object_agg(category,score) FROM review_scores WHERE review_id=r.id),'{}'::jsonb),
+ 'verified',EXISTS(SELECT FROM verification_records WHERE review_id=r.id AND verified),'response',(SELECT body FROM landlord_responses WHERE review_id=r.id AND status='published')),r.id
+ FROM reviews r JOIN accounts a ON a.id=r.account_id WHERE r.landlord_id=$1 AND r.status='published' AND ($2::bigint=0 OR r.id<$2) ORDER BY r.id DESC LIMIT $3`
+const violationsSQL = `SELECT jsonb_build_object('id',v.id,'property_id',v.property_id,'address',p.address,'issued',v.issued,'description',v.description,'source_title',s.title,'source_url',s.license_url)
+ FROM housing_violations v JOIN properties p ON p.id=v.property_id JOIN sources s ON s.id=v.source_id
+ WHERE EXISTS(SELECT FROM relationships x WHERE x.landlord_id=$1 AND x.property_id=v.property_id AND x.effective_from IS NOT NULL AND v.issued>=x.effective_from AND v.issued<=coalesce(x.effective_to,x.withdrawn_at::date,current_date))
+ ORDER BY v.issued DESC,v.id DESC LIMIT 50`
+const listingsSQL = `SELECT jsonb_build_object('id',v.id,'property_id',v.property_id,'address',p.address,'url',v.url,'expires',v.expires,'source_title',s.title,'source_url',s.license_url)
+ FROM rental_listings v JOIN properties p ON p.id=v.property_id JOIN sources s ON s.id=v.source_id
+ WHERE expires>=current_date AND EXISTS(SELECT FROM relationships x WHERE x.landlord_id=$1 AND x.property_id=v.property_id AND x.withdrawn_at IS NULL AND (x.effective_from IS NULL OR x.effective_from<=current_date) AND (x.effective_to IS NULL OR x.effective_to>=current_date))
+ ORDER BY v.id DESC LIMIT 50`
+
+func (s *Server) profile(w http.ResponseWriter, r *http.Request) error {
+	id, e := idParam(r)
+	if e != nil {
+		return e
+	}
+	ctx := r.Context()
+	property, review := int64(0), int64(0)
+	for param, target := range map[string]*int64{"property_cursor": &property, "review_cursor": &review} {
+		if raw := r.URL.Query().Get(param); raw != "" {
+			*target, e = idValue(raw)
+			if e != nil {
+				return e
+			}
+		}
+	}
+	tx, e := s.DB.BeginTx(ctx, pgx.TxOptions{IsoLevel: pgx.RepeatableRead, AccessMode: pgx.ReadOnly})
+	if e != nil {
+		return e
+	}
+	defer tx.Rollback(ctx)
+	l, e := s.q.WithTx(tx).FindLandlord(ctx, id)
+	if e != nil {
+		return e
+	}
+	var rating *float64
+	if l.ReviewCount > 0 {
+		v := float64(l.RatingSum) / float64(l.ReviewCount)
+		rating = &v
+	}
+	props, pnext, e := pageRows(ctx, tx, propertiesSQL, id, property, 50)
+	if e != nil {
+		return e
+	}
+	reviews, rnext, e := pageRows(ctx, tx, reviewsSQL, id, review, 20)
+	if e != nil {
+		return e
+	}
+	out := obj{"id": id, "name": l.Name, "kind": l.Kind, "rating": rating, "review_count": l.ReviewCount, "properties": props, "reviews": reviews, "next_property_cursor": pnext, "next_review_cursor": rnext}
+	for key, sql := range map[string]string{"violations": violationsSQL, "listings": listingsSQL} {
+		rows, e := tx.Query(ctx, sql, id)
+		if e != nil {
+			return e
+		}
+		out[key], e = jsonRows(rows)
+		if e != nil {
+			return e
+		}
+	}
+	if e = tx.Commit(ctx); e != nil {
+		return e
+	}
+	w.Header().Set("Cache-Control", "public, max-age=0, s-maxage=30, must-revalidate")
+	return send(w, 200, out)
+}
+func pageRows(ctx context.Context, tx pgx.Tx, sql string, id, cursor int64, n int) ([]json.RawMessage, *string, error) {
+	rows, e := tx.Query(ctx, sql, id, cursor, n+1)
+	if e != nil {
+		return nil, nil, e
+	}
+	defer rows.Close()
+	list := []json.RawMessage{}
+	var last int64
+	var next *string
+	for rows.Next() {
+		var raw json.RawMessage
+		var rowID int64
+		if e = rows.Scan(&raw, &rowID); e != nil {
+			return nil, nil, e
+		}
+		if len(list) == n {
+			v := strconv.FormatInt(last, 10)
+			next = &v
+			break
+		}
+		list = append(list, raw)
+		last = rowID
+	}
+	return list, next, rows.Err()
+}
