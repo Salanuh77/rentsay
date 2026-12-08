@@ -152,5 +152,38 @@
     "name": "Thompson Flats",
     "identity_text": "Thompson Flats",
     "address_evidence": "https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/Active_Rental_Licenses/FeatureServer/0/query?where=licenseNumber%3D%27LIC324373%27&outFields=address%2ClicenseNumber%2Cstatus&returnGeometry=false&f=pjson"
+  },
+  {
+    "file": "File:Ogden Apartment Hotel.JPG",
+    "sha1": "c3dc6ddd4fc6942fddec72b2049f325b5deae64b",
+    "address": "66 12TH ST S",
+    "city": "Minneapolis",
+    "state": "MN",
+    "property_key": "mpls-license:LIC414397",
+    "name": "Ogden Apartment Hotel exterior (2013)",
+    "identity_text": "Ogden Apartment Hotel",
+    "address_evidence": "https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/Active_Rental_Licenses/FeatureServer/0/query?where=licenseNumber%3D%27LIC414397%27&outFields=address%2ClicenseNumber%2Cstatus&returnGeometry=false&f=pjson"
+  },
+  {
+    "file": "File:Ogden Apartment Hotel Entry.JPG",
+    "sha1": "43a9120f2304e96bca49b4a0178503a0f7bc070a",
+    "address": "66 12TH ST S",
+    "city": "Minneapolis",
+    "state": "MN",
+    "property_key": "mpls-license:LIC414397",
+    "name": "Ogden Apartment Hotel entrance (2013)",
+    "identity_text": "Ogden Apartment Hotel",
+    "address_evidence": "https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/Active_Rental_Licenses/FeatureServer/0/query?where=licenseNumber%3D%27LIC414397%27&outFields=address%2ClicenseNumber%2Cstatus&returnGeometry=false&f=pjson"
+  },
+  {
+    "file": "File:The Continental Hotel Sign.JPG",
+    "sha1": "66922b440336447f383afc87ba4652f0b1d3cf3e",
+    "address": "66 12TH ST S",
+    "city": "Minneapolis",
+    "state": "MN",
+    "property_key": "mpls-license:LIC414397",
+    "name": "Ogden Apartment Hotel sign (2013)",
+    "identity_text": "Ogden Apartment Hotel",
+    "address_evidence": "https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/Active_Rental_Licenses/FeatureServer/0/query?where=licenseNumber%3D%27LIC414397%27&outFields=address%2ClicenseNumber%2Cstatus&returnGeometry=false&f=pjson"
   }
 ]

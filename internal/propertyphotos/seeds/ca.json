@@ -42,5 +42,60 @@
     "identity_text": "Oakland Hotel",
     "address_evidence": "https://www.sanleandro.org/DocumentCenter/View/2375/Senior-Housing-Guide-PDF",
     "sha1": "606ca9355ad6f6c6cfd7ef6814c2f6b963b38b03"
+  },
+  {
+    "file": "File:USA-Oakland-Hotel Oakland-Left wing-1.jpg",
+    "address": "270 13th St",
+    "city": "Oakland",
+    "state": "CA",
+    "zip": "94612",
+    "name": "Hotel Oakland, left wing (2025)",
+    "identity_text": "Hotel Oakland",
+    "address_evidence": "https://www.sanleandro.org/DocumentCenter/View/2375/Senior-Housing-Guide-PDF",
+    "sha1": "c25ba60312925a876fa14c2f5bfc833704c877c4"
+  },
+  {
+    "file": "File:USA-Oakland-Hotel Oakland-Right wing-1.jpg",
+    "address": "270 13th St",
+    "city": "Oakland",
+    "state": "CA",
+    "zip": "94612",
+    "name": "Hotel Oakland, right wing (2025)",
+    "identity_text": "Hotel Oakland",
+    "address_evidence": "https://www.sanleandro.org/DocumentCenter/View/2375/Senior-Housing-Guide-PDF",
+    "sha1": "1e776ea30d5a44ea19c94f6a07c385d6d03c68ee"
+  },
+  {
+    "file": "File:Hotel Rosslyn Annex, 112 W. 5th St. Downtown Los Angeles.jpg",
+    "address": "112 W 5th St",
+    "city": "Los Angeles",
+    "state": "CA",
+    "zip": "90013",
+    "name": "Hotel Rosslyn Annex (2012)",
+    "identity_text": "Hotel Rosslyn Annex",
+    "address_evidence": "https://cityclerk.lacity.org/onlinedocs/2011/11-1920_RPT_LAHD_02-21-12.pdf",
+    "sha1": "62b3d555807b168251ae63c9ed309ce34c974650"
+  },
+  {
+    "file": "File:Hotel Rosslyn Annex, 112 W. 5th St. Downtown Los Angeles 6.jpg",
+    "address": "112 W 5th St",
+    "city": "Los Angeles",
+    "state": "CA",
+    "zip": "90013",
+    "name": "Hotel Rosslyn Annex on West Fifth Street (2012)",
+    "identity_text": "Hotel Rosslyn Annex",
+    "address_evidence": "https://cityclerk.lacity.org/onlinedocs/2011/11-1920_RPT_LAHD_02-21-12.pdf",
+    "sha1": "615d50512a3ba5265417617038b3026d62211c68"
+  },
+  {
+    "file": "File:Palm Court (Alexandria Hotel).jpg",
+    "address": "501 S Spring St",
+    "city": "Los Angeles",
+    "state": "CA",
+    "zip": "90013",
+    "name": "Palm Court at the Alexandria Hotel (2008)",
+    "identity_text": "Alexandria Hotel",
+    "address_evidence": "https://downtownla.com/building/alexandria-hotel",
+    "sha1": "27a7ccd1b5731a9b08ac2369142e56e598355e78"
   }
 ]
