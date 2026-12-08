@@ -1,0 +1,47 @@
+{
+  "state": "SC",
+  "catalog_coverage": {
+    "US Census": {
+      "geoid": "4534045",
+      "name": "Hilton Head Island",
+      "state": "South Carolina"
+    },
+    "country": "us",
+    "state": "sc",
+    "city": "Hilton Head Island"
+  },
+  "catalog_area": "hilton_head_island",
+  "catalog_layer": "city",
+  "catalog_path": "sources/us/sc/hilton_head_island.json",
+  "catalog_evidence": "https://github.com/openaddresses/openaddresses/blob/08f2201b00b24894417d7b6c276f8e2c49a8d70a/sources/us/sc/hilton_head_island.json",
+  "layer_type": "parcels",
+  "endpoint": "https://maps.hiltonheadislandsc.gov/server/rest/services/Property/Parcels_With_Unit_Ownership_Info/FeatureServer/3",
+  "ingestion_status": "discovery-only",
+  "intended_use": "parcel matching",
+  "publisher_update_frequency": "unknown",
+  "reuse": {
+    "clearance": "pending publisher terms review",
+    "catalog_license": {
+      "attribution": true,
+      "attribution name": "Town of Hilton Head Island, SC",
+      "presumed": true,
+      "remarks": "https://opendata.hiltonheadislandsc.gov/"
+    },
+    "terms_url": null
+  },
+  "checked": "2026-12-07",
+  "title": "Parcels (With Unit Ownership Info)",
+  "format": "ArcGIS REST JSON",
+  "publisher_host": "maps.hiltonheadislandsc.gov",
+  "field_mapping": {
+    "pid": "PIN"
+  },
+  "mapping_evidence": "Publisher layer fields checked against OpenAddresses",
+  "metadata_url": "https://maps.hiltonheadislandsc.gov/server/rest/services/Property/Parcels_With_Unit_Ownership_Info/FeatureServer/3?f=json",
+  "geometry_type": "esriGeometryPolygon",
+  "publisher_credit": null,
+  "publisher_evidence": "https://maps.hiltonheadislandsc.gov/server/rest/services/Property/Parcels_With_Unit_Ownership_Info/FeatureServer/3?f=json",
+  "count_evidence": "https://maps.hiltonheadislandsc.gov/server/rest/services/Property/Parcels_With_Unit_Ownership_Info/FeatureServer/3/query?f=json&where=1%3D1&returnCountOnly=true",
+  "upstream_rows": 46281,
+  "validation": "Public layer metadata, field mapping and positive count verified."
+}
