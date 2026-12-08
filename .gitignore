@@ -6,7 +6,8 @@ node_modules/
 .local/
 *.exe
 *.log
-coverage/
+/coverage/
+/web/coverage/
 playwright-report/
 test-results/
 *.tsbuildinfo
