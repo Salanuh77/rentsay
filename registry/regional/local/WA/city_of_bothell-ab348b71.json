@@ -1,0 +1,37 @@
+{
+  "state": "WA",
+  "catalog_coverage": {
+    "country": "us",
+    "state": "wa",
+    "city": "Bothell"
+  },
+  "catalog_area": "city_of_bothell",
+  "catalog_layer": "city",
+  "catalog_path": "sources/us/wa/city_of_bothell.json",
+  "catalog_evidence": "https://github.com/openaddresses/openaddresses/blob/08f2201b00b24894417d7b6c276f8e2c49a8d70a/sources/us/wa/city_of_bothell.json",
+  "layer_type": "parcels",
+  "endpoint": "https://gisweb.bothellwa.gov/server/rest/services/public/dsi_Basemap_CSS/MapServer/7",
+  "ingestion_status": "discovery-only",
+  "intended_use": "parcel matching",
+  "publisher_update_frequency": "unknown",
+  "reuse": {
+    "clearance": "pending publisher terms review",
+    "catalog_license": null,
+    "terms_url": null
+  },
+  "checked": "2026-12-07",
+  "title": "Bothell Parcels",
+  "format": "ArcGIS REST JSON",
+  "publisher_host": "gisweb.bothellwa.gov",
+  "field_mapping": {
+    "pid": "PIN"
+  },
+  "mapping_evidence": "Publisher layer fields checked against OpenAddresses",
+  "metadata_url": "https://gisweb.bothellwa.gov/server/rest/services/public/dsi_Basemap_CSS/MapServer/7?f=json",
+  "geometry_type": "esriGeometryPolygon",
+  "publisher_credit": "Downloaded from King County and Snohomish County and replaced every other month. Maintained by: City of Bothell | Washington State | Employee and Technology Services Department | GIS Services Division 18415 101st Ave NE | Bothell, WA 98011 P: 425.806.6170 E: GISRequest@bothellwa.gov",
+  "publisher_evidence": "https://gisweb.bothellwa.gov/server/rest/services/public/dsi_Basemap_CSS/MapServer/7?f=json",
+  "count_evidence": "https://gisweb.bothellwa.gov/server/rest/services/public/dsi_Basemap_CSS/MapServer/7/query?f=json&where=1%3D1&returnCountOnly=true",
+  "upstream_rows": 17041,
+  "validation": "Public layer metadata, field mapping and positive count verified."
+}
