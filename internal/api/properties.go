@@ -29,6 +29,8 @@ func (s *Server) propertyCategories(w http.ResponseWriter, r *http.Request) erro
 }
 
 const propertyProfileSQL = `SELECT jsonb_build_object('id',p.id,'address',p.address,'city',p.city,'state',p.state,'zip',p.zip,'photos',` + photoListSQL + `,
+ 'assessment',(SELECT jsonb_build_object('fiscal_year',a.fiscal_year,'parcel',a.loc_id,'year_built',a.year_built,'building_sqft',a.building_sqft,'units',a.units)
+ FROM ma_rental_assessments m JOIN ma_apartment_assessments a USING(town_id,loc_id,assessor_id) WHERE m.property_id=p.id),
  'lat',ST_Y(p.point::geometry),'lon',ST_X(p.point::geometry),'coordinate_precision',CASE WHEN parcel.status='matched' THEN 'tax_lot' END,
  'coordinate_source_url',CASE WHEN parcel.status='matched' THEN 'https://data.cityofnewyork.us/resource/64uk-42ks.json?$select=bbl,latitude,longitude&bbl='||parcel.bbl END,
  'relationships',coalesce((SELECT jsonb_agg(item ORDER BY rid) FROM (

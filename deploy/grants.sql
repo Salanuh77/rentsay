@@ -40,3 +40,5 @@ GRANT SELECT,INSERT,UPDATE,DELETE ON auth_email_challenges,auth_google_attempts 
 GRANT SELECT,UPDATE,DELETE ON auth_email_challenges TO atlas_worker;
 GRANT SELECT ON census_boundary_sources,census_geographies,census_boundary_parts,property_census_geographies TO atlas_api;
 GRANT SELECT,INSERT,UPDATE,DELETE ON census_boundary_sources,census_geographies,census_boundary_parts TO atlas_worker;
+GRANT SELECT ON ma_apartment_assessments,ma_rental_assessments TO atlas_api;
+GRANT SELECT,INSERT,DELETE ON ma_apartment_assessments,ma_rental_assessments TO atlas_worker;

@@ -88,6 +88,18 @@ export default async function Page({
       )}
       {photos.length === 0 && <AerialPhoto property={data} />}
       </div>
+      {data.assessment && (
+        <section className="profileSection">
+          <h2>About the building</h2>
+          <p>{[
+            data.assessment.year_built && `Built in ${data.assessment.year_built}`,
+            data.assessment.units && `${data.assessment.units.toLocaleString("en-US")} units`,
+            data.assessment.building_sqft && `${data.assessment.building_sqft.toLocaleString("en-US")} sq ft of building space`,
+          ].filter(Boolean).join(" · ")}</p>
+          <p className="muted">Parcel {data.assessment.parcel} · FY {data.assessment.fiscal_year} assessment</p>
+          <a href="https://www.mass.gov/info-details/massgis-data-property-tax-parcels">MassGIS (Bureau of Geographic Information), Commonwealth of Massachusetts EOTSS</a>
+        </section>
+      )}
       <section className="profileSection" id="amenities">
         <h2>Building amenities</h2>
         {data.amenity_facts?.length ? <ul className="amenityFacts">

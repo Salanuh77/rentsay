@@ -102,6 +102,7 @@ export type BuildingReview = Pick<
   landlord_name: string;
 };
 export type PropertyProfile = PropertyAddress & {
+  assessment?: {fiscal_year: number; parcel: string; year_built: number | null; building_sqft: number | null; units: number | null} | null;
   amenity_facts?: {category: string; detail: string; source_title: string; source_url: string; observed_at: string}[];
   tenant_reviews?: BuildingReview[];
   coordinate_precision?: string | null;
