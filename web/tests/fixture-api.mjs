@@ -1,0 +1,116 @@
+// Process-local fixtures for browser tests. Production builds do not import this file.
+import http from "node:http";
+const landlord = {
+  id: 7,
+  name: "Fixture Housing Cooperative",
+  kind: "corporation",
+  rating: 4,
+  review_count: 1,
+  property_count: 1,
+  city: "Test City",
+  state: "NY",
+};
+const property = {
+  id: 41,
+  address: "12 Test Lane",
+  city: "Test City",
+  state: "NY",
+  zip: "00000",
+  lat: null,
+  lon: null,
+  role: "manager",
+  verification: "documented",
+  confidence: 0.85,
+  source_url: "https://example.test/source",
+  source_title: "Test rental register",
+  observed_at: "2024-01-01",
+  withdrawn_at: "2025-01-01",
+  effective_from: null,
+  effective_to: null,
+};
+const review = {
+  id: 10,
+  handle: "tenant_fixture",
+  rating: 4,
+  body: "A clear lease and consistent communication.",
+  scores: { communication: 4 },
+  would_rent_again: true,
+  verified: false,
+  response: "Thank you for sharing.",
+  created_at: "2025-01-01",
+};
+http
+  .createServer(async (req, res) => {
+    const u = new URL(req.url, "http://localhost");
+    let status = 200,
+      payload = {};
+    const write = (s, data) => {
+      status = s;
+      payload = data;
+    };
+    if (req.method === "GET" && u.pathname === "/api/health")
+      payload = { ok: true };
+    else if (u.pathname === "/api/stats")
+      payload = { landlords: 10, properties: 55, states: 50, reviews: 1 };
+    else if (u.pathname === "/api/coverage")
+      payload = {
+        items: [
+          {
+            state: "NY",
+            datasets: 5,
+            upstream_records: 21,
+            indexed_records: 18,
+            refreshed: "2024-01-01",
+          },
+        ],
+      };
+    else if (u.pathname === "/api/landlords")
+      payload = {
+        items: u.searchParams.get("q") === "no-match" ? [] : [landlord],
+        next_cursor: null,
+      };
+    else if (u.pathname === "/api/landlords/7")
+      payload = {
+        ...landlord,
+        properties: [property],
+        reviews: [review],
+        listings: [],
+        violations: [],
+      };
+    else if (u.pathname === "/api/landlords/7/linked") payload = { items: [] };
+    else if (u.pathname === "/api/categories")
+      payload = { items: ["communication", "maintenance"] };
+    else if (u.pathname === "/api/auth/me")
+      req.headers.cookie?.includes("fixture_auth=1")
+        ? write(200, { handle: "fixture_renter" })
+        : write(401, { error: "Sign in." });
+    else if (
+      u.pathname === "/api/auth/login" ||
+      u.pathname === "/api/auth/register"
+    ) {
+      res.setHeader(
+        "Set-Cookie",
+        "fixture_auth=1; Path=/; HttpOnly; SameSite=Lax",
+      );
+      payload = { handle: "fixture_renter" };
+    } else if (u.pathname === "/api/landlords/7/reviews") {
+      let body = "";
+      for await (const chunk of req) body += chunk;
+      const d = JSON.parse(body);
+      if (
+        req.headers.origin !== "http://127.0.0.1:4311" ||
+        !req.headers.cookie?.includes("fixture_auth=1") ||
+        d.rating !== 4 ||
+        d.scores.communication !== 5 ||
+        d.would_rent_again !== true ||
+        d.property_id !== 41
+      )
+        write(422, { error: "Invalid review fields or session" });
+      else write(201, { id: 99, status: "pending" });
+    } else if (u.pathname === "/api/requests")
+      write(201, { id: 9, status: "open" });
+    else write(404, { error: "Profile not found." });
+    res.writeHead(status, { "content-type": "application/json" });
+    res.end(JSON.stringify(payload));
+  })
+  .listen(4312, "127.0.0.1");
