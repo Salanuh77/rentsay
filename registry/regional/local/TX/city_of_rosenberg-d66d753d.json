@@ -1,0 +1,43 @@
+{
+  "state": "TX",
+  "catalog_coverage": {
+    "US Census": {
+      "geoid": "4863284",
+      "name": "City of Rosenberg",
+      "state": "Texas"
+    },
+    "country": "us",
+    "state": "tx",
+    "county": "Fort Bend",
+    "city": "Rosenberg"
+  },
+  "catalog_area": "city_of_rosenberg",
+  "catalog_layer": "city",
+  "catalog_path": "sources/us/tx/city_of_rosenberg.json",
+  "catalog_evidence": "https://github.com/openaddresses/openaddresses/blob/08f2201b00b24894417d7b6c276f8e2c49a8d70a/sources/us/tx/city_of_rosenberg.json",
+  "layer_type": "parcels",
+  "endpoint": "https://maps.rosenbergtx.gov/server/rest/services/AGOL/AGOL_INDV_Parcels/MapServer/63",
+  "ingestion_status": "discovery-only",
+  "intended_use": "parcel matching",
+  "publisher_update_frequency": "unknown",
+  "reuse": {
+    "clearance": "pending publisher terms review",
+    "catalog_license": null,
+    "terms_url": null
+  },
+  "checked": "2026-12-07",
+  "title": "Rosenberg Parcels",
+  "format": "ArcGIS REST JSON",
+  "publisher_host": "maps.rosenbergtx.gov",
+  "field_mapping": {
+    "pid": "Par_ID"
+  },
+  "mapping_evidence": "Publisher layer fields checked against OpenAddresses",
+  "metadata_url": "https://maps.rosenbergtx.gov/server/rest/services/AGOL/AGOL_INDV_Parcels/MapServer/63?f=json",
+  "geometry_type": "esriGeometryPolygon",
+  "publisher_credit": null,
+  "publisher_evidence": "https://maps.rosenbergtx.gov/server/rest/services/AGOL/AGOL_INDV_Parcels/MapServer/63?f=json",
+  "count_evidence": "https://maps.rosenbergtx.gov/server/rest/services/AGOL/AGOL_INDV_Parcels/MapServer/63/query?f=json&where=1%3D1&returnCountOnly=true",
+  "upstream_rows": 35457,
+  "validation": "Public layer metadata, field mapping and positive count verified."
+}
