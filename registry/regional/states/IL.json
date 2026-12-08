@@ -1,0 +1,42 @@
+{
+  "state": "IL",
+  "catalog_coverage": {
+    "US Census": {
+      "geoid": "17057",
+      "name": "Fulton County",
+      "state": "Illinois"
+    },
+    "country": "us",
+    "state": "il",
+    "county": "Fulton"
+  },
+  "catalog_area": "fulton",
+  "catalog_layer": "county",
+  "catalog_path": "sources/us/il/fulton.json",
+  "catalog_evidence": "https://github.com/openaddresses/openaddresses/blob/08f2201b00b24894417d7b6c276f8e2c49a8d70a/sources/us/il/fulton.json",
+  "layer_type": "parcels",
+  "endpoint": "https://gis.fultoncountyil.gov/arcgis/rest/services/parcels/MapServer/82",
+  "ingestion_status": "discovery-only",
+  "intended_use": "parcel matching",
+  "publisher_update_frequency": "unknown",
+  "reuse": {
+    "clearance": "pending publisher terms review",
+    "catalog_license": null,
+    "terms_url": null
+  },
+  "checked": "2026-12-07",
+  "title": "OwnershipParcel",
+  "format": "ArcGIS REST JSON",
+  "publisher_host": "gis.fultoncountyil.gov",
+  "field_mapping": {
+    "pid": "Name"
+  },
+  "mapping_evidence": "Publisher layer fields checked against OpenAddresses",
+  "metadata_url": "https://gis.fultoncountyil.gov/arcgis/rest/services/parcels/MapServer/82?f=json",
+  "geometry_type": "esriGeometryPolygon",
+  "publisher_credit": null,
+  "publisher_evidence": "https://gis.fultoncountyil.gov/arcgis/rest/services/parcels/MapServer/82?f=json",
+  "count_evidence": "https://gis.fultoncountyil.gov/arcgis/rest/services/parcels/MapServer/82/query?f=json&where=1%3D1&returnCountOnly=true",
+  "upstream_rows": 27907,
+  "validation": "Public layer metadata, field mapping and positive count verified."
+}
