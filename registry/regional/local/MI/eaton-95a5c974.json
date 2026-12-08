@@ -1,0 +1,46 @@
+{
+  "state": "MI",
+  "catalog_coverage": {
+    "US Census": {
+      "geoid": "26045",
+      "state": "Michigan",
+      "county": "Eaton"
+    },
+    "country": "us",
+    "state": "mi",
+    "county": "Eaton"
+  },
+  "catalog_area": "eaton",
+  "catalog_layer": "county",
+  "catalog_path": "sources/us/mi/eaton.json",
+  "catalog_evidence": "https://github.com/openaddresses/openaddresses/blob/08f2201b00b24894417d7b6c276f8e2c49a8d70a/sources/us/mi/eaton.json",
+  "layer_type": "parcels",
+  "endpoint": "https://services2.arcgis.com/c9l1e4fKpsCnqD7H/ArcGIS/rest/services/Parcels_AGO/FeatureServer/0",
+  "ingestion_status": "discovery-only",
+  "intended_use": "parcel matching",
+  "publisher_update_frequency": "unknown",
+  "reuse": {
+    "clearance": "pending publisher terms review",
+    "catalog_license": null,
+    "terms_url": null,
+    "publisher_terms_present": false
+  },
+  "checked": "2026-12-07",
+  "title": "Parcels",
+  "format": "ArcGIS REST JSON",
+  "publisher_host": "services2.arcgis.com",
+  "field_mapping": {
+    "pid": "PARCELID"
+  },
+  "mapping_evidence": "Publisher layer fields checked against OpenAddresses",
+  "metadata_url": "https://services2.arcgis.com/c9l1e4fKpsCnqD7H/ArcGIS/rest/services/Parcels_AGO/FeatureServer/0?f=json",
+  "geometry_type": "esriGeometryPolygon",
+  "publisher_credit": null,
+  "publisher_evidence": "https://www.arcgis.com/sharing/rest/portals/c9l1e4fKpsCnqD7H?f=json",
+  "publisher_organization": "Eaton County Michigan",
+  "publisher_portal_key": "ecGIS",
+  "count_evidence": "https://services2.arcgis.com/c9l1e4fKpsCnqD7H/ArcGIS/rest/services/Parcels_AGO/FeatureServer/0/query?f=json&where=1%3D1&returnCountOnly=true",
+  "upstream_rows": 46450,
+  "validation": "Public layer metadata, field mapping and positive count verified.",
+  "publisher_item": "https://www.arcgis.com/home/item.html?id=2f1ac92c01b348d8b62c426e59f6558b"
+}
