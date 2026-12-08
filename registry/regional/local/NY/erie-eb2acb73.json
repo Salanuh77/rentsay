@@ -1,0 +1,53 @@
+{
+  "state": "NY",
+  "catalog_coverage": {
+    "country": "us",
+    "state": "ny",
+    "US Census": {
+      "geoid": "36029"
+    },
+    "county": "erie"
+  },
+  "catalog_area": "erie",
+  "catalog_layer": "county",
+  "catalog_path": "sources/us/ny/erie.json",
+  "catalog_evidence": "https://github.com/openaddresses/openaddresses/blob/08f2201b00b24894417d7b6c276f8e2c49a8d70a/sources/us/ny/erie.json",
+  "layer_type": "addresses",
+  "endpoint": "https://gis.erie.gov/server/rest/services/MGOConnect/AddressPoints_Basemap/FeatureServer/0",
+  "ingestion_status": "discovery-only",
+  "intended_use": "address geocoding only",
+  "publisher_update_frequency": "unknown",
+  "reuse": {
+    "clearance": "pending publisher terms review",
+    "catalog_license": {
+      "attribution": true,
+      "attribution name": "Erie County Office of Geographic Information Services (OGIS)",
+      "presumed": true,
+      "remarks": "https://www3.erie.gov/gis/"
+    },
+    "terms_url": null
+  },
+  "checked": "2026-12-07",
+  "title": "Address Points",
+  "format": "ArcGIS REST JSON",
+  "publisher_host": "gis.erie.gov",
+  "field_mapping": {
+    "number": "AddressNumber",
+    "street": {
+      "function": "regexp",
+      "field": "AddressLabel",
+      "pattern": "^[0-9]+\\s+([^\\r]+)",
+      "replace": "$1"
+    },
+    "city": "CityTownName",
+    "postcode": "ZipCode"
+  },
+  "mapping_evidence": "Publisher layer fields checked against OpenAddresses",
+  "metadata_url": "https://gis.erie.gov/server/rest/services/MGOConnect/AddressPoints_Basemap/FeatureServer/0?f=json",
+  "geometry_type": "esriGeometryPoint",
+  "publisher_credit": null,
+  "publisher_evidence": "https://gis.erie.gov/server/rest/services/MGOConnect/AddressPoints_Basemap/FeatureServer/0?f=json",
+  "count_evidence": "https://gis.erie.gov/server/rest/services/MGOConnect/AddressPoints_Basemap/FeatureServer/0/query?f=json&where=1%3D1&returnCountOnly=true",
+  "upstream_rows": 502241,
+  "validation": "Public layer metadata, field mapping and positive count verified."
+}
