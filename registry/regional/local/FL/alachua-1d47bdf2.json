@@ -1,0 +1,52 @@
+{
+  "state": "FL",
+  "catalog_coverage": {
+    "US Census": {
+      "geoid": "12001",
+      "name": "Alachua County",
+      "state": "Florida"
+    },
+    "country": "us",
+    "state": "fl",
+    "county": "Alachua"
+  },
+  "catalog_area": "alachua",
+  "catalog_layer": "county",
+  "catalog_path": "sources/us/fl/alachua.json",
+  "catalog_evidence": "https://github.com/openaddresses/openaddresses/blob/08f2201b00b24894417d7b6c276f8e2c49a8d70a/sources/us/fl/alachua.json",
+  "layer_type": "parcels",
+  "endpoint": "https://services.arcgis.com/cNo3jpluyt69V8Ek/arcgis/rest/services/PublicParcel/FeatureServer/0",
+  "ingestion_status": "discovery-only",
+  "intended_use": "parcel matching",
+  "publisher_update_frequency": "unknown",
+  "reuse": {
+    "clearance": "pending publisher terms review",
+    "catalog_license": {
+      "url": "https://www.arcgis.com/home/item.html?id=1e408ab3da034a349415c967f32a18bd",
+      "text": "This data is prepared for the inventory of real property found within Alachua County and is compiled from recorded deeds, plats, and other public records and data. Users of this data are hereby notified that the aforementioned public primary information sources should be consulted for verification of the information contained within this data. Alachua County Property Appraiser's Office assumes no legal responsibility for the information contained within this data.",
+      "attribution": true,
+      "attribution name": "Alachua County Property Appraiser"
+    },
+    "terms_url": "https://www.arcgis.com/home/item.html?id=1e408ab3da034a349415c967f32a18bd",
+    "publisher_terms_present": true,
+    "terms_excerpt": "This data is prepared for the inventory of real property found within Alachua County and is compiled from"
+  },
+  "checked": "2026-12-07",
+  "title": "PublicParcels",
+  "format": "ArcGIS REST JSON",
+  "publisher_host": "services.arcgis.com",
+  "field_mapping": {
+    "pid": "Name"
+  },
+  "mapping_evidence": "Publisher layer fields checked against OpenAddresses",
+  "metadata_url": "https://services.arcgis.com/cNo3jpluyt69V8Ek/arcgis/rest/services/PublicParcel/FeatureServer/0?f=json",
+  "geometry_type": "esriGeometryPolygon",
+  "publisher_credit": null,
+  "publisher_evidence": "https://www.arcgis.com/sharing/rest/portals/cNo3jpluyt69V8Ek?f=json",
+  "publisher_organization": "Alachua County Property Appraiser GIS",
+  "publisher_portal_key": "ACPA",
+  "count_evidence": "https://services.arcgis.com/cNo3jpluyt69V8Ek/arcgis/rest/services/PublicParcel/FeatureServer/0/query?f=json&where=1%3D1&returnCountOnly=true",
+  "upstream_rows": 119893,
+  "validation": "Public layer metadata, field mapping and positive count verified.",
+  "publisher_item": "https://www.arcgis.com/home/item.html?id=1e408ab3da034a349415c967f32a18bd"
+}
