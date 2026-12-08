@@ -70,7 +70,7 @@ func (c Client) get(ctx context.Context, base string, q url.Values, dst any) err
 	if e != nil {
 		return e
 	}
-	req.Header.Set("User-Agent", "RentSay public source importer (+https://rentsay.net)")
+	req.Header.Set("User-Agent", "RentSay public source importer (+https://rentsay.com)")
 	res, e := c.HTTP.Do(req)
 	if e != nil {
 		return e

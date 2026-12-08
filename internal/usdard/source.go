@@ -58,7 +58,7 @@ func (c Client) bytes(ctx context.Context, link string, max int64) ([]byte, erro
 	if e != nil {
 		return nil, e
 	}
-	req.Header.Set("User-Agent", "RentSay public source importer (+https://rentsay.net)")
+	req.Header.Set("User-Agent", "RentSay public source importer (+https://rentsay.com)")
 	res, e := c.HTTP.Do(req)
 	if e != nil {
 		return nil, e
