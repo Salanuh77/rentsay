@@ -1,68 +1,84 @@
 .page {
-  padding-top: clamp(20px, 3vw, 42px);
+  padding-top: clamp(14px, 2vw, 30px);
 }
 .panel {
-  padding: clamp(20px, 3vw, 45px);
-  border: 1px solid #d9ddcf;
-  background: #eeefe8;
-  border-radius: 20px;
+  border-bottom: 1px solid var(--line);
+  padding: 0 0 14px;
 }
 .panel h1 {
-  font-size: clamp(35px, 4.7vw, 65px);
-  letter-spacing: -0.06em;
-  margin: 12px 0;
+  margin: 0 0 14px;
+  font-size: clamp(30px, 3vw, 43px);
+  line-height: 1.13;
+  letter-spacing: -0.03em;
 }
 .panel :global(.propertySearch) {
+  margin: 0;
   padding: 0;
-  background: transparent;
   border: 0;
-  margin: 22px 0 0;
-  max-width: 940px;
+  border-radius: 0;
+  max-width: 900px;
+  background: transparent;
+  gap: 10px 14px;
+}
+.panel :global(.propertySearch input),
+.panel :global(.propertySearch select) {
+  border-radius: 3px;
 }
 .examples {
-  margin-top: 34px;
+  margin-top: 22px;
 }
 .examples h2 {
-  font-size: clamp(25px, 2.6vw, 36px);
+  font-size: clamp(23px, 2vw, 30px);
 }
 .examples :global(.photoDirectory) {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
 }
-.addressList {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 370px), 1fr));
-  gap: 12px;
-  margin-top: 20px;
+.page :global(.photoFrame) {
+  border-radius: 2px;
 }
+.addressList {
+  margin-top: 18px;
+  border-top: 1px solid var(--line);
+}
+.addressList :global(.resultCard),
 .addressPhoto {
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: white;
-  overflow: hidden;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  padding: 10px 0;
+  background: transparent;
 }
 .addressPhoto :global(.propertyPhoto) {
   display: grid;
-  grid-template-columns: 32% minmax(0, 1fr);
-  height: 100%;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 14px;
 }
 .addressPhoto :global(.photoFrame) {
-  height: 100%;
-  min-height: 95px;
-  border-radius: 0;
-  aspect-ratio: auto;
+  width: 100%;
+  aspect-ratio: 1.5;
 }
 .addressPhoto :global(figcaption) {
-  padding: 13px;
+  padding: 0;
   align-content: center;
 }
 @media (max-width: 540px) {
-  .panel {
-    border-radius: 16px;
+  .panel h1 {
+    font-size: 30px;
+    margin-bottom: 10px;
   }
   .panel :global(.propertySearch) {
-    margin-top: 18px;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 7px 12px;
   }
-  .addressPhoto :global(figcaption) {
-    padding: 10px;
+  .panel :global(.propertySearch label:first-child) {
+    grid-column: 1/-1;
+  }
+  .panel :global(.propertySearch button) {
+    align-self: end;
+    min-height: 41px;
+  }
+  .addressPhoto :global(.propertyPhoto) {
+    grid-template-columns: 85px minmax(0, 1fr);
+    gap: 10px;
   }
 }

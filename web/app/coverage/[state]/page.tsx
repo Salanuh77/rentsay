@@ -49,7 +49,7 @@ export default async function Page({ params }: Route) {
       <Link className="back" href="/coverage"><ArrowLeft size={16} /> All states</Link>
       <h1>{name} data sources</h1>
       <p className="lead">See which public records feed the directory and which parcel and address sources are under review.</p>
-      <Link className="arrowLink" href={"/discover?state=" + code}>Find landlords in {name}<ArrowUpRight size={15} /></Link>
+      <Link className="arrowLink" href={"/discover?state=" + code + "&search=landlord"}>Find landlords in {name}<ArrowUpRight size={15} /></Link>
       <RentalPortals state={code} />
       {!data ? <ServiceState title="Source details are temporarily unavailable" /> : <>
         <section className="profileSection">

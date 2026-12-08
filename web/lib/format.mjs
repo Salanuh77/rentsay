@@ -31,6 +31,14 @@ export function landlordKind(value) {
     }[value] || label(value)
   );
 }
+export function displayLandlordName(name, kind) {
+  if (kind !== "individual" || name !== name.toUpperCase()) return name;
+  return name.toLowerCase().replace(/[\p{L}\p{M}]+/gu, word =>
+    /^(ii|iii|iv|vi|vii|viii)$/.test(word)
+      ? word.toUpperCase()
+      : word.charAt(0).toUpperCase() + word.slice(1)
+  );
+}
 export function canReview(profile) {
   return (
     profile.reviewable ??
@@ -75,6 +83,7 @@ export function discoverUrl({
   radius_km = "",
   area = "",
   search = "",
+  has_photo = "",
 } = {}) {
   const params = new URLSearchParams();
   for (const [k, v] of Object.entries({
@@ -87,6 +96,7 @@ export function discoverUrl({
     radius_km,
     area: lat && lon ? area : "",
     search: ["address", "landlord"].includes(search) ? search : "",
+    has_photo: has_photo === "1" ? "1" : "",
   }))
     if (String(v).trim()) params.set(k, String(v).trim());
   if (review) params.set("review", "1");

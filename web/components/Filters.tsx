@@ -59,7 +59,7 @@ export function Filters({
         state: loc,
         group,
         review,
-        search: searchParams.get("search") || "",
+        has_photo: searchParams.get("has_photo") || "", search: searchParams.get("search") || "",
       }),
     );
   function searchPoint(latitude: number, longitude: number, area?: string) {
@@ -67,7 +67,7 @@ export function Filters({
     setError("");
     setBusy(null);
     setZipOpen(false);
-    router.push(discoverUrl({ q, review, group, lat: latitude.toFixed(3), lon: longitude.toFixed(3), radius_km: radiusRef.current, search: searchParams.get("search") || "", area: area || "" }));
+    router.push(discoverUrl({ q, review, group, lat: latitude.toFixed(3), lon: longitude.toFixed(3), radius_km: radiusRef.current, has_photo: searchParams.get("has_photo") || "", search: searchParams.get("search") || "", area: area || "" }));
   }
   function showZip(message: string) {
     cancel();
@@ -197,7 +197,7 @@ export function Filters({
                   lon,
                   radius_km: e.target.value,
                   area: searchParams.get("area") || "",
-                  search: searchParams.get("search") || "",
+                  has_photo: searchParams.get("has_photo") || "", search: searchParams.get("search") || "",
                 }),
               );
           }}
@@ -256,7 +256,7 @@ export function Filters({
       {lat && (
         <button
           className="textBtn"
-          onClick={() => router.push(discoverUrl({ q, state, group, review, search: searchParams.get("search") || "" }))}
+          onClick={() => router.push(discoverUrl({ q, state, group, review, has_photo: searchParams.get("has_photo") || "", search: searchParams.get("search") || "" }))}
         >
           Clear radius search
         </button>

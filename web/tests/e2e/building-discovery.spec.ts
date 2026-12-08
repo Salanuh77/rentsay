@@ -26,6 +26,7 @@ test("Discover opens a building by keyboard and preserves the search mode in bro
   page,
 }) => {
   await page.goto("/");
+  await page.getByRole("link", {name:"Building address",exact:true}).click();
   const input = page.getByRole("combobox", {
     name: /Search by street address/,
   });
@@ -52,7 +53,7 @@ test("a state address search shows a credited building and direct access to revi
   page,
 }) => {
   await page.setViewportSize({ width: 320, height: 740 });
-  await page.goto("/discover?state=NY");
+  await page.goto("/discover?state=NY&search=address");
   const review = page.getByRole("navigation", { name: "Main navigation" });
   await expect(
     review.getByRole("link", { name: "Find a building" }),

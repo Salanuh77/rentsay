@@ -1,7 +1,6 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { PencilLine, UserRound } from "lucide-react";
 import { Brand } from "./Brand";
 export function Nav() {
   const path = usePathname();
@@ -33,15 +32,14 @@ export function Nav() {
         </nav>
         <div className="navActions">
           <Link className="button dark writeBtn" href="/discover?review=1">
-            <PencilLine size={16} />
             Write a review
           </Link>
           <Link
-            className="accountIcon"
+            className="accountLink"
             href="/account"
             aria-label="Your account"
           >
-            <UserRound size={19} />
+            Account
           </Link>
         </div>
       </div>

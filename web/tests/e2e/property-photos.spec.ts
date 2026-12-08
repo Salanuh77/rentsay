@@ -1,19 +1,59 @@
 import { expect, test } from "@playwright/test";
 
-test("default results keep named individuals ahead of companies and housing authorities", async ({
+test("Discover shows landlords first with contextual rental locations and an exact-address photograph", async ({
   page,
 }) => {
   await page.goto("/");
+  await expect(
+    page.getByRole("link", { name: "View property at 12 Test Lane" }),
+  ).toBeVisible();
+  await expect(page.getByRole("link", { name: /Zoe Fixture/ })).toContainText(
+    "Rental in Test City, NY",
+  );
+  await expect(
+    page.getByRole("link", {
+      name: "View landlord photo album for 12 Test Lane",
+    }),
+  ).toHaveCount(0);
   await expect(page.locator(".resultCard h3")).toHaveText([
     "Zoe Fixture",
     "Fixture Housing Cooperative",
     "Area Fixture Housing Authority",
   ]);
   await expect(page.locator(".resultCard .resultDetails > small")).toHaveText([
-    "Named individual",
+    "Individual landlord",
     "Corporation",
     "Public housing authority",
   ]);
+});
+
+test("a renter can browse just the landlords with published property albums", async ({
+  page,
+}) => {
+  await page.goto("/discover");
+  await page
+    .getByRole("link", { name: "Landlords with photo albums", exact: true })
+    .click();
+  await expect(page).toHaveURL(/has_photo=1/);
+  const entry = page
+    .getByRole("article")
+    .filter({
+      has: page.getByRole("heading", { name: "Fixture Housing Cooperative" }),
+    });
+  await expect(
+    entry.getByRole("img", {
+      name: "Test façade photographed at 43 Rainier Street",
+    }),
+  ).toBeVisible();
+  await expect(
+    entry.getByRole("link", {
+      name: "View photo album for Fixture Housing Cooperative",
+    }),
+  ).toHaveAttribute("href", "/landlords/7/photos");
+  await page.getByRole("link", { name: "Show all landlords" }).click();
+  await expect(page.locator(".resultCard h3").first()).toHaveText(
+    "Zoe Fixture",
+  );
 });
 
 test("the root preserves filters and opens Discover without an onboarding screen", async ({
@@ -23,7 +63,7 @@ test("the root preserves filters and opens Discover without an onboarding screen
   await expect(page).toHaveURL(/\/discover\?q=Fixture&state=NY$/);
   await expect(
     page.getByRole("heading", {
-      name: "Know who you’re renting from.",
+      name: "Find a landlord or building",
       exact: true,
     }),
   ).toBeVisible();
@@ -106,10 +146,34 @@ test("state discovery features a photograph from the selected state", async ({
   page,
 }) => {
   await page.goto("/discover?state=NY");
-  await expect(page.locator(".discoveryPhoto")).toContainText("Test City, NY");
+  await expect(
+    page.getByRole("complementary", { name: "Photographed rental property" }),
+  ).toContainText("Test City, NY");
   await page.goto("/discover?state=CA");
-  await expect(page.locator(".discoveryPhoto")).toHaveCount(0);
+  await expect(
+    page.getByRole("complementary", { name: "Photographed rental property" }),
+  ).toHaveCount(0);
   await expect(
     page.getByRole("link", { name: "Browse properties with photos" }),
   ).toHaveAttribute("href", "/properties?state=CA&has_photo=1");
+});
+
+test("a building card links to its documented landlord's photo album without publishing a roster", async ({
+  page,
+}) => {
+  await page.goto("/discover?state=WA&search=address");
+  const card = page
+    .getByRole("article")
+    .filter({ hasText: "43 Rainier Street" });
+  await expect(
+    card.getByRole("img", {
+      name: "Test façade photographed at 43 Rainier Street",
+    }),
+  ).toBeVisible();
+  await expect(
+    card.getByRole("link", {
+      name: "View landlord photo album for 43 Rainier Street",
+    }),
+  ).toHaveAttribute("href", "/landlords/7/photos");
+  await expect(card).not.toContainText("Fixture Housing Cooperative");
 });

@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { Search, MapPin, ArrowRight } from "lucide-react";
 import { read } from "@/lib/server";
 import { states } from "@/lib/states.mjs";
 import type { PropertyAddress } from "@/lib/models";
@@ -47,17 +46,9 @@ export default async function Page({
   return (
     <div className={"frame contentPage " + styles.page}>
       <div className={styles.panel}>
-        <span className="eyebrow">
-          <i className="stroke" />
-          Building lookup
-        </span>
         <h1>
           {photosOnly ? "Properties with photos" : "Find a rental property"}
         </h1>
-        <p className="lead">
-          See who owns or manages a building, then explore tenant ratings for
-          the address.
-        </p>
         <form className="propertySearch formPanel" action="/properties">
           <label>
             Street address, city or ZIP code
@@ -79,10 +70,7 @@ export default async function Page({
               ))}
             </select>
           </label>
-          <button className="button dark">
-            <Search size={16} />
-            Search properties
-          </button>
+          <button className="button dark">Search properties</button>
           <label className="photoCheckbox">
             <input
               type="checkbox"
@@ -128,6 +116,7 @@ export default async function Page({
                         property={p}
                         photo={photo}
                         linked
+                        showAlbum
                       />
                     )
                   );
@@ -150,7 +139,13 @@ export default async function Page({
           {response.data.items.map((p) => {
             const photo = creditedPhotos(p.photos)[0];
             return photo ? (
-              <PropertyPhoto key={p.id} photo={photo} property={p} linked />
+              <PropertyPhoto
+                key={p.id}
+                photo={photo}
+                property={p}
+                linked
+                showAlbum
+              />
             ) : (
               <Link
                 key={p.id}
@@ -169,7 +164,7 @@ export default async function Page({
             if (photo)
               return (
                 <div className={styles.addressPhoto} key={p.id}>
-                  <PropertyPhoto photo={photo} property={p} linked />
+                  <PropertyPhoto photo={photo} property={p} linked showAlbum />
                 </div>
               );
             return (
@@ -178,14 +173,10 @@ export default async function Page({
                 key={p.id}
                 className="resultCard"
               >
-                <span className="entityIcon">
-                  <MapPin size={20} />
-                </span>
                 <div className="resultDetails">
                   <h3>{p.address}</h3>
-                  <p>{[p.city, p.state, p.zip].filter(Boolean).join(" · ")}</p>
+                  <p>{[p.city, p.state, p.zip].filter(Boolean).join(", ")}</p>
                 </div>
-                <ArrowRight size={18} />
               </Link>
             );
           })}
@@ -230,7 +221,7 @@ export default async function Page({
             })
           }
         >
-          Next properties <ArrowRight size={16} />
+          Next properties
         </Link>
       )}
       {(!response?.data || response.data.items.length > 0) && (

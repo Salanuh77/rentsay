@@ -10,7 +10,7 @@ test("tenant finds a documented manager through an address", async ({
     ),
   ).toBe(true);
   await expect(
-    page.getByRole("heading", { name: "Know who you’re renting from." }),
+    page.getByRole("heading", { name: "Find a landlord or building" }),
   ).toBeVisible();
   await page.getByRole("link", { name: "Landlord name", exact: true }).click();
   await page
@@ -22,7 +22,7 @@ test("tenant finds a documented manager through an address", async ({
     page.getByRole("heading", { name: "Fixture Housing Cooperative" }),
   ).toBeVisible();
   await expect(
-    page.getByText("Manager · Documented · Historical relationship"),
+    page.getByText("Manager (Documented) · Historical relationship"),
   ).toBeVisible();
   await expect(
     page.getByRole("link", { name: "Test rental register" }),
@@ -72,7 +72,7 @@ test("all states and missing coverage are navigable without map interaction", as
   ).toBeVisible();
   await page.getByRole("link", { name: "New York", exact: true }).click();
   await expect(
-    page.getByRole("heading", { name: "Profiles in New York" }),
+    page.getByRole("heading", { name: "Landlords with rentals in New York" }),
   ).toBeVisible();
   await page.goto("/discover?q=no-match");
   await expect(

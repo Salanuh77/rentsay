@@ -122,7 +122,7 @@ test("cursor and state survive a profile round trip and changing state starts at
 }) => {
   await page.goto("/discover?q=Fixture&state=NY");
   await expect(
-    page.getByText("Test City, NY · Historical relationship"),
+    page.locator(".resultCard").filter({hasText:"Rental in Test City, NY"}).getByText("Historical relationship"),
   ).toBeVisible();
   await page.getByRole("link", { name: "Next profiles" }).click();
   await expect(page).toHaveURL(/cursor=fixture_page_two/);
@@ -365,6 +365,6 @@ test("geolocation denial leaves textual search and state selection available", a
     .getByRole("combobox", { name: "State", exact: true })
     .selectOption("HI");
   await expect(
-    page.getByRole("heading", { name: "Profiles in Hawaii" }),
+    page.getByRole("heading", { name: "Landlords with rentals in Hawaii" }),
   ).toBeVisible();
 });

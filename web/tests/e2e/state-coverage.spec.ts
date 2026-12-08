@@ -11,6 +11,6 @@ test("state coverage links directory feeds and sources under review", async ({ p
   await expect(source.getByRole("link", { name: "Parcel boundaries" })).toHaveAttribute("href", "https://example.test/parcels");
   await expect(source.getByText(/Pending publisher terms review/)).toBeVisible();
   await expect(source.getByRole("link", { name: "Publisher terms" })).toHaveAttribute("href", "https://example.test/terms");
-  await expect(page.getByRole("link", { name: /Find landlords in New York/ })).toHaveAttribute("href", "/discover?state=NY");
+  await expect(page.getByRole("link", { name: /Find landlords in New York/ })).toHaveAttribute("href", "/discover?state=NY&search=landlord");
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });

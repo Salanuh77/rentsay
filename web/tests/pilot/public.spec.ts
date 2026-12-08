@@ -20,15 +20,25 @@ test("a renter can open a live directory result and return to the list", async (
   await expect(page).toHaveURL(/\/discover$/);
   await expect(
     page.getByRole("heading", {
-      name: "Know who you’re renting from.",
+      name: "Find a landlord or building",
       exact: true,
     }),
   ).toBeVisible();
+  await expect(
+    page.locator("#directory-results article").first(),
+  ).toBeVisible();
+  await page.getByRole("link", { name: "Landlord name", exact: true }).click();
   const result = page.locator(".resultCard").first();
   const name = await result.getByRole("heading").innerText();
   await result.click();
   await expect(
-    page.getByRole("heading", { name, exact: true, level: 1 }),
+    page.getByRole("heading", {
+      name: new RegExp(
+        "^" + name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "$",
+        "i",
+      ),
+      level: 1,
+    }),
   ).toBeVisible();
   await page
     .locator("main")
@@ -212,12 +222,12 @@ test("local businesses can reach the sponsorship inquiry without signing in", as
   ).toBeEnabled();
 });
 
-test("renters can browse companies and housing authorities directly from the default individual listings", async ({
+test("renters can choose a landlord type from the default landlord directory", async ({
   page,
 }) => {
   await page.goto("/");
   const kinds = page.locator(".resultCard .resultDetails > small");
-  await expect(kinds.first()).toHaveText("Named individual");
+  await expect(kinds.first()).toHaveText("Individual landlord");
   const nav = page.getByRole("navigation", { name: "Landlord type" });
   await nav.getByRole("link", { name: "Companies", exact: true }).click();
   await expect(kinds.first()).toHaveText(
@@ -226,5 +236,5 @@ test("renters can browse companies and housing authorities directly from the def
   await nav.getByRole("link", { name: "Housing authorities" }).click();
   await expect(kinds.first()).toHaveText("Public housing authority");
   await nav.getByRole("link", { name: "Individual landlords" }).click();
-  await expect(kinds.first()).toHaveText("Named individual");
+  await expect(kinds.first()).toHaveText("Individual landlord");
 });

@@ -6,10 +6,23 @@ import {
   ratingText,
   dateText,
   discoverUrl,
+  displayLandlordName,
   label,
 } from "../lib/format.mjs";
 import { states, stateName } from "../lib/states.mjs";
 import { canForwardWrite } from "../lib/origin.mjs";
+test("directory display names preserve company spelling, mixed-case names and generational suffixes", () => {
+  assert.equal(
+    displayLandlordName("DOROTHEE S KING", "individual"),
+    "Dorothee S King",
+  );
+  assert.equal(
+    displayLandlordName("ALICE O’NEIL III", "individual"),
+    "Alice O’Neil III",
+  );
+  assert.equal(displayLandlordName("Ana McKay", "individual"), "Ana McKay");
+  assert.equal(displayLandlordName("LLC ONE", "LLC"), "LLC ONE");
+});
 test("coverage indexes all 50 distinct states, postal codes and FIPS codes", () => {
   assert.equal(states.length, 50);
   for (const k of [0, 1, 2])

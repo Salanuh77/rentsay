@@ -4,17 +4,20 @@ import Link from "next/link";
 import { useState } from "react";
 import type { PropertyAddress, PropertyPhoto as Photo } from "@/lib/models";
 import { safeSource } from "@/lib/format.mjs";
+import styles from "./PropertyPhoto.module.css";
 
 export function PropertyPhoto({
   property,
   photo,
   linked = false,
   priority = false,
+  showAlbum = false,
 }: {
-  property: PropertyAddress;
+  property: PropertyAddress & { album_landlord_id?: number | null };
   photo: Photo;
   linked?: boolean;
   priority?: boolean;
+  showAlbum?: boolean;
 }) {
   const [failedURL, setFailedURL] = useState("");
   const alt = photo.caption || "Photograph of " + property.address;
@@ -58,16 +61,18 @@ export function PropertyPhoto({
             </span>
           </Link>
         )}
-        <span className="photoCredit">
-          <a
-            href={photo.source_url}
-            target="_blank"
-            rel="noreferrer"
-            aria-label={"Photo source and credit: " + photo.attribution}
-          >
-            {photo.attribution}
-          </a>
-          <span aria-hidden="true"> · </span>
+        <span className={"photoCredit " + styles.credits}>
+          <span>
+            Photo by{" "}
+            <a
+              href={photo.source_url}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={"Photo source and credit: " + photo.attribution}
+            >
+              {photo.attribution}
+            </a>
+          </span>
           <a
             href={photo.license_url}
             target="_blank"
@@ -77,19 +82,24 @@ export function PropertyPhoto({
             {photo.license}
           </a>
           {safeSource(photo.address_evidence_url)?.startsWith("https://") && (
-            <>
-              {" "}
-              ·{" "}
-              <a
-                href={photo.address_evidence_url}
-                target="_blank"
-                rel="noreferrer"
-              >
-                Address evidence
-              </a>
-            </>
+            <a
+              href={photo.address_evidence_url}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Address evidence
+            </a>
           )}
         </span>
+        {showAlbum && linked && !!property.album_landlord_id && (
+          <Link
+            className={styles.albumLink}
+            href={"/landlords/" + property.album_landlord_id + "/photos"}
+            aria-label={"View landlord photo album for " + property.address}
+          >
+            View landlord photo album
+          </Link>
+        )}
       </figcaption>
     </figure>
   );

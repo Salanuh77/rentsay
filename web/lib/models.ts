@@ -5,6 +5,9 @@ export type Summary = {
   rating: number | null;
   review_count: number;
   property_count: number;
+  photo_property?:
+    (PropertyAddress & { role: string; relationship_status: string }) | null;
+  album_url?: string | null;
   city: string | null;
   state: string | null;
   location_status?: "current" | "historical" | "upcoming" | "submitted" | null;
@@ -83,7 +86,16 @@ export type PropertyAddress = Pick<
   "id" | "address" | "city" | "state" | "zip" | "photos"
 >;
 export type RecordChoice = { id: number; title: string; subtitle: string };
-export type BuildingReview = Pick<Review, "id" | "handle" | "rating" | "body" | "created_at" | "would_rent_again" | "response"> & {
+export type BuildingReview = Pick<
+  Review,
+  | "id"
+  | "handle"
+  | "rating"
+  | "body"
+  | "created_at"
+  | "would_rent_again"
+  | "response"
+> & {
   landlord_id: number;
   landlord_name: string;
 };

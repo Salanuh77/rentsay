@@ -74,6 +74,10 @@ const property = {
   effective_from: null,
   effective_to: null,
 };
+const seattleProperty = {
+  ...property, id:43,address:"43 Rainier Street",city:"Seattle",state:"WA",zip:"98101",withdrawn_at:null,
+  album_landlord_id:7,photos:[{...property.photos[0],id:103,url:"/api/property-photos/43/fixture",caption:"Test façade photographed at 43 Rainier Street"}]
+};
 const groups = {
   people: [{ ...landlord, id: 17, name: "Zoe Fixture", kind: "individual" }],
   companies: [landlord],
@@ -100,7 +104,7 @@ const review = {
 http
   .createServer(async (req, res) => {
     const u = new URL(req.url, "http://localhost");
-    if (u.pathname === "/api/property-photos/41/fixture") {
+    if (["/api/property-photos/41/fixture","/api/property-photos/43/fixture"].includes(u.pathname)) {
       res.writeHead(200, { "content-type": "image/png" });
       res.end(
         Buffer.from(
@@ -164,7 +168,7 @@ http
       };
     else if (u.pathname === "/api/properties")
       payload = {
-        items: u.searchParams.get("q")?.includes("Missing")
+        items: u.searchParams.get("state") === "WA" ? [seattleProperty] : u.searchParams.get("lat") ? [{...property, distance_km:1.2}] : u.searchParams.get("q")?.includes("Missing")
           ? []
           : u.searchParams.get("has_photo") === "1" &&
               u.searchParams.get("state") &&
@@ -173,6 +177,8 @@ http
             : [property],
         next_cursor: null,
       };
+    else if (u.pathname === "/api/properties/43")
+      payload = {...seattleProperty, relationships:[{landlord_id:7,name:landlord.name,role:"manager",verification:"documented",source_url:"https://example.test/register",source_title:"Fixture rental register"}],scores:[]};
     else if (u.pathname === "/api/properties/41")
       payload = {
         ...property,
@@ -269,7 +275,7 @@ http
     else if (u.pathname === "/api/landlords")
       payload = {
         items:
-          u.searchParams.get("q") === "no-match"
+            u.searchParams.get("has_photo") === "1" ? [{...landlord,photo_property:{...seattleProperty,role:"manager",relationship_status:"current"},album_url:"/landlords/7/photos"}] : u.searchParams.get("q") === "no-match"
             ? []
             : groups[u.searchParams.get("group")] ||
               (u.searchParams.get("q") || u.searchParams.get("state")

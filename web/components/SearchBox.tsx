@@ -22,6 +22,7 @@ export function SearchBox({
   radius_km = "",
   search = "",
   area = "",
+  has_photo = "",
   cursor = "",
   placeholder = "Landlord, company or rental address",
   property = false,
@@ -35,6 +36,7 @@ export function SearchBox({
   radius_km?: string;
   search?: string;
   area?: string;
+  has_photo?: string;
   cursor?: string;
   placeholder?: string;
   property?: boolean;
@@ -59,6 +61,7 @@ export function SearchBox({
       radius_km,
       search,
       area,
+      has_photo,
       cursor: q.trim() === initial.trim() ? cursor : "",
     });
     return (
@@ -82,6 +85,7 @@ export function SearchBox({
         state,
         ...(!property && group ? { group } : {}),
         limit: "4",
+        ...(!property && has_photo === "1" ? { has_photo } : {}),
         ...(!property && lat ? { lat, lon, radius_km } : {}),
       });
       const results = property
@@ -112,7 +116,7 @@ export function SearchBox({
       clearTimeout(t);
       c.abort();
     };
-  }, [q, state, group, focus, lat, lon, radius_km, property]);
+  }, [q, state, group, focus, lat, lon, radius_km, property, has_photo]);
   return (
     <div
       className="searchWrap"
@@ -147,6 +151,7 @@ export function SearchBox({
                   radius_km,
                   search,
                   area,
+                  has_photo,
                 }),
           );
         }}
@@ -210,6 +215,9 @@ export function SearchBox({
         {!property && group && (
           <input type="hidden" name="group" value={group} />
         )}
+        {!property && has_photo === "1" && (
+          <input type="hidden" name="has_photo" value="1" />
+        )}
         {!property && search === "landlord" && (
           <input type="hidden" name="search" value="landlord" />
         )}
@@ -223,9 +231,7 @@ export function SearchBox({
           }).map(([name, value]) => (
             <input key={name} type="hidden" name={name} value={value} />
           ))}
-        <button type="submit">
-          Search
-        </button>
+        <button type="submit">Search</button>
       </form>
       <ul
         hidden={!expanded}
