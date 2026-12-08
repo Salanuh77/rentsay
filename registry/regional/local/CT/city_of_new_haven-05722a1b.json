@@ -1,0 +1,55 @@
+{
+  "state": "CT",
+  "catalog_coverage": {
+    "US Census": {
+      "geoid": "0952000",
+      "name": "New Haven city",
+      "state": "Connecticut"
+    },
+    "country": "us",
+    "state": "ct",
+    "city": "new haven"
+  },
+  "catalog_area": "city_of_new_haven",
+  "catalog_layer": "city",
+  "catalog_path": "sources/us/ct/city_of_new_haven.json",
+  "catalog_evidence": "https://github.com/openaddresses/openaddresses/blob/08f2201b00b24894417d7b6c276f8e2c49a8d70a/sources/us/ct/city_of_new_haven.json",
+  "layer_type": "addresses",
+  "endpoint": "https://gis.newhavenct.gov/server/rest/services/Hosted/New_Haven_Addresses_Authoritative_view/FeatureServer/0",
+  "ingestion_status": "discovery-only",
+  "intended_use": "address geocoding only",
+  "publisher_update_frequency": "unknown",
+  "reuse": {
+    "clearance": "pending publisher terms review",
+    "catalog_license": {
+      "attribution": true,
+      "attribution name": "City of New Haven",
+      "presumed": true,
+      "remarks": "https://gis.newhavenct.gov/server/rest/services/Hosted/New_Haven_Addresses_Authoritative_view/FeatureServer"
+    },
+    "terms_url": null
+  },
+  "checked": "2026-12-07",
+  "title": "New Haven Addresses",
+  "format": "ArcGIS REST JSON",
+  "publisher_host": "gis.newhavenct.gov",
+  "field_mapping": {
+    "number": "house_number",
+    "street": [
+      "prefix_direction",
+      "street_name",
+      "suffix_type",
+      "suffix_direction"
+    ],
+    "city": "city",
+    "postcode": "zip"
+  },
+  "mapping_evidence": "Publisher layer fields checked against OpenAddresses",
+  "metadata_url": "https://gis.newhavenct.gov/server/rest/services/Hosted/New_Haven_Addresses_Authoritative_view/FeatureServer/0?f=json",
+  "geometry_type": "esriGeometryPoint",
+  "publisher_credit": null,
+  "publisher_evidence": "https://gis.newhavenct.gov/server/rest/services/Hosted/New_Haven_Addresses_Authoritative_view/FeatureServer/0?f=json",
+  "count_evidence": "https://gis.newhavenct.gov/server/rest/services/Hosted/New_Haven_Addresses_Authoritative_view/FeatureServer/0/query?f=json&where=1%3D1&returnCountOnly=true",
+  "upstream_rows": 42761,
+  "validation": "Public layer metadata, field mapping and positive count verified."
+}
