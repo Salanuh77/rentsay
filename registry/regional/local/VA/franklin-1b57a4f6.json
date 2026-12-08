@@ -1,0 +1,46 @@
+{
+  "state": "VA",
+  "catalog_coverage": {
+    "US Census": {
+      "geoid": "51067",
+      "name": "Franklin County",
+      "state": "Virginia"
+    },
+    "country": "us",
+    "state": "va",
+    "county": "Franklin"
+  },
+  "catalog_area": "franklin",
+  "catalog_layer": "county",
+  "catalog_path": "sources/us/va/franklin.json",
+  "catalog_evidence": "https://github.com/openaddresses/openaddresses/blob/08f2201b00b24894417d7b6c276f8e2c49a8d70a/sources/us/va/franklin.json",
+  "layer_type": "parcels",
+  "endpoint": "https://services9.arcgis.com/AzdpqVmJ5GjGWCoI/arcgis/rest/services/FranklinCoVA_TaxParcels/FeatureServer/0",
+  "ingestion_status": "discovery-only",
+  "intended_use": "parcel matching",
+  "publisher_update_frequency": "unknown",
+  "reuse": {
+    "clearance": "pending publisher terms review",
+    "catalog_license": null,
+    "terms_url": null,
+    "publisher_terms_present": false
+  },
+  "checked": "2026-12-07",
+  "title": "FranklinCoVA_TaxParcels",
+  "format": "ArcGIS REST JSON",
+  "publisher_host": "services9.arcgis.com",
+  "field_mapping": {
+    "pid": "Parcel_No"
+  },
+  "mapping_evidence": "Publisher layer fields checked against OpenAddresses",
+  "metadata_url": "https://services9.arcgis.com/AzdpqVmJ5GjGWCoI/arcgis/rest/services/FranklinCoVA_TaxParcels/FeatureServer/0?f=json",
+  "geometry_type": "esriGeometryPolygon",
+  "publisher_credit": null,
+  "publisher_evidence": "https://www.arcgis.com/sharing/rest/portals/AzdpqVmJ5GjGWCoI?f=json",
+  "publisher_organization": "County of Franklin, VA",
+  "publisher_portal_key": "FranklinCoVA",
+  "count_evidence": "https://services9.arcgis.com/AzdpqVmJ5GjGWCoI/arcgis/rest/services/FranklinCoVA_TaxParcels/FeatureServer/0/query?f=json&where=1%3D1&returnCountOnly=true",
+  "upstream_rows": 49475,
+  "validation": "Public layer metadata, field mapping and positive count verified.",
+  "publisher_item": "https://www.arcgis.com/home/item.html?id=389d9c486e9f4b5c9272d4a88dd7090d"
+}
