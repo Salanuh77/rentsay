@@ -1,0 +1,56 @@
+{
+  "state": "NM",
+  "catalog_coverage": {
+    "US Census": {
+      "geoid": "3525800",
+      "name": "City of Farmington",
+      "state": "New Mexico"
+    },
+    "country": "us",
+    "state": "nm",
+    "county": "San Juan",
+    "city": "Farmington"
+  },
+  "catalog_area": "city_of_farmington",
+  "catalog_layer": "city",
+  "catalog_path": "sources/us/nm/city_of_farmington.json",
+  "catalog_evidence": "https://github.com/openaddresses/openaddresses/blob/08f2201b00b24894417d7b6c276f8e2c49a8d70a/sources/us/nm/city_of_farmington.json",
+  "layer_type": "addresses",
+  "endpoint": "https://maps.farmingtonnm.gov/cofarcgis/rest/services/CW_Planning/Farmington_Address_Points/FeatureServer/14",
+  "ingestion_status": "discovery-only",
+  "intended_use": "address geocoding only",
+  "publisher_update_frequency": "unknown",
+  "reuse": {
+    "clearance": "pending publisher terms review",
+    "catalog_license": {
+      "attribution": true,
+      "attribution name": "City of Farmington, NM",
+      "presumed": true,
+      "remarks": "https://www.farmingtonnm.gov/95/Maps-GIS"
+    },
+    "terms_url": null
+  },
+  "checked": "2026-12-07",
+  "title": "GISOWNER.Farmington_Addresses",
+  "format": "ArcGIS REST JSON",
+  "publisher_host": "maps.farmingtonnm.gov",
+  "field_mapping": {
+    "number": "ADD_NUMBER",
+    "street": [
+      "STR_DIR",
+      "STR_NAME",
+      "STR_SUFFIX",
+      "POST_DIR"
+    ],
+    "city": "MUNICIPALITY",
+    "postcode": "ZIPCODE"
+  },
+  "mapping_evidence": "Publisher layer fields checked against OpenAddresses",
+  "metadata_url": "https://maps.farmingtonnm.gov/cofarcgis/rest/services/CW_Planning/Farmington_Address_Points/FeatureServer/14?f=json",
+  "geometry_type": "esriGeometryPoint",
+  "publisher_credit": null,
+  "publisher_evidence": "https://maps.farmingtonnm.gov/cofarcgis/rest/services/CW_Planning/Farmington_Address_Points/FeatureServer/14?f=json",
+  "count_evidence": "https://maps.farmingtonnm.gov/cofarcgis/rest/services/CW_Planning/Farmington_Address_Points/FeatureServer/14/query?f=json&where=1%3D1&returnCountOnly=true",
+  "upstream_rows": 23329,
+  "validation": "Public layer metadata, field mapping and positive count verified."
+}
