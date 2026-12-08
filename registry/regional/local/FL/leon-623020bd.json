@@ -1,0 +1,42 @@
+{
+  "state": "FL",
+  "catalog_coverage": {
+    "US Census": {
+      "geoid": "12073",
+      "name": "Leon County",
+      "state": "Florida"
+    },
+    "country": "us",
+    "state": "fl",
+    "county": "Leon"
+  },
+  "catalog_area": "leon",
+  "catalog_layer": "county",
+  "catalog_path": "sources/us/fl/leon.json",
+  "catalog_evidence": "https://github.com/openaddresses/openaddresses/blob/08f2201b00b24894417d7b6c276f8e2c49a8d70a/sources/us/fl/leon.json",
+  "layer_type": "parcels",
+  "endpoint": "https://intervector.leoncountyfl.gov/intervector/rest/services/MapServices/TLC_OverlayParcel_D_WM/MapServer/0",
+  "ingestion_status": "discovery-only",
+  "intended_use": "parcel matching",
+  "publisher_update_frequency": "unknown",
+  "reuse": {
+    "clearance": "pending publisher terms review",
+    "catalog_license": null,
+    "terms_url": null
+  },
+  "checked": "2026-12-07",
+  "title": "Property Parcels",
+  "format": "ArcGIS REST JSON",
+  "publisher_host": "intervector.leoncountyfl.gov",
+  "field_mapping": {
+    "pid": "TAXID"
+  },
+  "mapping_evidence": "Publisher layer fields checked against OpenAddresses",
+  "metadata_url": "https://intervector.leoncountyfl.gov/intervector/rest/services/MapServices/TLC_OverlayParcel_D_WM/MapServer/0?f=json",
+  "geometry_type": "esriGeometryPolygon",
+  "publisher_credit": null,
+  "publisher_evidence": "https://intervector.leoncountyfl.gov/intervector/rest/services/MapServices/TLC_OverlayParcel_D_WM/MapServer/0?f=json",
+  "count_evidence": "https://intervector.leoncountyfl.gov/intervector/rest/services/MapServices/TLC_OverlayParcel_D_WM/MapServer/0/query?f=json&where=1%3D1&returnCountOnly=true",
+  "upstream_rows": 113603,
+  "validation": "Public layer metadata, field mapping and positive count verified."
+}
