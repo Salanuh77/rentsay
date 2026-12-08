@@ -47,6 +47,7 @@ func TestTenantJourneys(t *testing.T) {
 			return ctx, w.close(admin)
 		})
 		w.discoverySteps(sc)
+		w.albumSteps(sc)
 		w.reviewSteps(sc)
 		w.contributionSteps(sc)
 		w.propertyScoreSteps(sc)
