@@ -17,7 +17,9 @@ services:
     networks:
       default: {ipv4_address: 172.28.5.10}
   api:
+    volumes: ["/srv/rentsay/data/geoip:/opt/geoip:ro"]
     environment:
+      CITY_AREA_MMDB: /opt/geoip/dbip-city-lite.mmdb
       TRUSTED_PROXY_CIDRS: 172.28.5.10/32
     networks: [default, evidence]
   worker:

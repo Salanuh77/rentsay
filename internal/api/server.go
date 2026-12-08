@@ -24,6 +24,7 @@ import (
 )
 
 type Config struct {
+	AreaLookup        func(netip.Addr) (CityArea, bool)
 	Google            *GoogleProvider
 	EmailVerification bool
 	ModeratorToken    string
@@ -52,6 +53,7 @@ func New(pool *pgxpool.Pool, cfg Config) http.Handler {
 	s := &Server{DB: pool, q: catalog.New(pool), cfg: cfg}
 	mux := http.NewServeMux()
 	for route, fn := range map[string]endpoint{
+		"GET /api/location/area":          s.locationArea,
 		"POST /api/sponsorship-inquiries": s.sponsorInquiry, "GET /api/sponsorships": s.activeSponsors, "GET /api/sponsorships/{id}/visit": s.visitSponsor,
 		"GET /api/admin/sponsorship-inquiries/{id}": s.admin(s.sponsorLeadDetails), "GET /api/admin/sponsorship-inquiries": s.admin(s.sponsorLeads), "GET /api/admin/sponsorships": s.admin(s.listSponsorCampaigns), "POST /api/admin/sponsorships": s.admin(s.recordSponsor), "DELETE /api/admin/sponsorships/{id}": s.admin(s.stopSponsor),
 		"GET /api/health": s.health, "GET /api/stats": s.stats, "GET /api/coverage": s.coverage, "GET /api/categories": s.categories,

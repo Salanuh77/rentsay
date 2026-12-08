@@ -21,6 +21,9 @@ PY
 fi
 if ! grep -Fxq "SITE_HOST=$host" "$settings"; then echo "Update SITE_HOST and PUBLIC_ORIGIN in runtime.env together before switching domains" >&2; exit 1; fi
 ln -sfn "$settings" .env
+install -d -m 0755 /srv/rentsay/data/geoip
+# Optional city inference stays unavailable until the publisher download succeeds.
+flock -w 45 /run/lock/rentsay-city-area.lock python3 deploy/refresh-city-area.py || echo "City database refresh deferred" >&2
 docker compose -f compose.yaml -f deploy/compose.gcp.yaml config --quiet
 # Build one image at a time on the small pilot machine.
 COMPOSE_PARALLEL_LIMIT=1 docker compose -f compose.yaml -f deploy/compose.gcp.yaml build api web

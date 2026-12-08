@@ -31,6 +31,11 @@ func run() error {
 		addr = "127.0.0.1:8787"
 	}
 	cfg := api.Config{CookieSecure: os.Getenv("COOKIE_SECURE") != "false", ModeratorToken: os.Getenv("MODERATOR_TOKEN"), PublicOrigin: os.Getenv("PUBLIC_ORIGIN"), Extend: ops.Register}
+	if path := os.Getenv("CITY_AREA_MMDB"); path != "" {
+		areas := &api.CityAreaFile{Path: path}
+		defer areas.Close()
+		cfg.AreaLookup = areas.Lookup
+	}
 	cfg.Google, e = api.ConfigureGoogle(ctx, os.Getenv("GOOGLE_CLIENT_ID"), os.Getenv("GOOGLE_CLIENT_SECRET"), cfg.PublicOrigin)
 	if e != nil {
 		return e
