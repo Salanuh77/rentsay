@@ -5,7 +5,11 @@ export default defineConfig({
   workers: 2,
   fullyParallel: true,
   reporter: "list",
-  use: { baseURL: "http://127.0.0.1:4311", trace: "retain-on-failure" },
+  use: {
+    baseURL: "http://127.0.0.1:4311",
+    trace: "retain-on-failure",
+    channel: process.env.PLAYWRIGHT_CHANNEL,
+  },
   projects: [
     { name: "desktop", use: { ...devices["Desktop Chrome"] } },
     {

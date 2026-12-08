@@ -3,11 +3,17 @@ test("tenant finds a documented manager through an address", async ({
   page,
 }) => {
   await page.goto("/");
+  await page.evaluate(() => document.fonts.ready);
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  ).toBe(true);
   await expect(
     page.getByRole("heading", { name: "Know who you’re renting from." }),
   ).toBeVisible();
   await page
-    .getByRole("textbox", { name: /Search by landlord/ })
+    .getByRole("combobox", { name: /Search by landlord/ })
     .fill("12 Test Lane");
   await page.getByRole("button", { name: "Search", exact: true }).click();
   await page.getByRole("link", { name: /Fixture Housing Cooperative/ }).click();

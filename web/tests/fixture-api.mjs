@@ -7,6 +7,7 @@ const landlord = {
   rating: 4,
   review_count: 1,
   property_count: 1,
+  location_status: "historical",
   city: "Test City",
   state: "NY",
 };
@@ -64,21 +65,54 @@ http
           },
         ],
       };
+    else if (
+      u.pathname === "/api/landlords" &&
+      u.searchParams.get("q") === "source-offline"
+    )
+      write(503, { error: "Search temporarily unavailable." });
     else if (u.pathname === "/api/landlords")
       payload = {
         items: u.searchParams.get("q") === "no-match" ? [] : [landlord],
-        next_cursor: null,
+        next_cursor: u.searchParams.has("cursor") ? null : "fixture_page_two",
       };
     else if (u.pathname === "/api/landlords/7")
       payload = {
         ...landlord,
-        properties: [property],
+        properties: [
+          u.searchParams.has("property_cursor")
+            ? {
+                ...property,
+                id: 42,
+                address: "14 Test Lane",
+                lat: 40.74,
+                lon: -73.96,
+              }
+            : property,
+        ],
+        next_property_cursor: u.searchParams.has("property_cursor")
+          ? null
+          : "41",
         reviews: [review],
         listings: [],
         violations: [],
       };
     else if (u.pathname === "/api/landlords/7/linked") payload = { items: [] };
-    else if (u.pathname === "/api/categories")
+    else if (
+      u.pathname === "/api/landlords/8" ||
+      u.pathname === "/api/landlords/9"
+    ) {
+      const reviewable = u.pathname.endsWith("/9");
+      payload = {
+        ...landlord,
+        id: reviewable ? 9 : 8,
+        reviewable,
+        kind: reviewable ? "recorded owner" : "corporation",
+        properties: [property],
+        reviews: [],
+        listings: [],
+        violations: [],
+      };
+    } else if (u.pathname === "/api/categories")
       payload = { items: ["communication", "maintenance"] };
     else if (u.pathname === "/api/auth/me")
       req.headers.cookie?.includes("fixture_auth=1")
