@@ -1,0 +1,50 @@
+{
+  "state": "IA",
+  "catalog_coverage": {
+    "US Census": {
+      "geoid": "19049",
+      "name": "Dallas County",
+      "state": "Iowa"
+    },
+    "country": "us",
+    "state": "ia",
+    "county": "Dallas"
+  },
+  "catalog_area": "dallas",
+  "catalog_layer": "county",
+  "catalog_path": "sources/us/ia/dallas.json",
+  "catalog_evidence": "https://github.com/openaddresses/openaddresses/blob/08f2201b00b24894417d7b6c276f8e2c49a8d70a/sources/us/ia/dallas.json",
+  "layer_type": "addresses",
+  "endpoint": "https://gis.dallascountyiowa.gov/arcgis/rest/services/Public/Public_AddressPoints/FeatureServer/0",
+  "ingestion_status": "discovery-only",
+  "intended_use": "address geocoding only",
+  "publisher_update_frequency": "unknown",
+  "reuse": {
+    "clearance": "pending publisher terms review",
+    "catalog_license": null,
+    "terms_url": null
+  },
+  "checked": "2026-12-07",
+  "title": "Address Points",
+  "format": "ArcGIS REST JSON",
+  "publisher_host": "gis.dallascountyiowa.gov",
+  "field_mapping": {
+    "number": "Add_Number",
+    "street": [
+      "StN_PreDir",
+      "StN_PreTyp",
+      "StreetName",
+      "StN_PosType",
+      "StN_PosDir"
+    ],
+    "city": "Post_Comm"
+  },
+  "mapping_evidence": "Publisher layer fields checked against OpenAddresses",
+  "metadata_url": "https://gis.dallascountyiowa.gov/arcgis/rest/services/Public/Public_AddressPoints/FeatureServer/0?f=json",
+  "geometry_type": "esriGeometryPoint",
+  "publisher_credit": null,
+  "publisher_evidence": "https://gis.dallascountyiowa.gov/arcgis/rest/services/Public/Public_AddressPoints/FeatureServer/0?f=json",
+  "count_evidence": "https://gis.dallascountyiowa.gov/arcgis/rest/services/Public/Public_AddressPoints/FeatureServer/0/query?f=json&where=1%3D1&returnCountOnly=true",
+  "upstream_rows": 13787,
+  "validation": "Public layer metadata, field mapping and positive count verified."
+}
