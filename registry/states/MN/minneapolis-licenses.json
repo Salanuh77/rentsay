@@ -1,0 +1,10 @@
+{
+  "state": "MN",
+  "feed": "minneapolis-licenses",
+  "publisher_item": "https://www.arcgis.com/home/item.html?id=281d9fb06eb6413ab1c9d3ac7bfb4830",
+  "publisher_modified": "2026-12-07T14:02:07+00:00",
+  "checked": "2026-12-07",
+  "upstream_records": 23313,
+  "where": "status='Active'",
+  "enabled": true
+}

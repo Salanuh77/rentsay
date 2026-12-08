@@ -133,5 +133,31 @@
       "latitude": "LAT",
       "longitude": "LON"
     }
+  },
+  {
+    "id": "minneapolis-licenses",
+    "title": "Minneapolis Active Rental Licenses",
+    "layer": "Active_Rental_Licenses",
+    "external": "licenseNumber",
+    "entity": "ownerName",
+    "identifier": "",
+    "role": "owner",
+    "kind": "recorded owner",
+    "namespace": "mpls-license",
+    "priority": 0,
+    "filter": "status='Active'",
+    "url": "https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/Active_Rental_Licenses/FeatureServer/0",
+    "format": "ArcGIS REST JSON",
+    "publisher": "City of Minneapolis",
+    "attribution": "CC0. City of Minneapolis disclaims GIS accuracy.",
+    "refresh_days": 7,
+    "publisher_frequency": "See the city's last service edit. Poll weekly.",
+    "scope": "MN",
+    "fields": {
+      "address": "address",
+      "latitude": "latitude",
+      "longitude": "longitude"
+    },
+    "city": "Minneapolis"
   }
 ]

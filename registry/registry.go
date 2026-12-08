@@ -13,6 +13,8 @@ import (
 var files embed.FS
 
 type Feed struct {
+	Fields                                                                                     map[string]string
+	City, Scope                                                                                string
 	ID, Layer, Title, External, Entity, Identifier, Role, Kind, Filter, Namespace, URL, Format string
 	Priority                                                                                   int
 }
