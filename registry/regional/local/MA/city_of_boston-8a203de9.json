@@ -1,0 +1,48 @@
+{
+  "state": "MA",
+  "catalog_coverage": {
+    "US Census": {
+      "geoid": "2507000",
+      "name": "City of Boston",
+      "state": "Massachusetts"
+    },
+    "country": "us",
+    "state": "ma",
+    "city": "Boston"
+  },
+  "catalog_area": "city_of_boston",
+  "catalog_layer": "city",
+  "catalog_path": "sources/us/ma/city_of_boston.json",
+  "catalog_evidence": "https://github.com/openaddresses/openaddresses/blob/08f2201b00b24894417d7b6c276f8e2c49a8d70a/sources/us/ma/city_of_boston.json",
+  "layer_type": "addresses",
+  "endpoint": "https://gisportal.boston.gov/arcgis/rest/services/SAM/Live_SAM_Address/FeatureServer/1",
+  "ingestion_status": "discovery-only",
+  "intended_use": "address geocoding only",
+  "publisher_update_frequency": "unknown",
+  "reuse": {
+    "clearance": "pending publisher terms review",
+    "catalog_license": null,
+    "terms_url": null,
+    "publisher_terms_present": false
+  },
+  "checked": "2026-12-07",
+  "title": "SAM_Live_Addresses_With_Primary_tbl",
+  "format": "ArcGIS REST JSON",
+  "publisher_host": "gisportal.boston.gov",
+  "field_mapping": {
+    "number": "street_number",
+    "street": "full_street_name",
+    "city": "city",
+    "region": "state",
+    "postcode": "zip_code"
+  },
+  "mapping_evidence": "Publisher layer fields checked against OpenAddresses",
+  "metadata_url": "https://gisportal.boston.gov/arcgis/rest/services/SAM/Live_SAM_Address/FeatureServer/1?f=json",
+  "geometry_type": "esriGeometryPoint",
+  "publisher_credit": null,
+  "publisher_evidence": "https://gisportal.boston.gov/arcgis/rest/services/SAM/Live_SAM_Address/FeatureServer/1?f=json",
+  "count_evidence": "https://gisportal.boston.gov/arcgis/rest/services/SAM/Live_SAM_Address/FeatureServer/1/query?f=json&where=1%3D1&returnCountOnly=true",
+  "upstream_rows": 396883,
+  "validation": "Public layer metadata, field mapping and positive count verified.",
+  "publisher_item": "https://www.arcgis.com/home/item.html?id=24ac35b73a6643a8836e3fef17eb49c9"
+}
