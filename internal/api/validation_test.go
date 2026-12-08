@@ -32,12 +32,12 @@ func TestSearchValidation(t *testing.T) {
 }
 func TestCursor(t *testing.T) {
 	for rank := 0; rank <= 4; rank++ {
-		v, e := decodePosition(encodePosition(rank, 91003234))
+		v, e := decodePosition((position{Rank: rank, ID: 91003234}).encode())
 		if e != nil || v.Rank != rank || v.ID != 91003234 {
 			t.Fatalf("%v %v", v, e)
 		}
 	}
-	for _, s := range []string{"", "!", encodePosition(-1, 1), encodePosition(0, 0), encodePosition(5, 1)} {
+	for _, s := range []string{"", "!", (position{Rank: -1, ID: 1}).encode(), (position{Rank: 0, ID: 0}).encode(), (position{Rank: 5, ID: 1}).encode()} {
 		if _, e := decodePosition(s); e == nil {
 			t.Fatalf("accepted %q", s)
 		}
@@ -164,7 +164,7 @@ func BenchmarkSearchBinding(b *testing.B) {
 	}
 }
 func FuzzSearchCursor(f *testing.F) {
-	f.Add(encodePosition(2, 199))
+	f.Add((position{Rank: 2, ID: 199}).encode())
 	f.Add("garbage")
 	f.Fuzz(func(t *testing.T, s string) {
 		p, e := decodePosition(s)

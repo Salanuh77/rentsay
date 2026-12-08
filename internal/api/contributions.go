@@ -79,14 +79,14 @@ func (s *Server) review(w http.ResponseWriter, r *http.Request) error {
 		return e
 	}
 	var exists bool
-	if e = tx.QueryRow(ctx, "SELECT EXISTS(SELECT FROM landlords WHERE id=$1 AND kind NOT IN ('recorded owner','leasing agent'))", id).Scan(&exists); e != nil {
+	if e = tx.QueryRow(ctx, eligibilitySQL, id).Scan(&exists); e != nil {
 		return e
 	}
 	if !exists {
-		return failure{404, "Reviewable landlord not found."}
+		return invalid("This profile has no documented rental responsibility.")
 	}
 	if v.PropertyID != nil {
-		e = tx.QueryRow(ctx, `SELECT EXISTS(SELECT FROM relationships WHERE landlord_id=$1 AND property_id=$2 AND role NOT IN ('recorded owner','leasing agent')
+		e = tx.QueryRow(ctx, `SELECT EXISTS(SELECT FROM relationships x WHERE landlord_id=$1 AND property_id=$2 AND `+responsibleRole+`
  AND (effective_from IS NULL OR effective_from<($4::date+interval '1 month')) AND (effective_to IS NULL OR effective_to>=$3::date)
  AND (withdrawn_at IS NULL OR withdrawn_at::date>=$3::date))`, id, *v.PropertyID, start, end).Scan(&exists)
 		if e != nil {

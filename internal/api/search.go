@@ -1,6 +1,7 @@
 package api
 
 import (
+	"crypto/sha256"
 	"encoding/base64"
 	"encoding/json"
 	"fmt"
@@ -8,38 +9,53 @@ import (
 	"math"
 	"net/http"
 	"net/url"
+	"regexp"
 	"strconv"
 	"strings"
 	"unicode/utf8"
 )
 
 type searchArgs struct {
-	Query, State     string
-	Limit            int
-	Lat, Lon, Radius *float64
-	After            *position
+	Query, State, City, ZIP string
+	Limit                   int
+	Lat, Lon, Radius        *float64
+	After                   *position
 }
 type position struct {
-	Rank int
-	ID   int64
+	Rank  int
+	ID    int64
+	Scope string
 }
 
-func encodePosition(rank int, id int64) string {
-	return base64.RawURLEncoding.EncodeToString([]byte(fmt.Sprintf("%d:%d", rank, id)))
+func (p position) encode() string {
+	value := fmt.Sprintf("%d:%d", p.Rank, p.ID)
+	if p.Scope != "" {
+		value += ":" + p.Scope
+	}
+	return base64.RawURLEncoding.EncodeToString([]byte(value))
 }
 func decodePosition(s string) (*position, error) {
-	if len(s) > 60 {
+	if len(s) > 100 {
 		return nil, bad("Invalid search cursor.")
 	}
 	b, e := base64.RawURLEncoding.DecodeString(s)
-	rankRaw, idRaw, ok := strings.Cut(string(b), ":")
+	rankRaw, tail, ok := strings.Cut(string(b), ":")
+	idRaw, scope, _ := strings.Cut(tail, ":")
 	rank, e1 := strconv.Atoi(rankRaw)
 	id, e2 := idValue(idRaw)
 	if e != nil || !ok || e1 != nil || e2 != nil || rank < 0 || rank > 4 {
 		return nil, bad("Invalid search cursor.")
 	}
-	return &position{rank, id}, nil
+	return &position{Rank: rank, ID: id, Scope: scope}, nil
 }
+
+func (a searchArgs) scope() string {
+	fields, _ := json.Marshal([]any{strings.ToLower(a.Query), a.State, a.City, a.ZIP, a.Lat, a.Lon, a.Radius})
+	sum := sha256.Sum256(fields)
+	return fmt.Sprintf("%x", sum[:12])
+}
+
+var qualifiedAddress = regexp.MustCompile(`(?i)^([0-9][^,]*),\s*([^,]+),\s*([a-z]{2})(?:\s+([0-9]{5})(?:-[0-9]{4})?)?$`)
 
 const stateCodes = " AL AK AZ AR CA CO CT DE FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY DC "
 
@@ -50,6 +66,13 @@ func parseSearch(values url.Values) (searchArgs, error) {
 	}
 	if a.State != "" && (len(a.State) != 2 || !strings.Contains(stateCodes, " "+a.State+" ")) {
 		return a, bad("Invalid state code.")
+	}
+	if match := qualifiedAddress.FindStringSubmatch(a.Query); match != nil {
+		state := strings.ToUpper(match[3])
+		if !strings.Contains(stateCodes, " "+state+" ") || (a.State != "" && state != a.State) {
+			return a, bad("The address and selected state must agree.")
+		}
+		a.Query, a.City, a.State, a.ZIP = strings.TrimSpace(match[1]), strings.ToLower(strings.TrimSpace(match[2])), state, match[4]
 	}
 	if raw := values.Get("limit"); raw != "" {
 		n, e := strconv.Atoi(raw)
@@ -76,6 +99,9 @@ func parseSearch(values url.Values) (searchArgs, error) {
 		a.Lon = &lon
 		a.Radius = &radius
 	}
+	if a.After != nil && a.After.Scope != "" && a.After.Scope != a.scope() {
+		return a, bad("This cursor belongs to another search.")
+	}
 	return a, nil
 }
 func like(s string) string {
@@ -83,6 +109,18 @@ func like(s string) string {
 }
 
 type bindings []any
+
+// A typed house number is a precise constraint even when a street name is misspelled.
+var leadingHouseNumber = regexp.MustCompile(`(?i)^([0-9]+[a-z]?(?:-[0-9]+[a-z]?)?)\s+`)
+
+const currentRelationship = `x.withdrawn_at IS NULL AND (x.effective_from IS NULL OR x.effective_from<=current_date) AND (x.effective_to IS NULL OR x.effective_to>=current_date)`
+const locationStatus = `CASE WHEN x.withdrawn_at IS NOT NULL OR x.effective_to<current_date THEN 'historical'
+ WHEN x.effective_from>current_date THEN 'upcoming' WHEN x.verification='submitted' THEN 'submitted' ELSE 'current' END`
+
+const directoryCards = `SELECT jsonb_build_object('id',l.id,'name',l.name,'kind',l.kind,'rating',round(l.rating_sum::numeric/nullif(l.review_count,0),2),
+ 'review_count',l.review_count,'property_count',(SELECT count(DISTINCT x.property_id) FROM relationships x WHERE x.landlord_id=l.id AND x.verification IN ('verified','documented') AND ` + currentRelationship + `),
+ 'city',pick.city,'state',pick.state,'location_status',pick.status),pick.rank,l.id
+ FROM pick JOIN landlords l ON l.id=pick.id ORDER BY pick.rank DESC,l.id`
 
 func (b *bindings) add(v any) string { *b = append(*b, v); return fmt.Sprintf("$%d", len(*b)) }
 func searchSQL(a searchArgs) (string, []any) {
@@ -96,12 +134,31 @@ func searchSQL(a searchArgs) (string, []any) {
 	if a.State != "" {
 		filters = append(filters, "p.state="+b.add(a.State))
 	}
+	if a.City != "" {
+		filters = append(filters, "lower(p.city)="+b.add(a.City))
+	}
+	if a.ZIP != "" {
+		zip := b.add(a.ZIP)
+		filters = append(filters, "(p.zip="+zip+" OR p.zip LIKE "+zip+"||'-%')")
+	}
 	if a.Lat != nil {
 		filters = append(filters, "ST_DWithin(p.point,ST_SetSRID(ST_MakePoint("+b.add(*a.Lon)+","+b.add(*a.Lat)+"),4326)::geography,"+b.add(*a.Radius*1000)+")")
 	}
 	scope := strings.Join(filters, " AND ")
+	// For a radius-only lookup, select mapped properties once. A correlated EXISTS can
+	// repeatedly scan the relationship table when PostGIS underestimates a dense area.
+	if a.Lat != nil && q == "" {
+		if a.After != nil && a.After.Rank == 0 {
+			scope += " AND x.landlord_id>" + b.add(a.After.ID)
+		}
+		pick := `SELECT DISTINCT ON(x.landlord_id) x.landlord_id AS id,0 AS rank,p.city,p.state,` + locationStatus + ` AS status
+		FROM properties p JOIN relationships x ON x.property_id=p.id WHERE ` + scope +
+			" ORDER BY x.landlord_id,(" + currentRelationship + ") DESC,x.id LIMIT " + b.add(a.Limit+1)
+		return "WITH pick AS (" + pick + ") " + directoryCards, b
+	}
 	limited := a.State != "" || a.Lat != nil
 	parts := []string{}
+	locationOrder := ""
 	scopeLandlord := ""
 	if limited {
 		scopeLandlord = " AND EXISTS(SELECT FROM relationships x JOIN properties p ON p.id=x.property_id WHERE x.landlord_id=l.id AND " + scope + ")"
@@ -109,13 +166,21 @@ func searchSQL(a searchArgs) (string, []any) {
 	if q == "" {
 		parts = append(parts, "SELECT l.id,0 AS rank FROM landlords l WHERE TRUE"+scopeLandlord)
 	} else {
-		parts = append(parts, "SELECT l.id,CASE WHEN lower(l.name)="+q+" THEN 4 WHEN lower(l.name) LIKE "+pattern+" THEN 3 ELSE 1 END AS rank FROM landlords l WHERE (lower(l.name) LIKE "+pattern+" OR lower(l.name) % "+q+" OR to_tsvector('simple',l.name) @@ plainto_tsquery('simple',"+q+"))"+scopeLandlord)
-		parts = append(parts, "SELECT l.id,1 AS rank FROM landlord_aliases a JOIN landlords l ON l.id=a.landlord_id WHERE lower(a.alias) LIKE "+pattern+scopeLandlord)
-		location := "lower(p.address) LIKE " + pattern + " OR lower(p.address) % " + q + " OR lower(p.city) LIKE " + pattern + " OR lower(p.city) % " + q + " OR p.zip=" + q
+		if a.City == "" {
+			parts = append(parts, "SELECT l.id,CASE WHEN lower(l.name)="+q+" THEN 4 WHEN lower(l.name) LIKE "+pattern+" THEN 3 ELSE 1 END AS rank FROM landlords l WHERE (lower(l.name) LIKE "+pattern+" OR lower(l.name) % "+q+" OR to_tsvector('simple',l.name) @@ plainto_tsquery('simple',"+q+"))"+scopeLandlord)
+			parts = append(parts, "SELECT l.id,1 AS rank FROM landlord_aliases a JOIN landlords l ON l.id=a.landlord_id WHERE lower(a.alias) LIKE "+pattern+scopeLandlord)
+		}
+		street := "(lower(p.address) LIKE " + pattern + " OR lower(p.address) % " + q + ")"
+		if number := leadingHouseNumber.FindStringSubmatch(a.Query); number != nil {
+			street = "(" + street + " AND split_part(lower(p.address),' ',1)=" + b.add(strings.ToLower(number[1])) + ")"
+		}
+		location := street + " OR lower(p.city) LIKE " + pattern + " OR lower(p.city) % " + q + " OR p.zip=" + q
 		if len(a.Query) == 2 && strings.Contains(stateCodes, " "+strings.ToUpper(a.Query)+" ") {
 			location += " OR p.state=" + b.add(strings.ToUpper(a.Query))
 		}
-		parts = append(parts, "SELECT r.landlord_id AS id,2 AS rank FROM properties p JOIN relationships r ON r.property_id=p.id WHERE "+scope+" AND ("+location+")")
+		exactLocation := "lower(p.address)=" + q + " OR lower(p.city)=" + q + " OR p.zip=" + q
+		parts = append(parts, "SELECT r.landlord_id AS id,CASE WHEN "+exactLocation+" THEN 4 ELSE 2 END AS rank FROM properties p JOIN relationships r ON r.property_id=p.id WHERE "+scope+" AND ("+location+")")
+		locationOrder = "(" + exactLocation + ") DESC, (" + location + ") DESC, "
 	}
 	cursor := ""
 	if a.After != nil {
@@ -126,12 +191,10 @@ func searchSQL(a searchArgs) (string, []any) {
 	if q != "" {
 		ranked = "SELECT id,max(rank) AS rank FROM candidates GROUP BY id"
 	}
-	sql := "WITH candidates AS (" + strings.Join(parts, " UNION ALL ") + "), ranked AS (" + ranked + "), page AS (SELECT * FROM ranked" + cursor + " ORDER BY rank DESC,id LIMIT " + b.add(a.Limit+1) + ") " +
-		`SELECT jsonb_build_object('id',l.id,'name',l.name,'kind',l.kind,'rating',round(l.rating_sum::numeric/nullif(l.review_count,0),2),
- 'review_count',l.review_count,'property_count',(SELECT count(DISTINCT x.property_id) FROM relationships x WHERE x.landlord_id=l.id AND x.withdrawn_at IS NULL AND (x.effective_to IS NULL OR x.effective_to>=current_date)),
- 'city',loc.city,'state',loc.state),page.rank,l.id FROM page JOIN landlords l ON l.id=page.id LEFT JOIN LATERAL
- (SELECT p.city,p.state FROM relationships x JOIN properties p ON p.id=x.property_id WHERE x.landlord_id=l.id AND ` + scope +
-		" ORDER BY (x.withdrawn_at IS NULL) DESC,x.id LIMIT 1) loc ON true ORDER BY page.rank DESC,l.id"
+	sql := "WITH candidates AS (" + strings.Join(parts, " UNION ALL ") + "), ranked AS (" + ranked + "), page AS (SELECT * FROM ranked" + cursor + " ORDER BY rank DESC,id LIMIT " + b.add(a.Limit+1) + "), " +
+		`pick AS (SELECT page.id,page.rank,loc.* FROM page LEFT JOIN LATERAL
+ (SELECT p.city,p.state,` + locationStatus + ` AS status FROM relationships x JOIN properties p ON p.id=x.property_id WHERE x.landlord_id=page.id AND ` + scope +
+		" ORDER BY " + locationOrder + "(" + currentRelationship + ") DESC,x.id LIMIT 1) loc ON true) " + directoryCards
 	return sql, b
 }
 func (s *Server) search(w http.ResponseWriter, r *http.Request) error {
@@ -157,7 +220,7 @@ func (s *Server) search(w http.ResponseWriter, r *http.Request) error {
 			return e
 		}
 		if len(items) == a.Limit {
-			token := encodePosition(rank, last)
+			token := (position{Rank: rank, ID: last, Scope: a.scope()}).encode()
 			next = &token
 			break
 		}

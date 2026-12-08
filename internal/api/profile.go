@@ -4,25 +4,33 @@ import (
 	"context"
 	"encoding/json"
 	"github.com/jackc/pgx/v5"
+	"math"
 	"net/http"
 	"strconv"
 )
 
 const propertiesSQL = `SELECT jsonb_build_object('id',p.id,'relationship_id',r.id,'address',p.address,'city',p.city,'state',p.state,'zip',p.zip,
- 'lat',ST_Y(p.point::geometry),'lon',ST_X(p.point::geometry),'role',r.role,'verification',r.verification,'confidence',r.confidence,'source_url',s.license_url,
- 'source_title',s.title,'observed_at',r.observed_at,'withdrawn_at',r.withdrawn_at,'effective_from',r.effective_from,'effective_to',r.effective_to),r.id
+ 'lat',ST_Y(p.point::geometry),'lon',ST_X(p.point::geometry),'role',r.role,'verification',r.verification,'confidence',r.confidence,'source_url',s.url,
+ 'source_title',s.title,'source_terms_url',s.license_url,'source_record_id',r.external_id,'observed_at',r.observed_at,'withdrawn_at',r.withdrawn_at,'effective_from',r.effective_from,'effective_to',r.effective_to),r.id
  FROM relationships r JOIN properties p ON p.id=r.property_id JOIN sources s ON s.id=r.source_id WHERE r.landlord_id=$1 AND r.id>$2 ORDER BY r.id LIMIT $3`
 const reviewsSQL = `SELECT jsonb_build_object('id',r.id,'handle',a.handle,'rating',r.rating,'body',r.body,'would_rent_again',r.would_rent_again,
  'created_at',r.created_at,'scores',coalesce((SELECT jsonb_object_agg(category,score) FROM review_scores WHERE review_id=r.id),'{}'::jsonb),
  'verified',EXISTS(SELECT FROM verification_records WHERE review_id=r.id AND verified),'response',(SELECT body FROM landlord_responses WHERE review_id=r.id AND status='published')),r.id
  FROM reviews r JOIN accounts a ON a.id=r.account_id WHERE r.landlord_id=$1 AND r.status='published' AND ($2::bigint=0 OR r.id<$2) ORDER BY r.id DESC LIMIT $3`
-const violationsSQL = `SELECT jsonb_build_object('id',v.id,'property_id',v.property_id,'address',p.address,'issued',v.issued,'description',v.description,'source_title',s.title,'source_url',s.license_url)
+const responsibleRole = `x.verification IN ('verified','documented') AND x.role IN ('landlord','manager','owner','housing authority')`
+
+const eligibilitySQL = `SELECT EXISTS(SELECT FROM relationships x WHERE x.landlord_id=l.id AND ` + responsibleRole + `) OR
+ (l.kind NOT IN ('recorded owner','leasing agent') AND NOT EXISTS(SELECT FROM relationships x WHERE x.landlord_id=l.id))
+ FROM landlords l WHERE l.id=$1`
+
+const violationsSQL = `SELECT jsonb_build_object('id',v.id,'property_id',v.property_id,'address',p.address,'issued',v.issued,'description',v.description,'source_title',s.title,'source_url',s.url,'source_terms_url',s.license_url,'source_record_id',v.external_id)
  FROM housing_violations v JOIN properties p ON p.id=v.property_id JOIN sources s ON s.id=v.source_id
- WHERE EXISTS(SELECT FROM relationships x WHERE x.landlord_id=$1 AND x.property_id=v.property_id AND x.effective_from IS NOT NULL AND v.issued>=x.effective_from AND v.issued<=coalesce(x.effective_to,x.withdrawn_at::date,current_date))
+ WHERE EXISTS(SELECT FROM relationships x WHERE x.landlord_id=$1 AND x.property_id=v.property_id AND ` + responsibleRole + `
+ AND v.issued>=x.effective_from AND v.issued<=LEAST(current_date,x.effective_to,x.withdrawn_at::date))
  ORDER BY v.issued DESC,v.id DESC LIMIT 50`
-const listingsSQL = `SELECT jsonb_build_object('id',v.id,'property_id',v.property_id,'address',p.address,'url',v.url,'expires',v.expires,'source_title',s.title,'source_url',s.license_url)
+const listingsSQL = `SELECT jsonb_build_object('id',v.id,'property_id',v.property_id,'address',p.address,'url',v.url,'expires',v.expires,'source_title',s.title,'source_url',s.url,'source_terms_url',s.license_url,'source_record_id',v.external_id)
  FROM rental_listings v JOIN properties p ON p.id=v.property_id JOIN sources s ON s.id=v.source_id
- WHERE expires>=current_date AND EXISTS(SELECT FROM relationships x WHERE x.landlord_id=$1 AND x.property_id=v.property_id AND x.withdrawn_at IS NULL AND (x.effective_from IS NULL OR x.effective_from<=current_date) AND (x.effective_to IS NULL OR x.effective_to>=current_date))
+ WHERE expires>=current_date AND EXISTS(SELECT FROM relationships x WHERE x.landlord_id=$1 AND x.property_id=v.property_id AND ` + responsibleRole + ` AND ` + currentRelationship + `)
  ORDER BY v.id DESC LIMIT 50`
 
 func (s *Server) profile(w http.ResponseWriter, r *http.Request) error {
@@ -49,9 +57,13 @@ func (s *Server) profile(w http.ResponseWriter, r *http.Request) error {
 	if e != nil {
 		return e
 	}
+	var reviewable bool
+	if e = tx.QueryRow(ctx, eligibilitySQL, id).Scan(&reviewable); e != nil {
+		return e
+	}
 	var rating *float64
 	if l.ReviewCount > 0 {
-		v := float64(l.RatingSum) / float64(l.ReviewCount)
+		v := math.Round(100*float64(l.RatingSum)/float64(l.ReviewCount)) / 100
 		rating = &v
 	}
 	props, pnext, e := pageRows(ctx, tx, propertiesSQL, id, property, 50)
@@ -62,7 +74,7 @@ func (s *Server) profile(w http.ResponseWriter, r *http.Request) error {
 	if e != nil {
 		return e
 	}
-	out := obj{"id": id, "name": l.Name, "kind": l.Kind, "rating": rating, "review_count": l.ReviewCount, "properties": props, "reviews": reviews, "next_property_cursor": pnext, "next_review_cursor": rnext}
+	out := obj{"id": id, "name": l.Name, "kind": l.Kind, "rating": rating, "reviewable": reviewable, "review_count": l.ReviewCount, "properties": props, "reviews": reviews, "next_property_cursor": pnext, "next_review_cursor": rnext}
 	for key, sql := range map[string]string{"violations": violationsSQL, "listings": listingsSQL} {
 		rows, e := tx.Query(ctx, sql, id)
 		if e != nil {
