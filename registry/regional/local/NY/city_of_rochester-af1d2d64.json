@@ -1,0 +1,50 @@
+{
+  "state": "NY",
+  "catalog_coverage": {
+    "US Census": {
+      "geoid": "3663000",
+      "name": "City of Rochester",
+      "state": "New York"
+    },
+    "country": "us",
+    "state": "ny",
+    "city": "rochester"
+  },
+  "catalog_area": "city_of_rochester",
+  "catalog_layer": "city",
+  "catalog_path": "sources/us/ny/city_of_rochester.json",
+  "catalog_evidence": "https://github.com/openaddresses/openaddresses/blob/08f2201b00b24894417d7b6c276f8e2c49a8d70a/sources/us/ny/city_of_rochester.json",
+  "layer_type": "addresses",
+  "endpoint": "https://maps.cityofrochester.gov/arcgis/rest/services/App_PropertyInformation/ROC_Parcel_Query_RPS_Merged/MapServer/0",
+  "ingestion_status": "discovery-only",
+  "intended_use": "address geocoding only",
+  "publisher_update_frequency": "unknown",
+  "reuse": {
+    "clearance": "pending publisher terms review",
+    "catalog_license": {
+      "attribution": true,
+      "attribution name": "City of Rochester, New York",
+      "presumed": true,
+      "remarks": "https://maps.cityofrochester.gov/propinfo/"
+    },
+    "terms_url": null
+  },
+  "checked": "2026-12-07",
+  "title": "TaxParcel",
+  "format": "ArcGIS REST JSON",
+  "publisher_host": "maps.cityofrochester.gov",
+  "field_mapping": {
+    "number": "STREET_NUM",
+    "street": "STREET_NAME",
+    "city": "CITY",
+    "postcode": "ZIP5"
+  },
+  "mapping_evidence": "Publisher layer fields checked against OpenAddresses",
+  "metadata_url": "https://maps.cityofrochester.gov/arcgis/rest/services/App_PropertyInformation/ROC_Parcel_Query_RPS_Merged/MapServer/0?f=json",
+  "geometry_type": "esriGeometryPolygon",
+  "publisher_credit": null,
+  "publisher_evidence": "https://maps.cityofrochester.gov/arcgis/rest/services/App_PropertyInformation/ROC_Parcel_Query_RPS_Merged/MapServer/0?f=json",
+  "count_evidence": "https://maps.cityofrochester.gov/arcgis/rest/services/App_PropertyInformation/ROC_Parcel_Query_RPS_Merged/MapServer/0/query?f=json&where=1%3D1&returnCountOnly=true",
+  "upstream_rows": 64707,
+  "validation": "Public layer metadata, field mapping and positive count verified."
+}
