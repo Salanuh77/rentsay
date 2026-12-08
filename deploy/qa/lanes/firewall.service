@@ -6,6 +6,7 @@ Before=rentsay-lane@api.service rentsay-lane@frontend.service rentsay-lane@accep
 [Service]
 Type=oneshot
 ExecStart=/usr/local/lib/rentsay-lanes/firewall.sh
+ExecReload=/usr/local/lib/rentsay-lanes/firewall.sh
 RemainAfterExit=yes
 
 [Install]

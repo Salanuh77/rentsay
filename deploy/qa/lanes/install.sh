@@ -46,7 +46,7 @@ if [[ $mode == qa ]]; then
 fi
 systemctl daemon-reload
 systemctl enable rentsay-lane-firewall.service >/dev/null
-systemctl restart rentsay-lane-firewall.service
+systemctl reload-or-restart rentsay-lane-firewall.service
 for lane in api frontend acceptance; do systemctl enable --now "rentsay-lane@$lane.service" >/dev/null; done
 for lane in api frontend acceptance; do
   for _ in $(seq 1 50); do

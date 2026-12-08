@@ -8,9 +8,16 @@ for v in 4 6; do
     i=0
     for lane in api frontend acceptance; do
       uid=$(id -u "rentsay-$lane"); port=$((19231+i)); i=$((i+1))
+      # On GCE the instance DNS resolver shares the metadata IP. Permit DNS only.
+      if awk '$1=="nameserver" {print $2}' /etc/resolv.conf | grep -Fxq "${meta%/*}"; then
+        for proto in udp tcp; do
+          echo "-A RENTSAY-LANES -d $meta -p $proto --dport 53 -m owner --uid-owner $uid -j RETURN"
+        done
+      fi
       echo "-A RENTSAY-LANES -d $meta -m owner --uid-owner $uid -j REJECT"
       if [[ $(cat /usr/local/lib/rentsay-lanes/mode) == qa ]]; then
         echo "-A RENTSAY-LANES -d $dst -p tcp --dport $port -m owner ! --uid-owner $uid -j REJECT"
+        echo "-A RENTSAY-LANES -d $dst -p tcp --dport $((port+100)) -m owner ! --uid-owner $uid -j REJECT"
       fi
     done
     echo COMMIT

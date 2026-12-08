@@ -25,12 +25,13 @@ if lane not in LANES or user.pw_name != "rentsay-" + lane:
 os.umask(0o077)
 root = Path("/run/rentsay-lane-" + lane)
 home = Path(user.pw_dir)
-state = home / ".local/state/rentsay-desktop"
-profile = home / ".local/share/rentsay-chrome"
-display = ":" + str(91 + LANES.index(lane))
-port = 19231 + LANES.index(lane)
+smoke_worker = sys.argv[1:3] == ["_serve", "smoke"]
+state = home / ".local/state/rentsay-desktop" / ("smoke" if smoke_worker else "interactive")
+profile = home / ".local/share" / ("rentsay-chrome-smoke" if smoke_worker else "rentsay-chrome")
+display = ":" + str((101 if smoke_worker else 91) + LANES.index(lane))
+port = (19331 if smoke_worker else 19231) + LANES.index(lane)
 cdp = f"http://127.0.0.1:{port}"
-auth = root / "Xauthority"
+auth = root / ("smoke.Xauthority" if smoke_worker else "Xauthority")
 state.mkdir(mode=0o700, parents=True, exist_ok=True)
 profile.mkdir(mode=0o700, parents=True, exist_ok=True)
 os.environ.update(DISPLAY=display, XAUTHORITY=str(auth), HOME=str(home), XDG_RUNTIME_DIR=str(root))
@@ -82,14 +83,14 @@ def write_result(nonce, result):
 
 def serve(mode, nonce):
     # The new window belongs to the persistent, resource-limited systemd tmux service.
-    active = (root / "display.lock").open("a")
+    active = (root / ("smoke.lock" if smoke_worker else "display.lock")).open("a")
     try:
         fcntl.flock(active, fcntl.LOCK_EX | fcntl.LOCK_NB)
     except BlockingIOError:
         write_result(nonce, {"ok": False, "error":"Lane desktop is already in use."})
         return
     children = []
-    stop = root / "stop-desktop"
+    stop = root / ("stop-smoke" if smoke_worker else "stop-desktop")
     stop.unlink(missing_ok=True)
     def terminate(signum, frame):
         raise KeyboardInterrupt
@@ -173,6 +174,6 @@ elif action in (["smoke"],["start"]): launch(action[0])
 elif action==["env"]:
     print(f"export DISPLAY={display} XAUTHORITY={auth} RENTSAY_CDP={cdp}")
 elif action==["screenshot"]: screenshot(); print(state/"last.png")
-elif action==["artifact"]: sys.stdout.buffer.write((state/"last.png").read_bytes())
+elif action==["artifact"]: sys.stdout.buffer.write((state.parent/"smoke/last.png").read_bytes())
 elif action==["stop"]: (root/"stop-desktop").touch()
 else: sys.exit("Usage: rentsay-lane-desktop smoke|start|env|screenshot|artifact|stop")

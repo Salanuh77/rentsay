@@ -29,7 +29,7 @@ The X server disables TCP connections. A private Xauthority cookie authenticates
 
 ## Unattended QA
 
-On the QA runner, run one fixed smoke command per account. Each runs concurrently inside its existing tmux service cgroup, opens a local HTML fixture in foreground Chrome, enters a unique value through the X11 keyboard, reads it back using CDP and saves the screen. It closes Chrome and Xvfb before returning the result. An existing interactive desktop remains available to its owner and makes that lane's smoke command return busy.
+On the QA runner, run one fixed smoke command per account. Each runs concurrently inside its existing tmux service cgroup, opens a local HTML fixture in foreground Chrome, enters a unique value through the X11 keyboard, reads it back using CDP and saves the screen. It closes Chrome and Xvfb before returning the result. Smoke uses independent displays (:101–:103), CDP ports (19331–19333), profiles, locks and screenshots. An interactive Chrome window can remain open throughout its lane's smoke run.
 
 ```bash
 set -euo pipefail
@@ -49,8 +49,10 @@ Run `sudo bash deploy/qa/lanes/verify.sh` on an idle QA host for concurrent inpu
 
 ## Installation and budgets
 
-From a trusted copy on the host, use `sudo bash deploy/qa/lanes/install.sh qa` or `sudo bash deploy/qa/lanes/install.sh live`. The installer configures lane users, systemd units, metadata blocking and budgets. It is safe to rerun during an active terminal session. Only QA installs the desktop toolchain. The production session cgroups limit each lane to 192 MiB, 20% of one CPU and 96 tasks. QA allows 700 MiB, 60% of one CPU and 384 tasks per lane. Chrome uses its normal sandbox. The systemd shells restrict access to production data, the Docker socket and cloud metadata. The QA runner's registration and working directory are private to its own identity.
+From a trusted copy on the host, use `sudo bash deploy/qa/lanes/install.sh qa` or `sudo bash deploy/qa/lanes/install.sh live`. The installer configures lane users, systemd units, metadata blocking and budgets. It is safe to rerun during an active terminal session. Only QA installs the desktop toolchain. The production session cgroups limit each lane to 192 MiB, 20% of one CPU and 96 tasks. QA allows 700 MiB, 60% of one CPU and 384 tasks per lane. Chrome uses its normal sandbox. The systemd shells restrict access to production data, the Docker socket and cloud metadata. When the GCE DNS resolver shares the metadata address, lane users may reach just its TCP/UDP DNS port 53. Rules reload atomically within the lane-specific firewall chain. The QA runner's registration and working directory are private to its own identity.
 
 Deployment verification found six independent Bash sessions in their correct working directories. Concurrent QA captures were 31,759, 32,656 and 32,577 bytes for API, frontend and acceptance. The API and acceptance CDP listeners bound to 127.0.0.1. Direct access from a different lane to those CDP ports, X displays and tmux sockets was denied. All three live users were denied Docker access, sudo, production runtime credentials and cloud metadata.
 
 To launch a background command in a lane’s real terminal, recover its exit status after disconnecting, or run the read-only browser check on QA, use the [detached agent job guide](detached-agent-jobs.md).
+
+A second QA run kept an interactive Chrome instance open while all three smoke displays worked concurrently. It preserved the interactive browser ID, produced three fresh screenshots and released ports 19331–19333. Both hosts resolved public DNS for all lane users and denied HTTP access to the metadata service.
