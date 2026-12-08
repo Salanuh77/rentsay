@@ -1,0 +1,55 @@
+{
+  "state": "IN",
+  "catalog_coverage": {
+    "US Census": {
+      "geoid": "18057",
+      "name": "Hamilton County",
+      "state": "Indiana"
+    },
+    "country": "us",
+    "state": "in",
+    "county": "Hamilton"
+  },
+  "catalog_area": "hamilton",
+  "catalog_layer": "county",
+  "catalog_path": "sources/us/in/hamilton.json",
+  "catalog_evidence": "https://github.com/openaddresses/openaddresses/blob/08f2201b00b24894417d7b6c276f8e2c49a8d70a/sources/us/in/hamilton.json",
+  "layer_type": "addresses",
+  "endpoint": "https://gis1.hamiltoncounty.in.gov/arcgis/rest/services/HamCo911/FeatureServer/0",
+  "ingestion_status": "discovery-only",
+  "intended_use": "address geocoding only",
+  "publisher_update_frequency": "unknown",
+  "reuse": {
+    "clearance": "pending publisher terms review",
+    "catalog_license": {
+      "attribution": true,
+      "attribution name": "Hamilton County, Indiana GIS Office",
+      "presumed": true,
+      "remarks": "https://www.hamiltoncounty.in.gov/442/GIS-and-Maps"
+    },
+    "terms_url": null
+  },
+  "checked": "2026-12-07",
+  "title": "Address Points",
+  "format": "ArcGIS REST JSON",
+  "publisher_host": "gis1.hamiltoncounty.in.gov",
+  "field_mapping": {
+    "number": "Add_Number",
+    "street": [
+      "St_PreDir",
+      "St_Name",
+      "St_PosTyp",
+      "St_PosDir"
+    ],
+    "city": "Post_Comm",
+    "postcode": "Post_Code"
+  },
+  "mapping_evidence": "Publisher layer fields checked against OpenAddresses",
+  "metadata_url": "https://gis1.hamiltoncounty.in.gov/arcgis/rest/services/HamCo911/FeatureServer/0?f=json",
+  "geometry_type": "esriGeometryPoint",
+  "publisher_credit": null,
+  "publisher_evidence": "https://gis1.hamiltoncounty.in.gov/arcgis/rest/services/HamCo911/FeatureServer/0?f=json",
+  "count_evidence": "https://gis1.hamiltoncounty.in.gov/arcgis/rest/services/HamCo911/FeatureServer/0/query?f=json&where=1%3D1&returnCountOnly=true",
+  "upstream_rows": 186369,
+  "validation": "Public layer metadata, field mapping and positive count verified."
+}
