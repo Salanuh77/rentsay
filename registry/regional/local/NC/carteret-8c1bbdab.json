@@ -1,0 +1,57 @@
+{
+  "state": "NC",
+  "catalog_coverage": {
+    "US Census": {
+      "geoid": "37031",
+      "name": "Carteret County",
+      "state": "North Carolina"
+    },
+    "country": "us",
+    "state": "nc",
+    "county": "Carteret"
+  },
+  "catalog_area": "carteret",
+  "catalog_layer": "county",
+  "catalog_path": "sources/us/nc/carteret.json",
+  "catalog_evidence": "https://github.com/openaddresses/openaddresses/blob/08f2201b00b24894417d7b6c276f8e2c49a8d70a/sources/us/nc/carteret.json",
+  "layer_type": "addresses",
+  "endpoint": "https://arcgisweb.carteretcountync.gov/arcgis/rest/services/Layers/Address_Points/FeatureServer/0",
+  "ingestion_status": "discovery-only",
+  "intended_use": "address geocoding only",
+  "publisher_update_frequency": "unknown",
+  "reuse": {
+    "clearance": "pending publisher terms review",
+    "catalog_license": {
+      "attribution": true,
+      "attribution name": "Carteret County GIS",
+      "presumed": true,
+      "remarks": "http://www.carteretcountync.gov/DocumentCenter/View/4659"
+    },
+    "terms_url": null
+  },
+  "checked": "2026-12-07",
+  "title": "Address_Points",
+  "format": "ArcGIS REST JSON",
+  "publisher_host": "arcgisweb.carteretcountync.gov",
+  "field_mapping": {
+    "number": "Address",
+    "street": [
+      "PREDIR_LEG",
+      "StreetName",
+      "Type",
+      "SUFDIR"
+    ],
+    "city": "COMMUNITY",
+    "district": "COUNTY",
+    "region": "STATE",
+    "postcode": "Zipcode"
+  },
+  "mapping_evidence": "Publisher layer fields checked against OpenAddresses",
+  "metadata_url": "https://arcgisweb.carteretcountync.gov/arcgis/rest/services/Layers/Address_Points/FeatureServer/0?f=json",
+  "geometry_type": "esriGeometryPoint",
+  "publisher_credit": "Carteret County IT Dept- GIS Division, Carteret County Emergency Services",
+  "publisher_evidence": "https://arcgisweb.carteretcountync.gov/arcgis/rest/services/Layers/Address_Points/FeatureServer/0?f=json",
+  "count_evidence": "https://arcgisweb.carteretcountync.gov/arcgis/rest/services/Layers/Address_Points/FeatureServer/0/query?f=json&where=1%3D1&returnCountOnly=true",
+  "upstream_rows": 71134,
+  "validation": "Public layer metadata, field mapping and positive count verified."
+}
