@@ -2,6 +2,14 @@
 
 The live and QA Compute Engine instances each run three persistent tmux sessions, named `api`, `frontend` and `acceptance`. Each runs under its own Unix user, `rentsay-<lane>`, starts in `/home/rentsay-<lane>/workspace` and listens on `/run/rentsay-lane-<lane>/tmux.sock`. The home directory and socket directory are mode 0700. Git workspaces on the persistent disk survive shutdown. At boot systemd recreates a shell for each lane. Running programs and terminal scrollback end when the machine shuts down.
 
+## Give RentSay work from your phone
+
+Open **Codex** in the ChatGPT mobile app with the account that owns the RentSay cloud environment. Choose **Cloud**, select the environment connected to `Salanuh77/landlord-atlas`, and send your instructions. For example, “Test the property photo album on a small screen, fix any failures, and open a draft pull request.” You can close the app or put your laptop to sleep, then return to the chat to inspect the changes or give a follow-up. [Codex on mobile](https://learn.chatgpt.com/docs/mobile) · [Codex Cloud](https://learn.chatgpt.com/docs/cloud)
+
+The environment owner can connect the private repository and publish the environment in [Codex Cloud settings](https://chatgpt.com/settings/codex-cloud). The default cloud environment can run a shell check before a repository is connected. For RentSay code changes, confirm that the repository appears in the selected environment.
+
+Opening a pull request starts [GitHub verification](../.github/workflows/verify.yml). The [GCP QA workflow](../.github/workflows/gcp-qa.yml) tests `main` overnight or when dispatched manually from GitHub Actions. Each cloud chat has its own workspace. The tmux sessions below are for work launched directly on the RentSay VMs.
+
 ## Attach through IAP
 
 Use the existing authorized GCP admin identity and the project's normal IAP SSH access. Both RentSay VPCs permit inbound SSH only from the IAP proxy range. The lane accounts have no admin or Docker group membership. No SSH credentials or cloud service credentials are provisioned for these accounts.
