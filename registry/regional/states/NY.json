@@ -1,0 +1,41 @@
+{
+  "state": "NY",
+  "catalog_coverage": {
+    "country": "us",
+    "state": "ny"
+  },
+  "catalog_area": "statewide",
+  "catalog_layer": "state",
+  "catalog_path": "sources/us/ny/statewide.json",
+  "catalog_evidence": "https://github.com/openaddresses/openaddresses/blob/08f2201b00b24894417d7b6c276f8e2c49a8d70a/sources/us/ny/statewide.json",
+  "layer_type": "parcels",
+  "endpoint": "https://services6.arcgis.com/EbVsqZ18sv1kVJ3k/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer/1",
+  "ingestion_status": "discovery-only",
+  "intended_use": "parcel matching",
+  "publisher_update_frequency": "unknown",
+  "reuse": {
+    "clearance": "pending publisher terms review",
+    "catalog_license": null,
+    "terms_url": "https://www.arcgis.com/home/item.html?id=8af5cef967f8474a9f262684b8908737",
+    "publisher_terms_present": true,
+    "terms_excerpt": "The State of New York, acting through the New York State Office of Information Technology Services, makes no"
+  },
+  "checked": "2026-12-07",
+  "title": "NYS_Tax_Parcels_Public",
+  "format": "ArcGIS REST JSON",
+  "publisher_host": "services6.arcgis.com",
+  "field_mapping": {
+    "pid": "OBJECTID"
+  },
+  "mapping_evidence": "Publisher layer fields checked against OpenAddresses",
+  "metadata_url": "https://services6.arcgis.com/EbVsqZ18sv1kVJ3k/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer/1?f=json",
+  "geometry_type": "esriGeometryPolygon",
+  "publisher_credit": "Contributing counties, NYS Office of Information Technology Services Geospatial Services and NYS Department of Taxation and Finance’s Office of Real Property Tax Services (ORPTS). Primary Contact: nysgis@its.ny.gov, 518-242-5029.",
+  "publisher_evidence": "https://www.arcgis.com/sharing/rest/portals/EbVsqZ18sv1kVJ3k?f=json",
+  "publisher_organization": "ShareGIS NY",
+  "publisher_portal_key": "sharegisny",
+  "count_evidence": "https://services6.arcgis.com/EbVsqZ18sv1kVJ3k/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer/1/query?f=json&where=1%3D1&returnCountOnly=true",
+  "upstream_rows": 3827530,
+  "validation": "Public layer metadata, field mapping and positive count verified.",
+  "publisher_item": "https://www.arcgis.com/home/item.html?id=8af5cef967f8474a9f262684b8908737"
+}
