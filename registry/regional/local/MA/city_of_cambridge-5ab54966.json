@@ -1,0 +1,54 @@
+{
+  "state": "MA",
+  "catalog_coverage": {
+    "US Census": {
+      "geoid": "2511000",
+      "name": "City of Cambridge",
+      "state": "Massachusetts"
+    },
+    "country": "us",
+    "state": "ma",
+    "city": "Cambridge"
+  },
+  "catalog_area": "city_of_cambridge",
+  "catalog_layer": "city",
+  "catalog_path": "sources/us/ma/city_of_cambridge.json",
+  "catalog_evidence": "https://github.com/openaddresses/openaddresses/blob/08f2201b00b24894417d7b6c276f8e2c49a8d70a/sources/us/ma/city_of_cambridge.json",
+  "layer_type": "addresses",
+  "endpoint": "https://services1.arcgis.com/WnzC35krSYGuYov4/arcgis/rest/services/Address_Points/FeatureServer/0",
+  "ingestion_status": "discovery-only",
+  "intended_use": "address geocoding only",
+  "publisher_update_frequency": "unknown",
+  "reuse": {
+    "clearance": "pending publisher terms review",
+    "catalog_license": {
+      "url": "https://opendatacommons.org/licenses/pddl/1-0/",
+      "text": "Public Domain Dedication and License (PDDL) v1.0",
+      "attribution": false,
+      "share-alike": false,
+      "attribution name": "City of Cambridge GIS"
+    },
+    "terms_url": "https://www.arcgis.com/home/item.html?id=6e481c40d0334fc1a9ba030f03054c78",
+    "publisher_terms_present": true,
+    "terms_excerpt": "This data is made available under the Public Domain Dedication and License v1.0 whose full text can be"
+  },
+  "checked": "2026-12-07",
+  "title": "ADDRESS_AddressPoints",
+  "format": "ArcGIS REST JSON",
+  "publisher_host": "services1.arcgis.com",
+  "field_mapping": {
+    "number": "StNm",
+    "street": "StName"
+  },
+  "mapping_evidence": "Publisher layer fields checked against OpenAddresses",
+  "metadata_url": "https://services1.arcgis.com/WnzC35krSYGuYov4/arcgis/rest/services/Address_Points/FeatureServer/0?f=json",
+  "geometry_type": "esriGeometryPoint",
+  "publisher_credit": null,
+  "publisher_evidence": "https://www.arcgis.com/sharing/rest/portals/WnzC35krSYGuYov4?f=json",
+  "publisher_organization": "City of Cambridge",
+  "publisher_portal_key": "CambridgeGIS",
+  "count_evidence": "https://services1.arcgis.com/WnzC35krSYGuYov4/arcgis/rest/services/Address_Points/FeatureServer/0/query?f=json&where=1%3D1&returnCountOnly=true",
+  "upstream_rows": 21124,
+  "validation": "Public layer metadata, field mapping and positive count verified.",
+  "publisher_item": "https://www.arcgis.com/home/item.html?id=6e481c40d0334fc1a9ba030f03054c78"
+}
