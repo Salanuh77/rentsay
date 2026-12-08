@@ -1557,3 +1557,4 @@ legend svg {
 .coverageExcerpt {margin:18px 0; padding:16px 20px; border-left:3px solid var(--violet); background:#f1f0f4;}
 .coverageExcerpt h3 {margin:0;}
 .coverageExcerpt p {margin:6px 0; color:var(--soft);}
+.portalStateLinks {display:flex;gap:6px 20px;flex-wrap:wrap;list-style:none;padding:0;}

@@ -5,6 +5,7 @@ import { states } from "@/lib/states.mjs";
 import { dateText } from "@/lib/format.mjs";
 import type { Coverage } from "@/lib/models";
 import { ServiceState } from "@/components/ServiceState";
+import portals from "@/lib/rental-portals.json";
 export const metadata = { title: "United States coverage" };
 export default async function Page() {
   const { data } = await read<{ items: Coverage[] }>("/coverage");
@@ -28,6 +29,15 @@ export default async function Page() {
           behind its property relationships.
         </p>
       </div>
+      <section className="profileSection" aria-labelledby="state-openings">
+        <h2 id="state-openings">Rental openings and waitlists</h2>
+        <p>Find housing programs by state and see which cities they serve.</p>
+        <ul className="portalStateLinks">
+          {states.filter(([, code]) => portals.some((portal) => portal.state === code)).map(([, code, name]) =>
+            <li key={code}><Link className="arrowLink" href={"/coverage/" + code + "#rental-openings"}>{name}<ArrowUpRight size={14} aria-hidden="true" /></Link></li>
+          )}
+        </ul>
+      </section>
       {!data && (
         <ServiceState message="State links remain available while coverage counts are offline." />
       )}

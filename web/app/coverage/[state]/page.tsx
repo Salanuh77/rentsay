@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { ServiceState } from "@/components/ServiceState";
+import { RentalPortals } from "@/components/RentalPortals";
 import { dateText, label, safeSource } from "@/lib/format.mjs";
 import { read } from "@/lib/server";
 import { states } from "@/lib/states.mjs";
@@ -49,6 +50,7 @@ export default async function Page({ params }: Route) {
       <h1>{name} data sources</h1>
       <p className="lead">See which public records feed the directory and which parcel and address sources are under review.</p>
       <Link className="arrowLink" href={"/discover?state=" + code}>Find landlords in {name}<ArrowUpRight size={15} /></Link>
+      <RentalPortals state={code} />
       {!data ? <ServiceState title="Source details are temporarily unavailable" /> : <>
         <section className="profileSection">
           <h2>Directory sources</h2>

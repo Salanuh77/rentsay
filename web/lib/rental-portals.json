@@ -1,0 +1,58 @@
+[
+  {
+    "state": "CA",
+    "name": "DAHLIA San Francisco Housing Portal",
+    "area": "San Francisco",
+    "description": "Browse city-sponsored affordable rentals and check the lottery or waitlist instructions for each building.",
+    "url": "https://housing.sfgov.org/listings/for-rent"
+  },
+  {
+    "state": "MA",
+    "name": "Housing Navigator Massachusetts",
+    "area": "Statewide",
+    "description": "Search income-restricted apartments by town, including rental lotteries, waitlists and first-come, first-served listings.",
+    "url": "https://search.housingnavigatorma.org/"
+  },
+  {
+    "state": "MA",
+    "name": "CHAMP",
+    "area": "Statewide",
+    "description": "Apply for Massachusetts state-aided public housing and state-funded rental vouchers, or update an existing application.",
+    "url": "https://housingapplication.mass.gov/"
+  },
+  {
+    "state": "MA",
+    "name": "Boston Metrolist",
+    "area": "Greater Boston",
+    "description": "Choose For Rent to explore income-restricted apartments, lotteries and waitlists in Boston and surrounding communities.",
+    "url": "https://www.boston.gov/metrolist/search"
+  },
+  {
+    "state": "NJ",
+    "name": "New Jersey Housing Resource Center",
+    "area": "Statewide",
+    "description": "Choose Rentals to search participating listings. The state also provides a search for homes with accessibility features.",
+    "url": "https://www.nj.gov/njhrc/find-housing/"
+  },
+  {
+    "state": "NY",
+    "name": "New York State housing lotteries",
+    "area": "Statewide",
+    "description": "Use Homes and Community Renewal’s search to find tax-credit developments with lotteries or waitlists. Building owners handle applications.",
+    "url": "https://hcr.ny.gov/lotteries"
+  },
+  {
+    "state": "NY",
+    "name": "NYC Housing Connect",
+    "area": "New York City’s five boroughs",
+    "description": "Find affordable rental lotteries in the city and check household eligibility and application deadlines.",
+    "url": "https://housingconnect.nyc.gov/PublicWeb/"
+  },
+  {
+    "state": "RI",
+    "name": "Rhode Island Centralized Wait List",
+    "area": "Participating Rhode Island housing authorities",
+    "description": "Use RIHousing’s shared application to join eligible housing choice and project-based voucher waitlists.",
+    "url": "https://www.rihousing.com/renters/voucher-programs/"
+  }
+]
