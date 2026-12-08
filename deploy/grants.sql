@@ -18,3 +18,16 @@ GRANT SELECT,UPDATE,DELETE ON staff_mail_outbox TO atlas_worker;
 GRANT SELECT ON property_categories TO atlas_api;
 GRANT SELECT,INSERT ON property_review_scores TO atlas_api;
 GRANT SELECT,INSERT,UPDATE ON directory_submissions TO atlas_api;
+GRANT SELECT ON property_photos TO atlas_api;
+GRANT SELECT ON nyc_hpd_parcels TO atlas_api;
+GRANT SELECT ON directory_landlords TO atlas_api,atlas_worker;
+GRANT SELECT,INSERT,UPDATE ON nyc_hpd_parcels TO atlas_worker;
+GRANT SELECT,INSERT,UPDATE ON property_photos,property_photo_sync TO atlas_worker;
+GRANT SELECT,INSERT,UPDATE,DELETE ON photo_discovery_scans,photo_discovery_records TO atlas_worker;
+GRANT SELECT,UPDATE ON photo_publisher_pacing TO atlas_worker;
+
+GRANT SELECT, INSERT ON sponsorship_inquiries,sponsorships TO atlas_api;
+GRANT UPDATE(stopped_at,outbound_visits) ON sponsorships TO atlas_api;
+REVOKE ALL ON SEQUENCE sponsorship_inquiries_id_seq,sponsorships_id_seq FROM atlas_worker;
+
+GRANT SELECT,INSERT,UPDATE,DELETE ON housing_violations TO atlas_worker;

@@ -24,6 +24,13 @@ async function forward(request: NextRequest, { params }: Params) {
       );
   }
   const headers = new Headers();
+  const sponsorVisit = /^sponsorships\/[1-9]\d*\/visit$/.test(path.join("/"));
+  if (sponsorVisit) {
+    for (const key of ["sec-purpose", "purpose"]) {
+      const value = request.headers.get(key);
+      if (value) headers.set(key, value);
+    }
+  }
   if (process.env.TRUST_EDGE_XFF === "true") {
     const forwarded = request.headers.get("x-forwarded-for");
     if (forwarded) headers.set("x-forwarded-for", forwarded);
@@ -63,6 +70,20 @@ async function forward(request: NextRequest, { params }: Params) {
         upstream.headers.get("content-type") || "application/json",
     });
     reply.set("x-content-type-options", "nosniff");
+    if (sponsorVisit && upstream.status >= 300 && upstream.status < 400) {
+      const location = URL.parse(upstream.headers.get("location") || "");
+      if (
+        !location ||
+        location.protocol !== "https:" ||
+        location.username ||
+        location.password
+      )
+        return Response.json(
+          { error: "Sponsor destination unavailable." },
+          { status: 502 },
+        );
+      reply.set("location", location.href);
+    }
     for (const key of ["content-disposition", "content-security-policy"]) {
       const value = upstream.headers.get(key);
       if (value) reply.set(key, value);

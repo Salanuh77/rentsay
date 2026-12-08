@@ -9,3 +9,7 @@ The accepting deployment must configure its browser origin, cookie transport and
 See [the lane verdict](check.md).
 
 Migration 009 adds typed directory submissions, moderator mail notifications and eight property-rating categories. Signed-in contributors can propose a public landlord, an address, or a relationship. Moderators approve the proposal against existing records or explicitly distinguish same-name identities. Accepted relationships retain their community provenance. New public property profiles summarize individual dimensions from published landlord reviews. Each review keeps its original landlord and property references.
+
+The property photo worker reconciles licensed publisher records against exact rental addresses. Each public photograph includes its creator, license, publisher page and address evidence. Discovery now groups equally relevant individuals, companies, public authorities and other roles and supports filtering by group. Search cursors include the group and ranking position.
+
+The NYC HPD job joins individual-owner registration contacts to registered building addresses. PLUTO supplies an optional parcel point keyed by official borough, block and lot. Both jobs run in the background worker. The [API reference](../../../../docs/api.md) includes the manual refresh commands, provenance fields and pagination details.

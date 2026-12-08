@@ -21,6 +21,17 @@ type BusinessEntity struct {
 	LandlordID     int64  `json:"landlord_id"`
 }
 
+type DirectoryLandlord struct {
+	ID             int64              `json:"id"`
+	IdentityKey    string             `json:"identity_key"`
+	Name           string             `json:"name"`
+	Kind           string             `json:"kind"`
+	RatingSum      int64              `json:"rating_sum"`
+	ReviewCount    int32              `json:"review_count"`
+	CreatedAt      pgtype.Timestamptz `json:"created_at"`
+	DiscoveryGroup pgtype.Int2        `json:"discovery_group"`
+}
+
 type DirectorySubmission struct {
 	ID             int64              `json:"id"`
 	AccountID      int64              `json:"account_id"`
@@ -90,13 +101,14 @@ type IngestionPage struct {
 }
 
 type Landlord struct {
-	ID          int64              `json:"id"`
-	IdentityKey string             `json:"identity_key"`
-	Name        string             `json:"name"`
-	Kind        string             `json:"kind"`
-	RatingSum   int64              `json:"rating_sum"`
-	ReviewCount int32              `json:"review_count"`
-	CreatedAt   pgtype.Timestamptz `json:"created_at"`
+	ID             int64              `json:"id"`
+	IdentityKey    string             `json:"identity_key"`
+	Name           string             `json:"name"`
+	Kind           string             `json:"kind"`
+	RatingSum      int64              `json:"rating_sum"`
+	ReviewCount    int32              `json:"review_count"`
+	CreatedAt      pgtype.Timestamptz `json:"created_at"`
+	DiscoveryGroup pgtype.Int2        `json:"discovery_group"`
 }
 
 type LandlordAlias struct {
@@ -130,6 +142,36 @@ type ModerationReport struct {
 	CreatedAt  pgtype.Timestamptz `json:"created_at"`
 }
 
+type NycHpdParcel struct {
+	PropertyID   int64              `json:"property_id"`
+	Bbl          pgtype.Int8        `json:"bbl"`
+	PlutoUpdated int64              `json:"pluto_updated"`
+	Status       string             `json:"status"`
+	CheckedAt    pgtype.Timestamptz `json:"checked_at"`
+}
+
+type PhotoDiscoveryRecord struct {
+	Publisher   string `json:"publisher"`
+	FileID      int64  `json:"file_id"`
+	FileTitle   string `json:"file_title"`
+	Generation  int64  `json:"generation"`
+	Disposition string `json:"disposition"`
+	Reason      string `json:"reason"`
+	Candidate   []byte `json:"candidate"`
+}
+
+type PhotoDiscoveryScan struct {
+	Publisher     string             `json:"publisher"`
+	Generation    int64              `json:"generation"`
+	Continuation  string             `json:"continuation"`
+	LastCompleted pgtype.Timestamptz `json:"last_completed"`
+}
+
+type PhotoPublisherPacing struct {
+	Host     string             `json:"host"`
+	NextSlot pgtype.Timestamptz `json:"next_slot"`
+}
+
 type Property struct {
 	ID          int64              `json:"id"`
 	IdentityKey string             `json:"identity_key"`
@@ -143,6 +185,35 @@ type Property struct {
 
 type PropertyCategory struct {
 	Slug string `json:"slug"`
+}
+
+type PropertyPhoto struct {
+	ID                 int64              `json:"id"`
+	PropertyID         int64              `json:"property_id"`
+	Publisher          string             `json:"publisher"`
+	ExternalKey        string             `json:"external_key"`
+	Address            string             `json:"address"`
+	City               string             `json:"city"`
+	State              string             `json:"state"`
+	Zip                string             `json:"zip"`
+	Url                string             `json:"url"`
+	SourceUrl          string             `json:"source_url"`
+	AddressEvidenceUrl string             `json:"address_evidence_url"`
+	License            string             `json:"license"`
+	LicenseUrl         string             `json:"license_url"`
+	Attribution        string             `json:"attribution"`
+	Caption            string             `json:"caption"`
+	CheckedAt          pgtype.Timestamptz `json:"checked_at"`
+	WithdrawnAt        pgtype.Timestamptz `json:"withdrawn_at"`
+}
+
+type PropertyPhotoSync struct {
+	Publisher   string             `json:"publisher"`
+	NextDue     pgtype.Timestamptz `json:"next_due"`
+	LeaseUntil  pgtype.Timestamptz `json:"lease_until"`
+	LeaseToken  pgtype.Text        `json:"lease_token"`
+	LastSuccess pgtype.Timestamptz `json:"last_success"`
+	LastError   pgtype.Text        `json:"last_error"`
 }
 
 type PropertyReviewScore struct {
@@ -247,6 +318,32 @@ type SourceRecord struct {
 	PropertyID int64  `json:"property_id"`
 	Hash       string `json:"hash"`
 	SeenRun    int64  `json:"seen_run"`
+}
+
+type Sponsorship struct {
+	ID             int64              `json:"id"`
+	InquiryID      int64              `json:"inquiry_id"`
+	BusinessName   string             `json:"business_name"`
+	Website        string             `json:"website"`
+	City           string             `json:"city"`
+	State          string             `json:"state"`
+	InvoiceRef     string             `json:"invoice_ref"`
+	PaidCents      int32              `json:"paid_cents"`
+	StartsOn       pgtype.Date        `json:"starts_on"`
+	EndsOn         pgtype.Date        `json:"ends_on"`
+	StoppedAt      pgtype.Timestamptz `json:"stopped_at"`
+	OutboundVisits int64              `json:"outbound_visits"`
+}
+
+type SponsorshipInquiry struct {
+	ID           int64              `json:"id"`
+	BusinessName string             `json:"business_name"`
+	Email        string             `json:"email"`
+	City         string             `json:"city"`
+	State        string             `json:"state"`
+	Website      string             `json:"website"`
+	Note         string             `json:"note"`
+	ReceivedAt   pgtype.Timestamptz `json:"received_at"`
 }
 
 type StaffMailOutbox struct {

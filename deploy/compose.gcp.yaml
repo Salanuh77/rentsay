@@ -12,6 +12,7 @@ services:
   web:
     environment:
       TRUST_EDGE_XFF: "true"
+      MAPS_EMBED_BROWSER_KEY: ${MAPS_EMBED_BROWSER_KEY:-}
     networks:
       default: {ipv4_address: 172.28.5.10}
   api:

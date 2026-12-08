@@ -31,3 +31,12 @@ compose=(docker compose -f compose.yaml -f deploy/compose.gcp.yaml)
 services=()
 if [ "${2:-}" = "--stage" ]; then services=(objects web worker); fi
 docker compose -f compose.yaml -f deploy/compose.gcp.yaml up -d --no-build "${services[@]}"
+
+if [ "${2:-}" != "--stage" ]; then
+  if ! command -v cron >/dev/null; then
+    apt-get update -qq
+    DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends cron
+  fi
+  install -m 0644 deploy/rentsay-imports.cron /etc/cron.d/rentsay-imports
+  systemctl enable --now cron
+fi

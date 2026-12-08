@@ -9,10 +9,12 @@ import (
 	"strconv"
 )
 
-const propertiesSQL = `SELECT jsonb_build_object('id',p.id,'relationship_id',x.id,'address',p.address,'city',p.city,'state',p.state,'zip',p.zip,
- 'lat',ST_Y(p.point::geometry),'lon',ST_X(p.point::geometry),'role',x.role,'reviewable',` + tenantReviewRole + `,'verification',x.verification,'confidence',x.confidence,'source_url',s.url,
+const propertiesSQL = `SELECT jsonb_build_object('id',p.id,'relationship_id',x.id,'address',p.address,'city',p.city,'state',p.state,'zip',p.zip,'photos',` + photoListSQL + `,
+ 'lat',ST_Y(p.point::geometry),'lon',ST_X(p.point::geometry),'coordinate_precision',CASE WHEN parcel.status='matched' THEN 'tax_lot' END,
+ 'coordinate_source_url',CASE WHEN parcel.status='matched' THEN 'https://data.cityofnewyork.us/resource/64uk-42ks.json?$select=bbl,latitude,longitude&bbl='||parcel.bbl END,
+ 'role',x.role,'reviewable',` + tenantReviewRole + `,'verification',x.verification,'confidence',x.confidence,'source_url',s.url,
  'source_title',s.title,'source_terms_url',s.license_url,'source_record_id',CASE WHEN s.enabled THEN x.external_id END,'observed_at',x.observed_at,'withdrawn_at',x.withdrawn_at,'effective_from',x.effective_from,'effective_to',x.effective_to),x.id
- FROM relationships x JOIN properties p ON p.id=x.property_id JOIN sources s ON s.id=x.source_id WHERE x.landlord_id=$1 AND x.id>$2 ORDER BY x.id LIMIT $3`
+ FROM relationships x JOIN properties p ON p.id=x.property_id JOIN sources s ON s.id=x.source_id LEFT JOIN nyc_hpd_parcels parcel ON parcel.property_id=p.id WHERE x.landlord_id=$1 AND x.id>$2 ORDER BY x.id LIMIT $3`
 const reviewsSQL = `SELECT jsonb_build_object('id',r.id,'handle',a.handle,'rating',r.rating,'body',r.body,'would_rent_again',r.would_rent_again,
  'created_at',r.created_at,'property_id',r.property_id,'scores',coalesce((SELECT jsonb_object_agg(category,score) FROM review_scores WHERE review_id=r.id),'{}'::jsonb),
  'property_scores',coalesce((SELECT jsonb_object_agg(category,score) FROM property_review_scores WHERE review_id=r.id),'{}'::jsonb),
@@ -25,7 +27,7 @@ const tenantReviewRole = publicRelationship + ` AND x.role IN ('landlord','manag
 
 const eligibilitySQL = `SELECT EXISTS(SELECT FROM relationships x WHERE x.landlord_id=l.id AND ` + tenantReviewRole + `) OR
  (l.kind NOT IN ('recorded owner','leasing agent') AND NOT EXISTS(SELECT FROM relationships x WHERE x.landlord_id=l.id))
- FROM landlords l WHERE l.id=$1`
+ FROM directory_landlords l WHERE l.id=$1`
 
 const violationsSQL = `SELECT jsonb_build_object('id',v.id,'property_id',v.property_id,'address',p.address,'issued',v.issued,'description',v.description,'source_title',s.title,'source_url',s.url,'source_terms_url',s.license_url,'source_record_id',v.external_id)
  FROM housing_violations v JOIN properties p ON p.id=v.property_id JOIN sources s ON s.id=v.source_id

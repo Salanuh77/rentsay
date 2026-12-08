@@ -11,6 +11,10 @@ export default function Privacy() {
     <p>Staff review submissions before publication. Your tenancy months help associate the review with the right landlord. Those dates stay private. Property ratings appear as category averages and counts on the property's page after publication.</p>
     <h2>Optional proof of tenancy</h2>
     <p>A redacted PDF can support a verification request. Remove signatures, account numbers, payments and unrelated household details. Only authorized staff can retrieve an uploaded document through the application. A decision removes staff access and schedules the original object for deletion. Backup snapshots may retain earlier copies until they expire.</p>
+    <h2>Location and photography</h2>
+    <p>Near me requests location from your browser after you select it. Nearby searches put rounded coordinates in the directory URL, which can appear in browser history or shared links. You can enter a ZIP code to use its Census area instead. Images load from the credited photography publisher. Opening a street panorama shares the rental property's mapped coordinates with Google Maps.</p>
+    <h2>Sponsored placements</h2>
+    <p>RentSay labels paid placements. Sponsors can pay for placement in a city or state. Tenant ratings and landlord search order are independent of payment. Staff receive the contact details you submit through the advertising form. RentSay counts outbound visits to sponsors in aggregate.</p>
     <h2>Sources and corrections</h2>
     <p>Public records and tenant submissions can describe different roles at the same address. Each profile shows the source and status of its relationships. You can submit a correction or dispute a review for staff to examine.</p>
     <p><Link href="/coverage">Explore data sources</Link> · <Link href="/requests?kind=correction">Request a correction</Link></p>

@@ -19,7 +19,7 @@ The Windows workspace used for the initial build also has a native installation.
 
 ## Data and tenant contributions
 
-The active registry includes five government housing datasets scoped across the 50 states, plus Minneapolis active rental licenses. The nationwide feeds cover public, assisted, insured-assisted and tax-credit housing. Minneapolis records identify the rental owner of record. The application keeps source observations, effective dates and verification status distinct. [Source registry](docs/source-registry.md)
+The active registry includes five government housing datasets scoped across the 50 states, plus Minneapolis active rental licenses. The nationwide feeds cover public, assisted, insured-assisted and tax-credit housing. Minneapolis records identify the rental owner of record. New York City HPD supplies registered individual owners. PLUTO supplies parcel coordinates for matching borough, block and lot identifiers. The application keeps source observations, effective dates and verification status distinct. [Source registry](docs/source-registry.md)
 
 Reviews are tied to the entity reviewed during a tenancy, including after changes of owner or manager. Renters can create a pseudonymous account, submit a landlord or rental property, propose an owner or manager relationship and report corrections. A review can also score noise, pests, heating and cooling, plumbing, safety, common areas, accessibility and overall condition for the rental address. Staff approval publishes community submissions and reviews. Reviews and representative replies enter a staff queue. An optional private S3-compatible bucket accepts redacted tenancy proof. Staff endpoints support confirmation, replies, correction resolution and evidence-backed identity decisions. [API reference](docs/api.md)
 
@@ -49,6 +49,7 @@ Set TEST_DATABASE_URL to a disposable PostgreSQL database with extension and sch
 
 ## Operator and QA references
 
+- [Operator guide for manually invoiced sponsorships](docs/sponsorships.md)
 - [GCP deployment and custom domain](docs/gcp.md)
 - [Google Workspace SMTP relay](docs/smtp.md)
 - [Chrome DevTools and Playwright bug-hunting skill](.agents/skills/rentsay-browser-qa/SKILL.md)

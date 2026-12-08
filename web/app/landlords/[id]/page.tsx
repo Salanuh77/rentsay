@@ -11,6 +11,9 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { PortfolioMap } from "@/components/PortfolioMap";
+import { PropertyPhoto } from "@/components/PropertyPhoto";
+import { AerialPhoto } from "@/components/AerialPhoto";
+import { creditedPhotos } from "@/lib/photos.mjs";
 import { ResponseForm } from "@/components/ResponseForm";
 import { ServiceState } from "@/components/ServiceState";
 import { read } from "@/lib/server";
@@ -18,6 +21,7 @@ import {
   canReview,
   dateText,
   label,
+  landlordKind,
   ratingText,
   safeSource,
 } from "@/lib/format.mjs";
@@ -71,7 +75,7 @@ export default async function Page({
           <Building2 size={32} />
         </div>
         <div>
-          <span className="eyebrow">{label(data.kind)}</span>
+          <span className="eyebrow">{landlordKind(data.kind)}</span>
           <h1>{data.name}</h1>
           {data.community_submitted && (
             <p>Includes an approved community contribution.</p>
@@ -153,6 +157,20 @@ export default async function Page({
                     )}
                     <small>Observed {dateText(r.observed_at)}</small>
                   </div>
+                  {creditedPhotos(r.photos)[0] ? (
+                    <div className="portfolioPhoto">
+                      <PropertyPhoto
+                        photo={creditedPhotos(r.photos)[0]}
+                        property={r}
+                      />
+                    </div>
+                  ) : i === 0 &&
+                    Number.isFinite(r.lat) &&
+                    Number.isFinite(r.lon) ? (
+                    <div className="portfolioAerial">
+                      <AerialPhoto property={r} />
+                    </div>
+                  ) : null}
                 </article>
               ))}
             </div>

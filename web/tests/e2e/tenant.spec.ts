@@ -10,7 +10,7 @@ test("tenant finds a documented manager through an address", async ({
     ),
   ).toBe(true);
   await expect(
-    page.getByRole("heading", { name: "Know who you’re renting from." }),
+    page.getByRole("heading", { name: "Discover landlords" }),
   ).toBeVisible();
   await page
     .getByRole("combobox", { name: /Search by landlord/ })

@@ -16,10 +16,18 @@ Inspect services with `sudo docker compose -f compose.yaml -f deploy/compose.gcp
 
 ## Connect the purchased domain
 
-At GoDaddy, create an A record for `@` with value `136.65.97.184`. After public DNS resolves, set SITE_HOST to rentsay.com and PUBLIC_ORIGIN to https://rentsay.com in /srv/rentsay/data/runtime.env on the VM. Run the release command using rentsay.com as its hostname. Caddy requests the TLS certificate and Next and Go use the same public origin for authenticated writes. Configure the www alias and an explicit redirect if you also want that hostname.
+At GoDaddy, create an A record for `@` with value `136.65.97.184`. After public DNS resolves, set SITE_HOST to rentsay.com and PUBLIC_ORIGIN to https://rentsay.com in /srv/rentsay/data/runtime.env on the VM. Run the release command using rentsay.com as its hostname. Add the new HTTPS origin to the referrer restrictions on the rentsay-street-view browser key in the dedicated GCP project. Keep its API restriction scoped to Maps Embed. Caddy requests the TLS certificate and Next and Go use the same public origin for authenticated writes. Configure the www alias and an explicit redirect if you also want that hostname.
 
 For staff notifications, follow the [Google Workspace SMTP relay instructions](smtp.md). Google Cloud permits outbound SMTP submission on port 587. Workspace must authorize the sender domain and relay, and the operator must choose a recipient. [Google Cloud SMTP documentation](https://docs.cloud.google.com/compute/docs/tutorials/sending-mail)
 
 ## Pilot operating costs
 
 The approved planning range is $30–45/month for the VM, disks, snapshots and public IPv4 at low traffic. Traffic, storage growth and retained snapshots can change billing. Charges continue while provisioned. Check the billing console for actual usage. [Compute Engine pricing](https://cloud.google.com/compute/all-pricing)
+
+## Scheduled imports
+
+The Debian host uses UTC. The release installs /etc/cron.d/rentsay-imports for the daily 07:24 Minneapolis inspection refresh. A file lock prevents overlapping runs and transient failures retry twice before the next daily attempt. Inspect diagnostic output with `journalctl -t rentsay-violations`. The worker independently schedules the state feeds, NYC rental-owner data, and property-photo discovery in PostgreSQL. Their checkpoints and successful refresh times survive service restarts.
+
+The annual ZIP lookup is generated from Census Gazetteer representative points and shipped in small, versioned files. A ZIP search fetches one local prefix file. The image gallery publishes matched street-level photos with the source, license, photographer and address evidence. A separately credited USGS/USDA NAIP aerial image shows the vicinity of a mapped point in the contiguous states. [Census Gazetteer](https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.2026.html) · [NAIP imagery](https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer)
+
+Street-level panoramas open on request through Google Maps Embed. They use the closest available outdoor viewpoint to the property's published coordinate. The pilot key is restricted to its HTTPS hostname and to the Maps Embed API. Google lists this API at no charge. [Embed billing](https://developers.google.com/maps/documentation/embed/usage-and-billing)

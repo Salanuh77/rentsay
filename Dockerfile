@@ -7,6 +7,8 @@ RUN --mount=type=cache,target=/root/.cache/go-build CGO_ENABLED=0 go build -trim
     CGO_ENABLED=0 go build -trimpath -o /out/worker ./cmd/worker && \
     CGO_ENABLED=0 go build -trimpath -o /out/migrate ./cmd/migrate && \
     CGO_ENABLED=0 go build -trimpath -o /out/import-feed ./cmd/import-feed && \
+    CGO_ENABLED=0 go build -trimpath -o /out/import-nyc-owners ./cmd/import-nyc-owners && \
+    CGO_ENABLED=0 go build -trimpath -o /out/import-property-photos ./cmd/import-property-photos && \
     CGO_ENABLED=0 go build -trimpath -o /out/import-minneapolis-violations ./cmd/import-minneapolis-violations
 FROM debian:bookworm-slim
 RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates && rm -rf /var/lib/apt/lists/*

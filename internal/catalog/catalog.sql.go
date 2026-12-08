@@ -47,7 +47,7 @@ func (q *Queries) Categories(ctx context.Context) ([]string, error) {
 }
 
 const findLandlord = `-- name: FindLandlord :one
-SELECT id, name, kind, rating_sum, review_count FROM landlords WHERE id=$1
+SELECT id, name, kind, rating_sum, review_count FROM directory_landlords WHERE id=$1
 `
 
 type FindLandlordRow struct {

@@ -19,7 +19,10 @@ try {
  const index=await publicAPI.request.get(new URL('/api/landlords?limit=1',origin).href);
  if(index.status()!==200) throw Error('Directory lookup failed before navigation');
  const first=(await index.json()).items[0];await publicAPI.close();
- const routes=[['home','/'],['directory','/discover'],['coverage','/coverage'],['state-sources','/coverage/MD'],['contribute','/contribute'],['empty','/discover?q=rent-say-unmatched-9z61'],['account','/account'],['request','/requests?kind=profile']];
+ const routes=[['home','/'],['directory','/discover'],['atlas','/atlas'],['advertise','/advertise'],['photo-directory','/properties?has_photo=1'],['coverage','/coverage'],['state-sources','/coverage/MD'],['contribute','/contribute'],['empty','/discover?q=rent-say-unmatched-9z61'],['account','/account'],['request','/requests?kind=profile']];
+ routes.push(['california','/discover?state=CA'],['companies','/discover?group=companies']);
+ const photographed=await fetch(new URL('/api/properties?has_photo=1&limit=1',origin));
+ if(photographed.ok){const photo=(await photographed.json()).items?.[0];if(photo)routes.push(['photographed-property','/properties/'+photo.id])}
  if(first) routes.push(['profile','/landlords/'+first.id],['review','/landlords/'+first.id+'/review']);
  if(first){
    const response=await fetch(new URL('/api/landlords/'+first.id,origin));
@@ -56,7 +59,19 @@ try {
     if(httpErrors.some(x=>x.path.startsWith('/')&&!(x.path==='/api/auth/me'&&x.status===401)))problems.push('first-party HTTP error');
     if(failed.some(x=>x.path?.startsWith('/')))problems.push('failed first-party request');
     if(problems.length)summary.findings.push({label,width,problems});
-    if(values.screenshots)await page.screenshot({path:join(destination,label+'-'+width+'.png')});
+    if(values.screenshots){
+      await page.evaluate(async () => {
+        const visiblePhotos = [...document.querySelectorAll('.photoFrame img')].filter(img => {
+          const box = img.getBoundingClientRect();
+          return box.width > 0 && box.bottom > 0 && box.top < innerHeight;
+        });
+        await Promise.race([
+          Promise.allSettled(visiblePhotos.map(img => img.decode())),
+          new Promise(resolve => setTimeout(resolve, 5000)),
+        ]);
+      });
+      await page.screenshot({path:join(destination,label+'-'+width+'.png')});
+    }
    }catch(error){summary.findings.push({label,width,problems:[String(error.message).split('\n')[0]]})}
    finally{await cdp.detach();await page.close()}
   }

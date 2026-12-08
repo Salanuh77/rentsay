@@ -22,7 +22,20 @@ export type Coverage = {
   indexed_records: number;
   refreshed: string | null;
 };
+export type PropertyPhoto = {
+  id: number;
+  url: string;
+  source_url: string;
+  address_evidence_url?: string;
+  license: string;
+  license_url: string;
+  attribution: string;
+  caption: string;
+};
 export type Property = {
+  coordinate_precision?: string | null;
+  coordinate_source_url?: string | null;
+  photos?: PropertyPhoto[];
   reviewable?: boolean;
   id: number;
   address: string;
@@ -67,10 +80,14 @@ export type Profile = Omit<Summary, "property_count" | "city" | "state"> & {
 export type SearchData = { items: Summary[]; next_cursor?: string };
 export type PropertyAddress = Pick<
   Property,
-  "id" | "address" | "city" | "state" | "zip"
+  "id" | "address" | "city" | "state" | "zip" | "photos"
 >;
 export type RecordChoice = { id: number; title: string; subtitle: string };
 export type PropertyProfile = PropertyAddress & {
+  coordinate_precision?: string | null;
+  coordinate_source_url?: string | null;
+  lat?: number | null;
+  lon?: number | null;
   next_relationship_cursor?: string | null;
   community_submitted?: boolean;
   relationships: {

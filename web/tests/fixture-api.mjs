@@ -14,6 +14,18 @@ const landlord = {
 const property = {
   id: 41,
   address: "12 Test Lane",
+  photos: [
+    {
+      id: 101,
+      url: "/api/property-photos/41/fixture",
+      caption: "Test façade photographed at 12 Test Lane",
+      source_url: "https://example.test/photographs/41",
+      license_url: "https://creativecommons.org/licenses/by/4.0/",
+      license: "CC BY 4.0",
+      attribution: "Fixture photographer",
+      address_evidence_url: "https://example.test/address-evidence/41",
+    },
+  ],
   city: "Test City",
   state: "NY",
   zip: "00000",
@@ -29,6 +41,18 @@ const property = {
   effective_from: null,
   effective_to: null,
 };
+const groups = {
+  people: [{ ...landlord, id: 17, name: "Zoe Fixture", kind: "individual" }],
+  companies: [landlord],
+  authorities: [
+    {
+      ...landlord,
+      id: 18,
+      name: "Area Fixture Housing Authority",
+      kind: "housing authority",
+    },
+  ],
+};
 const review = {
   id: 10,
   handle: "tenant_fixture",
@@ -43,6 +67,23 @@ const review = {
 http
   .createServer(async (req, res) => {
     const u = new URL(req.url, "http://localhost");
+    if (u.pathname === "/api/property-photos/41/fixture") {
+      res.writeHead(200, { "content-type": "image/png" });
+      res.end(
+        Buffer.from(
+          "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aE14AAAAASUVORK5CYII=",
+          "base64",
+        ),
+      );
+      return;
+    }
+    if (u.pathname === "/api/sponsorships/23/visit") {
+      res.writeHead(302, {
+        location: "https://fixture-business.example/services",
+      });
+      res.end();
+      return;
+    }
     let status = 200,
       payload = {};
     const write = (s, data) => {
@@ -51,6 +92,28 @@ http
     };
     if (req.method === "GET" && u.pathname === "/api/health")
       payload = { ok: true };
+    else if (
+      u.pathname === "/api/sponsorship-inquiries" &&
+      req.method === "POST"
+    )
+      write(201, { status: "received" });
+    else if (u.pathname === "/api/sponsorships")
+      payload = {
+        items:
+          u.searchParams.get("state") === "NY" &&
+          u.searchParams.get("city") === "Test City"
+            ? [
+                {
+                  id: 23,
+                  business_name: "Fixture Plumbing",
+                  city: "Test City",
+                  state: "NY",
+                  website: "https://fixture-business.example/services",
+                  click_url: "/api/sponsorships/23/visit",
+                },
+              ]
+            : [],
+      };
     else if (u.pathname === "/api/property-categories")
       payload = {
         items: [
@@ -65,7 +128,15 @@ http
         ],
       };
     else if (u.pathname === "/api/properties")
-      payload = { items: [property], next_cursor: null };
+      payload = {
+        items:
+          u.searchParams.get("has_photo") === "1" &&
+          u.searchParams.get("state") &&
+          u.searchParams.get("state") !== "NY"
+            ? []
+            : [property],
+        next_cursor: null,
+      };
     else if (u.pathname === "/api/properties/41")
       payload = {
         ...property,
@@ -86,6 +157,7 @@ http
       payload = {
         ...property,
         id: 42,
+        photos: [],
         address: "14 Test Lane",
         community_submitted: true,
         relationships: [
@@ -159,7 +231,13 @@ http
       write(503, { error: "Search temporarily unavailable." });
     else if (u.pathname === "/api/landlords")
       payload = {
-        items: u.searchParams.get("q") === "no-match" ? [] : [landlord],
+        items:
+          u.searchParams.get("q") === "no-match"
+            ? []
+            : groups[u.searchParams.get("group")] ||
+              (u.searchParams.get("q") || u.searchParams.get("state")
+                ? [landlord]
+                : Object.values(groups).flat()),
         next_cursor: u.searchParams.has("cursor") ? null : "fixture_page_two",
       };
     else if (u.pathname === "/api/landlords/7")
@@ -170,6 +248,7 @@ http
             ? {
                 ...property,
                 id: 42,
+                photos: [],
                 address: "14 Test Lane",
                 lat: 40.74,
                 lon: -73.96,

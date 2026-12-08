@@ -37,6 +37,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               <Link href="/coverage">Data coverage</Link>
               <Link href="/contribute">Add a landlord or property</Link>
               <Link href="/privacy">Reviews and privacy</Link>
+              <Link href="/advertise">Advertise with RentSay</Link>
             </div>
           </div>
         </footer>

@@ -4,7 +4,9 @@ import (
 	"context"
 	"github.com/Salanuh77/landlord-atlas/internal/ingest"
 	"github.com/Salanuh77/landlord-atlas/internal/mailnotify"
+	"github.com/Salanuh77/landlord-atlas/internal/nychpd"
 	"github.com/Salanuh77/landlord-atlas/internal/privateobjects"
+	"github.com/Salanuh77/landlord-atlas/internal/propertyphotos"
 	"github.com/Salanuh77/landlord-atlas/internal/runtime"
 	"github.com/Salanuh77/landlord-atlas/registry"
 	"log"
@@ -46,7 +48,18 @@ func main() {
 	}
 	mailStopped := make(chan struct{})
 	go func() { defer close(mailStopped); mailnotify.Worker{DB: p, Config: mailConfig}.Run(ctx) }()
+	photosStopped := make(chan struct{})
+	go func() {
+		defer close(photosStopped)
+		publishers := append(propertyphotos.Publishers(), propertyphotos.DiscoveryPublishers(p)...)
+		photos := propertyphotos.Worker{DB: p, Client: propertyphotos.HTTPClient(p), Sources: publishers}
+		photos.Run(ctx)
+	}()
+	nycStopped := make(chan struct{})
+	go func() { defer close(nycStopped); nychpd.Run(ctx, p) }()
 	w.Run(ctx, 3)
+	<-nycStopped
+	<-photosStopped
 	<-mailStopped
 	<-done
 }

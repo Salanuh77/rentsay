@@ -17,7 +17,7 @@ func (s service) linked(w http.ResponseWriter, r *http.Request) error {
 	if e != nil {
 		return e
 	}
-	rows, e := s.api.DB.Query(r.Context(), network+"SELECT l.id,l.name,l.kind FROM network n JOIN landlords l ON l.id=n.id WHERE l.id<>$1 ORDER BY l.name,l.id", n)
+	rows, e := s.api.DB.Query(r.Context(), network+"SELECT l.id,l.name,l.kind FROM network n JOIN directory_landlords l ON l.id=n.id WHERE l.id<>$1 AND EXISTS(SELECT FROM directory_landlords WHERE id=$1) ORDER BY l.name,l.id", n)
 	if e != nil {
 		return e
 	}

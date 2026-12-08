@@ -1,5 +1,5 @@
 -- name: FindLandlord :one
-SELECT id, name, kind, rating_sum, review_count FROM landlords WHERE id=$1;
+SELECT id, name, kind, rating_sum, review_count FROM directory_landlords WHERE id=$1;
 
 -- name: Categories :many
 SELECT slug FROM review_categories ORDER BY slug;

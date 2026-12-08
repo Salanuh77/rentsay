@@ -1,0 +1,46 @@
+[
+  {
+    "file": "File:International Hotel (San Francisco).JPG",
+    "address": "848 Kearny St",
+    "city": "San Francisco",
+    "state": "CA",
+    "zip": "94108",
+    "name": "International Hotel",
+    "identity_text": "International Hotel",
+    "address_evidence": "https://www.chinatowncdc.org/our-housing/apply-for-housing",
+    "sha1": "5e71e8ec9765e4d29b2c00201031850aecd706b1"
+  },
+  {
+    "file": "File:Hotel Rosslyn Annex Main Street (Los Angeles) July 2022.JPG",
+    "address": "112 W 5th St",
+    "city": "Los Angeles",
+    "state": "CA",
+    "zip": "90013",
+    "name": "Hotel Rosslyn Annex",
+    "identity_text": "Hotel Rosslyn Annex",
+    "address_evidence": "https://cityclerk.lacity.org/onlinedocs/2011/11-1920_RPT_LAHD_02-21-12.pdf",
+    "sha1": "edb279d4307ac4766e8a1754472ffb4b7e82ad6e"
+  },
+  {
+    "file": "File:Alexandria Hotel 2 (Los Angeles).jpg",
+    "address": "501 S Spring St",
+    "city": "Los Angeles",
+    "state": "CA",
+    "zip": "90013",
+    "name": "Hotel Alexandria",
+    "identity_text": "Hotel Alexandria",
+    "address_evidence": "https://downtownla.com/building/alexandria-hotel",
+    "sha1": "01410d642d87b9aee95328a6f041050885c15237"
+  },
+  {
+    "file": "File:Oakland Hotel (Oakland, CA).JPG",
+    "address": "270 13th St",
+    "city": "Oakland",
+    "state": "CA",
+    "zip": "94612",
+    "name": "Hotel Oakland",
+    "identity_text": "Oakland Hotel",
+    "address_evidence": "https://www.sanleandro.org/DocumentCenter/View/2375/Senior-Housing-Guide-PDF",
+    "sha1": "606ca9355ad6f6c6cfd7ef6814c2f6b963b38b03"
+  }
+]

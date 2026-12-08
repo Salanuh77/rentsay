@@ -174,7 +174,7 @@ test("slow suggestions for a previous term disappear immediately and cannot repl
   await page.goto("/");
   await search(page).fill("Fixture");
   await expect(
-    page.getByText("Fixture Housing Cooperative", { exact: true }),
+    page.getByRole("option", { name: /Fixture Housing Cooperative/ }),
   ).toBeVisible();
   let release!: () => void;
   const hold = new Promise<void>((r) => {
@@ -194,7 +194,7 @@ test("slow suggestions for a previous term disappear immediately and cannot repl
   await search(page).fill("second");
   try {
     await expect(
-      page.getByText("Fixture Housing Cooperative", { exact: true }),
+      page.getByRole("option", { name: /Fixture Housing Cooperative/ }),
     ).toHaveCount(0, { timeout: 700 });
     await page
       .waitForRequest((r) => r.url().includes("q=second"), { timeout: 1000 })

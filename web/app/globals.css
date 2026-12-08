@@ -1491,3 +1491,61 @@ legend svg {
     flex-wrap: wrap;
   }
 }
+
+.discoverHeader {padding-bottom: 8px; border-bottom: 1px solid var(--line);}
+.discoverHeader.withPhoto {display:grid; grid-template-columns:minmax(0,1.4fr) minmax(260px,.72fr); gap:clamp(24px,5vw,76px); align-items:center; padding-bottom:28px;}
+.discoverIntro h1 {font-size:clamp(38px,4.4vw,64px); font-weight:680; line-height:1.08; letter-spacing:-.055em; margin:10px 0 13px;}
+.discoverIntro .wideSearch {margin-bottom:16px;}
+.discoveryPhoto {min-width:0;}
+.discoveryPhoto > .eyebrow {display:flex; align-items:center; gap:7px; margin:0 0 8px;}
+.propertyPhoto {margin:0; min-width:0;}
+.photoFrame {display:grid; place-items:center; width:100%; overflow:hidden; aspect-ratio: 16 / 10; background:#e5e4dc; border-radius:8px; color:var(--soft);}
+.photoFrame {grid-template: minmax(0,1fr) / minmax(0,1fr);}
+.photoFrame img {min-height:0; min-width:0; display:block; width:100%; height:100%; object-fit:cover;}
+.photoUnavailable {font-size:14px; padding:12px;}
+.propertyPhoto figcaption {display:grid; gap:4px; padding:8px 0;}
+.photoCredit {font-size:12px; line-height:1.45; color:var(--soft); overflow-wrap:anywhere;}
+.photoCredit a {text-decoration:underline; text-underline-offset:2px;}
+.photoAddress {font-family:var(--heading); font-weight:700; font-size:16px; line-height:1.35; overflow-wrap:anywhere;}
+.photoAddress span {display:block; color:var(--soft); font-family:var(--body); font-size:13px; font-weight:400; margin-top:2px;}
+.discoveryPhoto .photoFrame {aspect-ratio: 1.85;}
+.discoveryPhoto .photoFrame img {object-fit:contain;}
+.photoSection h2 {margin-bottom:14px;}
+.photoGallery,.photoDirectory {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr)); gap:22px; align-items:start;}
+.photoGallery .photoFrame {max-height:420px; aspect-ratio:16/10; background:#eae9e3;}
+.photoGallery img {object-fit:contain;}
+.portfolioPhoto {grid-column:2/-1; max-width:300px; width:100%;}
+.propertySearch .photoCheckbox {display:flex; flex-direction:row; align-items:center; gap:7px; grid-column:1/-1; font-weight:500;}
+.photoCheckbox input {width:17px; height:17px; accent-color:var(--navy); margin:0;}
+.photoDirectory {margin:24px 0;}
+@media(max-width:740px) {
+ .discoverHeader.withPhoto {grid-template-columns:1fr; gap:3px; padding-bottom:12px;}
+ .discoveryPhoto > .eyebrow {display:none;}
+ .discoveryPhoto .propertyPhoto {display:grid; grid-template-columns:minmax(84px,.38fr) minmax(0,1fr); align-items:center; gap:12px;}
+ .discoveryPhoto .photoFrame {aspect-ratio:1.6;}
+ .portfolioPhoto {grid-column:1/-1;}
+}
+.portfolioAerial {grid-column:1/-1;min-width:0;}
+
+.nearbyZipForm { display: grid; gap: .6rem; grid-column: 1 / -1; }
+.nearbyZipForm input { width: 100%; min-height: 42px; padding: .55rem .7rem; border: 1px solid #bbb; border-radius: 5px; font: inherit; }
+.sponsorCard {display:grid; gap:6px; margin:16px 0; padding:16px 20px; border:1px solid var(--line); border-radius:10px; background:#f4f1e9;}
+.sponsorLabel {font-size:12px; font-weight:600; color:var(--soft);}
+.sponsorCard a {font-weight:700; overflow-wrap:anywhere;}
+.sponsorCard p {color:var(--soft); font-size:14px; margin:0;}
+.sponsorLocation {display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:14px;}
+@media(max-width:450px){.sponsorLocation{grid-template-columns:1fr;}}
+@media(max-width:540px){
+  .discoverIntro > .eyebrow {display:none;}
+  .discoverIntro h1 {font-size:clamp(29px,7.5vw,38px);margin:0 0 8px;}
+  .discoverIntro .wideSearch {margin:14px 0 10px;}
+  .discoverIntro .smallNote {margin-top:10px;}
+  .discoverHeader.withPhoto {padding-bottom:8px;}
+}
+.landlordGroups {display:flex; flex-wrap:wrap; gap:6px; margin:0 0 16px;}
+.landlordGroups a {padding:6px 12px; border:1px solid var(--line); background:white; border-radius:18px; font-size:13px; font-weight:550; white-space:nowrap;}
+.landlordGroups a[aria-current="page"] {background:var(--navy); border-color:var(--navy); color:white;}
+.landlordGroups a:hover {border-color:var(--violet);}
+
+.streetImagery { display: grid; justify-items: start; gap: .5rem; max-width: 640px; margin: .6rem 0 1.25rem; }
+.streetImagery iframe { border: 0; width: 100%; height: clamp(220px, 55vw, 340px); border-radius: 8px; }

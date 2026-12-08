@@ -8,6 +8,7 @@ import { discoverUrl } from "@/lib/format.mjs";
 export function SearchBox({
   initial = "",
   state = "",
+  group = "",
   review = false,
   lat = "",
   lon = "",
@@ -17,6 +18,7 @@ export function SearchBox({
 }: {
   initial?: string;
   state?: string;
+  group?: string;
   review?: boolean;
   lat?: string;
   lon?: string;
@@ -36,6 +38,7 @@ export function SearchBox({
     const back = discoverUrl({
       q,
       state,
+      group,
       review,
       lat,
       lon,
@@ -63,6 +66,7 @@ export function SearchBox({
           new URLSearchParams({
             q: q.trim(),
             state,
+            ...(group ? { group } : {}),
             limit: "4",
             ...(lat ? { lat, lon, radius_km } : {}),
           }),
@@ -80,7 +84,7 @@ export function SearchBox({
       clearTimeout(t);
       c.abort();
     };
-  }, [q, state, focus, lat, lon, radius_km]);
+  }, [q, state, group, focus, lat, lon, radius_km]);
   return (
     <div
       className="searchWrap"
@@ -102,7 +106,9 @@ export function SearchBox({
             router.push(target(suggestions[active].id));
             return;
           }
-          router.push(discoverUrl({ q, state, review, lat, lon, radius_km }));
+          router.push(
+            discoverUrl({ q, state, group, review, lat, lon, radius_km }),
+          );
         }}
       >
         <Search size={21} />
@@ -155,6 +161,7 @@ export function SearchBox({
         />
         {state && <input type="hidden" name="state" value={state} />}{" "}
         {review && <input type="hidden" name="review" value="1" />}
+        {group && <input type="hidden" name="group" value={group} />}
         {lat &&
           Object.entries({ lat, lon, radius_km }).map(([name, value]) => (
             <input key={name} type="hidden" name={name} value={value} />

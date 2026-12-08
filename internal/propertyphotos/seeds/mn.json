@@ -1,0 +1,156 @@
+[
+  {
+    "file": "File:Ogden Apartment Hotel 2018.jpg",
+    "sha1": "1d1731e680b9784b970784231b40c8890e8880ef",
+    "address": "66 12TH ST S",
+    "city": "Minneapolis",
+    "state": "MN",
+    "property_key": "mpls-license:LIC414397",
+    "name": "Ogden Apartment Hotel",
+    "identity_text": "Ogden Apartment Hotel",
+    "address_evidence": "https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/Active_Rental_Licenses/FeatureServer/0/query?where=licenseNumber%3D%27LIC414397%27&outFields=address%2ClicenseNumber%2Cstatus&returnGeometry=false&f=pjson"
+  },
+  {
+    "file": "File:Buzza Company Building.jpg",
+    "sha1": "51a1f3d48b8df23301dd8ae89b9eb51a01a36176",
+    "address": "1006 LAKE ST W",
+    "city": "Minneapolis",
+    "state": "MN",
+    "property_key": "mpls-license:LIC277209",
+    "name": "Buzza Company Building",
+    "identity_text": "Buzza Company Building",
+    "address_evidence": "https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/Active_Rental_Licenses/FeatureServer/0/query?where=licenseNumber%3D%27LIC277209%27&outFields=address%2ClicenseNumber%2Cstatus&returnGeometry=false&f=pjson"
+  },
+  {
+    "file": "File:The Blackstone, 102 19th Street East (1).jpg",
+    "sha1": "2a8cb5064dae8918c3c8b00a536538234c01b909",
+    "address": "102 19TH ST E",
+    "city": "Minneapolis",
+    "state": "MN",
+    "property_key": "mpls-license:LIC136682",
+    "name": "The Blackstone Apartments",
+    "identity_text": "The Blackstone Apartments",
+    "address_evidence": "https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/Active_Rental_Licenses/FeatureServer/0/query?where=licenseNumber%3D%27LIC136682%27&outFields=address%2ClicenseNumber%2Cstatus&returnGeometry=false&f=pjson"
+  },
+  {
+    "file": "File:St. George Apartments, 137 East 17th Street.jpg",
+    "sha1": "74ab66076bd1c2ebddb5b3a8d9147b7a41d29cf4",
+    "address": "137 17TH ST E",
+    "city": "Minneapolis",
+    "state": "MN",
+    "property_key": "mpls-license:LIC394283",
+    "name": "St. George Apartments",
+    "identity_text": "St. George Apartments",
+    "address_evidence": "https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/Active_Rental_Licenses/FeatureServer/0/query?where=licenseNumber%3D%27LIC394283%27&outFields=address%2ClicenseNumber%2Cstatus&returnGeometry=false&f=pjson"
+  },
+  {
+    "file": "File:1910 First Avenue South.jpg",
+    "sha1": "21c989bf2eea774a27142e4dba2d72d111d14265",
+    "address": "1910 1ST AVE S",
+    "city": "Minneapolis",
+    "state": "MN",
+    "property_key": "mpls-license:LIC118889",
+    "name": "Apartments at 1910 First Avenue South",
+    "identity_text": "1910 1st Avenue South",
+    "address_evidence": "https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/Active_Rental_Licenses/FeatureServer/0/query?where=licenseNumber%3D%27LIC118889%27&outFields=address%2ClicenseNumber%2Cstatus&returnGeometry=false&f=pjson"
+  },
+  {
+    "file": "File:Abbott Hospital.jpg",
+    "sha1": "1322188f634022f74905560534ea731017157deb",
+    "address": "110 18TH ST E",
+    "city": "Minneapolis",
+    "state": "MN",
+    "property_key": "mpls-license:LIC131053",
+    "name": "Former Abbott Hospital",
+    "identity_text": "Abbott Hospital",
+    "address_evidence": "https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/Active_Rental_Licenses/FeatureServer/0/query?where=licenseNumber%3D%27LIC131053%27&outFields=address%2ClicenseNumber%2Cstatus&returnGeometry=false&f=pjson"
+  },
+  {
+    "file": "File:The Cameron North Loop.jpg",
+    "sha1": "f5a60fa1c8a6a902279a7296f759aeaf6af4eaa6",
+    "address": "756 4TH ST N",
+    "city": "Minneapolis",
+    "state": "MN",
+    "property_key": "mpls-license:LIC156476",
+    "name": "The Cameron North Loop",
+    "identity_text": "The Cameron North Loop",
+    "address_evidence": "https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/Active_Rental_Licenses/FeatureServer/0/query?where=licenseNumber%3D%27LIC156476%27&outFields=address%2ClicenseNumber%2Cstatus&returnGeometry=false&f=pjson"
+  },
+  {
+    "file": "File:Zinsmaster Baking Company.jpg",
+    "sha1": "e0ec2644229544c9b7e16b29cff85328388af2ed",
+    "address": "2900 PARK AVE",
+    "city": "Minneapolis",
+    "state": "MN",
+    "property_key": "mpls-license:LIC137634",
+    "name": "Zinsmaster Apartments",
+    "identity_text": "Zinsmaster Apartments",
+    "address_evidence": "https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/Active_Rental_Licenses/FeatureServer/0/query?where=licenseNumber%3D%27LIC137634%27&outFields=address%2ClicenseNumber%2Cstatus&returnGeometry=false&f=pjson"
+  },
+  {
+    "file": "File:Madison School.jpg",
+    "sha1": "48dc0af8481a60ec0d9d817089e95ba968c60d66",
+    "address": "501 15TH ST E",
+    "city": "Minneapolis",
+    "state": "MN",
+    "property_key": "mpls-license:LIC407872",
+    "name": "Madison Apartments",
+    "identity_text": "Madison Apartments",
+    "address_evidence": "https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/Active_Rental_Licenses/FeatureServer/0/query?where=licenseNumber%3D%27LIC407872%27&outFields=address%2ClicenseNumber%2Cstatus&returnGeometry=false&f=pjson"
+  },
+  {
+    "file": "File:Oakland Apartments.jpg",
+    "sha1": "8de7bbb7e53279670380c46598e1933ad88534a9",
+    "address": "213 9TH ST S",
+    "city": "Minneapolis",
+    "state": "MN",
+    "property_key": "mpls-license:LIC396220",
+    "name": "Oakland Apartments",
+    "identity_text": "Oakland Apartments",
+    "address_evidence": "https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/Active_Rental_Licenses/FeatureServer/0/query?where=licenseNumber%3D%27LIC396220%27&outFields=address%2ClicenseNumber%2Cstatus&returnGeometry=false&f=pjson"
+  },
+  {
+    "file": "File:Florence Court.jpg",
+    "sha1": "cc853f7e0be97c9c97c9946bd87f14a2c5f3c0f7",
+    "address": "1022 UNIVERSITY AVE SE",
+    "city": "Minneapolis",
+    "state": "MN",
+    "property_key": "mpls-license:LIC117553",
+    "name": "Florence Court",
+    "identity_text": "Florence Court",
+    "address_evidence": "https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/Active_Rental_Licenses/FeatureServer/0/query?where=licenseNumber%3D%27LIC117553%27&outFields=address%2ClicenseNumber%2Cstatus&returnGeometry=false&f=pjson"
+  },
+  {
+    "file": "File:Laurel Apartments.jpg",
+    "sha1": "24248ad39739e610cc464b5ec1d7e95332c5f91b",
+    "address": "15 15TH ST N",
+    "city": "Minneapolis",
+    "state": "MN",
+    "property_key": "mpls-license:LIC398851",
+    "name": "Laurel Apartments",
+    "identity_text": "Laurel Apartments",
+    "address_evidence": "https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/Active_Rental_Licenses/FeatureServer/0/query?where=licenseNumber%3D%27LIC398851%27&outFields=address%2ClicenseNumber%2Cstatus&returnGeometry=false&f=pjson"
+  },
+  {
+    "file": "File:Abbott View Apartments, Minneapolis (49216130026).jpg",
+    "sha1": "ae15fc298f26457860acbdb5548b884683d19ea0",
+    "address": "1801 1ST AVE S",
+    "city": "Minneapolis",
+    "state": "MN",
+    "property_key": "mpls-license:LIC169261",
+    "name": "Abbott View Apartments",
+    "identity_text": "Abbott View",
+    "address_evidence": "https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/Active_Rental_Licenses/FeatureServer/0/query?where=licenseNumber%3D%27LIC169261%27&outFields=address%2ClicenseNumber%2Cstatus&returnGeometry=false&f=pjson"
+  },
+  {
+    "file": "File:Thompson Flats.jpg",
+    "sha1": "463a52c95fc3445ee8387a858418963b697a6524",
+    "address": "1605 HENNEPIN AVE",
+    "city": "Minneapolis",
+    "state": "MN",
+    "property_key": "mpls-license:LIC324373",
+    "name": "Thompson Flats",
+    "identity_text": "Thompson Flats",
+    "address_evidence": "https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/Active_Rental_Licenses/FeatureServer/0/query?where=licenseNumber%3D%27LIC324373%27&outFields=address%2ClicenseNumber%2Cstatus&returnGeometry=false&f=pjson"
+  }
+]

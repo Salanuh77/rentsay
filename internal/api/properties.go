@@ -28,15 +28,16 @@ func (s *Server) propertyCategories(w http.ResponseWriter, r *http.Request) erro
 	return send(w, 200, obj{"items": list})
 }
 
-const propertyProfileSQL = `SELECT jsonb_build_object('id',p.id,'address',p.address,'city',p.city,'state',p.state,'zip',p.zip,
- 'lat',ST_Y(p.point::geometry),'lon',ST_X(p.point::geometry),
+const propertyProfileSQL = `SELECT jsonb_build_object('id',p.id,'address',p.address,'city',p.city,'state',p.state,'zip',p.zip,'photos',` + photoListSQL + `,
+ 'lat',ST_Y(p.point::geometry),'lon',ST_X(p.point::geometry),'coordinate_precision',CASE WHEN parcel.status='matched' THEN 'tax_lot' END,
+ 'coordinate_source_url',CASE WHEN parcel.status='matched' THEN 'https://data.cityofnewyork.us/resource/64uk-42ks.json?$select=bbl,latitude,longitude&bbl='||parcel.bbl END,
  'relationships',coalesce((SELECT jsonb_agg(item ORDER BY rid) FROM (
  SELECT x.id rid,jsonb_build_object('landlord_id',l.id,'name',l.name,'role',x.role,'reviewable',` + tenantReviewRole + `,'verification',x.verification,'confidence',x.confidence,'source_title',s.title,'source_url',s.url,'effective_from',x.effective_from,'effective_to',x.effective_to,'observed_at',x.observed_at,'withdrawn_at',x.withdrawn_at) item
- FROM relationships x JOIN landlords l ON l.id=x.landlord_id JOIN sources s ON s.id=x.source_id WHERE x.property_id=p.id AND ($3::bigint=0 OR x.landlord_id=$3) AND x.id>$2 ORDER BY x.id LIMIT 50) matches),'[]'),
- 'next_relationship_cursor',(SELECT CASE WHEN count(*)>50 THEN (array_agg(id ORDER BY id))[50]::text END FROM (SELECT id FROM relationships WHERE property_id=p.id AND ($3::bigint=0 OR landlord_id=$3) AND id>$2 ORDER BY id LIMIT 51) more),
+ FROM relationships x JOIN directory_landlords l ON l.id=x.landlord_id JOIN sources s ON s.id=x.source_id WHERE x.property_id=p.id AND ($3::bigint=0 OR x.landlord_id=$3) AND x.id>$2 ORDER BY x.id LIMIT 50) matches),'[]'),
+ 'next_relationship_cursor',(SELECT CASE WHEN count(*)>50 THEN (array_agg(id ORDER BY id))[50]::text END FROM (SELECT x.id FROM relationships x JOIN directory_landlords l ON l.id=x.landlord_id WHERE x.property_id=p.id AND ($3::bigint=0 OR x.landlord_id=$3) AND x.id>$2 ORDER BY x.id LIMIT 51) more),
  'scores',coalesce((SELECT jsonb_agg(to_jsonb(v) ORDER BY category) FROM (SELECT ps.category,round(avg(ps.score),2) AS average,count(*) AS count FROM property_review_scores ps JOIN reviews r ON r.id=ps.review_id WHERE ps.property_id=p.id AND r.status='published' GROUP BY ps.category) v),'[]'),
  'community_submitted',EXISTS(SELECT FROM directory_submissions sub WHERE sub.property_id=p.id AND sub.status='approved'))
- FROM properties p WHERE p.id=$1`
+ FROM properties p LEFT JOIN nyc_hpd_parcels parcel ON parcel.property_id=p.id WHERE p.id=$1`
 
 func (s *Server) propertyProfile(w http.ResponseWriter, r *http.Request) error {
 	id, e := idParam(r)
@@ -68,7 +69,11 @@ func (s *Server) properties(w http.ResponseWriter, r *http.Request) error {
 	query := strings.TrimSpace(params.Get("q"))
 	state := strings.ToUpper(strings.TrimSpace(params.Get("state")))
 	n := 20
-	if utf8.RuneCountInString(query) > 180 || (state == "" && utf8.RuneCountInString(query) < 2) {
+	photoFilter := params.Get("has_photo")
+	if photoFilter != "" && photoFilter != "1" && photoFilter != "0" {
+		return bad("has_photo must be 1 or 0.")
+	}
+	if utf8.RuneCountInString(query) > 180 || (state == "" && photoFilter != "1" && utf8.RuneCountInString(query) < 2) {
 		return bad("Enter at least two search characters or choose a state.")
 	}
 	if state != "" && (len(state) != 2 || !strings.Contains(stateCodes, " "+state+" ")) {
@@ -91,6 +96,9 @@ func (s *Server) properties(w http.ResponseWriter, r *http.Request) error {
 	}
 	var args bindings
 	filters := []string{"id>" + args.add(after)}
+	if photoFilter == "1" {
+		filters = append(filters, "EXISTS(SELECT FROM property_photos ph WHERE "+matchingPhotoSQL+")")
+	}
 	if state != "" {
 		filters = append(filters, "state="+args.add(state))
 	}
@@ -98,7 +106,7 @@ func (s *Server) properties(w http.ResponseWriter, r *http.Request) error {
 		pattern := args.add(like(query))
 		filters = append(filters, "(lower(address) LIKE "+pattern+" OR lower(city) LIKE "+pattern+" OR zip="+args.add(query)+")")
 	}
-	sql := `SELECT jsonb_build_object('id',id,'address',address,'city',city,'state',state,'zip',zip),id FROM properties WHERE ` + strings.Join(filters, " AND ") + " ORDER BY id LIMIT " + args.add(n+1)
+	sql := `SELECT jsonb_build_object('id',id,'address',address,'city',city,'state',state,'zip',zip,'photos',` + photoListSQL + `),id FROM properties p WHERE ` + strings.Join(filters, " AND ") + " ORDER BY id LIMIT " + args.add(n+1)
 	rows, e := s.DB.Query(r.Context(), sql, args...)
 	if e != nil {
 		return e

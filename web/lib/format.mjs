@@ -20,6 +20,17 @@ export function label(value) {
   const words = String(value || "").replaceAll("_", " ");
   return words ? words[0].toUpperCase() + words.slice(1) : "";
 }
+export function landlordKind(value) {
+  return (
+    {
+      individual: "Named individual",
+      corporation: "Corporation",
+      LLC: "Limited liability company",
+      "management organization": "Property management company",
+      "housing authority": "Public housing authority",
+    }[value] || label(value)
+  );
+}
 export function canReview(profile) {
   return (
     profile.reviewable ??
@@ -57,6 +68,7 @@ export function discoverUrl({
   q = "",
   state = "",
   cursor = "",
+  group = "",
   review = false,
   lat = "",
   lon = "",
@@ -66,6 +78,7 @@ export function discoverUrl({
   for (const [k, v] of Object.entries({
     q,
     state,
+    group,
     cursor,
     lat,
     lon,

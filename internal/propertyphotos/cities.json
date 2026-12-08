@@ -1,0 +1,1123 @@
+{
+  "checked": "2026-12-07",
+  "cities": [
+    {
+      "state": "AK",
+      "state_name": "Alaska",
+      "city": "",
+      "categories": [
+        {
+          "title": "Apartment buildings in Alaska",
+          "files_at_check": 18,
+          "geography_evidence": "Apartment buildings in Alaska"
+        }
+      ]
+    },
+    {
+      "state": "AL",
+      "city": "Birmingham",
+      "categories": [
+        {
+          "title": "Apartment buildings in Birmingham, Alabama",
+          "files_at_check": 3,
+          "geography_evidence": "Apartment buildings in Alabama by city"
+        }
+      ]
+    },
+    {
+      "state": "AL",
+      "city": "Mobile",
+      "categories": [
+        {
+          "title": "Apartment buildings in Mobile, Alabama",
+          "files_at_check": 3,
+          "geography_evidence": "Apartment buildings in Alabama by city"
+        }
+      ]
+    },
+    {
+      "state": "AR",
+      "city": "Little Rock",
+      "categories": [
+        {
+          "title": "Apartment buildings in Little Rock, Arkansas",
+          "files_at_check": 2,
+          "geography_evidence": "Apartment buildings in Arkansas"
+        }
+      ]
+    },
+    {
+      "state": "AZ",
+      "city": "Phoenix",
+      "categories": [
+        {
+          "title": "Apartment buildings in Phoenix, Arizona",
+          "files_at_check": 7,
+          "geography_evidence": "Apartment buildings in Arizona"
+        }
+      ]
+    },
+    {
+      "state": "AZ",
+      "city": "Tucson",
+      "categories": [
+        {
+          "title": "Apartment buildings in Tucson, Arizona",
+          "files_at_check": 4,
+          "geography_evidence": "Apartment buildings in Arizona"
+        }
+      ]
+    },
+    {
+      "state": "AZ",
+      "city": "Yuma",
+      "categories": [
+        {
+          "title": "Apartment buildings in Yuma, Arizona",
+          "files_at_check": 1,
+          "geography_evidence": "Apartment buildings in Arizona"
+        }
+      ]
+    },
+    {
+      "state": "CA",
+      "city": "Los Angeles",
+      "categories": [
+        {
+          "title": "Apartment buildings in Los Angeles",
+          "files_at_check": 253,
+          "geography_evidence": "Apartment buildings in California"
+        }
+      ]
+    },
+    {
+      "state": "CA",
+      "city": "Oakland",
+      "categories": [
+        {
+          "title": "Apartment buildings in Oakland, California",
+          "files_at_check": 5,
+          "geography_evidence": "Apartment buildings in California"
+        }
+      ]
+    },
+    {
+      "state": "CA",
+      "city": "San Diego",
+      "categories": [
+        {
+          "title": "Apartment buildings in San Diego, California",
+          "files_at_check": 11,
+          "geography_evidence": "Apartment buildings in California"
+        }
+      ]
+    },
+    {
+      "state": "CA",
+      "city": "San Francisco",
+      "categories": [
+        {
+          "title": "Apartment buildings in San Francisco",
+          "files_at_check": 63,
+          "geography_evidence": "Apartment buildings in California"
+        }
+      ]
+    },
+    {
+      "state": "CA",
+      "city": "San Jose",
+      "categories": [
+        {
+          "title": "Apartment buildings in San Jose, California",
+          "files_at_check": 167,
+          "geography_evidence": "Apartment buildings in California"
+        }
+      ]
+    },
+    {
+      "state": "CO",
+      "city": "Colorado Springs",
+      "categories": [
+        {
+          "title": "Apartment buildings in Colorado Springs, Colorado",
+          "files_at_check": 2,
+          "geography_evidence": "Apartment buildings in Colorado"
+        }
+      ]
+    },
+    {
+      "state": "CO",
+      "city": "Denver",
+      "categories": [
+        {
+          "title": "Apartment buildings in Denver",
+          "files_at_check": 37,
+          "geography_evidence": "Apartment buildings in Colorado"
+        }
+      ]
+    },
+    {
+      "state": "CT",
+      "state_name": "Connecticut",
+      "city": "",
+      "categories": [
+        {
+          "title": "Apartment buildings in Connecticut",
+          "files_at_check": 25,
+          "geography_evidence": "Apartment buildings in Connecticut"
+        },
+        {
+          "title": "Apartment buildings on the National Register of Historic Places in Connecticut",
+          "files_at_check": 8,
+          "geography_evidence": "Apartment buildings on the National Register of Historic Places in Connecticut"
+        }
+      ]
+    },
+    {
+      "state": "DE",
+      "state_name": "Delaware",
+      "city": "",
+      "categories": [
+        {
+          "title": "Apartment buildings in Delaware",
+          "files_at_check": 3,
+          "geography_evidence": "Apartment buildings in Delaware"
+        },
+        {
+          "title": "Apartment buildings on the National Register of Historic Places in Delaware",
+          "files_at_check": 1,
+          "geography_evidence": "Apartment buildings on the National Register of Historic Places in Delaware"
+        }
+      ]
+    },
+    {
+      "state": "FL",
+      "city": "Jacksonville",
+      "categories": [
+        {
+          "title": "Apartment buildings in Jacksonville, Florida",
+          "files_at_check": 6,
+          "geography_evidence": "Apartment buildings in Florida"
+        }
+      ]
+    },
+    {
+      "state": "FL",
+      "city": "Tallahassee",
+      "categories": [
+        {
+          "title": "Apartment buildings in Tallahassee, Florida",
+          "files_at_check": 18,
+          "geography_evidence": "Apartment buildings in Florida"
+        }
+      ]
+    },
+    {
+      "state": "FL",
+      "city": "Tampa",
+      "categories": [
+        {
+          "title": "Apartment buildings in Tampa, Florida",
+          "files_at_check": 4,
+          "geography_evidence": "Apartment buildings in Florida"
+        }
+      ]
+    },
+    {
+      "state": "GA",
+      "city": "Atlanta",
+      "categories": [
+        {
+          "title": "Apartment buildings in Atlanta",
+          "files_at_check": 27,
+          "geography_evidence": "Apartment buildings in Georgia (U.S. state) by city"
+        }
+      ]
+    },
+    {
+      "state": "HI",
+      "state_name": "Hawaii",
+      "city": "",
+      "categories": [
+        {
+          "title": "Apartment buildings in Hawaii",
+          "files_at_check": 3,
+          "geography_evidence": "Apartment buildings in Hawaii"
+        }
+      ]
+    },
+    {
+      "state": "IA",
+      "city": "Cedar Rapids",
+      "categories": [
+        {
+          "title": "Apartment buildings in Cedar Rapids, Iowa",
+          "files_at_check": 7,
+          "geography_evidence": "Apartment buildings in Iowa by city"
+        }
+      ]
+    },
+    {
+      "state": "IA",
+      "city": "Davenport",
+      "categories": [
+        {
+          "title": "Apartment buildings in Davenport, Iowa",
+          "files_at_check": 54,
+          "geography_evidence": "Apartment buildings in Iowa by city"
+        }
+      ]
+    },
+    {
+      "state": "IA",
+      "city": "Des Moines",
+      "categories": [
+        {
+          "title": "Apartment buildings in Des Moines, Iowa",
+          "files_at_check": 14,
+          "geography_evidence": "Apartment buildings in Iowa by city"
+        }
+      ]
+    },
+    {
+      "state": "IA",
+      "city": "Iowa City",
+      "categories": [
+        {
+          "title": "Apartment buildings in Iowa City, Iowa",
+          "files_at_check": 4,
+          "geography_evidence": "Apartment buildings in Iowa by city"
+        }
+      ]
+    },
+    {
+      "state": "ID",
+      "city": "Boise",
+      "categories": [
+        {
+          "title": "Apartment buildings in Boise, Idaho",
+          "files_at_check": 5,
+          "geography_evidence": "Apartment buildings in Idaho"
+        }
+      ]
+    },
+    {
+      "state": "IL",
+      "city": "Chicago",
+      "categories": [
+        {
+          "title": "Apartment buildings in Chicago",
+          "files_at_check": 100,
+          "geography_evidence": "Apartment buildings in Illinois by city"
+        }
+      ]
+    },
+    {
+      "state": "IL",
+      "city": "Springfield",
+      "categories": [
+        {
+          "title": "Apartment buildings in Springfield, Illinois",
+          "files_at_check": 4,
+          "geography_evidence": "Apartment buildings in Illinois by city"
+        }
+      ]
+    },
+    {
+      "state": "IN",
+      "city": "Fort Wayne",
+      "categories": [
+        {
+          "title": "Apartment buildings in Fort Wayne, Indiana",
+          "files_at_check": 4,
+          "geography_evidence": "Apartment buildings in Indiana"
+        }
+      ]
+    },
+    {
+      "state": "IN",
+      "city": "Indianapolis",
+      "categories": [
+        {
+          "title": "Apartment buildings in Indianapolis",
+          "files_at_check": 30,
+          "geography_evidence": "Apartment buildings in Indiana"
+        }
+      ]
+    },
+    {
+      "state": "IN",
+      "city": "Muncie",
+      "categories": [
+        {
+          "title": "Apartment buildings in Muncie, Indiana",
+          "files_at_check": 4,
+          "geography_evidence": "Apartment buildings in Indiana"
+        }
+      ]
+    },
+    {
+      "state": "KS",
+      "city": "Wichita",
+      "categories": [
+        {
+          "title": "Apartment buildings in Wichita, Kansas",
+          "files_at_check": 12,
+          "geography_evidence": "Apartment buildings in Kansas"
+        }
+      ]
+    },
+    {
+      "state": "KY",
+      "city": "Louisville",
+      "categories": [
+        {
+          "title": "Apartment buildings in Louisville, Kentucky",
+          "files_at_check": 21,
+          "geography_evidence": "Apartment buildings in Kentucky"
+        }
+      ]
+    },
+    {
+      "state": "LA",
+      "city": "New Orleans",
+      "categories": [
+        {
+          "title": "Apartment buildings in New Orleans",
+          "files_at_check": 144,
+          "geography_evidence": "Apartment buildings in Louisiana by city"
+        }
+      ]
+    },
+    {
+      "state": "MA",
+      "city": "Boston",
+      "categories": [
+        {
+          "title": "Apartment buildings in Boston",
+          "files_at_check": 57,
+          "geography_evidence": "Apartment buildings in Massachusetts"
+        }
+      ]
+    },
+    {
+      "state": "MD",
+      "city": "Baltimore",
+      "categories": [
+        {
+          "title": "Apartment buildings in Baltimore",
+          "files_at_check": 59,
+          "geography_evidence": "Apartment buildings in Maryland"
+        }
+      ]
+    },
+    {
+      "state": "MD",
+      "city": "Silver Spring",
+      "categories": [
+        {
+          "title": "Apartment buildings in Silver Spring, Maryland",
+          "files_at_check": 15,
+          "geography_evidence": "Apartment buildings in Maryland"
+        }
+      ]
+    },
+    {
+      "state": "ME",
+      "state_name": "Maine",
+      "city": "",
+      "categories": [
+        {
+          "title": "Apartment buildings in Maine",
+          "files_at_check": 3,
+          "geography_evidence": "Apartment buildings in Maine"
+        },
+        {
+          "title": "Apartment buildings on the National Register of Historic Places in Maine",
+          "files_at_check": 8,
+          "geography_evidence": "Apartment buildings on the National Register of Historic Places in Maine"
+        }
+      ]
+    },
+    {
+      "state": "MI",
+      "city": "Detroit",
+      "categories": [
+        {
+          "title": "Apartment buildings in Detroit",
+          "files_at_check": 44,
+          "geography_evidence": "Apartment buildings in Michigan"
+        }
+      ]
+    },
+    {
+      "state": "MN",
+      "city": "Duluth",
+      "categories": [
+        {
+          "title": "Apartment buildings in Duluth, Minnesota",
+          "files_at_check": 6,
+          "geography_evidence": "Apartment buildings in Minnesota"
+        }
+      ]
+    },
+    {
+      "state": "MN",
+      "city": "Minneapolis",
+      "categories": [
+        {
+          "title": "Apartment buildings in Minneapolis",
+          "files_at_check": 219,
+          "geography_evidence": "Apartment buildings in Minnesota"
+        },
+        {
+          "title": "High-rise apartment buildings in Minneapolis",
+          "files_at_check": 88,
+          "geography_evidence": "High-rise apartment buildings in Minnesota"
+        },
+        {
+          "title": "Houses in Minneapolis",
+          "files_at_check": 346,
+          "geography_evidence": "Houses in Hennepin County, Minnesota"
+        },
+        {
+          "title": "Public housing in Minneapolis",
+          "files_at_check": 9,
+          "geography_evidence": "Public housing in Minneapolis"
+        },
+        {
+          "title": "Residential buildings in Minneapolis",
+          "files_at_check": 22,
+          "geography_evidence": "Residential buildings in Minnesota"
+        }
+      ]
+    },
+    {
+      "state": "MN",
+      "city": "Saint Paul",
+      "categories": [
+        {
+          "title": "Apartment buildings in Saint Paul, Minnesota",
+          "files_at_check": 18,
+          "geography_evidence": "Apartment buildings in Minnesota"
+        }
+      ]
+    },
+    {
+      "state": "MO",
+      "city": "Kansas City",
+      "categories": [
+        {
+          "title": "Apartment buildings in Kansas City, Missouri",
+          "files_at_check": 33,
+          "geography_evidence": "Apartment buildings in Missouri"
+        }
+      ]
+    },
+    {
+      "state": "MO",
+      "city": "Saint Louis",
+      "categories": [
+        {
+          "title": "Apartment buildings in St. Louis, Missouri",
+          "files_at_check": 12,
+          "geography_evidence": "Apartment buildings in Missouri"
+        }
+      ]
+    },
+    {
+      "state": "MS",
+      "city": "Jackson",
+      "categories": [
+        {
+          "title": "Apartment buildings in Jackson, Mississippi",
+          "files_at_check": 2,
+          "geography_evidence": "Apartment buildings in Mississippi"
+        }
+      ]
+    },
+    {
+      "state": "MT",
+      "city": "Missoula",
+      "categories": [
+        {
+          "title": "Apartment buildings in Missoula, Montana",
+          "files_at_check": 42,
+          "geography_evidence": "Apartment buildings in Montana"
+        }
+      ]
+    },
+    {
+      "state": "NC",
+      "city": "Durham",
+      "categories": [
+        {
+          "title": "Residential buildings in Durham, North Carolina",
+          "files_at_check": 11,
+          "geography_evidence": "Buildings in Durham, North Carolina"
+        }
+      ]
+    },
+    {
+      "state": "ND",
+      "state_name": "North Dakota",
+      "city": "",
+      "categories": [
+        {
+          "title": "Apartment buildings in North Dakota",
+          "files_at_check": 4,
+          "geography_evidence": "Apartment buildings in North Dakota"
+        },
+        {
+          "title": "Apartment buildings on the National Register of Historic Places in North Dakota",
+          "files_at_check": 1,
+          "geography_evidence": "Apartment buildings on the National Register of Historic Places in North Dakota"
+        }
+      ]
+    },
+    {
+      "state": "NE",
+      "city": "Lincoln",
+      "categories": [
+        {
+          "title": "Apartment buildings in Lincoln, Nebraska",
+          "files_at_check": 2,
+          "geography_evidence": "Apartment buildings in Nebraska"
+        }
+      ]
+    },
+    {
+      "state": "NE",
+      "city": "Omaha",
+      "categories": [
+        {
+          "title": "Apartment buildings in Omaha, Nebraska",
+          "files_at_check": 10,
+          "geography_evidence": "Apartment buildings in Nebraska"
+        }
+      ]
+    },
+    {
+      "state": "NH",
+      "state_name": "New Hampshire",
+      "city": "",
+      "categories": [
+        {
+          "title": "Apartment buildings in New Hampshire",
+          "files_at_check": 1,
+          "geography_evidence": "Apartment buildings in New Hampshire"
+        },
+        {
+          "title": "Apartment buildings on the National Register of Historic Places in New Hampshire",
+          "files_at_check": 2,
+          "geography_evidence": "Apartment buildings on the National Register of Historic Places in New Hampshire"
+        }
+      ]
+    },
+    {
+      "state": "NJ",
+      "city": "Newark",
+      "categories": [
+        {
+          "title": "Public housing in Newark, New Jersey",
+          "files_at_check": 6,
+          "geography_evidence": "Buildings in Newark, New Jersey"
+        }
+      ]
+    },
+    {
+      "state": "NM",
+      "city": "Albuquerque",
+      "categories": [
+        {
+          "title": "Apartment buildings in Albuquerque, New Mexico",
+          "files_at_check": 4,
+          "geography_evidence": "Apartment buildings in New Mexico"
+        }
+      ]
+    },
+    {
+      "state": "NV",
+      "city": "Las Vegas",
+      "categories": [
+        {
+          "title": "Apartment buildings in Las Vegas",
+          "files_at_check": 4,
+          "geography_evidence": "Apartment buildings in Nevada"
+        }
+      ]
+    },
+    {
+      "state": "NY",
+      "city": "Albany",
+      "categories": [
+        {
+          "title": "Apartment buildings in Albany, New York",
+          "files_at_check": 9,
+          "geography_evidence": "Apartment buildings in New York (state)"
+        }
+      ]
+    },
+    {
+      "state": "NY",
+      "city": "Buffalo",
+      "categories": [
+        {
+          "title": "Apartment buildings in Buffalo, New York",
+          "files_at_check": 107,
+          "geography_evidence": "Apartment buildings in New York (state)"
+        }
+      ]
+    },
+    {
+      "state": "NY",
+      "city": "New York",
+      "categories": [
+        {
+          "title": "Apartment buildings in New York City",
+          "files_at_check": 32,
+          "geography_evidence": "Apartment buildings in New York (state)"
+        }
+      ]
+    },
+    {
+      "state": "NY",
+      "city": "Niagara Falls",
+      "categories": [
+        {
+          "title": "Apartment buildings in Niagara Falls, New York",
+          "files_at_check": 1,
+          "geography_evidence": "Apartment buildings in New York (state)"
+        }
+      ]
+    },
+    {
+      "state": "NY",
+      "city": "Rochester",
+      "categories": [
+        {
+          "title": "Apartment buildings in Rochester, New York",
+          "files_at_check": 6,
+          "geography_evidence": "Apartment buildings in New York (state)"
+        }
+      ]
+    },
+    {
+      "state": "NY",
+      "city": "Syracuse",
+      "categories": [
+        {
+          "title": "Apartment buildings in Syracuse, New York",
+          "files_at_check": 12,
+          "geography_evidence": "Apartment buildings in New York (state)"
+        }
+      ]
+    },
+    {
+      "state": "OH",
+      "city": "Cincinnati",
+      "categories": [
+        {
+          "title": "Apartment buildings in Cincinnati",
+          "files_at_check": 27,
+          "geography_evidence": "Apartment buildings in Ohio"
+        }
+      ]
+    },
+    {
+      "state": "OH",
+      "city": "Cleveland",
+      "categories": [
+        {
+          "title": "Apartment buildings in Cleveland",
+          "files_at_check": 63,
+          "geography_evidence": "Apartment buildings in Ohio"
+        }
+      ]
+    },
+    {
+      "state": "OH",
+      "city": "Columbus",
+      "categories": [
+        {
+          "title": "Apartment buildings in Columbus, Ohio",
+          "files_at_check": 30,
+          "geography_evidence": "Apartment buildings in Ohio"
+        }
+      ]
+    },
+    {
+      "state": "OH",
+      "city": "Toledo",
+      "categories": [
+        {
+          "title": "Apartment buildings in Toledo, Ohio",
+          "files_at_check": 1012,
+          "geography_evidence": "Apartment buildings in Ohio"
+        }
+      ]
+    },
+    {
+      "state": "OK",
+      "city": "Oklahoma City",
+      "categories": [
+        {
+          "title": "Apartment buildings in Oklahoma City",
+          "files_at_check": 8,
+          "geography_evidence": "Apartment buildings in Oklahoma"
+        }
+      ]
+    },
+    {
+      "state": "OK",
+      "city": "Tulsa",
+      "categories": [
+        {
+          "title": "Apartment buildings in Tulsa, Oklahoma",
+          "files_at_check": 10,
+          "geography_evidence": "Apartment buildings in Oklahoma"
+        }
+      ]
+    },
+    {
+      "state": "OR",
+      "city": "Eugene",
+      "categories": [
+        {
+          "title": "Apartment buildings in Eugene, Oregon",
+          "files_at_check": 14,
+          "geography_evidence": "Apartment buildings in Oregon"
+        }
+      ]
+    },
+    {
+      "state": "OR",
+      "city": "Hillsboro",
+      "categories": [
+        {
+          "title": "Apartment buildings in Hillsboro, Oregon",
+          "files_at_check": 44,
+          "geography_evidence": "Apartment buildings in Oregon"
+        }
+      ]
+    },
+    {
+      "state": "OR",
+      "city": "Portland",
+      "categories": [
+        {
+          "title": "Apartment buildings in Portland, Oregon",
+          "files_at_check": 179,
+          "geography_evidence": "Apartment buildings in Oregon"
+        }
+      ]
+    },
+    {
+      "state": "PA",
+      "city": "Allentown",
+      "categories": [
+        {
+          "title": "Apartment buildings in Allentown, Pennsylvania",
+          "files_at_check": 9,
+          "geography_evidence": "Apartment buildings in Pennsylvania by city"
+        }
+      ]
+    },
+    {
+      "state": "PA",
+      "city": "Philadelphia",
+      "categories": [
+        {
+          "title": "Apartment buildings in Philadelphia",
+          "files_at_check": 37,
+          "geography_evidence": "Apartment buildings in Pennsylvania by city"
+        }
+      ]
+    },
+    {
+      "state": "PA",
+      "city": "Pittsburgh",
+      "categories": [
+        {
+          "title": "Apartment buildings in Pittsburgh",
+          "files_at_check": 24,
+          "geography_evidence": "Apartment buildings in Pennsylvania by city"
+        }
+      ]
+    },
+    {
+      "state": "RI",
+      "state_name": "Rhode Island",
+      "city": "",
+      "categories": [
+        {
+          "title": "Apartment buildings in Rhode Island",
+          "files_at_check": 18,
+          "geography_evidence": "Apartment buildings in Rhode Island"
+        },
+        {
+          "title": "Apartment buildings on the National Register of Historic Places in Rhode Island",
+          "files_at_check": 2,
+          "geography_evidence": "Apartment buildings on the National Register of Historic Places in Rhode Island"
+        }
+      ]
+    },
+    {
+      "state": "SC",
+      "city": "Charleston",
+      "categories": [
+        {
+          "title": "Apartment buildings in Charleston, South Carolina",
+          "files_at_check": 25,
+          "geography_evidence": "Apartment buildings in South Carolina"
+        }
+      ]
+    },
+    {
+      "state": "SC",
+      "city": "Greenville",
+      "categories": [
+        {
+          "title": "Apartment buildings in Greenville, South Carolina",
+          "files_at_check": 4,
+          "geography_evidence": "Apartment buildings in South Carolina"
+        }
+      ]
+    },
+    {
+      "state": "SD",
+      "state_name": "South Dakota",
+      "city": "",
+      "categories": [
+        {
+          "title": "Apartment buildings on the National Register of Historic Places in South Dakota",
+          "files_at_check": 3,
+          "geography_evidence": "Apartment buildings on the National Register of Historic Places in South Dakota"
+        }
+      ]
+    },
+    {
+      "state": "TN",
+      "state_name": "Tennessee",
+      "city": "",
+      "categories": [
+        {
+          "title": "Apartment buildings in Tennessee",
+          "files_at_check": 6,
+          "geography_evidence": "Apartment buildings in Tennessee"
+        },
+        {
+          "title": "Apartment buildings on the National Register of Historic Places in Tennessee",
+          "files_at_check": 10,
+          "geography_evidence": "Apartment buildings on the National Register of Historic Places in Tennessee"
+        }
+      ]
+    },
+    {
+      "state": "TX",
+      "city": "Austin",
+      "categories": [
+        {
+          "title": "Apartment buildings in Austin, Texas",
+          "files_at_check": 18,
+          "geography_evidence": "Apartment buildings in Texas by city"
+        }
+      ]
+    },
+    {
+      "state": "TX",
+      "city": "Dallas",
+      "categories": [
+        {
+          "title": "Apartment buildings in Dallas, Texas",
+          "files_at_check": 5,
+          "geography_evidence": "Apartment buildings in Texas by city"
+        }
+      ]
+    },
+    {
+      "state": "TX",
+      "city": "Houston",
+      "categories": [
+        {
+          "title": "Apartment buildings in Houston",
+          "files_at_check": 28,
+          "geography_evidence": "Apartment buildings in Texas by city"
+        }
+      ]
+    },
+    {
+      "state": "TX",
+      "city": "San Antonio",
+      "categories": [
+        {
+          "title": "Apartment buildings in San Antonio, Texas",
+          "files_at_check": 4,
+          "geography_evidence": "Apartment buildings in Texas by city"
+        }
+      ]
+    },
+    {
+      "state": "UT",
+      "city": "Ogden",
+      "categories": [
+        {
+          "title": "Apartment buildings in Ogden, Utah",
+          "files_at_check": 19,
+          "geography_evidence": "Apartment buildings in Utah"
+        }
+      ]
+    },
+    {
+      "state": "UT",
+      "city": "Provo",
+      "categories": [
+        {
+          "title": "Apartment buildings in Provo, Utah",
+          "files_at_check": 9,
+          "geography_evidence": "Apartment buildings in Utah"
+        }
+      ]
+    },
+    {
+      "state": "UT",
+      "city": "Salt Lake City",
+      "categories": [
+        {
+          "title": "Apartment buildings in Salt Lake City, Utah",
+          "files_at_check": 17,
+          "geography_evidence": "Apartment buildings in Utah"
+        }
+      ]
+    },
+    {
+      "state": "VA",
+      "state_name": "Virginia",
+      "city": "",
+      "categories": [
+        {
+          "title": "Apartment buildings in Virginia",
+          "files_at_check": 40,
+          "geography_evidence": "Apartment buildings in Virginia"
+        },
+        {
+          "title": "Apartment buildings on the National Register of Historic Places in Virginia",
+          "files_at_check": 19,
+          "geography_evidence": "Apartment buildings on the National Register of Historic Places in Virginia"
+        }
+      ]
+    },
+    {
+      "state": "VT",
+      "state_name": "Vermont",
+      "city": "",
+      "categories": [
+        {
+          "title": "Apartment buildings in Vermont",
+          "files_at_check": 9,
+          "geography_evidence": "Apartment buildings in Vermont"
+        },
+        {
+          "title": "Apartment buildings on the National Register of Historic Places in Vermont",
+          "files_at_check": 11,
+          "geography_evidence": "Apartment buildings on the National Register of Historic Places in Vermont"
+        }
+      ]
+    },
+    {
+      "state": "WA",
+      "city": "Auburn",
+      "categories": [
+        {
+          "title": "Apartment buildings in Auburn, Washington",
+          "files_at_check": 8,
+          "geography_evidence": "Apartment buildings in Washington (state)"
+        }
+      ]
+    },
+    {
+      "state": "WA",
+      "city": "Seattle",
+      "categories": [
+        {
+          "title": "Apartment buildings in Seattle",
+          "files_at_check": 510,
+          "geography_evidence": "Apartment buildings in Washington (state)"
+        }
+      ]
+    },
+    {
+      "state": "WA",
+      "city": "Spokane",
+      "categories": [
+        {
+          "title": "Apartment buildings in Spokane, Washington",
+          "files_at_check": 21,
+          "geography_evidence": "Apartment buildings in Washington (state)"
+        }
+      ]
+    },
+    {
+      "state": "WA",
+      "city": "Tacoma",
+      "categories": [
+        {
+          "title": "Apartment buildings in Tacoma, Washington",
+          "files_at_check": 17,
+          "geography_evidence": "Apartment buildings in Washington (state)"
+        }
+      ]
+    },
+    {
+      "state": "WI",
+      "city": "Madison",
+      "categories": [
+        {
+          "title": "Apartment buildings in Madison, Wisconsin",
+          "files_at_check": 69,
+          "geography_evidence": "Apartment buildings in Wisconsin"
+        }
+      ]
+    },
+    {
+      "state": "WI",
+      "city": "Milwaukee",
+      "categories": [
+        {
+          "title": "Apartment buildings in Milwaukee, Wisconsin",
+          "files_at_check": 50,
+          "geography_evidence": "Apartment buildings in Wisconsin"
+        }
+      ]
+    },
+    {
+      "state": "WV",
+      "state_name": "West Virginia",
+      "city": "",
+      "categories": [
+        {
+          "title": "Apartment buildings in West Virginia",
+          "files_at_check": 2,
+          "geography_evidence": "Apartment buildings in West Virginia"
+        },
+        {
+          "title": "Apartment buildings on the National Register of Historic Places in West Virginia",
+          "files_at_check": 4,
+          "geography_evidence": "Apartment buildings on the National Register of Historic Places in West Virginia"
+        }
+      ]
+    },
+    {
+      "state": "WY",
+      "state_name": "Wyoming",
+      "city": "",
+      "categories": [
+        {
+          "title": "Apartment buildings in Wyoming",
+          "files_at_check": 2,
+          "geography_evidence": "Apartment buildings in Wyoming"
+        }
+      ]
+    }
+  ]
+}

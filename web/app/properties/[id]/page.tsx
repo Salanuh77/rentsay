@@ -11,6 +11,11 @@ import {
 import { propertyCategoryLabel } from "@/lib/submissions.mjs";
 import type { PropertyProfile } from "@/lib/models";
 import { ServiceState } from "@/components/ServiceState";
+import { PropertyPhoto } from "@/components/PropertyPhoto";
+import { StreetView } from "@/components/StreetView";
+import { AerialPhoto } from "@/components/AerialPhoto";
+import { creditedPhotos } from "@/lib/photos.mjs";
+import type { PropertyPhoto as Photo } from "@/lib/models";
 export const metadata = { title: "Rental property record" };
 export default async function Page({
   params,
@@ -35,6 +40,7 @@ export default async function Page({
         <ServiceState pageHeading />
       </div>
     );
+  const photos: Photo[] = creditedPhotos(data.photos);
   return (
     <div className="frame contentPage profile">
       <Link className="back" href="/properties">
@@ -54,6 +60,26 @@ export default async function Page({
           )}
         </div>
       </div>
+      {photos.length > 0 && (
+        <section
+          className="profileSection photoSection"
+          aria-label="Property photos"
+        >
+          <h2>Property photos</h2>
+          <div className="photoGallery">
+            {photos.map((photo, i) => (
+              <PropertyPhoto
+                key={photo.id}
+                photo={photo}
+                property={data}
+                priority={i === 0}
+              />
+            ))}
+          </div>
+        </section>
+      )}
+      <AerialPhoto property={data} />
+      <StreetView key={data.id} property={data} embedKey={process.env.MAPS_EMBED_BROWSER_KEY} />
       <section className="profileSection">
         <div className="sectionHead">
           <div>

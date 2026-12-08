@@ -1,0 +1,5 @@
+# GCP Debian instance uses UTC. Register updates and photo discovery use the database worker.
+SHELL=/bin/sh
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+24 7 * * * root /usr/bin/flock -n /run/lock/rentsay-violations.lock /bin/bash /opt/rentsay/deploy/refresh-violations.sh 2>&1 | /usr/bin/logger -t rentsay-violations

@@ -11,3 +11,13 @@ The expanded contribution suite passes 33 unit checks and 44 desktop/mobile Play
 The isolated real-stack browser test confirmed that property ratings stay private during moderation, then appear in the correct property's published average and count. A signed-in renter submitted a new address for an existing manager. The test confirmed that search excluded it while pending and returned it with its manager relationship after approval. The test removed its disposable PostGIS schema.
 
 The read-only pilot Playwright suite passed all six desktop and mobile Chrome checks against the real local directory on port 3000.
+
+The Discover, photography and sponsorship increment passed 36 web unit checks and 64 Playwright desktop/mobile executions, including ZIP fallback, preserved root filters, tenant-facing entity labels, state-specific photos, source and license links, failed publisher media, private inquiry recovery and paid-placement referral routing.
+
+All ten read-only pilot checks passed against the real local services. Installed Chrome decoded 960-pixel street photographs at 66 12th St S in Minneapolis and 270 13th St in Oakland and a 480-pixel aerial image near 1621 Harrison St in Oakland at mobile and desktop widths. The Chrome DevTools audit checked 51 public route/viewport combinations and reported zero findings.
+
+The final group-filter build passed the production compile, 36 unit checks, 66 fixture-backed browser executions and 16 read-only pilot checks with the Go API on port 8790. Live desktop and mobile Chrome confirmed that the default list begins with individuals, and that companies and housing authorities are directly reachable. The real Chrome/PostGIS account, review moderation and rental contribution workflow also passed.
+
+Installed Chrome verified the deployed Oakland record at 1621 Harrison St. The USGS NAIP photograph decoded at 480 × 270 pixels. Google received its first embed request after the Street View button was clicked, returned HTTP 200 and delivered visible panorama tiles. The embedded panorama labels its nearby viewpoint 1600 Harrison St, Oakland. Visual inspection confirmed both street-level and overhead imagery. The focused [pilot imagery checks](../../../../web/tests/pilot/oakland-imagery.spec.ts) disable network traces, recordings and automatic screenshots.
+
+Mobile Chrome exposed a first-click failure during page startup. The Street View button now stays disabled until its handler is ready. With Next.js script delivery deliberately delayed, both desktop and mobile Chrome confirmed zero embed requests before activation and exactly one after the first click.

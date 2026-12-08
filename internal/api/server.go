@@ -50,6 +50,8 @@ func New(pool *pgxpool.Pool, cfg Config) http.Handler {
 	s := &Server{DB: pool, q: catalog.New(pool), cfg: cfg}
 	mux := http.NewServeMux()
 	for route, fn := range map[string]endpoint{
+		"POST /api/sponsorship-inquiries": s.sponsorInquiry, "GET /api/sponsorships": s.activeSponsors, "GET /api/sponsorships/{id}/visit": s.visitSponsor,
+		"GET /api/admin/sponsorship-inquiries/{id}": s.admin(s.sponsorLeadDetails), "GET /api/admin/sponsorship-inquiries": s.admin(s.sponsorLeads), "GET /api/admin/sponsorships": s.admin(s.listSponsorCampaigns), "POST /api/admin/sponsorships": s.admin(s.recordSponsor), "DELETE /api/admin/sponsorships/{id}": s.admin(s.stopSponsor),
 		"GET /api/health": s.health, "GET /api/stats": s.stats, "GET /api/coverage": s.coverage, "GET /api/categories": s.categories,
 		"GET /api/property-categories": s.propertyCategories, "GET /api/properties/{id}": s.propertyProfile, "GET /api/properties": s.properties,
 		"POST /api/submissions": s.submitDirectory, "GET /api/submissions/{id}": s.submissionProof, "GET /api/admin/submissions": s.admin(s.pendingSubmissions), "PATCH /api/admin/submissions/{id}": s.admin(s.decideSubmission),
@@ -198,7 +200,7 @@ func (s *Server) health(w http.ResponseWriter, r *http.Request) error {
 }
 func (s *Server) stats(w http.ResponseWriter, r *http.Request) error {
 	var l, p, st, rv int64
-	e := s.DB.QueryRow(r.Context(), `SELECT (SELECT count(*) FROM landlords),(SELECT count(*) FROM properties),(SELECT count(DISTINCT state) FROM sources WHERE feed NOT IN ('community','reviewed')),(SELECT count(*) FROM reviews WHERE status='published')`).Scan(&l, &p, &st, &rv)
+	e := s.DB.QueryRow(r.Context(), `SELECT (SELECT count(*) FROM directory_landlords),(SELECT count(*) FROM properties),(SELECT count(DISTINCT state) FROM sources WHERE feed NOT IN ('community','reviewed')),(SELECT count(*) FROM reviews WHERE status='published')`).Scan(&l, &p, &st, &rv)
 	if e != nil {
 		return e
 	}

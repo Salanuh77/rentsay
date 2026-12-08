@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import type { PropertyAddress, PropertyPhoto } from "../../lib/models";
 
 test.beforeEach(async ({ context }) => {
   await context.route("**/*", async (route) => {
@@ -15,7 +16,8 @@ test.beforeEach(async ({ context }) => {
 test("a renter can open a live directory result and return to the list", async ({
   page,
 }) => {
-  await page.goto("/discover");
+  await page.goto("/");
+  await expect(page).toHaveURL(/\/discover$/);
   await expect(
     page.getByRole("heading", { name: "Discover landlords", exact: true }),
   ).toBeVisible();
@@ -112,4 +114,114 @@ test("a signed-out contribution opens account sign-in with its intended action",
   expect(new URL(page.url()).searchParams.get("next")).toBe(
     "/contribute?mode=property",
   );
+});
+
+test("Discover opens a photographed rental with visible address, credit and license", async ({
+  page,
+  request,
+}) => {
+  const sample = await request.get("/api/properties?has_photo=1&limit=1");
+  expect(sample.ok()).toBeTruthy();
+  const data: { items: PropertyAddress[] } = await sample.json();
+  const property = data.items[0];
+  expect(
+    property,
+    "Pilot must contain a verified and licensed property photograph",
+  ).toBeDefined();
+  const photo: PropertyPhoto | undefined = property.photos?.[0];
+  expect(
+    photo,
+    "Photographed search returned a property without an image",
+  ).toBeDefined();
+  await page.goto("/");
+  await page
+    .getByRole("link", { name: "Browse properties with photos" })
+    .click();
+  await expect(
+    page.getByRole("heading", { name: "Properties with photos", exact: true }),
+  ).toBeVisible();
+  await page
+    .getByRole("link", {
+      name: "View property at " + property.address,
+      exact: true,
+    })
+    .first()
+    .click();
+  await expect(
+    page.getByRole("heading", {
+      name: property.address,
+      exact: true,
+      level: 1,
+    }),
+  ).toBeVisible();
+  const gallery = page.getByRole("region", { name: "Property photos" });
+  const image = gallery
+    .getByRole("img", {
+      name: photo!.caption || "Photograph of " + property.address,
+      exact: true,
+    })
+    .first();
+  await image.scrollIntoViewIfNeeded();
+  await expect
+    .poll(() =>
+      image.evaluate(
+        (el: HTMLImageElement) => el.complete && el.naturalWidth > 1,
+      ),
+    )
+    .toBeTruthy();
+  await expect(
+    gallery
+      .getByRole("link", {
+        name: "Photo source and credit: " + photo!.attribution,
+        exact: true,
+      })
+      .first(),
+  ).toHaveAttribute("href", photo!.source_url);
+  await expect(
+    gallery
+      .getByRole("link", {
+        name: "Photo license: " + photo!.license,
+        exact: true,
+      })
+      .first(),
+  ).toHaveAttribute("href", photo!.license_url);
+});
+
+test("local businesses can reach the sponsorship inquiry without signing in", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page
+    .getByRole("contentinfo")
+    .getByRole("link", { name: "Advertise with RentSay" })
+    .click();
+  await expect(
+    page.getByRole("heading", { name: "Advertise with RentSay", level: 1 }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("textbox", { name: "Business email" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("combobox", { name: "Desired state" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: "Send inquiry" }),
+  ).toBeEnabled();
+});
+
+test("renters can browse companies and housing authorities directly from the default individual listings", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const kinds = page.locator(".resultCard .resultDetails > small");
+  await expect(kinds.first()).toHaveText("Named individual");
+  const nav = page.getByRole("navigation", { name: "Landlord type" });
+  await nav.getByRole("link", { name: "Companies", exact: true }).click();
+  await expect(kinds.first()).toHaveText(
+    /Corporation|Limited liability company|Property management company/,
+  );
+  await nav.getByRole("link", { name: "Housing authorities" }).click();
+  await expect(kinds.first()).toHaveText("Public housing authority");
+  await nav.getByRole("link", { name: "Individual landlords" }).click();
+  await expect(kinds.first()).toHaveText("Named individual");
 });

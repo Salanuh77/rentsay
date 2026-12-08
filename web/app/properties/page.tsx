@@ -4,19 +4,28 @@ import { read } from "@/lib/server";
 import { states } from "@/lib/states.mjs";
 import type { PropertyAddress } from "@/lib/models";
 import { ServiceState } from "@/components/ServiceState";
+import { PropertyPhoto } from "@/components/PropertyPhoto";
+import { creditedPhotos } from "@/lib/photos.mjs";
 export const metadata = { title: "Find a rental property" };
 export default async function Page({
   searchParams,
 }: {
-  searchParams: Promise<{ q?: string; state?: string; cursor?: string }>;
+  searchParams: Promise<{
+    q?: string;
+    state?: string;
+    cursor?: string;
+    has_photo?: string;
+  }>;
 }) {
   const params = await searchParams;
   const q = String(params.q || "").trim(),
     state = String(params.state || ""),
     cursor = String(params.cursor || "");
   const query = new URLSearchParams({ q, state, limit: "24" });
+  const photosOnly = params.has_photo === "1";
+  if (photosOnly) query.set("has_photo", "1");
   if (cursor) query.set("cursor", cursor);
-  const searching = q.length >= 2 || !!state;
+  const searching = q.length >= 2 || !!state || photosOnly;
   const response = searching
     ? await read<{ items: PropertyAddress[]; next_cursor: string | null }>(
         "/properties?" + query,
@@ -28,7 +37,9 @@ export default async function Page({
         <i className="stroke" />
         Rental property records
       </span>
-      <h1>Find a rental property</h1>
+      <h1>
+        {photosOnly ? "Properties with photos" : "Find a rental property"}
+      </h1>
       <p className="lead">
         Look up a rental address to see its documented landlord connections and
         tenant ratings for that property.
@@ -58,6 +69,15 @@ export default async function Page({
           <Search size={16} />
           Search properties
         </button>
+        <label className="photoCheckbox">
+          <input
+            type="checkbox"
+            name="has_photo"
+            value="1"
+            defaultChecked={photosOnly}
+          />{" "}
+          Only properties with photos
+        </label>
       </form>
       {!searching ? (
         <p className="smallNote">
@@ -72,6 +92,23 @@ export default async function Page({
         />
       ) : !response?.data ? (
         <ServiceState />
+      ) : photosOnly && response.data.items.length ? (
+        <div className="photoDirectory">
+          {response.data.items.map((p) => {
+            const photo = creditedPhotos(p.photos)[0];
+            return photo ? (
+              <PropertyPhoto key={p.id} photo={photo} property={p} linked />
+            ) : (
+              <Link
+                key={p.id}
+                className="resultCard"
+                href={"/properties/" + p.id}
+              >
+                {p.address}
+              </Link>
+            );
+          })}
+        </div>
       ) : response.data.items.length ? (
         <div className="resultList">
           {response.data.items.map((p) => (
@@ -104,7 +141,12 @@ export default async function Page({
           className="button light next"
           href={
             "/properties?" +
-            new URLSearchParams({ q, state, cursor: response.data.next_cursor })
+            new URLSearchParams({
+              q,
+              state,
+              ...(photosOnly ? { has_photo: "1" } : {}),
+              cursor: response.data.next_cursor,
+            })
           }
         >
           Next properties <ArrowRight size={16} />

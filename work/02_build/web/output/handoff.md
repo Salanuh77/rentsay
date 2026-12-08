@@ -13,3 +13,9 @@ The [contribution form](../../../../web/components/ContributionForm.tsx) accepts
 The latest local preview uses the Go API on port 8788. Desktop and mobile evidence from the 33-page live Chrome audit is in `.local/browser-audit-contributions`. The [browser flows](../../../../web/tests/e2e/contributions.spec.ts) and [isolated Postgres smoke test](../../../../web/tests/live-review.mjs) cover renter submission, moderation and publication.
 
 For a running pilot, set `RENTSAY_PILOT_ORIGIN` to its HTTP(S) origin and run `npm run test:pilot` from `web`. The [pilot suite](../../../../web/tests/pilot/public.spec.ts) exercises actual public records, their relationship sources and the sign-in gate in desktop and mobile Chrome. It requires an installed Chrome browser and a populated pilot.
+
+The root URL opens Discover with the original search and filter parameters. The national map remains at `/atlas`. Discover features address-matched photographs nationally and within a selected state, and `/properties?has_photo=1` browses the photographed directory. Public address and portfolio pages attribute the source, license and address evidence for each street photograph. Geocoded properties can also show a separately labeled aerial view.
+
+Discover offers direct filters for individual landlords, companies and housing authorities. Selecting a group preserves the active search and location and restarts pagination. Opening a profile and returning retains the selected group.
+
+Local businesses can submit private inquiries at `/advertise`. Eligible paid sponsorships appear beside geographically matched Discover results. Clicks use the approved sponsor referral endpoint. The public pilot suite opens the inquiry form without submitting data.

@@ -1,0 +1,37 @@
+{
+  "query": {
+    "pages": [
+      {
+        "pageid": 90385384,
+        "ns": 6,
+        "title": "File:Ogden Apartment Hotel 2018.jpg",
+        "imagerepository": "local",
+        "imageinfo": [
+          {
+            "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Ogden_Apartment_Hotel_2018.jpg/960px-Ogden_Apartment_Hotel_2018.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "descriptionurl": "https://commons.wikimedia.org/wiki/File:Ogden_Apartment_Hotel_2018.jpg",
+            "sha1": "1d1731e680b9784b970784231b40c8890e8880ef",
+            "mime": "image/jpeg",
+            "extmetadata": {
+              "Artist": {
+                "value": "<a href=\"//commons.wikimedia.org/wiki/User:McGhiever\" title=\"User:McGhiever\">McGhiever</a>"
+              },
+              "LicenseShortName": {
+                "value": "CC BY-SA 4.0"
+              },
+              "LicenseUrl": {
+                "value": "https://creativecommons.org/licenses/by-sa/4.0"
+              },
+              "Restrictions": {
+                "value": ""
+              },
+              "ImageDescription": {
+                "value": "Ogden Apartment Hotel (now the Continental Hotel), 66 S 12th St, Minneapolis, Minnesota, USA."
+              }
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

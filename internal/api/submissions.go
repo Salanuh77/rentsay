@@ -139,7 +139,7 @@ func (s *Server) submitDirectory(w http.ResponseWriter, r *http.Request) error {
 }
 func checkReferences(ctx context.Context, tx pgx.Tx, landlord, property *int64) error {
 	var valid bool
-	e := tx.QueryRow(ctx, `SELECT ($1::bigint IS NULL OR EXISTS(SELECT FROM landlords WHERE id=$1))
+	e := tx.QueryRow(ctx, `SELECT ($1::bigint IS NULL OR EXISTS(SELECT FROM directory_landlords WHERE id=$1))
  AND ($2::bigint IS NULL OR EXISTS(SELECT FROM properties WHERE id=$2))`, landlord, property).Scan(&valid)
 	if e != nil {
 		return e
