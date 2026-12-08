@@ -1,0 +1,54 @@
+{
+  "state": "KY",
+  "catalog_coverage": {
+    "US Census": {
+      "geoid": "21093",
+      "name": "Hardin County",
+      "state": "Kentucky"
+    },
+    "country": "us",
+    "state": "ky",
+    "county": "Hardin"
+  },
+  "catalog_area": "hardin",
+  "catalog_layer": "county",
+  "catalog_path": "sources/us/ky/hardin.json",
+  "catalog_evidence": "https://github.com/openaddresses/openaddresses/blob/08f2201b00b24894417d7b6c276f8e2c49a8d70a/sources/us/ky/hardin.json",
+  "layer_type": "addresses",
+  "endpoint": "https://services1.arcgis.com/fYwcHOBzInDTQxh0/ArcGIS/rest/services/2025_Hardin_County_Address_Points/FeatureServer/0",
+  "ingestion_status": "discovery-only",
+  "intended_use": "address geocoding only",
+  "publisher_update_frequency": "unknown",
+  "reuse": {
+    "clearance": "pending publisher terms review",
+    "catalog_license": {
+      "attribution": true,
+      "attribution name": "Hardin County, Kentucky",
+      "presumed": true,
+      "remarks": "https://www.hardincountyky.gov/336/Geographic-Information-Systems-GIS"
+    },
+    "terms_url": null,
+    "publisher_terms_present": false
+  },
+  "checked": "2026-12-07",
+  "title": "2025_Hardin_County_Address_Points",
+  "format": "ArcGIS REST JSON",
+  "publisher_host": "services1.arcgis.com",
+  "field_mapping": {
+    "number": "ADD_NUM2",
+    "street": "ROADNAME",
+    "city": "CITY",
+    "postcode": "ZIPCODE"
+  },
+  "mapping_evidence": "Publisher layer fields checked against OpenAddresses",
+  "metadata_url": "https://services1.arcgis.com/fYwcHOBzInDTQxh0/ArcGIS/rest/services/2025_Hardin_County_Address_Points/FeatureServer/0?f=json",
+  "geometry_type": "esriGeometryPoint",
+  "publisher_credit": null,
+  "publisher_evidence": "https://www.arcgis.com/sharing/rest/portals/fYwcHOBzInDTQxh0?f=json",
+  "publisher_organization": "Hardin County Online GIS",
+  "publisher_portal_key": "HCGO",
+  "count_evidence": "https://services1.arcgis.com/fYwcHOBzInDTQxh0/ArcGIS/rest/services/2025_Hardin_County_Address_Points/FeatureServer/0/query?f=json&where=1%3D1&returnCountOnly=true",
+  "upstream_rows": 59108,
+  "validation": "Public layer metadata, field mapping and positive count verified.",
+  "publisher_item": "https://www.arcgis.com/home/item.html?id=6352da89796a4b129d6f2fd4b270e145"
+}
