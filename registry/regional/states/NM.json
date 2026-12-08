@@ -1,0 +1,47 @@
+{
+  "state": "NM",
+  "catalog_coverage": {
+    "US Census": {
+      "geoid": "35061",
+      "name": "Valencia County",
+      "state": "New Mexico"
+    },
+    "country": "us",
+    "state": "nm",
+    "county": "Valencia"
+  },
+  "catalog_area": "valencia",
+  "catalog_layer": "county",
+  "catalog_path": "sources/us/nm/valencia.json",
+  "catalog_evidence": "https://github.com/openaddresses/openaddresses/blob/08f2201b00b24894417d7b6c276f8e2c49a8d70a/sources/us/nm/valencia.json",
+  "layer_type": "parcels",
+  "endpoint": "https://arcgisce2.co.valencia.nm.us/arcgis/rest/services/GIS_OnlineMap/MapServer/14",
+  "ingestion_status": "discovery-only",
+  "intended_use": "parcel matching",
+  "publisher_update_frequency": "unknown",
+  "reuse": {
+    "clearance": "pending publisher terms review",
+    "catalog_license": {
+      "attribution": true,
+      "attribution name": "Valencia County Assessor's Office",
+      "presumed": true,
+      "remarks": "https://www.valencianm.gov/our-county/assessor/gis/"
+    },
+    "terms_url": null
+  },
+  "checked": "2026-12-07",
+  "title": "Parcels",
+  "format": "ArcGIS REST JSON",
+  "publisher_host": "arcgisce2.co.valencia.nm.us",
+  "field_mapping": {
+    "pid": "UPC"
+  },
+  "mapping_evidence": "Publisher layer fields checked against OpenAddresses",
+  "metadata_url": "https://arcgisce2.co.valencia.nm.us/arcgis/rest/services/GIS_OnlineMap/MapServer/14?f=json",
+  "geometry_type": "esriGeometryPolygon",
+  "publisher_credit": null,
+  "publisher_evidence": "https://arcgisce2.co.valencia.nm.us/arcgis/rest/services/GIS_OnlineMap/MapServer/14?f=json",
+  "count_evidence": "https://arcgisce2.co.valencia.nm.us/arcgis/rest/services/GIS_OnlineMap/MapServer/14/query?f=json&where=1%3D1&returnCountOnly=true",
+  "upstream_rows": 197821,
+  "validation": "Public layer metadata, field mapping and positive count verified."
+}
