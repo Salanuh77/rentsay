@@ -1,0 +1,45 @@
+{
+  "state": "CA",
+  "catalog_coverage": {
+    "US Census": {
+      "geoid": "0622020",
+      "name": "City of Elk Grove",
+      "state": "California"
+    },
+    "country": "us",
+    "state": "ca",
+    "county": "Sacramento",
+    "city": "Elk Grove"
+  },
+  "catalog_area": "city_of_elk_grove",
+  "catalog_layer": "city",
+  "catalog_path": "sources/us/ca/city_of_elk_grove.json",
+  "catalog_evidence": "https://github.com/openaddresses/openaddresses/blob/08f2201b00b24894417d7b6c276f8e2c49a8d70a/sources/us/ca/city_of_elk_grove.json",
+  "layer_type": "parcels",
+  "endpoint": "https://webmaps.elkgrove.gov/arcgis/rest/services/OPEN_DATA_PORTAL/Parcels/MapServer/0",
+  "ingestion_status": "discovery-only",
+  "intended_use": "parcel matching",
+  "publisher_update_frequency": "unknown",
+  "reuse": {
+    "clearance": "pending publisher terms review",
+    "catalog_license": {
+      "url": "https://www.elkgrovecity.org/departments-and-divisions/geographic-information-systems"
+    },
+    "terms_url": "https://www.elkgrovecity.org/departments-and-divisions/geographic-information-systems"
+  },
+  "checked": "2026-12-07",
+  "title": "EG_PARCELS",
+  "format": "ArcGIS REST JSON",
+  "publisher_host": "webmaps.elkgrove.gov",
+  "field_mapping": {
+    "pid": "APN"
+  },
+  "mapping_evidence": "Publisher layer fields checked against OpenAddresses",
+  "metadata_url": "https://webmaps.elkgrove.gov/arcgis/rest/services/OPEN_DATA_PORTAL/Parcels/MapServer/0?f=json",
+  "geometry_type": "esriGeometryPolygon",
+  "publisher_credit": "City of Elk Grove",
+  "publisher_evidence": "https://webmaps.elkgrove.gov/arcgis/rest/services/OPEN_DATA_PORTAL/Parcels/MapServer/0?f=json",
+  "count_evidence": "https://webmaps.elkgrove.gov/arcgis/rest/services/OPEN_DATA_PORTAL/Parcels/MapServer/0/query?f=json&where=1%3D1&returnCountOnly=true",
+  "upstream_rows": 106988,
+  "validation": "Public layer metadata, field mapping and positive count verified."
+}
