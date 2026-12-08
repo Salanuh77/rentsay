@@ -1,0 +1,48 @@
+{
+  "state": "NM",
+  "catalog_coverage": {
+    "US Census": {
+      "geoid": "3502000",
+      "name": "City of Albuquerque",
+      "state": "New Mexico"
+    },
+    "country": "us",
+    "state": "nm",
+    "county": "Bernalillo",
+    "city": "Albuquerque"
+  },
+  "catalog_area": "albuquerque",
+  "catalog_layer": "city",
+  "catalog_path": "sources/us/nm/albuquerque.json",
+  "catalog_evidence": "https://github.com/openaddresses/openaddresses/blob/08f2201b00b24894417d7b6c276f8e2c49a8d70a/sources/us/nm/albuquerque.json",
+  "layer_type": "addresses",
+  "endpoint": "https://coageo.cabq.gov/cabqgeo/rest/services/public/Address_Points/MapServer/0",
+  "ingestion_status": "discovery-only",
+  "intended_use": "address geocoding only",
+  "publisher_update_frequency": "unknown",
+  "reuse": {
+    "clearance": "pending publisher terms review",
+    "catalog_license": null,
+    "terms_url": null
+  },
+  "checked": "2026-12-07",
+  "title": "Address Points",
+  "format": "ArcGIS REST JSON",
+  "publisher_host": "coageo.cabq.gov",
+  "field_mapping": {
+    "number": "STREETNUMBER",
+    "street": [
+      "STREETNAME",
+      "STREETDESIGNATION",
+      "STREETQUADRANT"
+    ]
+  },
+  "mapping_evidence": "Publisher layer fields checked against OpenAddresses",
+  "metadata_url": "https://coageo.cabq.gov/cabqgeo/rest/services/public/Address_Points/MapServer/0?f=json",
+  "geometry_type": "esriGeometryPoint",
+  "publisher_credit": null,
+  "publisher_evidence": "https://coageo.cabq.gov/cabqgeo/rest/services/public/Address_Points/MapServer/0?f=json",
+  "count_evidence": "https://coageo.cabq.gov/cabqgeo/rest/services/public/Address_Points/MapServer/0/query?f=json&where=1%3D1&returnCountOnly=true",
+  "upstream_rows": 257610,
+  "validation": "Public layer metadata, field mapping and positive count verified."
+}
