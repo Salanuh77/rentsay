@@ -20,6 +20,8 @@ Anonymous public catalog searches, profiles, albums, coverage, stats and read-on
 
 On the writer run `SELECT application_name,state,sync_state,pg_wal_lsn_diff(pg_current_wal_flush_lsn(),replay_lsn) AS lag_bytes FROM pg_stat_replication;`. On each reader run `SELECT pg_is_in_recovery(),current_setting('transaction_read_only'),pg_last_wal_replay_lsn();`. Check disk headroom on both the writer and reader volumes during a large import. Each reader has a maximum of three API connections per API instance.
 
+An interrupted base backup leaves a staging directory under the reader mount. Startup pauses until that exact partial copy has been inspected and moved aside. Repeated automatic restarts cannot consume additional backup space.
+
 To drain a reader, remove its host from the list and recreate the API. If a reader misses required WAL and cannot catch up, stop that reader and archive its exact `reader-N/18/docker` directory on storage with sufficient capacity. Confirm the old data and standby identity before moving anything. Leave the mount root and credentials in place. Restart only that container to take a fresh base backup. Restore its API hostname after replay catches up. To disable all routing to readers, clear both reader options and recreate the API. Continue monitoring the primary when public reads fall back.
 
 The isolated integration proof runs with `python deploy/replicas/proof.py --pg-bin <postgres-18-bin>` using a non-root account with Go installed. It creates a writer and two independent base backups, exercises actual read-only SQL, write replay, signed-in consistency, paused and stopped standbys and a GraphQL writer retry, then shuts down its temporary clusters.
