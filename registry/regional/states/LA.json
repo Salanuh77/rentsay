@@ -1,0 +1,47 @@
+{
+  "state": "LA",
+  "catalog_coverage": {
+    "US Census": {
+      "geoid": "22005",
+      "name": "Ascension Parish",
+      "state": "Louisiana"
+    },
+    "country": "us",
+    "state": "la",
+    "county": "Ascension"
+  },
+  "catalog_area": "ascension",
+  "catalog_layer": "county",
+  "catalog_path": "sources/us/la/ascension.json",
+  "catalog_evidence": "https://github.com/openaddresses/openaddresses/blob/08f2201b00b24894417d7b6c276f8e2c49a8d70a/sources/us/la/ascension.json",
+  "layer_type": "parcels",
+  "endpoint": "https://gis.ascensionparishla.gov/server/rest/services/AssessorData/Assessor_Parcels/FeatureServer/317",
+  "ingestion_status": "discovery-only",
+  "intended_use": "parcel matching",
+  "publisher_update_frequency": "unknown",
+  "reuse": {
+    "clearance": "pending publisher terms review",
+    "catalog_license": {
+      "attribution": true,
+      "attribution name": "Ascension Parish Government",
+      "presumed": true,
+      "remarks": "https://gis.ascensionparishla.gov/"
+    },
+    "terms_url": null
+  },
+  "checked": "2026-12-07",
+  "title": "Parcels",
+  "format": "ArcGIS REST JSON",
+  "publisher_host": "gis.ascensionparishla.gov",
+  "field_mapping": {
+    "pid": "PN_Join"
+  },
+  "mapping_evidence": "Publisher layer fields checked against OpenAddresses",
+  "metadata_url": "https://gis.ascensionparishla.gov/server/rest/services/AssessorData/Assessor_Parcels/FeatureServer/317?f=json",
+  "geometry_type": "esriGeometryPolygon",
+  "publisher_credit": null,
+  "publisher_evidence": "https://gis.ascensionparishla.gov/server/rest/services/AssessorData/Assessor_Parcels/FeatureServer/317?f=json",
+  "count_evidence": "https://gis.ascensionparishla.gov/server/rest/services/AssessorData/Assessor_Parcels/FeatureServer/317/query?f=json&where=1%3D1&returnCountOnly=true",
+  "upstream_rows": 59958,
+  "validation": "Public layer metadata, field mapping and positive count verified."
+}
