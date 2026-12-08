@@ -36,12 +36,19 @@ type EvidenceCleanup struct {
 }
 
 type HousingViolation struct {
-	ID          int64       `json:"id"`
-	PropertyID  int64       `json:"property_id"`
-	SourceID    string      `json:"source_id"`
-	ExternalID  string      `json:"external_id"`
-	Description string      `json:"description"`
-	Issued      pgtype.Date `json:"issued"`
+	ID              int64              `json:"id"`
+	PropertyID      int64              `json:"property_id"`
+	SourceID        string             `json:"source_id"`
+	ExternalID      string             `json:"external_id"`
+	Description     string             `json:"description"`
+	Issued          pgtype.Date        `json:"issued"`
+	ProcessedOn     pgtype.Date        `json:"processed_on"`
+	ResolvedOn      pgtype.Date        `json:"resolved_on"`
+	SourceStatus    pgtype.Text        `json:"source_status"`
+	SourceUpdatedAt pgtype.Timestamptz `json:"source_updated_at"`
+	CaseStatus      pgtype.Text        `json:"case_status"`
+	SourceCaseID    pgtype.Int8        `json:"source_case_id"`
+	ViolationCode   pgtype.Text        `json:"violation_code"`
 }
 
 type IngestionJob struct {
@@ -215,6 +222,26 @@ type SourceRecord struct {
 	PropertyID int64  `json:"property_id"`
 	Hash       string `json:"hash"`
 	SeenRun    int64  `json:"seen_run"`
+}
+
+type StaffMailOutbox struct {
+	ID         pgtype.UUID        `json:"id"`
+	Kind       string             `json:"kind"`
+	TargetID   int64              `json:"target_id"`
+	Generation int64              `json:"generation"`
+	State      string             `json:"state"`
+	Attempts   int32              `json:"attempts"`
+	Due        pgtype.Timestamptz `json:"due"`
+	Lease      pgtype.UUID        `json:"lease"`
+	CreatedAt  pgtype.Timestamptz `json:"created_at"`
+	FinishedAt pgtype.Timestamptz `json:"finished_at"`
+	LastError  pgtype.Text        `json:"last_error"`
+}
+
+type StaffMailRoute struct {
+	Singleton   bool   `json:"singleton"`
+	DeliveryKey string `json:"delivery_key"`
+	Generation  int64  `json:"generation"`
 }
 
 type VerificationRecord struct {

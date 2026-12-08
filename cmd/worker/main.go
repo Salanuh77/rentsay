@@ -3,6 +3,7 @@ package main
 import (
 	"context"
 	"github.com/Salanuh77/landlord-atlas/internal/ingest"
+	"github.com/Salanuh77/landlord-atlas/internal/mailnotify"
 	"github.com/Salanuh77/landlord-atlas/internal/privateobjects"
 	"github.com/Salanuh77/landlord-atlas/internal/runtime"
 	"github.com/Salanuh77/landlord-atlas/registry"
@@ -38,6 +39,14 @@ func main() {
 			bucket.Run(ctx, p)
 		}
 	}()
+	mailConfig, mailErr := mailnotify.Environment()
+	if mailErr != nil {
+		log.Printf("Staff email disabled: %v", mailErr)
+		mailConfig = mailnotify.Config{}
+	}
+	mailStopped := make(chan struct{})
+	go func() { defer close(mailStopped); mailnotify.Worker{DB: p, Config: mailConfig}.Run(ctx) }()
 	w.Run(ctx, 3)
+	<-mailStopped
 	<-done
 }

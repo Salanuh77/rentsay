@@ -8,3 +8,9 @@ GRANT SELECT ON spatial_ref_sys TO atlas_worker,atlas_api;
 GRANT USAGE,SELECT ON ALL SEQUENCES IN SCHEMA public TO atlas_api,atlas_worker;
 
 GRANT SELECT,INSERT,UPDATE,DELETE ON evidence_cleanup TO atlas_api,atlas_worker;
+GRANT SELECT ON ingestion_jobs TO atlas_api;
+
+GRANT SELECT ON staff_mail_route TO atlas_api,atlas_worker;
+GRANT INSERT(kind,target_id,generation) ON staff_mail_outbox TO atlas_api;
+GRANT UPDATE(delivery_key,generation) ON staff_mail_route TO atlas_worker;
+GRANT SELECT,UPDATE,DELETE ON staff_mail_outbox TO atlas_worker;
