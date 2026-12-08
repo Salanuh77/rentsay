@@ -1,0 +1,61 @@
+{
+  "state": "OK",
+  "catalog_coverage": {
+    "US Census": {
+      "geoid": "4051150",
+      "name": "City of Newcastle",
+      "state": "Oklahoma"
+    },
+    "country": "us",
+    "state": "ok",
+    "city": "Newcastle"
+  },
+  "catalog_area": "city_of_newcastle",
+  "catalog_layer": "city",
+  "catalog_path": "sources/us/ok/city_of_newcastle.json",
+  "catalog_evidence": "https://github.com/openaddresses/openaddresses/blob/08f2201b00b24894417d7b6c276f8e2c49a8d70a/sources/us/ok/city_of_newcastle.json",
+  "layer_type": "addresses",
+  "endpoint": "https://services8.arcgis.com/Tkj64juGWKKHPp01/arcgis/rest/services/County_Addresses/FeatureServer/0",
+  "ingestion_status": "discovery-only",
+  "intended_use": "address geocoding only",
+  "publisher_update_frequency": "unknown",
+  "reuse": {
+    "clearance": "pending publisher terms review",
+    "catalog_license": {
+      "attribution": true,
+      "attribution name": "City of Newcastle, Oklahoma",
+      "presumed": true,
+      "remarks": "https://newcastleok.gov/services/planning-and-zoning/city-maps"
+    },
+    "terms_url": null,
+    "publisher_terms_present": false
+  },
+  "checked": "2026-12-07",
+  "title": "Addresses_County",
+  "format": "ArcGIS REST JSON",
+  "publisher_host": "services8.arcgis.com",
+  "field_mapping": {
+    "number": "Address",
+    "street": [
+      "PreDir",
+      "Street",
+      "StreetType",
+      "SufDir"
+    ],
+    "city": "City",
+    "district": "County",
+    "region": "State",
+    "postcode": "Zipcode"
+  },
+  "mapping_evidence": "Publisher layer fields checked against OpenAddresses",
+  "metadata_url": "https://services8.arcgis.com/Tkj64juGWKKHPp01/arcgis/rest/services/County_Addresses/FeatureServer/0?f=json",
+  "geometry_type": "esriGeometryPoint",
+  "publisher_credit": null,
+  "publisher_evidence": "https://www.arcgis.com/sharing/rest/portals/Tkj64juGWKKHPp01?f=json",
+  "publisher_organization": "City of Newcastle",
+  "publisher_portal_key": "newcastleplan",
+  "count_evidence": "https://services8.arcgis.com/Tkj64juGWKKHPp01/arcgis/rest/services/County_Addresses/FeatureServer/0/query?f=json&where=1%3D1&returnCountOnly=true",
+  "upstream_rows": 7233,
+  "validation": "Public layer metadata, field mapping and positive count verified.",
+  "publisher_item": "https://www.arcgis.com/home/item.html?id=18307567044445f9a031ba91de2c5400"
+}
