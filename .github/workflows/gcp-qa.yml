@@ -55,6 +55,10 @@ jobs:
         with: {go-version-file: go.mod, cache: false}
       - uses: actions/setup-node@v4
         with: {node-version: '22'}
+      - name: Install browser test dependencies
+        id: browser_deps
+        working-directory: web
+        run: npm ci --no-fund
       - name: Verify licensed bulk and government data adapters
         run: |
           python3 -m venv "$RUNNER_TEMP/source-tests"
@@ -76,20 +80,22 @@ jobs:
           done
           go test -race -count=1 ./acceptance -run '^TestTenantPhotoPrivateStore$'
       - name: Build the site and run JavaScript unit tests
+        if: (success() || failure()) && steps.browser_deps.outcome == 'success'
+        id: web_build
         working-directory: web
         run: |
-          npm ci --no-fund
           npm test
           npm run build
       - name: Exercise desktop and mobile flows in Google Chrome
+        if: (success() || failure()) && steps.web_build.outcome == 'success'
         working-directory: web
         run: npm run test:e2e -- --reporter=list,html
       - name: Exercise the live site in Google Chrome
-        if: success() || failure()
+        if: (success() || failure()) && steps.browser_deps.outcome == 'success'
         working-directory: web
         run: npm run test:pilot -- --reporter=list
       - name: Inspect accessibility, layout and runtime with Chrome DevTools
-        if: success() || failure()
+        if: (success() || failure()) && steps.browser_deps.outcome == 'success'
         run: node .agents/skills/rentsay-browser-qa/scripts/audit.mjs --url https://rentsay.com --out .local/qa-cdp
       - name: Exercise three isolated virtual desktops with native input and CDP
         if: success() || failure()
