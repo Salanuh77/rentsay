@@ -23,11 +23,17 @@ jobs:
         run: |
           vm='https://compute.googleapis.com/compute/v1/projects/rentsay-prod-297256085/zones/us-central1-a/instances/rentsay-qa'
           token=$(gcloud auth print-access-token)
-          for attempt in $(seq 1 20); do
+          starts=0
+          for attempt in $(seq 1 32); do
             status=$(curl -fsS -H "Authorization: Bearer $token" "$vm" | jq -re .status)
             case "$status" in
-              RUNNING|STAGING|PROVISIONING) exit 0 ;;
-              TERMINATED) curl -fsS -X POST -H "Authorization: Bearer $token" "$vm/start" | jq -re .name; exit 0 ;;
+              RUNNING) exit 0 ;;
+              TERMINATED)
+                if (( starts >= 2 )); then echo 'QA capacity unavailable in this zone' >&2; exit 1; fi
+                curl -fsS -X POST -H "Authorization: Bearer $token" "$vm/start" | jq -re .name
+                starts=$((starts+1))
+                sleep 10
+                ;;
             esac
             sleep 5
           done
