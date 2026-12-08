@@ -1,0 +1,51 @@
+{
+  "state": "ID",
+  "catalog_coverage": {
+    "US Census": {
+      "geoid": "16035",
+      "name": "Clearwater County",
+      "state": "Idaho"
+    },
+    "country": "us",
+    "state": "id",
+    "county": "Clearwater"
+  },
+  "catalog_area": "clearwater",
+  "catalog_layer": "county",
+  "catalog_path": "sources/us/id/clearwater.json",
+  "catalog_evidence": "https://github.com/openaddresses/openaddresses/blob/08f2201b00b24894417d7b6c276f8e2c49a8d70a/sources/us/id/clearwater.json",
+  "layer_type": "parcels",
+  "endpoint": "https://services2.arcgis.com/bkAz0G7Qq4dmkYCg/arcgis/rest/services/ParcelService/FeatureServer/0",
+  "ingestion_status": "discovery-only",
+  "intended_use": "parcel matching",
+  "publisher_update_frequency": "unknown",
+  "reuse": {
+    "clearance": "pending publisher terms review",
+    "catalog_license": {
+      "attribution": true,
+      "attribution name": "Clearwater County",
+      "presumed": true,
+      "remarks": "https://www.clearwatercounty.org/departments/gis_and_mapping/gis_disclaimer.php"
+    },
+    "terms_url": null,
+    "publisher_terms_present": false
+  },
+  "checked": "2026-12-07",
+  "title": "Parcel",
+  "format": "ArcGIS REST JSON",
+  "publisher_host": "services2.arcgis.com",
+  "field_mapping": {
+    "pid": "PARCEL_ID"
+  },
+  "mapping_evidence": "Publisher layer fields checked against OpenAddresses",
+  "metadata_url": "https://services2.arcgis.com/bkAz0G7Qq4dmkYCg/arcgis/rest/services/ParcelService/FeatureServer/0?f=json",
+  "geometry_type": "esriGeometryPolygon",
+  "publisher_credit": null,
+  "publisher_evidence": "https://www.arcgis.com/sharing/rest/portals/bkAz0G7Qq4dmkYCg?f=json",
+  "publisher_organization": "Clearwater County",
+  "publisher_portal_key": "ClearwaterCounty",
+  "count_evidence": "https://services2.arcgis.com/bkAz0G7Qq4dmkYCg/arcgis/rest/services/ParcelService/FeatureServer/0/query?f=json&where=1%3D1&returnCountOnly=true",
+  "upstream_rows": 11386,
+  "validation": "Public layer metadata, field mapping and positive count verified.",
+  "publisher_item": "https://www.arcgis.com/home/item.html?id=034a01856f874c25b8f501d86aca415f"
+}
