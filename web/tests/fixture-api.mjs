@@ -1,5 +1,6 @@
 // Process-local fixtures for browser tests. Production builds do not import this file.
 import http from "node:http";
+import { fixtureAlbum } from "./fixture-album.mjs";
 const accounts = new Map([
   [
     "1",
@@ -122,7 +123,9 @@ http
       status = s;
       payload = data;
     };
-    if (req.method === "GET" && u.pathname === "/api/health")
+    const album = fixtureAlbum(u, landlord, property);
+    if (album) payload=album;
+    else if (req.method === "GET" && u.pathname === "/api/health")
       payload = { ok: true };
     else if (
       u.pathname === "/api/sponsorship-inquiries" &&

@@ -74,7 +74,9 @@ test("photographed properties are discoverable with source and license on their 
     .getByRole("link", { name: "Fixture Housing Cooperative", exact: true })
     .click();
   await expect(
-    page.locator("#portfolio").getByRole("img", { name: alt }),
+    page
+      .getByRole("region", { name: "Portfolio photos", exact: true })
+      .getByRole("img", { name: alt }),
   ).toBeVisible();
   await page.goto("/properties/42");
   await expect(

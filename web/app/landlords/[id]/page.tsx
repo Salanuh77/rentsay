@@ -9,9 +9,8 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { PortfolioMap } from "@/components/PortfolioMap";
-import { PropertyPhoto } from "@/components/PropertyPhoto";
-import { AerialPhoto } from "@/components/AerialPhoto";
-import { creditedPhotos } from "@/lib/photos.mjs";
+import { PortfolioAlbumPreview } from "@/components/PortfolioAlbumPreview";
+import { loadAlbum } from "@/lib/portfolio-album-data";
 import { ResponseForm } from "@/components/ResponseForm";
 import { ServiceState } from "@/components/ServiceState";
 import { read } from "@/lib/server";
@@ -43,11 +42,12 @@ export default async function Page({
   const query = new URLSearchParams();
   if (p.property_cursor) query.set("property_cursor", p.property_cursor);
   if (p.review_cursor) query.set("review_cursor", p.review_cursor);
-  const [{ data, status }, linked] = await Promise.all([
+  const [{ data, status }, linked, album] = await Promise.all([
     read<Profile>("/landlords/" + id + "?" + query),
     read<{ items: { id: number; name: string; kind: string }[] }>(
       "/landlords/" + id + "/linked",
     ),
+    loadAlbum(id, "photos", "all", 1),
   ]);
   if (status === 404) notFound();
   if (!data)
@@ -87,6 +87,7 @@ export default async function Page({
           </Link>
         )}
       </div>
+      <PortfolioAlbumPreview id={id} album={album} />
       <nav className="profileTabs" aria-label="Profile sections">
         <a href="#portfolio">Property portfolio</a>
         <a href="#reviews">Tenant reviews</a>
@@ -148,20 +149,6 @@ export default async function Page({
                     )}
                     <small>Observed {dateText(r.observed_at)}</small>
                   </div>
-                  {creditedPhotos(r.photos)[0] ? (
-                    <div className="portfolioPhoto">
-                      <PropertyPhoto
-                        photo={creditedPhotos(r.photos)[0]}
-                        property={r}
-                      />
-                    </div>
-                  ) : i === 0 &&
-                    Number.isFinite(r.lat) &&
-                    Number.isFinite(r.lon) ? (
-                    <div className="portfolioAerial">
-                      <AerialPhoto property={r} />
-                    </div>
-                  ) : null}
                 </article>
               ))}
             </div>

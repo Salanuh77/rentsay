@@ -1,0 +1,260 @@
+.album,
+.preview,
+.previewEmpty {
+  color: var(--ink, #202422);
+  min-width: 0;
+}
+.album {
+  max-width: 1220px;
+  padding-bottom: 4rem;
+}
+.album h1 {
+  margin: 0.6rem 0 1.1rem;
+  font-size: clamp(2rem, 4vw, 3.3rem);
+  line-height: 1.08;
+}
+.back,
+.primaryLink,
+.addressEntry > a,
+.place a,
+.empty a,
+.previewText > a,
+.previewEmpty a,
+.mapped > a {
+  color: var(--action, #125b48);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+.preview {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 3vw, 2.5rem);
+  padding: 1rem 0;
+  border-block: 1px solid var(--line, #dce0de);
+  margin: 0.75rem 0;
+}
+.previewImage {
+  flex: 0 1 260px;
+  min-width: 0;
+}
+.previewImage :global(.photoFrame) {
+  aspect-ratio: 16/9;
+  border-radius: 3px;
+  background: #eef0ed;
+}
+.previewImage :global(.photoFrame) img,
+.fullPhoto :global(.photoFrame) img {
+  object-fit: contain;
+}
+.previewImage figure {
+  margin: 0 !important;
+}
+.previewText {
+  display: grid;
+  justify-items: start;
+  gap: 0.45rem;
+  min-width: 0;
+}
+.previewText h2,
+.empty h2,
+.index h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  line-height: 1.2;
+}
+.previewText span,
+.addressEntry small,
+.place p,
+.notice,
+.previewEmpty span,
+.empty p {
+  color: var(--soft, #53605a);
+}
+.previewText .primaryLink {
+  font-weight: 700;
+  margin-top: 0.5rem;
+}
+.previewEmpty {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  align-items: baseline;
+  padding: 1rem 0;
+  border-block: 1px solid var(--line, #dce0de);
+}
+.filters {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--line, #dce0de);
+  padding-bottom: 0.75rem;
+}
+.filters nav,
+.controls,
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+.filters a,
+.controls button,
+.more,
+.choice {
+  padding: 0.55rem 0.8rem;
+  min-height: 42px;
+  background: white;
+  color: var(--action, #125b48);
+  border: 1px solid var(--line, #ccd3cf);
+  border-radius: 3px;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+.filters a[aria-current="page"] {
+  color: white;
+  background: var(--action, #125b48);
+  border-color: var(--action, #125b48);
+}
+.albumGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 2.1fr) minmax(220px, 0.85fr);
+  gap: clamp(1.25rem, 4vw, 3.5rem);
+  margin-top: 1.2rem;
+}
+.viewer,
+.index {
+  min-width: 0;
+}
+.viewer:focus-visible {
+  outline: 2px solid var(--action, #125b48);
+  outline-offset: 4px;
+}
+.viewerBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.9rem;
+}
+.controls button {
+  font-size: 1.25rem;
+  min-width: 44px;
+}
+.controls button:disabled,
+.more:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.place {
+  margin: 0.65rem 0 1rem;
+  overflow-wrap: anywhere;
+}
+.place h2 {
+  margin: 0;
+  font-size: clamp(1.15rem, 3vw, 1.65rem);
+  line-height: 1.2;
+}
+.place p,
+.fullPhoto > p,
+.empty p {
+  margin: 0.35rem 0;
+  font-size: 0.95rem;
+}
+.fullPhoto :global(.photoFrame) {
+  background: #eef0ed;
+  aspect-ratio: 4/3;
+  max-height: 68vh;
+  border-radius: 3px;
+}
+.index {
+  border-left: 1px solid var(--line, #dce0de);
+  padding-left: 1.25rem;
+}
+.addressEntry {
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--line, #dce0de);
+  display: grid;
+  gap: 0.3rem;
+  overflow-wrap: anywhere;
+}
+.choices {
+  margin-top: 0.25rem;
+}
+.choice {
+  position: relative;
+  min-width: 64px;
+  padding: 0.2rem;
+  line-height: 1;
+}
+.choice img {
+  display: block;
+  height: 44px;
+  width: 66px;
+  object-fit: contain;
+  background: #f2f3f2;
+}
+.choice img[hidden] {
+  display: none;
+}
+.choice span {
+  font-size: 0.72rem;
+  position: absolute;
+  bottom: 3px;
+  right: 3px;
+  padding: 0.15rem 0.3rem;
+  color: white;
+  background: #222;
+}
+.choice[aria-pressed="true"] {
+  outline: 2px solid var(--action, #125b48);
+  outline-offset: 1px;
+}
+.more {
+  margin-top: 1rem;
+}
+.mapped h3 {
+  font-size: 1.1rem;
+  margin-bottom: 0.3rem;
+}
+.mapped figure {
+  margin-top: 0.45rem !important;
+}
+.empty {
+  padding: 2rem 0;
+}
+@media (max-width: 720px) {
+  .albumGrid {
+    grid-template-columns: 1fr;
+  }
+  .index {
+    padding: 1rem 0 0;
+    border-left: 0;
+    border-top: 1px solid var(--line, #dce0de);
+  }
+  .controls button,
+  .filters a,
+  .more,
+  .choice {
+    min-height: 44px;
+  }
+  .previewImage {
+    flex-basis: 42%;
+  }
+}
+@media (max-width: 440px) {
+  .preview {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .previewImage {
+    max-width: 260px;
+  }
+  .filters {
+    gap: 0.5rem;
+  }
+  .filters a {
+    padding: 0.5rem 0.55rem;
+    font-size: 0.9rem;
+  }
+}
