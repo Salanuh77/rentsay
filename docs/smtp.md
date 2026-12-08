@@ -1,4 +1,12 @@
-# Staff moderation email with Google Workspace
+# Account verification and staff email
+
+## RentSay account email
+
+The production worker sends tenant verification mail from `accounts@rentsay.com` through the verified RentSay domain in Resend. It uses STARTTLS on port 587 with a sending key limited to that domain. The private support group received one signup email on December 8, 2026 and the signed-in test account confirmed it. Secret Manager holds the SMTP key and separate Google OAuth credentials. The VM reads its restricted runtime configuration. [Resend SMTP](https://resend.com/docs/send-with-smtp)
+
+RentSay registered its Google OAuth client and free Resend account with the support group under the approved provider agreements. [Google API Services User Data Policy](https://developers.google.com/terms/api-services-user-data-policy) · [Resend terms](https://resend.com/legal/terms-of-service) · [Resend acceptable use](https://resend.com/legal/acceptable-use)
+
+## Optional staff moderation mail
 
 The Go worker can email one configured staff mailbox or distribution group when a tenant review, landlord response or moderation request enters the queue. Delivery is off by default. Messages contain a generic staff instruction, the configured sender and recipient, and an opaque Message-ID. Submission text, tenant aliases, case IDs, property addresses and verification documents stay inside the application.
 
