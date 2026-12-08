@@ -1,0 +1,43 @@
+{
+  "state": "DE",
+  "catalog_coverage": {
+    "US Census": {
+      "geoid": "1021200",
+      "name": "City of Dover",
+      "state": "Delaware"
+    },
+    "country": "us",
+    "state": "de",
+    "city": "Dover"
+  },
+  "catalog_area": "city_of_dover",
+  "catalog_layer": "city",
+  "catalog_path": "sources/us/de/city_of_dover.json",
+  "catalog_evidence": "https://github.com/openaddresses/openaddresses/blob/08f2201b00b24894417d7b6c276f8e2c49a8d70a/sources/us/de/city_of_dover.json",
+  "layer_type": "addresses",
+  "endpoint": "https://gis.dover.de.us/arcgis/rest/services/Address_Labels/MapServer/2",
+  "ingestion_status": "discovery-only",
+  "intended_use": "address geocoding only",
+  "publisher_update_frequency": "unknown",
+  "reuse": {
+    "clearance": "pending publisher terms review",
+    "catalog_license": null,
+    "terms_url": null
+  },
+  "checked": "2026-12-07",
+  "title": "Addresses",
+  "format": "ArcGIS REST JSON",
+  "publisher_host": "gis.dover.de.us",
+  "field_mapping": {
+    "number": "STREET_NUM",
+    "street": "STREET"
+  },
+  "mapping_evidence": "Publisher layer fields checked against OpenAddresses",
+  "metadata_url": "https://gis.dover.de.us/arcgis/rest/services/Address_Labels/MapServer/2?f=json",
+  "geometry_type": "esriGeometryPolygon",
+  "publisher_credit": null,
+  "publisher_evidence": "https://gis.dover.de.us/arcgis/rest/services/Address_Labels/MapServer/2?f=json",
+  "count_evidence": "https://gis.dover.de.us/arcgis/rest/services/Address_Labels/MapServer/2/query?f=json&where=1%3D1&returnCountOnly=true",
+  "upstream_rows": 12573,
+  "validation": "Public layer metadata, field mapping and positive count verified."
+}
