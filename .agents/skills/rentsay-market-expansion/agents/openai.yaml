@@ -1,0 +1,4 @@
+interface:
+  display_name: "RentSay Market Expansion"
+  short_description: "Qualify public records for a new rental market"
+  default_prompt: "Use $rentsay-market-expansion to assess a new city for documented rental coverage."
