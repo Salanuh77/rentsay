@@ -10,3 +10,5 @@ Start with the [delivery workflow](CONTEXT.md). Use the [interface contract](wor
 - [Release](work/03_release/CONTEXT.md)
 
 Use the [RentSay interface guide](DESIGN.md) for renter-facing changes.
+
+For work started from Codex Cloud or a phone, the same lane contracts apply. GitHub verifies proposed changes and the [overnight GCP workflow](docs/gcp-qa.md) runs the browser and database suites independently. Operators working directly on a VM have [separate tmux sessions and private QA desktops](docs/agent-sessions.md).

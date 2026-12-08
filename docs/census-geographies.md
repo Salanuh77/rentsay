@@ -6,6 +6,8 @@ The default annual reference is the Census Bureau's 2025 national cartographic r
 
 ## Import jobs
 
+The pilot also schedules national county subdivisions, metropolitan and micropolitan areas, ZIP Code Tabulation Areas, tracts and block groups for 08:17 UTC on the tenth of each month. Each source commits independently. The job defers the next layer if the shared data disk has less than 6 GiB free. The public layer registry reports which imports have completed. [Live source registry](https://rentsay.com/api/geographies/layers)
+
 On the Compose pilot, apply migrations and grants before running the monthly job for the first time. The optional Census container uses the worker database role. Each job fetches only the requested layers.
 
 ```sh
