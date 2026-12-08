@@ -1,0 +1,45 @@
+{
+  "state": "VT",
+  "catalog_coverage": {
+    "US Census": {
+      "geoid": "50",
+      "state": "Vermont"
+    },
+    "country": "us",
+    "state": "vt"
+  },
+  "catalog_area": "statewide",
+  "catalog_layer": "state",
+  "catalog_path": "sources/us/vt/statewide.json",
+  "catalog_evidence": "https://github.com/openaddresses/openaddresses/blob/08f2201b00b24894417d7b6c276f8e2c49a8d70a/sources/us/vt/statewide.json",
+  "layer_type": "parcels",
+  "endpoint": "https://services1.arcgis.com/BkFxaEFNwHqX3tAw/arcgis/rest/services/FS_VCGI_OPENDATA_Cadastral_VTPARCELS_poly_standardized_parcels_SP_v1/FeatureServer/0",
+  "ingestion_status": "discovery-only",
+  "intended_use": "parcel matching",
+  "publisher_update_frequency": "unknown",
+  "reuse": {
+    "clearance": "pending publisher terms review",
+    "catalog_license": "https://vcgi.vermont.gov/sites/vcgi/files/warehouse/VCGI_Warranty_Copyright_Notice_2013.pdf",
+    "terms_url": "https://www.arcgis.com/home/item.html?id=09cf47e1cf82465e99164762a04f3ce6",
+    "publisher_terms_present": true,
+    "terms_excerpt": "This data layer is not a legal survey. It is not a legal conveyance or description of property"
+  },
+  "checked": "2026-12-07",
+  "title": "FS_VCGI_OPENDATA_Cadastral_VTPARCELS_poly_standardized_parcels_SP_v1",
+  "format": "ArcGIS REST JSON",
+  "publisher_host": "services1.arcgis.com",
+  "field_mapping": {
+    "pid": "SPAN"
+  },
+  "mapping_evidence": "Publisher layer fields checked against OpenAddresses",
+  "metadata_url": "https://services1.arcgis.com/BkFxaEFNwHqX3tAw/arcgis/rest/services/FS_VCGI_OPENDATA_Cadastral_VTPARCELS_poly_standardized_parcels_SP_v1/FeatureServer/0?f=json",
+  "geometry_type": "esriGeometryPolygon",
+  "publisher_credit": "Vermont municipalities.",
+  "publisher_evidence": "https://www.arcgis.com/sharing/rest/portals/BkFxaEFNwHqX3tAw?f=json",
+  "publisher_organization": "VT Center for Geographic Information",
+  "publisher_portal_key": "VCGI",
+  "count_evidence": "https://services1.arcgis.com/BkFxaEFNwHqX3tAw/arcgis/rest/services/FS_VCGI_OPENDATA_Cadastral_VTPARCELS_poly_standardized_parcels_SP_v1/FeatureServer/0/query?f=json&where=1%3D1&returnCountOnly=true",
+  "upstream_rows": 344221,
+  "validation": "Public layer metadata, field mapping and positive count verified.",
+  "publisher_item": "https://www.arcgis.com/home/item.html?id=09cf47e1cf82465e99164762a04f3ce6"
+}
