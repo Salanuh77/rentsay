@@ -1,0 +1,10 @@
+{
+  "state": "IN",
+  "feed": "public-developments",
+  "publisher_item": "https://www.arcgis.com/home/item.html?id=5c96143f79c940a0a8cedae99a1ac562",
+  "publisher_modified": "2026-10-25T22:06:16+00:00",
+  "checked": "2026-12-07",
+  "upstream_records": 89,
+  "where": "STD_ST='IN' AND (1=1)",
+  "enabled": true
+}
