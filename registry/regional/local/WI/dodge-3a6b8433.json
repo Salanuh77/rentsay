@@ -1,0 +1,42 @@
+{
+  "state": "WI",
+  "catalog_coverage": {
+    "US Census": {
+      "geoid": "55027",
+      "name": "Dodge County",
+      "state": "Wisconsin"
+    },
+    "country": "us",
+    "state": "wi",
+    "county": "Dodge"
+  },
+  "catalog_area": "dodge",
+  "catalog_layer": "county",
+  "catalog_path": "sources/us/wi/dodge.json",
+  "catalog_evidence": "https://github.com/openaddresses/openaddresses/blob/08f2201b00b24894417d7b6c276f8e2c49a8d70a/sources/us/wi/dodge.json",
+  "layer_type": "parcels",
+  "endpoint": "https://geo2.co.dodge.wi.us/arcgis/rest/services/Layers/Property_Civil/MapServer/11",
+  "ingestion_status": "discovery-only",
+  "intended_use": "parcel matching",
+  "publisher_update_frequency": "unknown",
+  "reuse": {
+    "clearance": "pending publisher terms review",
+    "catalog_license": null,
+    "terms_url": null
+  },
+  "checked": "2026-12-07",
+  "title": "Parcel Boundaries",
+  "format": "ArcGIS REST JSON",
+  "publisher_host": "geo2.co.dodge.wi.us",
+  "field_mapping": {
+    "pid": "GISPIN"
+  },
+  "mapping_evidence": "Publisher layer fields checked against OpenAddresses",
+  "metadata_url": "https://geo2.co.dodge.wi.us/arcgis/rest/services/Layers/Property_Civil/MapServer/11?f=json",
+  "geometry_type": "esriGeometryPolygon",
+  "publisher_credit": null,
+  "publisher_evidence": "https://geo2.co.dodge.wi.us/arcgis/rest/services/Layers/Property_Civil/MapServer/11?f=json",
+  "count_evidence": "https://geo2.co.dodge.wi.us/arcgis/rest/services/Layers/Property_Civil/MapServer/11/query?f=json&where=1%3D1&returnCountOnly=true",
+  "upstream_rows": 54374,
+  "validation": "Public layer metadata, field mapping and positive count verified."
+}
