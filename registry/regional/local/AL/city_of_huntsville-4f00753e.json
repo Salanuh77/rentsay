@@ -1,0 +1,42 @@
+{
+  "state": "AL",
+  "catalog_coverage": {
+    "US Census": {
+      "geoid": "0137000",
+      "name": "City of Huntsville",
+      "state": "Alabama"
+    },
+    "country": "us",
+    "state": "al",
+    "city": "Huntsville"
+  },
+  "catalog_area": "city_of_huntsville",
+  "catalog_layer": "city",
+  "catalog_path": "sources/us/al/city_of_huntsville.json",
+  "catalog_evidence": "https://github.com/openaddresses/openaddresses/blob/08f2201b00b24894417d7b6c276f8e2c49a8d70a/sources/us/al/city_of_huntsville.json",
+  "layer_type": "parcels",
+  "endpoint": "https://maps.huntsvilleal.gov/server/rest/services/Boundaries/CombinedParcels/MapServer/8",
+  "ingestion_status": "discovery-only",
+  "intended_use": "parcel matching",
+  "publisher_update_frequency": "unknown",
+  "reuse": {
+    "clearance": "pending publisher terms review",
+    "catalog_license": null,
+    "terms_url": null
+  },
+  "checked": "2026-12-07",
+  "title": "Madison County Parcels",
+  "format": "ArcGIS REST JSON",
+  "publisher_host": "maps.huntsvilleal.gov",
+  "field_mapping": {
+    "pid": "PIN"
+  },
+  "mapping_evidence": "Publisher layer fields checked against OpenAddresses",
+  "metadata_url": "https://maps.huntsvilleal.gov/server/rest/services/Boundaries/CombinedParcels/MapServer/8?f=json",
+  "geometry_type": "esriGeometryPolygon",
+  "publisher_credit": null,
+  "publisher_evidence": "https://maps.huntsvilleal.gov/server/rest/services/Boundaries/CombinedParcels/MapServer/8?f=json",
+  "count_evidence": "https://maps.huntsvilleal.gov/server/rest/services/Boundaries/CombinedParcels/MapServer/8/query?f=json&where=1%3D1&returnCountOnly=true",
+  "upstream_rows": 194499,
+  "validation": "Public layer metadata, field mapping and positive count verified."
+}
