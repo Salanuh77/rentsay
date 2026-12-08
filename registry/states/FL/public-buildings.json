@@ -1,0 +1,10 @@
+{
+  "state": "FL",
+  "feed": "public-buildings",
+  "publisher_item": "https://www.arcgis.com/home/item.html?id=52a6a3a2ef1e4489837f97dcedaf8e27",
+  "publisher_modified": "2026-11-17T16:52:55+00:00",
+  "checked": "2026-12-07",
+  "upstream_records": 7264,
+  "where": "STD_ST='FL' AND (1=1)",
+  "enabled": true
+}
