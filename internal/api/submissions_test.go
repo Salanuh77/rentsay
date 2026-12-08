@@ -120,6 +120,7 @@ func TestModeratedDirectoryAndPropertyRatings(t *testing.T) {
 	land := result["landlord_id"].(float64)
 	property := result["property_id"].(float64)
 	decoded(moderate(proposalID, approval), 200)
+	decoded(moderate(proposalID, fmt.Sprintf(`{"status":"approved","reason":"Point at another record.","landlord_id":%.0f}`, land+100)), 409)
 	decoded(moderate(proposalID, `{"status":"rejected","reason":"Changed my mind"}`), 409)
 	proof := decoded(request("GET", path, "", "", false), 200)
 	if _, has := proof["details"]; has || proof["provenance"] != "Community submission" {
@@ -139,7 +140,7 @@ func TestModeratedDirectoryAndPropertyRatings(t *testing.T) {
 	profilePath := fmt.Sprintf("/api/landlords/%.0f", land)
 	prop := decoded(request("GET", propertyPath, "", "", false), 200)
 	rels := prop["relationships"].([]any)
-	if len(rels) != 1 || rels[0].(map[string]any)["verification"] != "submitted" || prop["community_submitted"] != true {
+	if len(rels) != 1 || rels[0].(map[string]any)["verification"] != "submitted" || rels[0].(map[string]any)["reviewable"] != true || prop["community_submitted"] != true {
 		t.Fatalf("property evidence: %v", prop)
 	}
 	review := fmt.Sprintf(`{"rating":5,"body":"The shared corridors were cleaned every week.","would_rent_again":true,"start_month":"2021-03","end_month":"2021-05","property_id":%.0f,"scores":{"condition":5},"property_scores":{"noise":2,"condition":3}}`, property)
@@ -157,6 +158,10 @@ func TestModeratedDirectoryAndPropertyRatings(t *testing.T) {
 	if len(scores) != 2 || scores[0].(map[string]any)["average"] != float64(3) || scores[1].(map[string]any)["count"] != float64(1) {
 		t.Fatalf("property category scores %v", scores)
 	}
+	filtered := decoded(request("GET", fmt.Sprintf("%s?landlord_id=%.0f", propertyPath, land+100), "", "", false), 200)
+	if len(filtered["relationships"].([]any)) != 0 || len(filtered["scores"].([]any)) != 2 {
+		t.Fatalf("relationship filtering changed public property ratings: %v", filtered)
+	}
 	landlord := decoded(request("GET", profilePath, "", "", false), 200)
 	r := landlord["reviews"].([]any)[0].(map[string]any)
 	if r["scores"].(map[string]any)["condition"] != float64(5) || r["property_scores"].(map[string]any)["condition"] != float64(3) {
@@ -165,5 +170,25 @@ func TestModeratedDirectoryAndPropertyRatings(t *testing.T) {
 	decoded(request("PATCH", mod, `{"status":"rejected","reason":"Moderation reversal"}`, "", true), 200)
 	if got := len(decoded(request("GET", propertyPath, "", "", false), 200)["scores"].([]any)); got != 0 {
 		t.Fatal("retracted property scores remained visible")
+	}
+	standalone := decoded(post(`{"name":"Case Homes LLC","kind":"LLC"}`, first), 201)["id"].(float64)
+	distinct := decoded(moderate(standalone, `{"status":"approved","reason":"Verified separate legal identity.","confirm_distinct":true}`), 200)
+	if distinct["landlord_id"] == land || distinct["property_id"] != nil {
+		t.Fatalf("same-name standalone landlord: %v", distinct)
+	}
+	propertyOnly := decoded(post(`{"address":"36 Test Grove","city":"Annapolis","state":"MD","zip":"21401"}`, first), 201)["id"].(float64)
+	propertyResult := decoded(moderate(propertyOnly, approval), 200)
+	newProperty := decoded(request("GET", fmt.Sprintf("/api/properties/%.0f", propertyResult["property_id"]), "", "", false), 200)
+	if len(newProperty["relationships"].([]any)) != 0 || newProperty["community_submitted"] != true {
+		t.Fatalf("standalone property: %v", newProperty)
+	}
+	rejected := decoded(post(`{"name":"Unpublished draft","kind":"individual"}`, first), 201)["id"].(float64)
+	rejection := `{"status":"rejected","reason":"Insufficient information"}`
+	decoded(moderate(rejected, rejection), 200)
+	decoded(moderate(rejected, rejection), 200)
+	decoded(request("GET", fmt.Sprintf("/api/submissions/%.0f", rejected), "", "", false), 404)
+	stats := decoded(request("GET", "/api/stats", "", "", false), 200)
+	if stats["states"] != float64(0) {
+		t.Fatal("community contribution counted as coverage by a registered data source")
 	}
 }

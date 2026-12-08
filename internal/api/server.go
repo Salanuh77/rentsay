@@ -198,7 +198,7 @@ func (s *Server) health(w http.ResponseWriter, r *http.Request) error {
 }
 func (s *Server) stats(w http.ResponseWriter, r *http.Request) error {
 	var l, p, st, rv int64
-	e := s.DB.QueryRow(r.Context(), `SELECT (SELECT count(*) FROM landlords),(SELECT count(*) FROM properties),(SELECT count(DISTINCT state) FROM sources),(SELECT count(*) FROM reviews WHERE status='published')`).Scan(&l, &p, &st, &rv)
+	e := s.DB.QueryRow(r.Context(), `SELECT (SELECT count(*) FROM landlords),(SELECT count(*) FROM properties),(SELECT count(DISTINCT state) FROM sources WHERE feed NOT IN ('community','reviewed')),(SELECT count(*) FROM reviews WHERE status='published')`).Scan(&l, &p, &st, &rv)
 	if e != nil {
 		return e
 	}

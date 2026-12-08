@@ -2,6 +2,8 @@
 
 JSON, lowercase snake_case, base /api. Public reads are anonymous. Send JSON mutations same-origin with an HTTP-only session cookie. Errors use {"error":"message"}.
 
+`GET /api/coverage/{state}` returns `state`, `directory_sources` and `research_sources`. Directory sources report publisher and indexed row counts and the latest successful import. Research candidates expose locality, purpose, reuse status, source links and the date checked.
+
 - GET /api/health; GET /api/stats -> {landlords,properties,states,reviews}; GET /api/coverage -> {items:[{state,datasets,upstream_records,indexed_records,refreshed}]}.
 - GET /api/landlords?q=&state=&cursor=&limit=&lat=&lon=&radius_km= -> {items:[{id,name,kind,rating,review_count,property_count,city,state}],next_cursor}. Nullable rating; address, city, ZIP and name searches; optional geo search.
 - GET /api/landlords/{id} -> {id,name,kind,rating,review_count,properties:[{id,address,city,state,zip,lat,lon,role,verification,confidence,source_url,source_title,observed_at,withdrawn_at,effective_from,effective_to}],reviews:[{id,handle,rating,body,would_rent_again,created_at,scores,verified,response}],violations,listings}. Paginate oversized portfolios and reviews via details documented by API lane.
@@ -9,3 +11,5 @@ JSON, lowercase snake_case, base /api. Public reads are anonymous. Send JSON mut
 - POST /api/landlords/{id}/reviews {property_id?:number,start_month:"YYYY-MM",end_month:"YYYY-MM",rating:1..5,body:string(30..3000),would_rent_again:boolean,scores:{category:1..5}} -> 201 {id,status:"pending"}. Never return private tenancy period or auth identifiers publicly.
 - POST /api/requests {kind:"profile"|"report"|"correction"|"dispute",details,landlord_id?,review_id?}. POST /api/reviews/{id}/response {body}. Staff use Bearer MODERATOR_TOKEN with PATCH /api/admin/reviews/{id} {status:"published"|"rejected",reason}. Extend staff endpoints for responses and case resolution.
 - Authenticated private evidence goes through optional private object storage. Source-only ownership and management are separate roles. Published reviews stay with their originally reviewed landlord.
+
+Authenticated directory submissions, property search and property-category rating endpoints use the [API reference](../../../docs/api.md). Approved community assertions preserve their submitted provenance; public property scores aggregate published reviews associated with that property.

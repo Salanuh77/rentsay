@@ -6,9 +6,11 @@ Run `go run ./cmd/api` with `DATABASE_URL` after migrations. The default listene
 
 - `GET /api/health` checks PostgreSQL connectivity. `/api/stats` returns counts of profiles, properties, registered states and published reviews. `/api/coverage` returns source-row counts by state. Multiple programs can cover one address. `/api/categories` returns the current rating slugs.
 - `GET /api/landlords?q=Main%20Street&state=MD&limit=16` searches names, aliases, addresses, cities, states and ZIP codes. Add all three of `lat`, `lon` and `radius_km` for distance filtering. The maximum radius is 1,000 km. Use a limit of 1–100. For autocomplete a client can query the same endpoint with a short debounced prefix and a small limit.
-- Results include the entity kind, one associated city/state, current documented property count, review count and nullable mean rating. Exact names rank first, then name substrings, address/location matches and fuzzy matches. Equal ranks sort by stable entity ID. Supply the returned opaque `next_cursor` as `cursor` with the original filters. Reset the cursor on filter changes.
+- Results include the entity kind, one associated city/state, current property count, review count and nullable mean rating. Current property counts include documented, verified and staff-approved community relationships. Exact names rank first, followed by name substrings, address/location matches and fuzzy matches. Equal ranks sort by stable entity ID. Supply the returned opaque `next_cursor` as `cursor` with the original filters. Reset the cursor on filter changes.
 - `GET /api/landlords/{id}` returns provenance-bearing relationship rows (at most 50), published reviews (at most 20), up to 50 dated violations that overlap a documented responsibility interval and up to 50 non-expired listings on current relationships. Use `next_property_cursor` as `property_cursor`, or `next_review_cursor` as `review_cursor`, to obtain the next corresponding section. A null cursor ends that section. A property may appear in several relationship records. The public profile does not include authors' account IDs, private tenancy periods or verification files.
 - Effective dates describe the source's reported interval. Observation and withdrawal timestamps describe collection history. Unknown source dates are null. Source-only recorded owners and leasing agents are searchable identities. Posting tenant reviews requires an eligible landlord, management organization or authority profile.
+- `GET /api/properties?q=Grove&state=MD&limit=20` returns rental addresses, including properties with no identified landlord. Supply at least two search characters or choose a state. Limits range from 1 to 100. Use `next_cursor` for the next page.
+- `GET /api/properties/{id}` returns address, city, state, ZIP, nullable latitude/longitude, relationship sources and published property scores. Each category summary contains `category`, `average` and `count`. Each relationship identifies its landlord, role, provenance, dates and `reviewable` flag. For portfolios with more than 50 records, send the returned `next_relationship_cursor` as `relationship_cursor`. An optional `landlord_id` narrows the relationship list. Scores summarize published reviews across the property's history.
 
 ## Tenant contributions
 
@@ -17,14 +19,30 @@ Authenticate using JSON POST requests to `/api/auth/register` and `/api/auth/log
 Submit JSON to `POST /api/landlords/{id}/reviews` with a signed-in session.
 
 ```json
-{"start_month":"2024-09","end_month":"2025-08","rating":4,"body":"Routine repairs were usually finished within a week.","would_rent_again":true,"scores":{"maintenance":4,"privacy":5}}
+{"property_id":42,"start_month":"2024-09","end_month":"2025-08","rating":4,"body":"Routine repairs were usually finished within a week.","would_rent_again":true,"scores":{"maintenance":4,"privacy":5},"property_scores":{"plumbing":3,"noise":4}}
 ```
 
-The optional `property_id` must have a documented relationship overlapping the tenancy months. Start/end are private month values, including for current tenancies. The overall score and each supplied category score are integers from 1 to 5. Text is 30–3,000 characters. One tenant can review a landlord once per non-overlapping period. A successful submission returns HTTP 201 with `id` and `status: pending`. Only publication includes the review in public counts.
+The optional `property_id` must have a reviewable relationship overlapping the tenancy months. Reviewable relationships include eligible, staff-approved community claims. Start/end are private month values, including for current tenancies. The overall score and each supplied category score are integers from 1 to 5. Text is 30–3,000 characters. One tenant can review a landlord once per non-overlapping period. A successful submission returns HTTP 201 with `id` and `status: pending`.
 
-For `POST /api/requests`, supply `kind`, `details` (10–2,000 characters), plus a `review_id` for a report or dispute or `landlord_id` for a correction. Use `kind: profile` to propose an unindexed landlord, giving the public name, jurisdiction, role and supporting source in the details. Requests enter a private staff queue.
+`GET /api/property-categories` returns the eight optional property dimensions in an `items` array. They are `accessibility`, `common_areas`, `condition`, `heating_cooling`, `noise`, `pests`, `plumbing` and `safety`. Send them in `property_scores` with a property ID. The separate `scores` object contains landlord ratings from `GET /api/categories`. Publication adds each supplied property dimension to its average and count. Retraction removes it. The review remains with its original landlord when the property changes hands.
+
+For `POST /api/requests`, supply `kind`, `details` (10–2,000 characters), plus a `review_id` for a report or dispute or `landlord_id` for a correction. Earlier clients may send `kind: profile` with freeform details. Requests enter a private staff queue.
 
 Verified representatives can `POST /api/reviews/{id}/response` with a `body` of 10–2,000 characters. Each published review can have one representative response. The response becomes visible after staff publication.
+
+## Adding landlords, rentals and relationships
+
+Send a signed-in JSON `POST /api/submissions` to propose a landlord, a property, or an association between them.
+
+```json
+{"landlord_id":17,"address":"310 Example Street","city":"Baltimore","state":"MD","zip":"21201","role":"manager","source_url":"https://example.org/public-register","details":"The register lists this management company for the building."}
+```
+
+- Identify a landlord by `landlord_id` or supply a public `name` (1–200 characters) and `kind`. Supported kinds are `individual`, `corporation`, `LLC`, `housing authority`, `management organization`, `recorded owner` and `leasing agent`.
+- Identify a property by `property_id` or supply `address` (1–200 characters), `city` (1–100), a two-letter state and a five-digit ZIP or ZIP+4.
+- With both a landlord and property, choose `owner`, `manager`, `housing authority`, `leasing agent`, `recorded owner` or `landlord` as the role. Omit the role on a property-only submission. A standalone landlord may omit the role.
+- A public HTTPS `source_url` (up to 1,800 characters) and private moderation `details` (up to 2,000) are optional. Accounts may submit 15 distinct proposals in a rolling 24-hour period.
+- The first request returns HTTP 201 with `{"id":27,"status":"pending"}`. A normalized repeat from the same account returns HTTP 200 with the original ID and current status. Pending and rejected proposals stay private. After approval, `GET /api/submissions/{id}` exposes the public source URL, resolved entity IDs, role, decision date and community attribution. Staff retain the submitting account and private notes. Approved links remain labeled `submitted` on public portfolios.
 
 ## Staff
 
@@ -33,6 +51,8 @@ Staff routes require `Authorization: Bearer <MODERATOR_TOKEN>`. Set a strong pri
 - `GET /api/admin/queue` returns up to 50 pending reviews, responses and open requests each, ordered by ID. Use `?after=<id>` with the last ID from the relevant list to page that list.
 - `PATCH /api/admin/reviews/{id}` and `PATCH /api/admin/responses/{review_id}` accept `{"status":"published","reason":"Eligibility checked"}`. Use `rejected` to withhold or retract a submission.
 - `PATCH /api/admin/requests/{id}` accepts `resolved` or `declined` with a written reason. Record the actual correction before resolving its case. Repeating an identical moderation decision preserves rating totals and audit history.
+- `GET /api/admin/submissions?after=27` returns up to 50 pending proposals in ascending ID order, including the contributor's handle and private notes. Omit `after` on the first page.
+- `PATCH /api/admin/submissions/{id}` takes `{"status":"approved","reason":"Matched the rental register.","landlord_id":17}` or a `rejected` status with a reason (3–1,000 characters). Staff may resolve submitted entities to specific existing `landlord_id` and `property_id` values. A matching landlord name returns HTTP 409 until a moderator chooses its ID or confirms a distinct identity using `"confirm_distinct":true`. A unique exact address matches its existing property. An ambiguous address requires a property ID. Successful decisions return `id`, `status` and nullable `landlord_id`, `property_id` and `relationship_id`. Identical retries preserve the original records and audit entry. Conflicting decisions return HTTP 409.
 
 ## Error handling
 

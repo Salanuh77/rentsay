@@ -7,3 +7,5 @@ The shared HTTP contract is implemented. Search ranks exact names and separates 
 The accepting deployment must configure its browser origin, cookie transport and optional private object bucket. A separate S3 integration check belongs to release. Each production region needs evidence and human moderation capacity.
 
 See [the lane verdict](check.md).
+
+Migration 009 adds typed directory submissions, moderator mail notifications and eight property-rating categories. Signed-in contributors can propose a public landlord, an address, or a relationship. Moderators approve the proposal against existing records or explicitly distinguish same-name identities. Accepted relationships retain their community provenance. New public property profiles summarize individual dimensions from published landlord reviews. Each review keeps its original landlord and property references.

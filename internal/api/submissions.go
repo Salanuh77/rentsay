@@ -220,7 +220,9 @@ func (s *Server) decideSubmission(w http.ResponseWriter, r *http.Request) error 
 		return obj{"id": id, "status": d.Status, "landlord_id": land, "property_id": property, "relationship_id": link}
 	}
 	if prior != "pending" {
-		if prior != d.Status {
+		landlordChanged := d.LandlordID != nil && (land == nil || *d.LandlordID != *land)
+		propertyChanged := d.PropertyID != nil && (property == nil || *d.PropertyID != *property)
+		if prior != d.Status || landlordChanged || propertyChanged {
 			return failure{409, "This submission already has a different decision."}
 		}
 		return send(w, 200, result())
