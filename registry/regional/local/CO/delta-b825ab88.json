@@ -1,0 +1,42 @@
+{
+  "state": "CO",
+  "catalog_coverage": {
+    "US Census": {
+      "geoid": "08029",
+      "name": "Delta County",
+      "state": "Colorado"
+    },
+    "country": "us",
+    "state": "co",
+    "county": "Delta"
+  },
+  "catalog_area": "delta",
+  "catalog_layer": "county",
+  "catalog_path": "sources/us/co/delta.json",
+  "catalog_evidence": "https://github.com/openaddresses/openaddresses/blob/08f2201b00b24894417d7b6c276f8e2c49a8d70a/sources/us/co/delta.json",
+  "layer_type": "parcels",
+  "endpoint": "https://maps.deltacountyco.gov/arcgis/rest/services/PARCELSonly/FeatureServer/209",
+  "ingestion_status": "discovery-only",
+  "intended_use": "parcel matching",
+  "publisher_update_frequency": "unknown",
+  "reuse": {
+    "clearance": "pending publisher terms review",
+    "catalog_license": null,
+    "terms_url": null
+  },
+  "checked": "2026-12-07",
+  "title": "Tax Parcels",
+  "format": "ArcGIS REST JSON",
+  "publisher_host": "maps.deltacountyco.gov",
+  "field_mapping": {
+    "pid": "TaxPIN_GIS"
+  },
+  "mapping_evidence": "Publisher layer fields checked against OpenAddresses",
+  "metadata_url": "https://maps.deltacountyco.gov/arcgis/rest/services/PARCELSonly/FeatureServer/209?f=json",
+  "geometry_type": "esriGeometryPolygon",
+  "publisher_credit": "Delta County Colorado GIS",
+  "publisher_evidence": "https://maps.deltacountyco.gov/arcgis/rest/services/PARCELSonly/FeatureServer/209?f=json",
+  "count_evidence": "https://maps.deltacountyco.gov/arcgis/rest/services/PARCELSonly/FeatureServer/209/query?f=json&where=1%3D1&returnCountOnly=true",
+  "upstream_rows": 19258,
+  "validation": "Public layer metadata, field mapping and positive count verified."
+}
