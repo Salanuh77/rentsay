@@ -1,0 +1,42 @@
+{
+  "state": "MN",
+  "catalog_coverage": {
+    "US Census": {
+      "geoid": "27037",
+      "name": "Dakota County",
+      "state": "Minnesota"
+    },
+    "country": "us",
+    "state": "mn",
+    "county": "Dakota"
+  },
+  "catalog_area": "dakota",
+  "catalog_layer": "county",
+  "catalog_path": "sources/us/mn/dakota.json",
+  "catalog_evidence": "https://github.com/openaddresses/openaddresses/blob/08f2201b00b24894417d7b6c276f8e2c49a8d70a/sources/us/mn/dakota.json",
+  "layer_type": "parcels",
+  "endpoint": "https://gis2.co.dakota.mn.us/arcgis/rest/services/DCGIS_OL_PropertyInformation/MapServer/5",
+  "ingestion_status": "discovery-only",
+  "intended_use": "parcel matching",
+  "publisher_update_frequency": "unknown",
+  "reuse": {
+    "clearance": "pending publisher terms review",
+    "catalog_license": "https://www.co.dakota.mn.us/HomeProperty/MappingServices/GISData/Pages/default.aspx",
+    "terms_url": null
+  },
+  "checked": "2026-12-07",
+  "title": "Parcel ID (Labels)",
+  "format": "ArcGIS REST JSON",
+  "publisher_host": "gis2.co.dakota.mn.us",
+  "field_mapping": {
+    "pid": "TAXPIN"
+  },
+  "mapping_evidence": "Publisher layer fields checked against OpenAddresses",
+  "metadata_url": "https://gis2.co.dakota.mn.us/arcgis/rest/services/DCGIS_OL_PropertyInformation/MapServer/5?f=json",
+  "geometry_type": "esriGeometryPolygon",
+  "publisher_credit": null,
+  "publisher_evidence": "https://gis2.co.dakota.mn.us/arcgis/rest/services/DCGIS_OL_PropertyInformation/MapServer/5?f=json",
+  "count_evidence": "https://gis2.co.dakota.mn.us/arcgis/rest/services/DCGIS_OL_PropertyInformation/MapServer/5/query?f=json&where=1%3D1&returnCountOnly=true",
+  "upstream_rows": 170282,
+  "validation": "Public layer metadata, field mapping and positive count verified."
+}
