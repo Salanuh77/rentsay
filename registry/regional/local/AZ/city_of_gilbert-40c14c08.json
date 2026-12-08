@@ -1,0 +1,51 @@
+{
+  "state": "AZ",
+  "catalog_coverage": {
+    "country": "us",
+    "state": "az",
+    "county": "Maricopa",
+    "city": "Gilbert",
+    "US Census": {
+      "geoid": "0427400",
+      "name": "City of Gilbert",
+      "state": "Arizona"
+    }
+  },
+  "catalog_area": "city_of_gilbert",
+  "catalog_layer": "city",
+  "catalog_path": "sources/us/az/city_of_gilbert.json",
+  "catalog_evidence": "https://github.com/openaddresses/openaddresses/blob/08f2201b00b24894417d7b6c276f8e2c49a8d70a/sources/us/az/city_of_gilbert.json",
+  "layer_type": "addresses",
+  "endpoint": "https://maps.gilbertaz.gov/arcgis/rest/services/GilbertAssetBase/MapServer/2",
+  "ingestion_status": "discovery-only",
+  "intended_use": "address geocoding only",
+  "publisher_update_frequency": "unknown",
+  "reuse": {
+    "clearance": "pending publisher terms review",
+    "catalog_license": null,
+    "terms_url": null
+  },
+  "checked": "2026-12-07",
+  "title": "Parcels",
+  "format": "ArcGIS REST JSON",
+  "publisher_host": "maps.gilbertaz.gov",
+  "field_mapping": {
+    "number": "Situs_Num",
+    "street": [
+      "Situs_DirPre",
+      "Situs_Street",
+      "Situs_StType",
+      "Situs_Suffix",
+      "Situs_PostDir"
+    ],
+    "postcode": "Situs_Zip"
+  },
+  "mapping_evidence": "Publisher layer fields checked against OpenAddresses",
+  "metadata_url": "https://maps.gilbertaz.gov/arcgis/rest/services/GilbertAssetBase/MapServer/2?f=json",
+  "geometry_type": "esriGeometryPolygon",
+  "publisher_credit": null,
+  "publisher_evidence": "https://maps.gilbertaz.gov/arcgis/rest/services/GilbertAssetBase/MapServer/2?f=json",
+  "count_evidence": "https://maps.gilbertaz.gov/arcgis/rest/services/GilbertAssetBase/MapServer/2/query?f=json&where=1%3D1&returnCountOnly=true",
+  "upstream_rows": 102444,
+  "validation": "Public layer metadata, field mapping and positive count verified."
+}
