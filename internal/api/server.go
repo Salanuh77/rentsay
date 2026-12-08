@@ -51,6 +51,8 @@ func New(pool *pgxpool.Pool, cfg Config) http.Handler {
 	mux := http.NewServeMux()
 	for route, fn := range map[string]endpoint{
 		"GET /api/health": s.health, "GET /api/stats": s.stats, "GET /api/coverage": s.coverage, "GET /api/categories": s.categories,
+		"GET /api/property-categories": s.propertyCategories, "GET /api/properties/{id}": s.propertyProfile, "GET /api/properties": s.properties,
+		"POST /api/submissions": s.submitDirectory, "GET /api/submissions/{id}": s.submissionProof, "GET /api/admin/submissions": s.admin(s.pendingSubmissions), "PATCH /api/admin/submissions/{id}": s.admin(s.decideSubmission),
 		"GET /api/landlords": s.search, "GET /api/landlords/{id}": s.profile,
 		"POST /api/auth/register": s.register, "POST /api/auth/login": s.login, "GET /api/auth/me": s.me, "POST /api/auth/logout": s.logout,
 		"POST /api/landlords/{id}/reviews": s.review, "POST /api/requests": s.request, "POST /api/reviews/{id}/response": s.response,
