@@ -23,6 +23,7 @@ export type Coverage = {
   refreshed: string | null;
 };
 export type Property = {
+  reviewable?: boolean;
   id: number;
   address: string;
   city: string;
@@ -48,6 +49,8 @@ export type Review = {
   would_rent_again: boolean;
   created_at: string;
   scores: Record<string, number>;
+  property_id?: number | null;
+  property_scores?: Record<string, number>;
   verified: boolean;
   response: string | null;
 };
@@ -61,3 +64,25 @@ export type Profile = Omit<Summary, "property_count" | "city" | "state"> & {
   next_review_cursor?: string;
 };
 export type SearchData = { items: Summary[]; next_cursor?: string };
+export type PropertyAddress = Pick<
+  Property,
+  "id" | "address" | "city" | "state" | "zip"
+>;
+export type RecordChoice = { id: number; title: string; subtitle: string };
+export type PropertyProfile = PropertyAddress & {
+  next_relationship_cursor?: string | null;
+  community_submitted?: boolean;
+  relationships: {
+    reviewable?: boolean;
+    landlord_id: number;
+    name: string;
+    role: string;
+    verification: string;
+    source_title?: string;
+    source_url?: string;
+    effective_from?: string | null;
+    effective_to?: string | null;
+    withdrawn_at?: string | null;
+  }[];
+  scores: { category: string; average: number; count: number }[];
+};

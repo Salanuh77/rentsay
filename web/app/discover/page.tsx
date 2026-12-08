@@ -50,6 +50,11 @@ export default async function Discover({
       </p>
       <div className="wideSearch">
         <SearchBox initial={q} cursor={cursor} {...filters} />
+        <p className="smallNote">
+          <Link href={"/properties?" + new URLSearchParams({ q, state })}>
+            Search rental property records
+          </Link>
+        </p>
       </div>
       <div className="resultsGrid">
         <Filters {...filters} />
@@ -142,6 +147,8 @@ export default async function Discover({
           <p className="smallNote">
             Missing a landlord?{" "}
             <Link href="/requests?kind=profile">Request a profile</Link>
+            {" · "}
+            <Link href="/contribute">Add a landlord or property</Link>
           </p>
         </section>
       </div>

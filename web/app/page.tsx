@@ -130,6 +130,17 @@ export default async function Home() {
               );
             })}
           </div>
+          <div className="contributeStrip">
+            <div>
+              <h3>Missing a rental record?</h3>
+              <p>
+                Suggest a landlord, rental address or property relationship.
+              </p>
+            </div>
+            <Link className="button light" href="/contribute">
+              Add a landlord or property <ArrowRight size={16} />
+            </Link>
+          </div>
         </section>
       </div>
     </>
