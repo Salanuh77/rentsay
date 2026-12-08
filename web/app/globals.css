@@ -1,13 +1,15 @@
 :root {
-  --ink: #26273f;
-  --navy: #272941;
-  --soft: #575b72;
-  --paper: #faf9f5;
-  --line: #dbdcd4;
+  --ink: #27242b;
+  --action: #15566b;
+  --rating: #805a0b;
+  --navy: var(--action);
+  --soft: #50565a;
+  --paper: #fff;
+  --line: #cbd1d3;
   --orange: #ee9055;
-  --accent: #9a4520;
-  --violet: #6b6eaa;
-  --muted: #696d72;
+  --accent: var(--action);
+  --violet: var(--action);
+  --muted: var(--soft);
   --heading: "Manrope Variable", Arial, sans-serif;
   --body: "DM Sans Variable", Arial, sans-serif;
   --mono: ui-monospace, SFMono-Regular, Consolas, monospace;
@@ -55,7 +57,7 @@ input:focus-visible,
 select:focus-visible,
 textarea:focus-visible,
 summary:focus-visible {
-  outline: 3px solid #8c63bb;
+  outline: 3px solid var(--action);
 }
 button:disabled {
   opacity: 0.55;
@@ -210,7 +212,7 @@ main {
   color: white;
 }
 .dark:hover {
-  background: #43456b;
+  background: #103e4d;
 }
 .light {
   background: #fff;
@@ -236,11 +238,9 @@ main {
   padding: clamp(45px, 5.1vw, 80px) 0 clamp(34px, 4.5vw, 68px);
 }
 .eyebrow {
-  font: 650 10.5px/1.5 var(--mono);
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
-  gap: 10px;
-  color: #51536b;
+  font: 600 14px/1.4 var(--body);
+  gap: 6px;
+  color: var(--soft);
 }
 .stroke {
   width: 23px;
@@ -362,18 +362,10 @@ main {
   aspect-ratio: 1.34;
   position: relative;
   overflow: hidden;
-  background-color: #2b2e51;
-  background-image:
-    linear-gradient(#b5b8e013 1px, transparent 1px),
-    linear-gradient(90deg, #b5b8e013 1px, transparent 1px),
-    radial-gradient(ellipse at 50% 46%, #464b78, transparent 75%);
-  background-size:
-    24px 24px,
-    24px 24px,
-    100% 100%;
-  border: 1px solid #2f3155;
-  border-radius: 14px;
-  color: #efeff6;
+  background: #eff5f5;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  color: var(--ink);
 }
 .plateTop,
 .plateBottom {
@@ -385,9 +377,7 @@ main {
 }
 .plateTop {
   top: 16px;
-  font: 500 10px var(--mono);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font: 600 14px var(--body);
 }
 .plateTop > span:first-child {
   display: flex;
@@ -401,7 +391,7 @@ main {
   background: #ffad74;
 }
 .plateCoordinates {
-  color: #c3c5de;
+  color: var(--soft);
 }
 .usMap {
   width: 90%;
@@ -409,17 +399,17 @@ main {
   position: absolute;
   left: 5%;
   top: 11%;
-  filter: drop-shadow(0 6px 3px #1012273b);
+
 }
 .compass {
   position: absolute;
   bottom: 20%;
   right: 7%;
-  color: #d2d3e8;
+  color: var(--soft);
 }
 .plateBottom {
   bottom: 14px;
-  border-top: 1px solid #c3c4e23b;
+  border-top: 1px solid var(--line);
   padding-top: 10px;
 }
 .plateBottom > span {
@@ -498,23 +488,16 @@ main {
   border-radius: 11px;
   overflow: hidden;
   background: #fff;
-  transition:
-    transform 0.18s,
-    box-shadow 0.18s;
+  transition: border-color 0.15s;
 }
 .regionCard:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 6px 14px #25253f0d;
+  border-color: var(--action);
 }
 .regionArt {
   height: 108px;
   position: relative;
   overflow: hidden;
   background-color: var(--tint);
-  background-image:
-    linear-gradient(#ffffff48 1px, transparent 1px),
-    linear-gradient(90deg, #ffffff48 1px, transparent 1px);
-  background-size: 17px 17px;
 }
 .stateShape {
   position: absolute;
@@ -737,9 +720,7 @@ footer {
   margin: 3px 0 8px;
 }
 .resultDetails small {
-  font: 600 10px var(--mono);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  font: 500 13px var(--body);
   color: var(--soft);
 }
 .resultDetails p,
@@ -762,17 +743,15 @@ footer {
 }
 .ratingLine svg,
 .reviewStars {
-  color: #ac5127;
+  color: var(--rating);
 }
 .next {
   margin-top: 18px;
 }
 .emptyState,
 .dataNotice {
-  padding: 26px;
-  background: #f0f0f4;
-  border: 1px solid #d9d9e1;
-  border-radius: 10px;
+  padding: 16px 0;
+  border-block: 1px solid var(--line);
 }
 .emptyState h3 {
   margin: 8px 0;
@@ -900,7 +879,7 @@ legend svg {
 .starsInput label {
   display: grid;
   position: relative;
-  color: #ad5730;
+  color: var(--rating);
   cursor: pointer;
 }
 .starsInput input {
@@ -943,7 +922,7 @@ legend svg {
   gap: 16px;
   margin-bottom: 24px;
 }
-.profileHeader > div:nth-child(2) {
+.profileHeader > div {
   min-width: 0;
 }
 .profileHeader h1 {
@@ -958,7 +937,7 @@ legend svg {
   gap: 24px;
   border-bottom: 1px solid var(--line);
   padding: 10px 0;
-  color: #545572;
+  color: var(--action);
   font-size: 14px;
   font-weight: 650;
 }
@@ -1281,7 +1260,7 @@ legend svg {
     width: 43px;
     height: 43px;
   }
-  .profileHeader > div:nth-child(2) {
+  .profileHeader > div {
     max-width: calc(100% - 58px);
   }
   .profileHeader > .button {
@@ -1529,7 +1508,7 @@ legend svg {
 
 .nearbyZipForm { display: grid; gap: .6rem; grid-column: 1 / -1; }
 .nearbyZipForm input { width: 100%; min-height: 42px; padding: .55rem .7rem; border: 1px solid #bbb; border-radius: 5px; font: inherit; }
-.sponsorCard {display:grid; gap:6px; margin:16px 0; padding:16px 20px; border:1px solid var(--line); border-radius:10px; background:#f4f1e9;}
+.sponsorCard {display:grid; gap:6px; margin:16px 0; padding:16px 20px; border:1px solid var(--line); border-radius:10px; background:#f4f6f6;}
 .sponsorLabel {font-size:12px; font-weight:600; color:var(--soft);}
 .sponsorCard a {font-weight:700; overflow-wrap:anywhere;}
 .sponsorCard p {color:var(--soft); font-size:14px; margin:0;}
@@ -1554,7 +1533,7 @@ legend svg {
 .authDivider {display:flex;align-items:center;gap:10px;color:var(--soft);font-size:13px;}
 .authDivider::before,.authDivider::after {content:"";height:1px;background:var(--line);flex:1;}
 .googleButton {justify-content:center;}
-.coverageExcerpt {margin:18px 0; padding:16px 20px; border-left:3px solid var(--violet); background:#f1f0f4;}
+.coverageExcerpt {margin:18px 0; padding:16px 20px; border-left:3px solid var(--violet); background:#f3f6f6;}
 .coverageExcerpt h3 {margin:0;}
 .coverageExcerpt p {margin:6px 0; color:var(--soft);}
 .portalStateLinks {display:flex;gap:6px 20px;flex-wrap:wrap;list-style:none;padding:0;}
@@ -1566,3 +1545,8 @@ legend svg {
   .siteHeader .navActions {grid-column:2;grid-row:1;}
   .siteHeader .navActions .writeBtn {display:flex;font-size:12px;gap:6px;padding:7px 10px;}
 }
+
+.locationHelp { font-size: .875rem; color: var(--soft); }
+.locationHelp summary { color: var(--action); width: fit-content; }
+.locationHelp p { margin: 8px 0; }
+.locationHelp a { text-decoration: underline; }

@@ -211,7 +211,11 @@ export function Filters({
         Near me
       </button>
       <button type="button" className="textBtn" onClick={approximate} disabled={busy === "network"}>Use my approximate city</button>
-      <small>If you allow location and your device times out, Near me estimates your city from your internet address. <a href="https://db-ip.com/" target="_blank" rel="noreferrer">IP geolocation by DB-IP</a>.</small>
+      <details className="locationHelp">
+        <summary>How nearby search works</summary>
+        <p>Near me asks your browser for a location. If you allow it and your device times out, RentSay uses your internet address to estimate a city. You can choose a ZIP code anytime.</p>
+        <a href="https://db-ip.com/" target="_blank" rel="noreferrer">IP geolocation by DB-IP</a>
+      </details>
       {lat && searchParams.get("area") && <p>Searching near {searchParams.get("area")?.slice(0, 120)} (approximate).</p>}
       {!zipOpen && (
         <button

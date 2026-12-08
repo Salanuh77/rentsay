@@ -1,7 +1,6 @@
 import Link from "next/link";
 import {
   ArrowUpRight,
-  ArrowRight,
   Globe2,
   Layers3,
   Building2,
@@ -30,19 +29,8 @@ export default async function Home() {
       <div className="frame">
         <section className="hero">
           <div className="heroCopy">
-            <span className="eyebrow">
-              <i className="stroke" />
-              Rental transparency directory
-            </span>
-            <h1>
-              Know who you’re
-              <br />
-              <em>renting from.</em>
-            </h1>
-            <p>
-              Look up a landlord, explore their properties, and read what it’s
-              like to rent from them.
-            </p>
+            <h1>Rental records by state</h1>
+            <p>Choose a state on the map or search for a landlord by name.</p>
             <SearchBox />
             <div className="try">
               <span>Try</span>
@@ -88,14 +76,10 @@ export default async function Home() {
         <section className="regions">
           <div className="sectionHead">
             <div>
-              <span className="eyebrow">
-                <i className="stroke" />
-                Location index
-              </span>
               <h2>Explore by state</h2>
             </div>
             <Link className="arrowLink" href="/coverage">
-              View all states <ArrowRight size={16} />
+              View all states
             </Link>
           </div>
           <div className="regionGrid">
@@ -139,7 +123,7 @@ export default async function Home() {
               </p>
             </div>
             <Link className="button light" href="/contribute">
-              Add a landlord or property <ArrowRight size={16} />
+              Add a landlord or property
             </Link>
           </div>
         </section>

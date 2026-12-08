@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowRight, UserRound } from "lucide-react";
+import { UserRound } from "lucide-react";
 import { safeNext } from "@/lib/format.mjs";
 import { api } from "@/lib/client";
 import { useSession, type SessionAccount } from "./Session";
@@ -260,7 +260,6 @@ export function Account({
           )}
           <button className="button dark" disabled={busy}>
             {busy ? "Please wait…" : register ? "Create account" : "Sign in"}
-            <ArrowRight size={16} />
           </button>
           <button
             type="button"

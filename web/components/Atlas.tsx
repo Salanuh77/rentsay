@@ -31,26 +31,7 @@ export function Atlas() {
         className="usMap"
         preserveAspectRatio="xMidYMid meet"
       >
-        <defs>
-          <pattern
-            id="hatch"
-            width="6"
-            height="6"
-            patternUnits="userSpaceOnUse"
-            patternTransform="rotate(32)"
-          >
-            <line
-              x1="0"
-              x2="0"
-              y2="6"
-              stroke="#fff"
-              strokeOpacity=".14"
-              strokeWidth="1.4"
-            />
-          </pattern>
-        </defs>
         {shapes.map((s) => {
-          const i = Number(s.id);
           const state = states.find(([fips]) => fips === String(s.id));
           if (!state) return null;
           return (
@@ -63,13 +44,10 @@ export function Atlas() {
               <title>{state[2]}</title>
               <path
                 d={path(s) || ""}
-                fill={
-                  ["#686daf", "#7379bb", "#8086c5", "#9195cf", "#757bb7"][i % 5]
-                }
-                stroke="#252b53"
+                fill="#bfd9df"
+                stroke="#455a60"
                 strokeWidth="1.65"
               />
-              <path d={path(s) || ""} fill="url(#hatch)" />
             </a>
           );
         })}

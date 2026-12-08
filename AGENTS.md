@@ -8,3 +8,5 @@ Start with the [delivery workflow](CONTEXT.md). Use the [interface contract](wor
 - [Data](work/02_build/data/CONTEXT.md)
 - [Market expansion and competitive source research](.agents/skills/rentsay-market-expansion/SKILL.md)
 - [Release](work/03_release/CONTEXT.md)
+
+Use the [RentSay interface guide](DESIGN.md) for renter-facing changes.

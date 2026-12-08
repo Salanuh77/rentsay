@@ -23,7 +23,7 @@ export function label(value) {
 export function landlordKind(value) {
   return (
     {
-      individual: "Named individual",
+      individual: "Individual landlord",
       corporation: "Corporation",
       LLC: "Limited liability company",
       "management organization": "Property management company",

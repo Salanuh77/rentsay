@@ -1,9 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
-  Building2,
   ArrowLeft,
-  ArrowRight,
   ArrowUpRight,
   MapPin,
   Star,
@@ -71,9 +69,6 @@ export default async function Page({
         Landlord directory
       </Link>
       <div className="profileHeader">
-        <div className="entityIcon big">
-          <Building2 size={32} />
-        </div>
         <div>
           <span className="eyebrow">{landlordKind(data.kind)}</span>
           <h1>{data.name}</h1>
@@ -81,7 +76,7 @@ export default async function Page({
             <p>Includes an approved community contribution.</p>
           )}
           <span className="ratingLine">
-            <Star size={16} />
+            {data.review_count > 0 && <Star size={16} />}
             {ratingText(data.rating, data.review_count)}
           </span>
         </div>
@@ -100,10 +95,6 @@ export default async function Page({
       <section id="portfolio" className="profileSection">
         <div className="sectionHead">
           <div>
-            <span className="eyebrow">
-              <i className="stroke" />
-              Property relationships
-            </span>
             <h2>Property portfolio</h2>
           </div>
           <Link
@@ -125,10 +116,10 @@ export default async function Page({
                       <Link href={"/properties/" + r.id}>{r.address}</Link>
                     </h3>
                     <p>
-                      {[r.city, r.state, r.zip].filter(Boolean).join(" · ")}
+                      {[r.city, [r.state, r.zip].filter(Boolean).join(" ")].filter(Boolean).join(", ")}
                     </p>
                     <small>
-                      {label(r.role)} · {label(r.verification)}
+                      {label(r.role)} ({label(r.verification)})
                       {r.withdrawn_at ? " · Historical relationship" : ""}
                     </small>
                     {(r.effective_from || r.effective_to) && (
@@ -183,7 +174,7 @@ export default async function Page({
                 )}
                 className="arrowLink"
               >
-                More properties <ArrowRight size={15} />
+                More properties
               </Link>
             )}
           </>
@@ -196,10 +187,6 @@ export default async function Page({
       <section id="reviews" className="profileSection">
         <div className="sectionHead">
           <div>
-            <span className="eyebrow">
-              <i className="stroke" />
-              Tenant experiences
-            </span>
             <h2>Tenant reviews</h2>
           </div>
           {canReview(data) && (
@@ -221,15 +208,7 @@ export default async function Page({
                 )}
                 <small>{dateText(r.created_at)}</small>
               </div>
-              <div className="reviewStars" aria-label={r.rating + " out of 5"}>
-                {Array.from({ length: 5 }, (_, i) => (
-                  <Star
-                    key={i}
-                    fill={i < r.rating ? "currentColor" : "none"}
-                    size={16}
-                  />
-                ))}
-              </div>
+              <p className="reviewStars"><strong>{r.rating} / 5</strong> landlord rating</p>
               <p className="reviewBody">{r.body}</p>
               <small>
                 {r.would_rent_again
@@ -292,7 +271,6 @@ export default async function Page({
           ))
         ) : (
           <div className="emptyState">
-            <Star size={25} />
             <h3>No published reviews on this page</h3>
             <p>
               {canReview(data)
@@ -306,7 +284,7 @@ export default async function Page({
             className="arrowLink"
             href={cursor("review_cursor", data.next_review_cursor, "reviews")}
           >
-            More reviews <ArrowRight size={15} />
+            More reviews
           </Link>
         )}
       </section>
@@ -365,7 +343,7 @@ export default async function Page({
           className="arrowLink"
           href={"/requests?kind=correction&landlord=" + id}
         >
-          Request a correction <ArrowRight size={15} />
+          Request a correction
         </Link>
       </section>
     </div>

@@ -28,7 +28,7 @@ export async function PropertySearchCoverage({ state }: { state: string }) {
               .join(" and ") +
             ". "
           : sources?.length
-            ? "The listed directory sources have no indexed rows yet. "
+            ? "The listed publishers have contributed no searchable addresses here. "
             : sources
               ? "No directory sources are currently listed for this state. "
               : ""}
