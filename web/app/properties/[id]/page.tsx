@@ -16,6 +16,7 @@ import { PropertyPhoto } from "@/components/PropertyPhoto";
 import { StreetView } from "@/components/StreetView";
 import { AerialPhoto } from "@/components/AerialPhoto";
 import { RentalImage } from "@/components/RentalImage";
+import { RentalListings } from "@/components/RentalListings";
 import { aerialImageURL } from "@/lib/aerial.mjs";
 import { creditedPhotos } from "@/lib/photos.mjs";
 import type { PropertyPhoto as Photo } from "@/lib/models";
@@ -160,6 +161,7 @@ export default async function Page({
           <p className="emptyState">No published property ratings yet.</p>
         )}
       </section>
+      {!!data.listings?.length && <section className="profileSection" aria-label="Authorized listings"><h2>Current rental listings</h2><RentalListings items={data.listings} /></section>}
       <section className="profileSection" id="ownership">
         <Link className="arrowLink" href={"/coverage/geographies?property_id=" + id}>Geographies for this rental address</Link>
         <div className="sectionHead">

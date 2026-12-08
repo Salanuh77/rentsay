@@ -17,3 +17,7 @@ New York City's HPD feeds join current multiple-dwelling registrations to indivi
 Boston's annual assessments document the recorded owners of qualifying non-owner-occupied apartment parcels. Its parcel lookup uses same-year municipal IDs. The source reports dated tax assessments, and the coverage page counts the accepted parcels. [Boston import and eligibility](boston-assessments.md) · [Public sources for expansion in other markets](openigloo-market-research.md)
 
 USDA Rural Development publishes active Section 514 and 515 rental housing projects. A dated national workbook documents the project site and management agent. Its usable records extend the directory across all 50 states. [USDA import and reconciliation](usda-rental-projects.md)
+
+## Rental listing feeds
+
+HUD and USDA housing data, NYC HPD registrations, Boston parcel assessments and Minneapolis licenses and inspection violations have verified public imports. The commercial GraphQL listing change stream requires a publisher contract and credentials. The JSON Lines adapter requires an authorized source file. Both accept only explicit property mappings. [Publisher status, permissions, integration and withdrawal](partner-rental-listings.md)

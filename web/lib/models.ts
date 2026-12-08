@@ -72,13 +72,14 @@ export type Review = {
   verified: boolean;
   response: string | null;
 };
+export type RentalListing = { id: number; url: string; expires: string; address?: string; source_title?: string; source_url?: string; source_terms_url?: string; unit_label?: string | null; bedrooms?: number | null; bathrooms?: number | null; monthly_usd_cents?: number | null };
 export type Profile = Omit<Summary, "property_count" | "city" | "state"> & {
   community_submitted?: boolean;
   reviewable?: boolean;
   properties: Property[];
   reviews: Review[];
   violations: { description: string; issued: string; source_url?: string }[];
-  listings: { url: string; expires: string }[];
+  listings: RentalListing[];
   next_property_cursor?: string;
   next_review_cursor?: string;
 };
@@ -102,6 +103,7 @@ export type BuildingReview = Pick<
   landlord_name: string;
 };
 export type PropertyProfile = PropertyAddress & {
+  listings?: RentalListing[];
   assessment?: {fiscal_year: number; parcel: string; year_built: number | null; building_sqft: number | null; units: number | null} | null;
   amenity_facts?: {category: string; detail: string; source_title: string; source_url: string; observed_at: string}[];
   tenant_reviews?: BuildingReview[];

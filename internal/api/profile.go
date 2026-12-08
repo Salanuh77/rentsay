@@ -36,8 +36,10 @@ const violationsSQL = `SELECT jsonb_build_object('id',v.id,'property_id',v.prope
  WHERE EXISTS(SELECT FROM relationships x WHERE x.landlord_id=$1 AND x.property_id=v.property_id AND ` + responsibleRole + `
  AND v.issued>=x.effective_from AND v.issued<=LEAST(current_date,x.effective_to,x.withdrawn_at::date))
  ORDER BY v.issued DESC,v.id DESC LIMIT 50`
-const listingsSQL = `SELECT jsonb_build_object('id',v.id,'property_id',v.property_id,'address',p.address,'url',v.url,'expires',v.expires,'source_title',s.title,'source_url',s.url,'source_terms_url',s.license_url,'source_record_id',v.external_id)
- FROM rental_listings v JOIN properties p ON p.id=v.property_id JOIN sources s ON s.id=v.source_id
+const listingJSON = `jsonb_build_object('id',v.id,'property_id',v.property_id,'address',p.address,'url',v.url,'expires',v.expires,'source_title',s.title,'source_url',s.url,'source_terms_url',s.license_url,'source_record_id',CASE WHEN s.feed<>'partner-graphql' THEN v.external_id END,
+ 'unit_label',v.unit_label,'bedrooms',v.bedrooms,'bathrooms',v.bathrooms,'monthly_usd_cents',v.monthly_usd_cents)`
+const listingsSQL = `SELECT ` + listingJSON + `
+ FROM public_rental_listings v JOIN properties p ON p.id=v.property_id JOIN sources s ON s.id=v.source_id
  WHERE expires>=current_date AND EXISTS(SELECT FROM relationships x WHERE x.landlord_id=$1 AND x.property_id=v.property_id AND ` + responsibleRole + ` AND ` + currentRelationship + `)
  ORDER BY v.id DESC LIMIT 50`
 

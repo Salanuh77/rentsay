@@ -190,6 +190,8 @@ http
           "condition",
         ],
       };
+    else if (/^\/api\/properties\/\d+\/tenant-photos$/.test(u.pathname))
+      payload = { items: [] };
     else if (u.pathname === "/api/properties")
       payload = {
         items: u.searchParams.get("state") === "WA" ? [seattleProperty] : u.searchParams.get("lat") ? [{...property, distance_km:1.2}] : u.searchParams.get("q")?.includes("Missing")
@@ -217,6 +219,7 @@ http
             withdrawn_at: property.withdrawn_at,
           },
         ],
+        listings: [{id:19,address:"12 Test Lane",url:"https://listing.example.test/unit/14",unit_label:"Unit 14",bedrooms:0,bathrooms:1,monthly_usd_cents:120050,expires:"2099-01-01",source_title:"Fixture licensed partner",source_url:"https://listing.example.test",source_terms_url:"https://listing.example.test/terms"}],
         amenity_facts: [{category:"elevators",detail:"The city classifies this building as an elevator apartment building.",source_title:"Fixture building register",source_url:"https://example.test/building/41",observed_at:"2026-01-01"}],
         scores: [{ category: "noise", average: 4.5, count: 2 },{ category:"laundry",average:3,count:1 }],
       };

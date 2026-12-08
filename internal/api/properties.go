@@ -46,6 +46,7 @@ const propertyProfileSQL = `SELECT jsonb_build_object('id',p.id,'address',p.addr
  'scores',coalesce((SELECT jsonb_agg(to_jsonb(v) ORDER BY category) FROM (SELECT ps.category,round(avg(ps.score),2) AS average,count(*) AS count FROM property_review_scores ps JOIN reviews r ON r.id=ps.review_id WHERE ps.property_id=p.id AND r.status='published' GROUP BY ps.category) v),'[]'),
  'amenity_facts',coalesce((SELECT jsonb_agg(jsonb_build_object('category',f.category,'detail',f.detail,'source_title',f.source_title,'source_url',f.source_url,'observed_at',f.observed_at) ORDER BY f.category,f.source_key)
  FROM property_amenity_facts f WHERE f.property_id=p.id AND (f.source_key<>'nyc-pluto' OR f.source_record=parcel.bbl::text AND parcel.pluto_updated=parcel.amenities_updated AND parcel.pluto_updated>0)),'[]'),
+ 'listings',coalesce((SELECT jsonb_agg(item ORDER BY id DESC) FROM (SELECT v.id,` + listingJSON + ` item FROM public_rental_listings v JOIN sources s ON s.id=v.source_id WHERE v.property_id=p.id AND v.expires>=current_date ORDER BY v.id DESC LIMIT 50) active_list),'[]'),
  'community_submitted',EXISTS(SELECT FROM directory_submissions sub WHERE sub.property_id=p.id AND sub.status='approved'))
  FROM properties p LEFT JOIN nyc_hpd_parcels parcel ON parcel.property_id=p.id WHERE p.id=$1`
 

@@ -24,6 +24,7 @@ import {
 } from "@/lib/format.mjs";
 import type { Profile } from "@/lib/models";
 import { propertyCategoryLabel } from "@/lib/submissions.mjs";
+import { RentalListings } from "@/components/RentalListings";
 export default async function Page({
   params,
   searchParams,
@@ -299,17 +300,7 @@ export default async function Page({
           <div>
             <h3>Authorized listings</h3>
             {data.listings?.length ? (
-              data.listings.map(
-                (l, i) =>
-                  safeSource(l.url) && (
-                    <p key={i}>
-                      <a href={safeSource(l.url)!}>
-                        View listing <ArrowUpRight size={13} />
-                      </a>{" "}
-                      · Expires {dateText(l.expires)}
-                    </p>
-                  ),
-              )
+              <RentalListings items={data.listings} />
             ) : (
               <p>No current listings are indexed here.</p>
             )}
