@@ -58,7 +58,6 @@ jobs:
           done
           curl -fsS http://localhost:3000/api/health
           curl -fsS http://localhost:3000/ | grep -q 'renting from'
-          curl -fsS http://localhost:3000/api/coverage | python -c 'import json,sys; assert len(json.load(sys.stdin)["items"]) == 50'
-          curl -fsS -H 'Content-Type: application/json' -d '{"handle":"compose_tenant","password":"compose-only-test-passphrase"}' http://localhost:3000/api/auth/register
+          python scripts/ci-compose-smoke.py
       - if: failure()
         run: docker compose logs --tail 60
