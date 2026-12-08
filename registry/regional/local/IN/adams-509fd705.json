@@ -1,0 +1,60 @@
+{
+  "state": "IN",
+  "catalog_coverage": {
+    "US Census": {
+      "geoid": "18001",
+      "name": "Adams County",
+      "state": "Indiana"
+    },
+    "country": "us",
+    "state": "in",
+    "county": "Adams"
+  },
+  "catalog_area": "adams",
+  "catalog_layer": "county",
+  "catalog_path": "sources/us/in/adams.json",
+  "catalog_evidence": "https://github.com/openaddresses/openaddresses/blob/08f2201b00b24894417d7b6c276f8e2c49a8d70a/sources/us/in/adams.json",
+  "layer_type": "addresses",
+  "endpoint": "https://adamsingis.adams.in.us/arcgis/rest/services/General/TaxParcels/MapServer/0",
+  "ingestion_status": "discovery-only",
+  "intended_use": "address geocoding only",
+  "publisher_update_frequency": "unknown",
+  "reuse": {
+    "clearance": "pending publisher terms review",
+    "catalog_license": {
+      "attribution": true,
+      "attribution name": "Adams County, Indiana GIS",
+      "presumed": true,
+      "remarks": "https://www.co.adams.in.us/180/Geographical-Information-Systems-GIS"
+    },
+    "terms_url": null
+  },
+  "checked": "2026-12-07",
+  "title": "Parcels",
+  "format": "ArcGIS REST JSON",
+  "publisher_host": "adamsingis.adams.in.us",
+  "field_mapping": {
+    "number": {
+      "function": "regexp",
+      "field": "StreetAddr",
+      "pattern": "^([0-9]+)"
+    },
+    "street": {
+      "function": "regexp",
+      "field": "StreetAddr",
+      "pattern": "^(?:[0-9]+ )(.*)",
+      "replace": "$1"
+    },
+    "city": "City",
+    "region": "State",
+    "postcode": "Zip"
+  },
+  "mapping_evidence": "Publisher layer fields checked against OpenAddresses",
+  "metadata_url": "https://adamsingis.adams.in.us/arcgis/rest/services/General/TaxParcels/MapServer/0?f=json",
+  "geometry_type": "esriGeometryPolygon",
+  "publisher_credit": null,
+  "publisher_evidence": "https://adamsingis.adams.in.us/arcgis/rest/services/General/TaxParcels/MapServer/0?f=json",
+  "count_evidence": "https://adamsingis.adams.in.us/arcgis/rest/services/General/TaxParcels/MapServer/0/query?f=json&where=1%3D1&returnCountOnly=true",
+  "upstream_rows": 20242,
+  "validation": "Public layer metadata, field mapping and positive count verified."
+}
