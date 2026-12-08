@@ -1,0 +1,42 @@
+{
+  "state": "MD",
+  "catalog_coverage": {
+    "US Census": {
+      "geoid": "24021",
+      "name": "Frederick County",
+      "state": "Maryland"
+    },
+    "country": "us",
+    "state": "md",
+    "county": "frederick"
+  },
+  "catalog_area": "frederick",
+  "catalog_layer": "county",
+  "catalog_path": "sources/us/md/frederick.json",
+  "catalog_evidence": "https://github.com/openaddresses/openaddresses/blob/08f2201b00b24894417d7b6c276f8e2c49a8d70a/sources/us/md/frederick.json",
+  "layer_type": "parcels",
+  "endpoint": "https://fcgis.frederickcountymd.gov/server_pub/rest/services/Basemap/Parcels/MapServer/0",
+  "ingestion_status": "discovery-only",
+  "intended_use": "parcel matching",
+  "publisher_update_frequency": "unknown",
+  "reuse": {
+    "clearance": "pending publisher terms review",
+    "catalog_license": null,
+    "terms_url": null
+  },
+  "checked": "2026-12-07",
+  "title": "Parcel",
+  "format": "ArcGIS REST JSON",
+  "publisher_host": "fcgis.frederickcountymd.gov",
+  "field_mapping": {
+    "pid": "TAX_ACCT"
+  },
+  "mapping_evidence": "Publisher layer fields checked against OpenAddresses",
+  "metadata_url": "https://fcgis.frederickcountymd.gov/server_pub/rest/services/Basemap/Parcels/MapServer/0?f=json",
+  "geometry_type": "esriGeometryPolygon",
+  "publisher_credit": null,
+  "publisher_evidence": "https://fcgis.frederickcountymd.gov/server_pub/rest/services/Basemap/Parcels/MapServer/0?f=json",
+  "count_evidence": "https://fcgis.frederickcountymd.gov/server_pub/rest/services/Basemap/Parcels/MapServer/0/query?f=json&where=1%3D1&returnCountOnly=true",
+  "upstream_rows": 129471,
+  "validation": "Public layer metadata, field mapping and positive count verified."
+}
