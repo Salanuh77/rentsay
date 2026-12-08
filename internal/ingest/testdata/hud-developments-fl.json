@@ -1,0 +1,33 @@
+{
+  "exceededTransferLimit": true,
+  "features": [
+    {
+      "attributes": {
+        "OBJECTID": 1,
+        "DEVELOPMENT_CODE": "FL082000001",
+        "PARTICIPANT_CODE": "FL082",
+        "FORMAL_PARTICIPANT_NAME": "Housing Authority of the City of Winter Park",
+        "STD_ADDR": "845 W Swoope Ave                                  ",
+        "STD_CITY": "Winter Park                 ",
+        "STD_ST": "FL",
+        "STD_ZIP5": "32789",
+        "LAT": 28.602079,
+        "LON": -81.360269
+      }
+    },
+    {
+      "attributes": {
+        "OBJECTID": 7,
+        "DEVELOPMENT_CODE": "FL001000013",
+        "PARTICIPANT_CODE": "FL001",
+        "FORMAL_PARTICIPANT_NAME": "Jacksonville Housing Authority",
+        "STD_ADDR": "8711 Newton Rd                                    ",
+        "STD_CITY": "Jacksonville                ",
+        "STD_ST": "FL",
+        "STD_ZIP5": "32216",
+        "LAT": 30.275712,
+        "LON": -81.561855
+      }
+    }
+  ]
+}
