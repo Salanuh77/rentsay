@@ -1,4 +1,4 @@
-# Operating Landlord Atlas
+# Operating RentSay
 
 ## Services and storage
 
@@ -26,7 +26,7 @@ WHERE source_id='MD/public-developments' AND status='dead';
 
 ## Private tenancy evidence
 
-Set S3_ENDPOINT (hostname and optional port), S3_REGION, S3_BUCKET, S3_ACCESS_KEY and S3_SECRET_KEY for a dedicated private bucket. S3_TLS defaults to true. Grant the service object read, write and delete permission scoped to tenancy/. Configure a short object expiration period as a backstop for abandoned uploads. Apply retention rules to noncurrent versions too when versioning is enabled. Staff receive evidence through the authenticated download endpoint. The verification decision removes its object; the public profile receives a verified boolean. Send redacted proof and keep financial identifiers, signatures and unrelated household members off uploaded documents. Document review and dispute decisions require human staffing.
+Set S3_ENDPOINT (hostname and optional port), S3_REGION, S3_BUCKET, S3_ACCESS_KEY and S3_SECRET_KEY for a dedicated private bucket. S3_TLS defaults to true. Grant the service object read, write and delete permission scoped to tenancy/. Configure a short object expiration period as a backstop for abandoned uploads. Apply retention rules to noncurrent versions too when versioning is enabled. Staff receive evidence through the authenticated download endpoint. The verification decision queues its object for the background worker to delete; the public profile receives a verified boolean. Send redacted proof and keep financial identifiers, signatures and unrelated household members off uploaded documents. Document review and dispute decisions require human staffing.
 
 ## Initial cost envelope
 
