@@ -91,6 +91,23 @@ jobs:
       - name: Inspect accessibility, layout and runtime with Chrome DevTools
         if: success() || failure()
         run: node .agents/skills/rentsay-browser-qa/scripts/audit.mjs --url https://rentsay.com --out .local/qa-cdp
+      - name: Exercise three isolated virtual desktops with native input and CDP
+        if: success() || failure()
+        shell: bash
+        run: |
+          mkdir -p .local/lane-desktops
+          pids=()
+          for lane in api frontend acceptance; do
+            (
+              sudo -n -u "rentsay-$lane" /usr/local/bin/rentsay-lane-desktop smoke &&
+              sudo -n -u "rentsay-$lane" /usr/local/bin/rentsay-lane-desktop artifact >".local/lane-desktops/$lane.png" &&
+              test -s ".local/lane-desktops/$lane.png"
+            ) &
+            pids+=($!)
+          done
+          code=0
+          for pid in "${pids[@]}"; do wait "$pid" || code=1; done
+          exit "$code"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -98,6 +115,7 @@ jobs:
           path: |
             web/playwright-report/
             .local/qa-cdp/
+            .local/lane-desktops/
             .local/pilot-playwright-results/
           include-hidden-files: true
           retention-days: 7
