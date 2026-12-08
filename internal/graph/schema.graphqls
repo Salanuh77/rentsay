@@ -45,7 +45,17 @@ type TenantReview {
 }
 type CategoryScore { category: String!, score: Int! }
 type PropertyImage { id: ID!, url: String!, sourceURL: String!, attribution: String!, license: String!, licenseURL: String!, addressEvidenceURL: String! }
-type Listing { id: ID!, url: String!, expires: String!, status: String!, sourceURL: String! }
+type Listing {
+  id: ID!
+  url: String!
+  expires: String!
+  status: String!
+  sourceURL: String!
+  unitLabel: String
+  bedrooms: Int
+  bathrooms: Float
+  monthlyRentUSD: Float
+}
 type Region { dataset: String!, geoid: String!, name: String!, properties(after: ID, first: Int! = 10): PropertyPage! }
 type RelationshipPage { items: [Relationship!]!, nextCursor: ID }
 type ReviewPage { items: [TenantReview!]!, nextCursor: ID }

@@ -22,11 +22,15 @@ type Landlord struct {
 }
 
 type Listing struct {
-	ID        string `json:"id"`
-	URL       string `json:"url"`
-	Expires   string `json:"expires"`
-	Status    string `json:"status"`
-	SourceURL string `json:"sourceURL"`
+	ID             string   `json:"id"`
+	URL            string   `json:"url"`
+	Expires        string   `json:"expires"`
+	Status         string   `json:"status"`
+	SourceURL      string   `json:"sourceURL"`
+	UnitLabel      *string  `json:"unitLabel,omitempty"`
+	Bedrooms       *int     `json:"bedrooms,omitempty"`
+	Bathrooms      *float64 `json:"bathrooms,omitempty"`
+	MonthlyRentUsd *float64 `json:"monthlyRentUSD,omitempty"`
 }
 
 type ListingPage struct {

@@ -57,11 +57,15 @@ type ComplexityRoot struct {
 	}
 
 	Listing struct {
-		Expires   func(childComplexity int) int
-		ID        func(childComplexity int) int
-		SourceURL func(childComplexity int) int
-		Status    func(childComplexity int) int
-		URL       func(childComplexity int) int
+		Bathrooms      func(childComplexity int) int
+		Bedrooms       func(childComplexity int) int
+		Expires        func(childComplexity int) int
+		ID             func(childComplexity int) int
+		MonthlyRentUsd func(childComplexity int) int
+		SourceURL      func(childComplexity int) int
+		Status         func(childComplexity int) int
+		URL            func(childComplexity int) int
+		UnitLabel      func(childComplexity int) int
 	}
 
 	ListingPage struct {
@@ -256,6 +260,18 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 
 		return e.ComplexityRoot.Landlord.Reviews(childComplexity, args["after"].(*string), args["first"].(int)), true
 
+	case "Listing.bathrooms":
+		if e.ComplexityRoot.Listing.Bathrooms == nil {
+			break
+		}
+
+		return e.ComplexityRoot.Listing.Bathrooms(childComplexity), true
+	case "Listing.bedrooms":
+		if e.ComplexityRoot.Listing.Bedrooms == nil {
+			break
+		}
+
+		return e.ComplexityRoot.Listing.Bedrooms(childComplexity), true
 	case "Listing.expires":
 		if e.ComplexityRoot.Listing.Expires == nil {
 			break
@@ -268,6 +284,12 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 		}
 
 		return e.ComplexityRoot.Listing.ID(childComplexity), true
+	case "Listing.monthlyRentUSD":
+		if e.ComplexityRoot.Listing.MonthlyRentUsd == nil {
+			break
+		}
+
+		return e.ComplexityRoot.Listing.MonthlyRentUsd(childComplexity), true
 	case "Listing.sourceURL":
 		if e.ComplexityRoot.Listing.SourceURL == nil {
 			break
@@ -286,6 +308,12 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 		}
 
 		return e.ComplexityRoot.Listing.URL(childComplexity), true
+	case "Listing.unitLabel":
+		if e.ComplexityRoot.Listing.UnitLabel == nil {
+			break
+		}
+
+		return e.ComplexityRoot.Listing.UnitLabel(childComplexity), true
 
 	case "ListingPage.items":
 		if e.ComplexityRoot.ListingPage.Items == nil {
@@ -758,6 +786,14 @@ func (ec *executionContext) childFields_Listing(ctx context.Context, field graph
 		return ec.fieldContext_Listing_status(ctx, field)
 	case "sourceURL":
 		return ec.fieldContext_Listing_sourceURL(ctx, field)
+	case "unitLabel":
+		return ec.fieldContext_Listing_unitLabel(ctx, field)
+	case "bedrooms":
+		return ec.fieldContext_Listing_bedrooms(ctx, field)
+	case "bathrooms":
+		return ec.fieldContext_Listing_bathrooms(ctx, field)
+	case "monthlyRentUSD":
+		return ec.fieldContext_Listing_monthlyRentUSD(ctx, field)
 	}
 	return nil, fmt.Errorf("no field named %q was found under type Listing", field.Name)
 }
@@ -1686,6 +1722,98 @@ func (ec *executionContext) _Listing_sourceURL(ctx context.Context, field graphq
 }
 func (ec *executionContext) fieldContext_Listing_sourceURL(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	return graphql.NewScalarFieldContext("Listing", field, false, false, "String")
+}
+
+func (ec *executionContext) _Listing_unitLabel(ctx context.Context, field graphql.CollectedField, obj *Listing) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Listing_unitLabel(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.UnitLabel, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *string) graphql.Marshaler {
+			return ec.marshalOString2ᚖstring(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_Listing_unitLabel(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("Listing", field, false, false, "String")
+}
+
+func (ec *executionContext) _Listing_bedrooms(ctx context.Context, field graphql.CollectedField, obj *Listing) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Listing_bedrooms(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Bedrooms, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *int) graphql.Marshaler {
+			return ec.marshalOInt2ᚖint(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_Listing_bedrooms(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("Listing", field, false, false, "Int")
+}
+
+func (ec *executionContext) _Listing_bathrooms(ctx context.Context, field graphql.CollectedField, obj *Listing) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Listing_bathrooms(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.Bathrooms, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *float64) graphql.Marshaler {
+			return ec.marshalOFloat2ᚖfloat64(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_Listing_bathrooms(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("Listing", field, false, false, "Float")
+}
+
+func (ec *executionContext) _Listing_monthlyRentUSD(ctx context.Context, field graphql.CollectedField, obj *Listing) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Listing_monthlyRentUSD(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			return obj.MonthlyRentUsd, nil
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *float64) graphql.Marshaler {
+			return ec.marshalOFloat2ᚖfloat64(ctx, selections, v)
+		},
+		true,
+		false,
+	)
+}
+func (ec *executionContext) fieldContext_Listing_monthlyRentUSD(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("Listing", field, false, false, "Float")
 }
 
 func (ec *executionContext) _ListingPage_items(ctx context.Context, field graphql.CollectedField, obj *ListingPage) (ret graphql.Marshaler) {
@@ -4340,6 +4468,26 @@ func (ec *executionContext) _Listing(ctx context.Context, sel ast.SelectionSet, 
 			if out.Values[i] == graphql.Null {
 				out.Invalids++
 			}
+		case "unitLabel":
+			out.Values[i] = ec._Listing_unitLabel(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "bedrooms":
+			out.Values[i] = ec._Listing_bedrooms(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "bathrooms":
+			out.Values[i] = ec._Listing_bathrooms(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
+		case "monthlyRentUSD":
+			out.Values[i] = ec._Listing_monthlyRentUSD(ctx, field, obj)
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
 		default:
 			panic("unknown field " + strconv.Quote(field.Name))
 		}
@@ -5283,7 +5431,7 @@ func (ec *executionContext) marshalNBoolean2bool(ctx context.Context, sel ast.Se
 }
 
 func (ec *executionContext) marshalNCategoryScore2ᚕᚖgithubᚗcomᚋSalanuh77ᚋlandlordᚑatlasᚋinternalᚋgraphᚐCategoryScoreᚄ(ctx context.Context, sel ast.SelectionSet, v []*CategoryScore) graphql.Marshaler {
-	ret := graphql.MarshalSliceConcurrently(ctx, len(v), 0, false, func(ctx context.Context, i int) graphql.Marshaler {
+	ret := graphql.MarshalSliceConcurrently(ctx, len(v), 16, false, func(ctx context.Context, i int) graphql.Marshaler {
 		fc := graphql.GetFieldContext(ctx)
 		fc.Result = &v[i]
 		return ec.marshalNCategoryScore2ᚖgithubᚗcomᚋSalanuh77ᚋlandlordᚑatlasᚋinternalᚋgraphᚐCategoryScore(ctx, sel, v[i])
@@ -5365,7 +5513,7 @@ func (ec *executionContext) marshalNLandlord2ᚖgithubᚗcomᚋSalanuh77ᚋlandl
 }
 
 func (ec *executionContext) marshalNListing2ᚕᚖgithubᚗcomᚋSalanuh77ᚋlandlordᚑatlasᚋinternalᚋgraphᚐListingᚄ(ctx context.Context, sel ast.SelectionSet, v []*Listing) graphql.Marshaler {
-	ret := graphql.MarshalSliceConcurrently(ctx, len(v), 0, false, func(ctx context.Context, i int) graphql.Marshaler {
+	ret := graphql.MarshalSliceConcurrently(ctx, len(v), 16, false, func(ctx context.Context, i int) graphql.Marshaler {
 		fc := graphql.GetFieldContext(ctx)
 		fc.Result = &v[i]
 		return ec.marshalNListing2ᚖgithubᚗcomᚋSalanuh77ᚋlandlordᚑatlasᚋinternalᚋgraphᚐListing(ctx, sel, v[i])
@@ -5397,7 +5545,7 @@ func (ec *executionContext) marshalNListingPage2ᚖgithubᚗcomᚋSalanuh77ᚋla
 }
 
 func (ec *executionContext) marshalNProperty2ᚕᚖgithubᚗcomᚋSalanuh77ᚋlandlordᚑatlasᚋinternalᚋgraphᚐPropertyᚄ(ctx context.Context, sel ast.SelectionSet, v []*Property) graphql.Marshaler {
-	ret := graphql.MarshalSliceConcurrently(ctx, len(v), 0, false, func(ctx context.Context, i int) graphql.Marshaler {
+	ret := graphql.MarshalSliceConcurrently(ctx, len(v), 16, false, func(ctx context.Context, i int) graphql.Marshaler {
 		fc := graphql.GetFieldContext(ctx)
 		fc.Result = &v[i]
 		return ec.marshalNProperty2ᚖgithubᚗcomᚋSalanuh77ᚋlandlordᚑatlasᚋinternalᚋgraphᚐProperty(ctx, sel, v[i])
@@ -5421,7 +5569,7 @@ func (ec *executionContext) marshalNProperty2ᚖgithubᚗcomᚋSalanuh77ᚋlandl
 }
 
 func (ec *executionContext) marshalNPropertyImage2ᚕᚖgithubᚗcomᚋSalanuh77ᚋlandlordᚑatlasᚋinternalᚋgraphᚐPropertyImageᚄ(ctx context.Context, sel ast.SelectionSet, v []*PropertyImage) graphql.Marshaler {
-	ret := graphql.MarshalSliceConcurrently(ctx, len(v), 0, false, func(ctx context.Context, i int) graphql.Marshaler {
+	ret := graphql.MarshalSliceConcurrently(ctx, len(v), 16, false, func(ctx context.Context, i int) graphql.Marshaler {
 		fc := graphql.GetFieldContext(ctx)
 		fc.Result = &v[i]
 		return ec.marshalNPropertyImage2ᚖgithubᚗcomᚋSalanuh77ᚋlandlordᚑatlasᚋinternalᚋgraphᚐPropertyImage(ctx, sel, v[i])
@@ -5453,7 +5601,7 @@ func (ec *executionContext) marshalNPropertyPage2ᚖgithubᚗcomᚋSalanuh77ᚋl
 }
 
 func (ec *executionContext) marshalNRelationship2ᚕᚖgithubᚗcomᚋSalanuh77ᚋlandlordᚑatlasᚋinternalᚋgraphᚐRelationshipᚄ(ctx context.Context, sel ast.SelectionSet, v []*Relationship) graphql.Marshaler {
-	ret := graphql.MarshalSliceConcurrently(ctx, len(v), 0, false, func(ctx context.Context, i int) graphql.Marshaler {
+	ret := graphql.MarshalSliceConcurrently(ctx, len(v), 16, false, func(ctx context.Context, i int) graphql.Marshaler {
 		fc := graphql.GetFieldContext(ctx)
 		fc.Result = &v[i]
 		return ec.marshalNRelationship2ᚖgithubᚗcomᚋSalanuh77ᚋlandlordᚑatlasᚋinternalᚋgraphᚐRelationship(ctx, sel, v[i])
@@ -5507,7 +5655,7 @@ func (ec *executionContext) marshalNString2string(ctx context.Context, sel ast.S
 }
 
 func (ec *executionContext) marshalNTenantReview2ᚕᚖgithubᚗcomᚋSalanuh77ᚋlandlordᚑatlasᚋinternalᚋgraphᚐTenantReviewᚄ(ctx context.Context, sel ast.SelectionSet, v []*TenantReview) graphql.Marshaler {
-	ret := graphql.MarshalSliceConcurrently(ctx, len(v), 0, false, func(ctx context.Context, i int) graphql.Marshaler {
+	ret := graphql.MarshalSliceConcurrently(ctx, len(v), 16, false, func(ctx context.Context, i int) graphql.Marshaler {
 		fc := graphql.GetFieldContext(ctx)
 		fc.Result = &v[i]
 		return ec.marshalNTenantReview2ᚖgithubᚗcomᚋSalanuh77ᚋlandlordᚑatlasᚋinternalᚋgraphᚐTenantReview(ctx, sel, v[i])
@@ -5535,7 +5683,7 @@ func (ec *executionContext) marshalN__Directive2githubᚗcomᚋ99designsᚋgqlge
 }
 
 func (ec *executionContext) marshalN__Directive2ᚕgithubᚗcomᚋ99designsᚋgqlgenᚋgraphqlᚋintrospectionᚐDirectiveᚄ(ctx context.Context, sel ast.SelectionSet, v []introspection.Directive) graphql.Marshaler {
-	ret := graphql.MarshalSliceConcurrently(ctx, len(v), 0, false, func(ctx context.Context, i int) graphql.Marshaler {
+	ret := graphql.MarshalSliceConcurrently(ctx, len(v), 16, false, func(ctx context.Context, i int) graphql.Marshaler {
 		fc := graphql.GetFieldContext(ctx)
 		fc.Result = &v[i]
 		return ec.marshalN__Directive2githubᚗcomᚋ99designsᚋgqlgenᚋgraphqlᚋintrospectionᚐDirective(ctx, sel, v[i])
@@ -5579,7 +5727,7 @@ func (ec *executionContext) unmarshalN__DirectiveLocation2ᚕstringᚄ(ctx conte
 }
 
 func (ec *executionContext) marshalN__DirectiveLocation2ᚕstringᚄ(ctx context.Context, sel ast.SelectionSet, v []string) graphql.Marshaler {
-	ret := graphql.MarshalSliceConcurrently(ctx, len(v), 0, false, func(ctx context.Context, i int) graphql.Marshaler {
+	ret := graphql.MarshalSliceConcurrently(ctx, len(v), 16, false, func(ctx context.Context, i int) graphql.Marshaler {
 		fc := graphql.GetFieldContext(ctx)
 		fc.Result = &v[i]
 		return ec.marshalN__DirectiveLocation2string(ctx, sel, v[i])
@@ -5607,7 +5755,7 @@ func (ec *executionContext) marshalN__InputValue2githubᚗcomᚋ99designsᚋgqlg
 }
 
 func (ec *executionContext) marshalN__InputValue2ᚕgithubᚗcomᚋ99designsᚋgqlgenᚋgraphqlᚋintrospectionᚐInputValueᚄ(ctx context.Context, sel ast.SelectionSet, v []introspection.InputValue) graphql.Marshaler {
-	ret := graphql.MarshalSliceConcurrently(ctx, len(v), 0, false, func(ctx context.Context, i int) graphql.Marshaler {
+	ret := graphql.MarshalSliceConcurrently(ctx, len(v), 16, false, func(ctx context.Context, i int) graphql.Marshaler {
 		fc := graphql.GetFieldContext(ctx)
 		fc.Result = &v[i]
 		return ec.marshalN__InputValue2githubᚗcomᚋ99designsᚋgqlgenᚋgraphqlᚋintrospectionᚐInputValue(ctx, sel, v[i])
@@ -5635,7 +5783,7 @@ func (ec *executionContext) marshalN__Type2githubᚗcomᚋ99designsᚋgqlgenᚋg
 }
 
 func (ec *executionContext) marshalN__Type2ᚕgithubᚗcomᚋ99designsᚋgqlgenᚋgraphqlᚋintrospectionᚐTypeᚄ(ctx context.Context, sel ast.SelectionSet, v []introspection.Type) graphql.Marshaler {
-	ret := graphql.MarshalSliceConcurrently(ctx, len(v), 0, false, func(ctx context.Context, i int) graphql.Marshaler {
+	ret := graphql.MarshalSliceConcurrently(ctx, len(v), 16, false, func(ctx context.Context, i int) graphql.Marshaler {
 		fc := graphql.GetFieldContext(ctx)
 		fc.Result = &v[i]
 		return ec.marshalN__Type2githubᚗcomᚋ99designsᚋgqlgenᚋgraphqlᚋintrospectionᚐType(ctx, sel, v[i])
@@ -5702,6 +5850,23 @@ func (ec *executionContext) marshalOBoolean2ᚖbool(ctx context.Context, sel ast
 	return res
 }
 
+func (ec *executionContext) unmarshalOFloat2ᚖfloat64(ctx context.Context, v any) (*float64, error) {
+	if v == nil {
+		return nil, nil
+	}
+	res, err := graphql.UnmarshalFloatContext(ctx, v)
+	return &res, graphql.ErrorOnPath(ctx, err)
+}
+
+func (ec *executionContext) marshalOFloat2ᚖfloat64(ctx context.Context, sel ast.SelectionSet, v *float64) graphql.Marshaler {
+	if v == nil {
+		return graphql.Null
+	}
+	_ = sel
+	res := graphql.MarshalFloatContext(*v)
+	return graphql.WrapContextMarshaler(ctx, res)
+}
+
 func (ec *executionContext) unmarshalOID2ᚖstring(ctx context.Context, v any) (*string, error) {
 	if v == nil {
 		return nil, nil
@@ -5717,6 +5882,24 @@ func (ec *executionContext) marshalOID2ᚖstring(ctx context.Context, sel ast.Se
 	_ = sel
 	_ = ctx
 	res := graphql.MarshalID(*v)
+	return res
+}
+
+func (ec *executionContext) unmarshalOInt2ᚖint(ctx context.Context, v any) (*int, error) {
+	if v == nil {
+		return nil, nil
+	}
+	res, err := graphql.UnmarshalInt(v)
+	return &res, graphql.ErrorOnPath(ctx, err)
+}
+
+func (ec *executionContext) marshalOInt2ᚖint(ctx context.Context, sel ast.SelectionSet, v *int) graphql.Marshaler {
+	if v == nil {
+		return graphql.Null
+	}
+	_ = sel
+	_ = ctx
+	res := graphql.MarshalInt(*v)
 	return res
 }
 
@@ -5763,7 +5946,7 @@ func (ec *executionContext) marshalO__EnumValue2ᚕgithubᚗcomᚋ99designsᚋgq
 	if v == nil {
 		return graphql.Null
 	}
-	ret := graphql.MarshalSliceConcurrently(ctx, len(v), 0, false, func(ctx context.Context, i int) graphql.Marshaler {
+	ret := graphql.MarshalSliceConcurrently(ctx, len(v), 16, false, func(ctx context.Context, i int) graphql.Marshaler {
 		fc := graphql.GetFieldContext(ctx)
 		fc.Result = &v[i]
 		return ec.marshalN__EnumValue2githubᚗcomᚋ99designsᚋgqlgenᚋgraphqlᚋintrospectionᚐEnumValue(ctx, sel, v[i])
@@ -5782,7 +5965,7 @@ func (ec *executionContext) marshalO__Field2ᚕgithubᚗcomᚋ99designsᚋgqlgen
 	if v == nil {
 		return graphql.Null
 	}
-	ret := graphql.MarshalSliceConcurrently(ctx, len(v), 0, false, func(ctx context.Context, i int) graphql.Marshaler {
+	ret := graphql.MarshalSliceConcurrently(ctx, len(v), 16, false, func(ctx context.Context, i int) graphql.Marshaler {
 		fc := graphql.GetFieldContext(ctx)
 		fc.Result = &v[i]
 		return ec.marshalN__Field2githubᚗcomᚋ99designsᚋgqlgenᚋgraphqlᚋintrospectionᚐField(ctx, sel, v[i])
@@ -5801,7 +5984,7 @@ func (ec *executionContext) marshalO__InputValue2ᚕgithubᚗcomᚋ99designsᚋg
 	if v == nil {
 		return graphql.Null
 	}
-	ret := graphql.MarshalSliceConcurrently(ctx, len(v), 0, false, func(ctx context.Context, i int) graphql.Marshaler {
+	ret := graphql.MarshalSliceConcurrently(ctx, len(v), 16, false, func(ctx context.Context, i int) graphql.Marshaler {
 		fc := graphql.GetFieldContext(ctx)
 		fc.Result = &v[i]
 		return ec.marshalN__InputValue2githubᚗcomᚋ99designsᚋgqlgenᚋgraphqlᚋintrospectionᚐInputValue(ctx, sel, v[i])
@@ -5820,7 +6003,7 @@ func (ec *executionContext) marshalO__Type2ᚕgithubᚗcomᚋ99designsᚋgqlgen�
 	if v == nil {
 		return graphql.Null
 	}
-	ret := graphql.MarshalSliceConcurrently(ctx, len(v), 0, false, func(ctx context.Context, i int) graphql.Marshaler {
+	ret := graphql.MarshalSliceConcurrently(ctx, len(v), 16, false, func(ctx context.Context, i int) graphql.Marshaler {
 		fc := graphql.GetFieldContext(ctx)
 		fc.Result = &v[i]
 		return ec.marshalN__Type2githubᚗcomᚋ99designsᚋgqlgenᚋgraphqlᚋintrospectionᚐType(ctx, sel, v[i])

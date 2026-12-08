@@ -3,6 +3,7 @@ schema:
 exec:
   filename: internal/graph/generated.go
   package: graph
+  worker_limit: 16
 model:
   filename: internal/graph/models_gen.go
   package: graph
