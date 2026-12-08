@@ -1,0 +1,47 @@
+{
+  "state": "WA",
+  "catalog_coverage": {
+    "US Census": {
+      "geoid": "53037",
+      "name": "Kittitas County",
+      "state": "Washington"
+    },
+    "country": "us",
+    "state": "wa",
+    "county": "Kittitas"
+  },
+  "catalog_area": "kittitas",
+  "catalog_layer": "county",
+  "catalog_path": "sources/us/wa/kittitas.json",
+  "catalog_evidence": "https://github.com/openaddresses/openaddresses/blob/08f2201b00b24894417d7b6c276f8e2c49a8d70a/sources/us/wa/kittitas.json",
+  "layer_type": "parcels",
+  "endpoint": "https://gis.co.kittitas.wa.us/kcgis/rest/services/OpenData/Tax_Parcel_OpenData/FeatureServer/0",
+  "ingestion_status": "discovery-only",
+  "intended_use": "parcel matching",
+  "publisher_update_frequency": "unknown",
+  "reuse": {
+    "clearance": "pending publisher terms review",
+    "catalog_license": {
+      "attribution": true,
+      "attribution name": "Kittitas County Assessor",
+      "text": "All maps, data, and information set forth herein (\"Data\") are for illustrative purposes only and are not to be considered an official citation to, or representation of, the Kittitas County Code. Kittitas County makes no representation or warranty concerning the content, accuracy, currency, completeness or quality of the Data. Washington State Law, Ch. 42.56 RCW, prohibits state and local agencies from providing access to lists of individuals intended for use for commercial purposes and, thus, no commercial use may be made of any Data comprising lists of individuals contained herein.",
+      "url": "https://www.arcgis.com/home/item.html?id=bda6b56b35cd461b8b600b4f98f564c7"
+    },
+    "terms_url": "https://www.arcgis.com/home/item.html?id=bda6b56b35cd461b8b600b4f98f564c7"
+  },
+  "checked": "2026-12-07",
+  "title": "TaxParcel_Dynamic",
+  "format": "ArcGIS REST JSON",
+  "publisher_host": "gis.co.kittitas.wa.us",
+  "field_mapping": {
+    "pid": "PARCELID"
+  },
+  "mapping_evidence": "Publisher layer fields checked against OpenAddresses",
+  "metadata_url": "https://gis.co.kittitas.wa.us/kcgis/rest/services/OpenData/Tax_Parcel_OpenData/FeatureServer/0?f=json",
+  "geometry_type": "esriGeometryPolygon",
+  "publisher_credit": null,
+  "publisher_evidence": "https://gis.co.kittitas.wa.us/kcgis/rest/services/OpenData/Tax_Parcel_OpenData/FeatureServer/0?f=json",
+  "count_evidence": "https://gis.co.kittitas.wa.us/kcgis/rest/services/OpenData/Tax_Parcel_OpenData/FeatureServer/0/query?f=json&where=1%3D1&returnCountOnly=true",
+  "upstream_rows": 40187,
+  "validation": "Public layer metadata, field mapping and positive count verified."
+}
