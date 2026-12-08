@@ -108,7 +108,7 @@ export default async function Page({
           {data.amenity_facts.map((fact) => <li key={fact.category + fact.source_url}>
             <strong>{propertyCategoryLabel(fact.category)}</strong>
             <p>{fact.detail}</p>
-            <small>{safeSource(fact.source_url) && <a href={safeSource(fact.source_url)!} target="_blank" rel="noreferrer">{fact.source_title}</a>} · Source record dated {dateText(fact.observed_at)}</small>
+            <small>{safeSource(fact.source_url) && <a href={safeSource(fact.source_url)!} target="_blank" rel="noreferrer">{fact.source_title}</a>} · {fact.date_kind === "checked" ? "Source checked" : fact.date_kind === "publisher_updated" ? "Publisher updated" : "Evidence date"} {dateText(fact.observed_at)}</small>
           </li>)}
         </ul> : <p className="muted">No sourced amenity details are available for this address yet.</p>}
         <a className="arrowLink" href="#property-ratings">See tenant ratings</a>

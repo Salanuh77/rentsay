@@ -9,6 +9,8 @@ test("the reviewed building connects the landlord’s published amenity ratings 
   await expect(page).toHaveURL(/\/properties\/41$/);
   const facts = page.locator("#amenities");
   await expect(facts).toContainText("elevator apartment building");
+  await expect(facts.locator("li").filter({hasText:"elevator apartment building"})).toContainText("Publisher updated");
+  await expect(facts.locator("li").filter({hasText:"Limited on-site parking"})).toContainText("Source checked");
   await expect(facts.getByRole("link",{name:"Fixture building register"})).toHaveAttribute("href","https://example.test/building/41");
   await expect(page.locator(".propertyScoreGrid")).toContainText("Laundry facilities");
   await expect(facts).not.toContainText("Laundry facilities");

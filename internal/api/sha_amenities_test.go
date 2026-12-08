@@ -39,6 +39,12 @@ func TestSeattleAmenitiesRequireExactUnambiguousPropertyAndCompleteRefresh(t *te
 	if n, e := refresh(true); e != nil || n != 2 {
 		t.Fatalf("initial snapshot %d %v", n, e)
 	}
+	data := fetchFixture(t, New(db, Config{}), "/api/properties/1")
+	for _, raw := range data["amenity_facts"].([]any) {
+		if raw.(map[string]any)["date_kind"] != "checked" {
+			t.Fatalf("Seattle's retrieval date must be labeled as a source check: %v", raw)
+		}
+	}
 	if n, e := refresh(false); e != nil || n != 0 {
 		t.Fatalf("fresh snapshot %d %v", n, e)
 	}

@@ -84,6 +84,9 @@ func TestNYCRegisteredIndividualOwners(t *testing.T) {
 	}
 	mapped := fetchFixture(t, h, fmt.Sprintf("/api/properties/%d", matchedID))
 	facts := mapped["amenity_facts"].([]any)
+	if len(facts) == 0 || facts[0].(map[string]any)["date_kind"] != "publisher_updated" {
+		t.Fatal("PLUTO amenity evidence must use its publisher update date")
+	}
 	if len(facts) != 2 || facts[0].(map[string]any)["category"] != "elevators" || !strings.HasSuffix(facts[0].(map[string]any)["source_url"].(string), "3000010001") || facts[0].(map[string]any)["observed_at"] == nil || !strings.Contains(facts[1].(map[string]any)["detail"].(string), "250 sq ft") {
 		t.Fatalf("unexpected sourced amenities: %v", facts)
 	}

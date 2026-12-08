@@ -220,7 +220,10 @@ http
           },
         ],
         listings: [{id:19,address:"12 Test Lane",url:"https://listing.example.test/unit/14",unit_label:"Unit 14",bedrooms:0,bathrooms:1,monthly_usd_cents:120050,expires:"2099-01-01",source_title:"Fixture licensed partner",source_url:"https://listing.example.test",source_terms_url:"https://listing.example.test/terms"}],
-        amenity_facts: [{category:"elevators",detail:"The city classifies this building as an elevator apartment building.",source_title:"Fixture building register",source_url:"https://example.test/building/41",observed_at:"2026-01-01"}],
+        amenity_facts: [
+          {category:"elevators",detail:"The city classifies this building as an elevator apartment building.",source_title:"Fixture building register",source_url:"https://example.test/building/41",observed_at:"2026-01-01",date_kind:"publisher_updated"},
+          {category:"parking",detail:"Limited on-site parking",source_title:"Fixture housing authority",source_url:"https://example.test/authority/41",observed_at:"2026-01-02",date_kind:"checked"}
+        ],
         scores: [{ category: "noise", average: 4.5, count: 2 },{ category:"laundry",average:3,count:1 }],
       };
     else if (u.pathname === "/api/properties/42")

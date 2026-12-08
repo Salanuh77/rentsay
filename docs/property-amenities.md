@@ -2,7 +2,7 @@
 
 Each published landlord review can identify a rental address. Its optional property ratings contribute to that address’s averages. The landlord’s overall rating and management-category scores stay attached to the landlord. A published review shows the rental street address, city and state when selected. Tenancy months stay private. Removing a review from publication also removes its property ratings from the public averages.
 
-The building page links its official amenity descriptions to the source and shows the record date. Laundry, parking, elevators, accessibility and internet can each receive renter ratings even when the publisher supplies no corresponding description.
+The building page links its official amenity descriptions to the source. Seattle’s “Source checked” date records when RentSay retrieved the property page. NYC’s “Publisher updated” date comes from the PLUTO dataset version. Laundry, parking, elevators, accessibility and internet can each receive renter ratings even when the publisher supplies no corresponding description.
 
 ## Seattle Housing Authority
 
