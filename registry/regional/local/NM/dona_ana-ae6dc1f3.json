@@ -1,0 +1,57 @@
+{
+  "state": "NM",
+  "catalog_coverage": {
+    "US Census": {
+      "geoid": "35013",
+      "name": "Doña Ana County",
+      "state": "New Mexico"
+    },
+    "country": "us",
+    "state": "nm",
+    "county": "Doña Ana"
+  },
+  "catalog_area": "dona_ana",
+  "catalog_layer": "county",
+  "catalog_path": "sources/us/nm/dona_ana.json",
+  "catalog_evidence": "https://github.com/openaddresses/openaddresses/blob/08f2201b00b24894417d7b6c276f8e2c49a8d70a/sources/us/nm/dona_ana.json",
+  "layer_type": "addresses",
+  "endpoint": "https://services7.arcgis.com/JMIoqakAkedEx0oU/arcgis/rest/services/dacplanning_DBO_Site_Addresses/FeatureServer/0",
+  "ingestion_status": "discovery-only",
+  "intended_use": "address geocoding only",
+  "publisher_update_frequency": "unknown",
+  "reuse": {
+    "clearance": "pending publisher terms review",
+    "catalog_license": {
+      "text": "The data provided is provided as is, without warranty of any kind, either expressed or implied, including but not limited to implied warranties of fitness for a particular purpose. In no event shall Doña Ana County or any of its employees be liable for damages whatsoever including direct, indirect, incidental, consequential, loss of business profit or special damages, even if Doña Ana County has been advised of the possibility of such damages. Any and all modifications of the data are the responsibility and liability of the purchasers. Resale of hard copy derived from the data must be verified by the selling agent not the County of Dona Ana.",
+      "attribution": true,
+      "attribution name": "Doña Ana County GIS Division",
+      "remarks": "https://www.arcgis.com/home/item.html?id=e80209522bcd4aa685175bb374df7ed6"
+    },
+    "terms_url": "https://www.arcgis.com/home/item.html?id=e80209522bcd4aa685175bb374df7ed6",
+    "publisher_terms_present": true,
+    "terms_excerpt": "The data provided is provided as is, without warranty of any kind, either expressed or implied, including but"
+  },
+  "checked": "2026-12-07",
+  "title": "Situs Addresses",
+  "format": "ArcGIS REST JSON",
+  "publisher_host": "services7.arcgis.com",
+  "field_mapping": {
+    "number": "addrnum",
+    "street": [
+      "RoadPostDir",
+      "RoadName",
+      "RoadType"
+    ]
+  },
+  "mapping_evidence": "Publisher layer fields checked against OpenAddresses",
+  "metadata_url": "https://services7.arcgis.com/JMIoqakAkedEx0oU/arcgis/rest/services/dacplanning_DBO_Site_Addresses/FeatureServer/0?f=json",
+  "geometry_type": "esriGeometryPoint",
+  "publisher_credit": "Data was originally collected during the State wide E-911 initiative. It is currently maintained by the GIS Division of the Doña Ana County Community Development Department.",
+  "publisher_evidence": "https://www.arcgis.com/sharing/rest/portals/JMIoqakAkedEx0oU?f=json",
+  "publisher_organization": "Dona Ana County",
+  "publisher_portal_key": "donaana",
+  "count_evidence": "https://services7.arcgis.com/JMIoqakAkedEx0oU/arcgis/rest/services/dacplanning_DBO_Site_Addresses/FeatureServer/0/query?f=json&where=1%3D1&returnCountOnly=true",
+  "upstream_rows": 39937,
+  "validation": "Public layer metadata, field mapping and positive count verified.",
+  "publisher_item": "https://www.arcgis.com/home/item.html?id=e80209522bcd4aa685175bb374df7ed6"
+}
