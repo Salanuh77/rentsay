@@ -1,0 +1,61 @@
+{
+  "state": "CT",
+  "catalog_coverage": {
+    "country": "us",
+    "state": "ct",
+    "city": "Norwalk"
+  },
+  "catalog_area": "city_of_norwalk",
+  "catalog_layer": "city",
+  "catalog_path": "sources/us/ct/city_of_norwalk.json",
+  "catalog_evidence": "https://github.com/openaddresses/openaddresses/blob/08f2201b00b24894417d7b6c276f8e2c49a8d70a/sources/us/ct/city_of_norwalk.json",
+  "layer_type": "addresses",
+  "endpoint": "https://services2.arcgis.com/HfsHDBmkGwb1UtID/arcgis/rest/services/NorwalkAddressPoints/FeatureServer/0",
+  "ingestion_status": "discovery-only",
+  "intended_use": "address geocoding only",
+  "publisher_update_frequency": "unknown",
+  "reuse": {
+    "clearance": "pending publisher terms review",
+    "catalog_license": {
+      "attribution": true,
+      "attribution name": "City of Norwalk, CT",
+      "presumed": true,
+      "remarks": "https://www.norwalkct.gov/1397/GIS-Mapping"
+    },
+    "terms_url": null,
+    "publisher_terms_present": false
+  },
+  "checked": "2026-12-07",
+  "title": "AddressNumbers_Point",
+  "format": "ArcGIS REST JSON",
+  "publisher_host": "services2.arcgis.com",
+  "field_mapping": {
+    "number": "Norwalk_GIS_CW_GISADMIN_Pat_5",
+    "street": {
+      "function": "regexp",
+      "field": "Norwalk_GIS_CW_GISADMIN_Pat_7",
+      "pattern": "^(.*?)\\s*$"
+    },
+    "city": {
+      "function": "regexp",
+      "field": "Norwalk_GIS_CW_GISADMIN_Pat_8",
+      "pattern": "^([^,]+)"
+    },
+    "postcode": {
+      "function": "regexp",
+      "field": "Norwalk_GIS_CW_GISADMIN_Pat_18",
+      "pattern": "^(\\d{5})"
+    }
+  },
+  "mapping_evidence": "Publisher layer fields checked against OpenAddresses",
+  "metadata_url": "https://services2.arcgis.com/HfsHDBmkGwb1UtID/arcgis/rest/services/NorwalkAddressPoints/FeatureServer/0?f=json",
+  "geometry_type": "esriGeometryPoint",
+  "publisher_credit": null,
+  "publisher_evidence": "https://www.arcgis.com/sharing/rest/portals/HfsHDBmkGwb1UtID?f=json",
+  "publisher_organization": "City of Norwalk CT",
+  "publisher_portal_key": "Norwalk",
+  "count_evidence": "https://services2.arcgis.com/HfsHDBmkGwb1UtID/arcgis/rest/services/NorwalkAddressPoints/FeatureServer/0/query?f=json&where=1%3D1&returnCountOnly=true",
+  "upstream_rows": 30009,
+  "validation": "Public layer metadata, field mapping and positive count verified.",
+  "publisher_item": "https://www.arcgis.com/home/item.html?id=137fdd40ceed4715b985768e3a5e3466"
+}
