@@ -13,6 +13,7 @@ import { propertyCategoryLabel } from "@/lib/submissions.mjs";
 import type { PropertyProfile } from "@/lib/models";
 import { ServiceState } from "@/components/ServiceState";
 import { PropertyPhoto } from "@/components/PropertyPhoto";
+import { TenantPhotos } from "@/components/TenantPhotos";
 import { StreetView } from "@/components/StreetView";
 import { AerialPhoto } from "@/components/AerialPhoto";
 import { RentalImage } from "@/components/RentalImage";
@@ -251,6 +252,7 @@ export default async function Page({
           </Link>
         )}
       </section>
+      <TenantPhotos property={Number(id)} />
       {photos.length > 0 && <AerialPhoto property={data} />}
     </div>
   );

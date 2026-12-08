@@ -70,6 +70,7 @@ func id(r *http.Request) (int64, error) {
 func reason(v string) bool { return len(strings.TrimSpace(v)) >= 8 && len(v) <= 2000 }
 func Register(m *http.ServeMux, a *api.Server) {
 	s := service{api: a, bucket: privateobjects.Configured()}
+	s.registerTenantPhotos(m)
 	m.HandleFunc("GET /api/coverage/{state}", wrap(s.stateCoverage))
 	m.HandleFunc("GET /api/geographies/layers", wrap(s.censusLayers))
 	m.HandleFunc("GET /api/geographies/shape", wrap(s.censusShape))

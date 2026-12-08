@@ -48,6 +48,7 @@ type failure struct {
 }
 
 func (e failure) Error() string    { return e.message }
+func (e failure) StatusCode() int  { return e.status }
 func bad(message string) error     { return failure{400, message} }
 func invalid(message string) error { return failure{422, message} }
 

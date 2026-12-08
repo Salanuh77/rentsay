@@ -8,6 +8,7 @@ import { propertyCategoryLabel } from "@/lib/submissions.mjs";
 import type { Profile, PropertyAddress } from "@/lib/models";
 import { useSession, type SessionAccount } from "./Session";
 import { VerificationGate } from "./VerificationGate";
+import { TenantPhotos } from "./TenantPhotos";
 import { EvidenceUpload } from "./EvidenceUpload";
 export function ReviewForm({
   initial,
@@ -133,6 +134,7 @@ export function ReviewForm({
             under your public alias.
           </p>
           <EvidenceUpload review={sent} />
+            {propertyId && <TenantPhotos property={Number(propertyId)} review={sent} />}
           <Link className="arrowLink" href={path}>
             Return to profile
           </Link>
