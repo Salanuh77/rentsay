@@ -1,0 +1,40 @@
+{
+  "state": "AZ",
+  "catalog_coverage": {
+    "US Census": {
+      "geoid": "04",
+      "state": "Arizona"
+    },
+    "country": "us",
+    "state": "az"
+  },
+  "catalog_area": "statewide",
+  "catalog_layer": "state",
+  "catalog_path": "sources/us/az/statewide.json",
+  "catalog_evidence": "https://github.com/openaddresses/openaddresses/blob/08f2201b00b24894417d7b6c276f8e2c49a8d70a/sources/us/az/statewide.json",
+  "layer_type": "parcels",
+  "endpoint": "https://azgeo.az.gov/arcgis/rest/services/TerraSystems/AZParcelFeatures/FeatureServer/0",
+  "ingestion_status": "discovery-only",
+  "intended_use": "parcel matching",
+  "publisher_update_frequency": "unknown",
+  "reuse": {
+    "clearance": "pending publisher terms review",
+    "catalog_license": null,
+    "terms_url": null
+  },
+  "checked": "2026-12-07",
+  "title": "azgeogis.DBO.AZParcelsOptimized",
+  "format": "ArcGIS REST JSON",
+  "publisher_host": "azgeo.az.gov",
+  "field_mapping": {
+    "pid": "AZ_APN"
+  },
+  "mapping_evidence": "Publisher layer fields checked against OpenAddresses",
+  "metadata_url": "https://azgeo.az.gov/arcgis/rest/services/TerraSystems/AZParcelFeatures/FeatureServer/0?f=json",
+  "geometry_type": "esriGeometryPolygon",
+  "publisher_credit": null,
+  "publisher_evidence": "https://azgeo.az.gov/arcgis/rest/services/TerraSystems/AZParcelFeatures/FeatureServer/0?f=json",
+  "count_evidence": "https://azgeo.az.gov/arcgis/rest/services/TerraSystems/AZParcelFeatures/FeatureServer/0/query?f=json&where=1%3D1&returnCountOnly=true",
+  "upstream_rows": 3197528,
+  "validation": "Public layer metadata, field mapping and positive count verified."
+}
