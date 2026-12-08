@@ -3,6 +3,7 @@ package ingest
 import (
 	"context"
 	_ "embed"
+	"encoding/json"
 	"errors"
 	"fmt"
 	"github.com/Salanuh77/landlord-atlas/registry"
@@ -10,7 +11,6 @@ import (
 	"github.com/jackc/pgx/v5/pgxpool"
 	"log/slog"
 	"math/rand/v2"
-	"net/http"
 	"sync"
 	"time"
 )
@@ -39,35 +39,11 @@ func (w Worker) process(ctx context.Context, j Job) error {
 	if !ok {
 		return fmt.Errorf("source missing from registry")
 	}
-	// Only validators for the whole dataset metadata can skip a complete scan.
-	if j.Cursor == 0 {
-		headers := http.Header{}
-		if j.ETag != "" {
-			headers.Set("If-None-Match", j.ETag)
-		}
-		if j.Modified != "" {
-			headers.Set("If-Modified-Since", j.Modified)
-		}
-		resp, e := w.Client.get(ctx, s.Definition.URL+"?f=json", headers)
-		if e != nil {
-			return e
-		}
-		resp.Body.Close()
-		if resp.StatusCode == 304 && (j.ETag != "" || j.Modified != "") {
-			_, e = w.DB.Exec(ctx, `UPDATE ingestion_jobs SET status='ready',due=now()+interval '7 days',lease_until=NULL,attempts=0,token=NULL WHERE source_id=$1 AND token=$2::uuid`, j.Source, j.Token)
-			return e
-		}
-		if resp.StatusCode != 200 {
-			return fmt.Errorf("metadata HTTP %d", resp.StatusCode)
-		}
-		// A layer description may remain unchanged when features change. Always scan ArcGIS layers.
-		j.ETag = ""
-		j.Modified = ""
-	}
-	page, e := w.Client.Fetch(ctx, s, j.Cursor)
+	cached, e := w.loadPage(ctx, s, j)
 	if e != nil {
 		return e
 	}
+	page := cached.Page
 	tx, e := w.DB.Begin(ctx)
 	if e != nil {
 		return e
@@ -88,6 +64,13 @@ func (w Worker) process(ctx context.Context, j Job) error {
 	if e != nil {
 		return e
 	}
+	var conflicting bool
+	if e = tx.QueryRow(ctx, `SELECT EXISTS(SELECT FROM stage s JOIN source_records r ON r.source_id=s.source AND r.external_id=s.external WHERE r.seen_run=s.generation AND r.hash<>s.hash)`).Scan(&conflicting); e != nil {
+		return e
+	}
+	if conflicting {
+		return fmt.Errorf("conflicting upstream identity on separate pages of the same scan")
+	}
 	// Rows with identical public fields only need their presence recorded.
 	if _, e = tx.Exec(ctx, `WITH identical AS (UPDATE source_records r SET seen_run=s.generation FROM stage s WHERE r.source_id=s.source AND r.external_id=s.external AND r.hash=s.hash RETURNING r.source_id,r.external_id) DELETE FROM stage s USING identical i WHERE s.source=i.source_id AND s.external=i.external_id`); e != nil {
 		return e
@@ -95,7 +78,20 @@ func (w Worker) process(ctx context.Context, j Job) error {
 	if _, e = tx.Exec(ctx, apply); e != nil {
 		return e
 	}
+	if cached.ETag != "" || cached.Modified != "" {
+		blob, err := json.Marshal(page)
+		if err != nil {
+			return err
+		}
+		_, e = tx.Exec(ctx, `INSERT INTO ingestion_pages(source_id,cursor_id,mapping,etag,last_modified,page,seen_run) VALUES($1,$2,$3,$4,$5,$6,$7) ON CONFLICT(source_id,cursor_id) DO UPDATE SET mapping=excluded.mapping,etag=excluded.etag,last_modified=excluded.last_modified,page=excluded.page,seen_run=excluded.seen_run`, j.Source, j.Cursor, cached.Mapping, cached.ETag, cached.Modified, blob, j.Generation)
+		if e != nil {
+			return e
+		}
+	}
 	if page.Done {
+		if _, e = tx.Exec(ctx, "DELETE FROM ingestion_pages WHERE source_id=$1 AND seen_run<>$2", j.Source, j.Generation); e != nil {
+			return e
+		}
 		if _, e = tx.Exec(ctx, `UPDATE relationships r SET withdrawn_at=now() WHERE r.source_id=$1 AND r.withdrawn_at IS NULL AND NOT EXISTS(SELECT FROM source_records x WHERE x.source_id=r.source_id AND x.external_id=r.external_id AND x.seen_run=$2)`, j.Source, j.Generation); e != nil {
 			return e
 		}
