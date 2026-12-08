@@ -1,0 +1,42 @@
+{
+  "state": "SC",
+  "catalog_coverage": {
+    "US Census": {
+      "geoid": "45013",
+      "name": "Beaufort County",
+      "state": "South Carolina"
+    },
+    "country": "us",
+    "state": "sc",
+    "county": "Beaufort"
+  },
+  "catalog_area": "beaufort",
+  "catalog_layer": "county",
+  "catalog_path": "sources/us/sc/beaufort.json",
+  "catalog_evidence": "https://github.com/openaddresses/openaddresses/blob/08f2201b00b24894417d7b6c276f8e2c49a8d70a/sources/us/sc/beaufort.json",
+  "layer_type": "parcels",
+  "endpoint": "https://gis.beaufortcountysc.gov/server/rest/services/EnerGov/MapServer/1",
+  "ingestion_status": "discovery-only",
+  "intended_use": "parcel matching",
+  "publisher_update_frequency": "unknown",
+  "reuse": {
+    "clearance": "pending publisher terms review",
+    "catalog_license": null,
+    "terms_url": null
+  },
+  "checked": "2026-12-07",
+  "title": "Parcels",
+  "format": "ArcGIS REST JSON",
+  "publisher_host": "gis.beaufortcountysc.gov",
+  "field_mapping": {
+    "pid": "GisFile_PIN"
+  },
+  "mapping_evidence": "Publisher layer fields checked against OpenAddresses",
+  "metadata_url": "https://gis.beaufortcountysc.gov/server/rest/services/EnerGov/MapServer/1?f=json",
+  "geometry_type": "esriGeometryPolygon",
+  "publisher_credit": null,
+  "publisher_evidence": "https://gis.beaufortcountysc.gov/server/rest/services/EnerGov/MapServer/1?f=json",
+  "count_evidence": "https://gis.beaufortcountysc.gov/server/rest/services/EnerGov/MapServer/1/query?f=json&where=1%3D1&returnCountOnly=true",
+  "upstream_rows": 141567,
+  "validation": "Public layer metadata, field mapping and positive count verified."
+}
