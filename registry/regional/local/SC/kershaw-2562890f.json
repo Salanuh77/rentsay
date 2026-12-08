@@ -1,0 +1,47 @@
+{
+  "state": "SC",
+  "catalog_coverage": {
+    "US Census": {
+      "geoid": "45055",
+      "name": "Kershaw County",
+      "state": "South Carolina"
+    },
+    "country": "us",
+    "state": "sc",
+    "county": "Kershaw"
+  },
+  "catalog_area": "kershaw",
+  "catalog_layer": "county",
+  "catalog_path": "sources/us/sc/kershaw.json",
+  "catalog_evidence": "https://github.com/openaddresses/openaddresses/blob/08f2201b00b24894417d7b6c276f8e2c49a8d70a/sources/us/sc/kershaw.json",
+  "layer_type": "parcels",
+  "endpoint": "https://services6.arcgis.com/kyYrMHheB5jkAnFA/arcgis/rest/services/Parcels_view/FeatureServer/0",
+  "ingestion_status": "discovery-only",
+  "intended_use": "parcel matching",
+  "publisher_update_frequency": "unknown",
+  "reuse": {
+    "clearance": "pending publisher terms review",
+    "catalog_license": null,
+    "terms_url": "https://www.arcgis.com/home/item.html?id=2c8b2df998404370a1ceaad2a48e107c",
+    "publisher_terms_present": true,
+    "terms_excerpt": "Kershaw County makes every effort to produce the most accurate information possible. However, no warranties, expressed or implied,"
+  },
+  "checked": "2026-12-07",
+  "title": "45055parcels_area",
+  "format": "ArcGIS REST JSON",
+  "publisher_host": "services6.arcgis.com",
+  "field_mapping": {
+    "pid": "PRSNTP_ID"
+  },
+  "mapping_evidence": "Publisher layer fields checked against OpenAddresses",
+  "metadata_url": "https://services6.arcgis.com/kyYrMHheB5jkAnFA/arcgis/rest/services/Parcels_view/FeatureServer/0?f=json",
+  "geometry_type": "esriGeometryPolygon",
+  "publisher_credit": null,
+  "publisher_evidence": "https://www.arcgis.com/sharing/rest/portals/kyYrMHheB5jkAnFA?f=json",
+  "publisher_organization": "Kershaw County, GIS Department",
+  "publisher_portal_key": "KershawCounty",
+  "count_evidence": "https://services6.arcgis.com/kyYrMHheB5jkAnFA/arcgis/rest/services/Parcels_view/FeatureServer/0/query?f=json&where=1%3D1&returnCountOnly=true",
+  "upstream_rows": 43801,
+  "validation": "Public layer metadata, field mapping and positive count verified.",
+  "publisher_item": "https://www.arcgis.com/home/item.html?id=2c8b2df998404370a1ceaad2a48e107c"
+}
