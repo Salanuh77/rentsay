@@ -1,0 +1,42 @@
+{
+  "state": "FL",
+  "catalog_coverage": {
+    "US Census": {
+      "geoid": "12009",
+      "name": "Brevard County",
+      "state": "Florida"
+    },
+    "country": "us",
+    "state": "fl",
+    "county": "Brevard"
+  },
+  "catalog_area": "brevard",
+  "catalog_layer": "county",
+  "catalog_path": "sources/us/fl/brevard.json",
+  "catalog_evidence": "https://github.com/openaddresses/openaddresses/blob/08f2201b00b24894417d7b6c276f8e2c49a8d70a/sources/us/fl/brevard.json",
+  "layer_type": "parcels",
+  "endpoint": "https://gis.brevardfl.gov/gissrv/rest/services/Emergency_Management/9_1_1_Emergency_Response_Layers/MapServer/7",
+  "ingestion_status": "discovery-only",
+  "intended_use": "parcel matching",
+  "publisher_update_frequency": "unknown",
+  "reuse": {
+    "clearance": "pending publisher terms review",
+    "catalog_license": null,
+    "terms_url": null
+  },
+  "checked": "2026-12-07",
+  "title": "Parcels",
+  "format": "ArcGIS REST JSON",
+  "publisher_host": "gis.brevardfl.gov",
+  "field_mapping": {
+    "pid": "Name"
+  },
+  "mapping_evidence": "Publisher layer fields checked against OpenAddresses",
+  "metadata_url": "https://gis.brevardfl.gov/gissrv/rest/services/Emergency_Management/9_1_1_Emergency_Response_Layers/MapServer/7?f=json",
+  "geometry_type": "esriGeometryPolygon",
+  "publisher_credit": null,
+  "publisher_evidence": "https://gis.brevardfl.gov/gissrv/rest/services/Emergency_Management/9_1_1_Emergency_Response_Layers/MapServer/7?f=json",
+  "count_evidence": "https://gis.brevardfl.gov/gissrv/rest/services/Emergency_Management/9_1_1_Emergency_Response_Layers/MapServer/7/query?f=json&where=1%3D1&returnCountOnly=true",
+  "upstream_rows": 353497,
+  "validation": "Public layer metadata, field mapping and positive count verified."
+}
