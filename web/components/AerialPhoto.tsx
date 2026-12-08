@@ -13,6 +13,10 @@ export function AerialPhoto({ property }: { property: Location }) {
     <figure style={{ margin: "1.25rem 0", maxWidth: 480 }}>
       {failed !== image ? (
         <img src={image} width={480} height={270} loading="lazy"
+          ref={node => {
+            // A server-rendered image can finish failing before React installs onError.
+            if (node?.complete && node.currentSrc && node.naturalWidth === 0) setFailed(image);
+          }}
           style={{ display: "block", width: "100%", height: "auto", borderRadius: 8 }}
           alt={`Overhead photograph of the area around ${property.address}`}
           referrerPolicy="no-referrer" onError={() => setFailed(image)} />

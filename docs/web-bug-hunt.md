@@ -31,3 +31,11 @@ Playwright starts an isolated Next.js application and fixture API on loopback po
 Additional passing exercises cover cursor and state restoration across profile navigation, clearing the cursor after changing state, recovery from a search service outage, native invalid date handling before submission, and a geolocation denial with a usable state selector. Search results also display the API's historical, upcoming or submitted location relationship when applicable.
 
 The eligibility regression checks that the API's documented rental relationship controls both the profile's review links and direct entry to the review form. The unconfirmed relationship page now has a level-one heading. Against the live RentSay preview, Chrome found the correct heading and loaded the brand image at widths of 320, 390 and 1,365 pixels. The same production build passed all 22 frontend unit checks and the browser-to-PostGIS smoke test.
+
+## Oakland aerial provider failure, 8 December 2026
+
+The desktop Chrome job on the QA VM timed out on the USGS image for 1621 Harrison Street. Its accessibility snapshot showed the app's temporary-unavailability message and both USDA/USGS credits. The mobile run loaded the image. That run did not record the provider's HTTP status, so the exact upstream cause and whether any rate limit was involved remain unknown. Two fresh desktop requests reproduced a successful 480×270 frame.
+
+The pilot now records status and transport errors for the exact USGS image endpoint. It verifies the renter-facing fallback and credits before repeating one navigation after a transient HTTP or network failure. A persistent outage, permanent HTTP error, wrong origin or wrong dimensions still fails with diagnostics. The probe leaves other provider URLs out of diagnostics.
+
+A controlled fast 503 uncovered a separate app issue in server-rendered pages. Chrome could finish loading a broken image before React attached its error callback. The component now also checks the image's loading state during hydration. Simulated 503/recovery and 404/no-retry cases passed on desktop and mobile Chrome. Two runs per viewport passed against the live Oakland property.

@@ -5,6 +5,8 @@ import {
   type Page,
 } from "@playwright/test";
 
+import { observeAerial } from "../observe-aerial";
+
 // The provider's browser key is embedded in the iframe request URL.
 test.use({ trace: "off", video: "off", screenshot: "off" });
 
@@ -38,28 +40,9 @@ test("Oakland's aerial photograph loads from USGS with the source credits visibl
   page,
   request,
 }) => {
+  const checkFrame = observeAerial(page);
   await openOaklandProperty(page, request);
-  const image = page.getByRole("img", {
-    name: /Overhead photograph of the area around 1621 Harrison St/i,
-  });
-  await image.scrollIntoViewIfNeeded();
-  await expect
-    .poll(() =>
-      image.evaluate((el: HTMLImageElement) => {
-        return (
-          el.complete &&
-          el.naturalWidth === 480 &&
-          el.naturalHeight === 270 &&
-          new URL(el.currentSrc).hostname === "imagery.nationalmap.gov"
-        );
-      }),
-    )
-    .toBeTruthy();
-  const caption = image.locator("..").locator("figcaption");
-  await expect(caption.getByRole("link", { name: "USDA NAIP" })).toBeVisible();
-  await expect(
-    caption.getByRole("link", { name: "USGS The National Map" }),
-  ).toBeVisible();
+  await checkFrame();
 });
 
 test("Oakland Street View waits for the renter and then renders Google panorama tiles", async ({
@@ -133,24 +116,39 @@ test("Oakland Street View waits for the renter and then renders Google panorama 
     }),
   ).toBeVisible();
 });
-test("Oakland property map opens at the requested address and keeps its Google attribution", async ({ page, request }) => {
+test("Oakland property map opens at the requested address and keeps its Google attribution", async ({
+  page,
+  request,
+}) => {
   await openOaklandProperty(page, request);
-  const region = page.getByRole("region", { name: /Street imagery near 1621 Harrison St/i });
-  const external = region.getByRole("link", { name: "Open address in Google Maps" });
+  const region = page.getByRole("region", {
+    name: /Street imagery near 1621 Harrison St/i,
+  });
+  const external = region.getByRole("link", {
+    name: "Open address in Google Maps",
+  });
   const address = new URL((await external.getAttribute("href"))!);
-  expect(address.searchParams.get("query")).toMatch(/1621 Harrison St.*Oakland.*CA/i);
+  expect(address.searchParams.get("query")).toMatch(
+    /1621 Harrison St.*Oakland.*CA/i,
+  );
   await expect(region.locator("iframe")).toHaveCount(0);
   const button = region.getByRole("button", { name: "Show property map" });
-  if (!await button.count()) {
+  if (!(await button.count())) {
     expect(new URL(page.url()).hostname).toMatch(/^(localhost|127\.0\.0\.1)$/);
     return;
   }
-  const accepted = page.waitForResponse(response => {
+  const accepted = page.waitForResponse((response) => {
     const url = new URL(response.url());
-    return url.hostname === "www.google.com" && url.pathname === "/maps/embed/v1/place" && response.ok();
+    return (
+      url.hostname === "www.google.com" &&
+      url.pathname === "/maps/embed/v1/place" &&
+      response.ok()
+    );
   });
   await button.click();
   await accepted;
-  await expect(region.getByTitle(/Google map of 1621 Harrison St/i)).toBeVisible();
+  await expect(
+    region.getByTitle(/Google map of 1621 Harrison St/i),
+  ).toBeVisible();
   await expect(button).toHaveAttribute("aria-pressed", "true");
 });
