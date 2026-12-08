@@ -1,0 +1,47 @@
+{
+  "state": "AK",
+  "catalog_coverage": {
+    "US Census": {
+      "geoid": "02100",
+      "name": "Haines Borough",
+      "state": "Alaska"
+    },
+    "country": "us",
+    "state": "ak",
+    "county": "Haines"
+  },
+  "catalog_area": "haines",
+  "catalog_layer": "county",
+  "catalog_path": "sources/us/ak/haines.json",
+  "catalog_evidence": "https://github.com/openaddresses/openaddresses/blob/08f2201b00b24894417d7b6c276f8e2c49a8d70a/sources/us/ak/haines.json",
+  "layer_type": "parcels",
+  "endpoint": "https://services3.arcgis.com/pMlUMMROURtJLUZt/ArcGIS/rest/services/ParcelsOnline/FeatureServer/0",
+  "ingestion_status": "discovery-only",
+  "intended_use": "parcel matching",
+  "publisher_update_frequency": "unknown",
+  "reuse": {
+    "clearance": "pending publisher terms review",
+    "catalog_license": "Unknown",
+    "terms_url": "https://www.arcgis.com/home/item.html?id=b7b555577c49447490210a92aaf50704",
+    "publisher_terms_present": true,
+    "terms_excerpt": "Public Domain"
+  },
+  "checked": "2026-12-07",
+  "title": "Haines Borough Parcels",
+  "format": "ArcGIS REST JSON",
+  "publisher_host": "services3.arcgis.com",
+  "field_mapping": {
+    "pid": "PIN"
+  },
+  "mapping_evidence": "Publisher layer fields checked against OpenAddresses",
+  "metadata_url": "https://services3.arcgis.com/pMlUMMROURtJLUZt/ArcGIS/rest/services/ParcelsOnline/FeatureServer/0?f=json",
+  "geometry_type": "esriGeometryPolygon",
+  "publisher_credit": "Haines Borough Planning/Lands Department Borough Administration Building 103 Third Avenue S. PO Box 1209 Haines, AK 99827",
+  "publisher_evidence": "https://www.arcgis.com/sharing/rest/portals/pMlUMMROURtJLUZt?f=json",
+  "publisher_organization": "Haines Borough",
+  "publisher_portal_key": "hnsak",
+  "count_evidence": "https://services3.arcgis.com/pMlUMMROURtJLUZt/ArcGIS/rest/services/ParcelsOnline/FeatureServer/0/query?f=json&where=1%3D1&returnCountOnly=true",
+  "upstream_rows": 4726,
+  "validation": "Public layer metadata, field mapping and positive count verified.",
+  "publisher_item": "https://www.arcgis.com/home/item.html?id=b7b555577c49447490210a92aaf50704"
+}
