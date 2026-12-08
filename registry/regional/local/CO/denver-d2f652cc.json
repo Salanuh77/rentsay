@@ -1,0 +1,52 @@
+{
+  "state": "CO",
+  "catalog_coverage": {
+    "US Census": {
+      "geoid": "08031",
+      "name": "Denver County",
+      "state": "Colorado"
+    },
+    "country": "us",
+    "state": "co",
+    "county": "Denver"
+  },
+  "catalog_area": "denver",
+  "catalog_layer": "county",
+  "catalog_path": "sources/us/co/denver.json",
+  "catalog_evidence": "https://github.com/openaddresses/openaddresses/blob/08f2201b00b24894417d7b6c276f8e2c49a8d70a/sources/us/co/denver.json",
+  "layer_type": "parcels",
+  "endpoint": "https://services1.arcgis.com/zdB7qR0BtYrg0Xpl/arcgis/rest/services/ODC_PROP_PARCELS_A/FeatureServer/245",
+  "ingestion_status": "discovery-only",
+  "intended_use": "parcel matching",
+  "publisher_update_frequency": "unknown",
+  "reuse": {
+    "clearance": "pending publisher terms review",
+    "catalog_license": {
+      "url": "https://creativecommons.org/licenses/by/3.0/",
+      "text": "CC BY 3.0",
+      "attribution": true,
+      "attribution name": "City of Denver Open Data Catalog"
+    },
+    "terms_url": "https://www.arcgis.com/home/item.html?id=7c53bd0894134e80ae1e478c0789bf49",
+    "publisher_terms_present": true,
+    "terms_excerpt": "USE CONSTRAINTS — The City and County of Denver is not responsible and shall not be liable to"
+  },
+  "checked": "2026-12-07",
+  "title": "PROP_PARCELS_A",
+  "format": "ArcGIS REST JSON",
+  "publisher_host": "services1.arcgis.com",
+  "field_mapping": {
+    "pid": "SCHEDNUM"
+  },
+  "mapping_evidence": "Publisher layer fields checked against OpenAddresses",
+  "metadata_url": "https://services1.arcgis.com/zdB7qR0BtYrg0Xpl/arcgis/rest/services/ODC_PROP_PARCELS_A/FeatureServer/245?f=json",
+  "geometry_type": "esriGeometryPolygon",
+  "publisher_credit": "City and County of Denver Department of Finance / Assessment Division / GIS Section",
+  "publisher_evidence": "https://www.arcgis.com/sharing/rest/portals/zdB7qR0BtYrg0Xpl?f=json",
+  "publisher_organization": "geospatialDENVER: Putting Denver on the map.",
+  "publisher_portal_key": "geospatialDenver",
+  "count_evidence": "https://services1.arcgis.com/zdB7qR0BtYrg0Xpl/arcgis/rest/services/ODC_PROP_PARCELS_A/FeatureServer/245/query?f=json&where=1%3D1&returnCountOnly=true",
+  "upstream_rows": 240568,
+  "validation": "Public layer metadata, field mapping and positive count verified.",
+  "publisher_item": "https://www.arcgis.com/home/item.html?id=7c53bd0894134e80ae1e478c0789bf49"
+}
