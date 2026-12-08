@@ -1,0 +1,47 @@
+{
+  "state": "AK",
+  "catalog_coverage": {
+    "US Census": {
+      "geoid": "0218950",
+      "name": "City of Dillingham",
+      "state": "Alaska"
+    },
+    "country": "us",
+    "state": "ak",
+    "city": "Dillingham"
+  },
+  "catalog_area": "city_of_dillingham",
+  "catalog_layer": "city",
+  "catalog_path": "sources/us/ak/city_of_dillingham.json",
+  "catalog_evidence": "https://github.com/openaddresses/openaddresses/blob/08f2201b00b24894417d7b6c276f8e2c49a8d70a/sources/us/ak/city_of_dillingham.json",
+  "layer_type": "parcels",
+  "endpoint": "https://services3.arcgis.com/gdLTz4xpy5IxwbSz/arcgis/rest/services/ParcelsOnline/FeatureServer/0",
+  "ingestion_status": "discovery-only",
+  "intended_use": "parcel matching",
+  "publisher_update_frequency": "unknown",
+  "reuse": {
+    "clearance": "pending publisher terms review",
+    "catalog_license": null,
+    "terms_url": "https://www.arcgis.com/home/item.html?id=3fc756e4947c43d289a4e42aef053950",
+    "publisher_terms_present": true,
+    "terms_excerpt": "The data presented on this map is for informational purposes only. The City of Dillingham makes no warranty,"
+  },
+  "checked": "2026-12-07",
+  "title": "Parcels",
+  "format": "ArcGIS REST JSON",
+  "publisher_host": "services3.arcgis.com",
+  "field_mapping": {
+    "pid": "ParcelID"
+  },
+  "mapping_evidence": "Publisher layer fields checked against OpenAddresses",
+  "metadata_url": "https://services3.arcgis.com/gdLTz4xpy5IxwbSz/arcgis/rest/services/ParcelsOnline/FeatureServer/0?f=json",
+  "geometry_type": "esriGeometryPolygon",
+  "publisher_credit": "City of Dillingham Planning Department Jody Seitz, Planning Director Box 889 Dillingham, AK 99576 (907)842-3785 planning@dillinghamak.us http://www.ci.dillingham.ak.us Alaska Map Company, LLC Gary Greenberg, GIS Analyst PO Box 2292 Kenai, AK 99611 (907)283-4627 ggreenberg@akmapco.com http://www.akmapco.com Blue Skies Solutions Mike Knapp Anchorage, Ak (907)230-4372 http://www.blueskiessolutions.net/contact.html info2@blueskiessolutions.net",
+  "publisher_evidence": "https://www.arcgis.com/sharing/rest/portals/gdLTz4xpy5IxwbSz?f=json",
+  "publisher_organization": "City of Dillingham, AK",
+  "publisher_portal_key": "Dillingham",
+  "count_evidence": "https://services3.arcgis.com/gdLTz4xpy5IxwbSz/arcgis/rest/services/ParcelsOnline/FeatureServer/0/query?f=json&where=1%3D1&returnCountOnly=true",
+  "upstream_rows": 1540,
+  "validation": "Public layer metadata, field mapping and positive count verified.",
+  "publisher_item": "https://www.arcgis.com/home/item.html?id=3fc756e4947c43d289a4e42aef053950"
+}
