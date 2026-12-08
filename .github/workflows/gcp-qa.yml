@@ -55,8 +55,26 @@ jobs:
         with: {go-version-file: go.mod, cache: false}
       - uses: actions/setup-node@v4
         with: {node-version: '22'}
+      - name: Verify licensed bulk and government data adapters
+        run: |
+          python3 -m venv "$RUNNER_TEMP/source-tests"
+          "$RUNNER_TEMP/source-tests/bin/pip" install -q -r tools/census/requirements.txt -r tools/provider/requirements.txt
+          for suite in tools/census tools/massgis tools/provider; do
+            "$RUNNER_TEMP/source-tests/bin/python" -m unittest discover -s "$suite"
+          done
       - name: Run Go, PostGIS and Gherkin tests
         run: go test -race -count=1 ./...
+      - name: Verify moderated uploads against private S3-compatible storage
+        run: |
+          export S3_BUCKET=rentsay-qa-photos S3_ACCESS_KEY=qa-only-key S3_SECRET_KEY=qa-only-secret S3_TLS=false S3_REGION=us-east-1 TEST_S3_EVIDENCE=1
+          container=$(docker run -d --rm -p 127.0.0.1::8333 -e AWS_ACCESS_KEY_ID="$S3_ACCESS_KEY" -e AWS_SECRET_ACCESS_KEY="$S3_SECRET_KEY" -e S3_BUCKET chrislusf/seaweedfs:4.57 mini -dir=/data -ip=localhost -ip.bind=0.0.0.0 -master.volumeSizeLimitMB=64 -volume.max=8 -admin.ui=false -webdav=false)
+          trap 'docker stop "$container" >/dev/null || true' EXIT
+          export S3_ENDPOINT=$(docker port "$container" 8333/tcp)
+          for attempt in $(seq 1 45); do
+            curl -s -o /dev/null "http://$S3_ENDPOINT/" && break
+            sleep 2
+          done
+          go test -race -count=1 ./acceptance -run '^TestTenantPhotoPrivateStore$'
       - name: Build the site and run JavaScript unit tests
         working-directory: web
         run: |
