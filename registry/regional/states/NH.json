@@ -1,0 +1,56 @@
+{
+  "state": "NH",
+  "catalog_coverage": {
+    "US Census": {
+      "geoid": "3350260",
+      "name": "City of Nashua",
+      "state": "New Hampshire"
+    },
+    "country": "us",
+    "state": "nh",
+    "city": "Nashua"
+  },
+  "catalog_area": "city_of_nashua",
+  "catalog_layer": "city",
+  "catalog_path": "sources/us/nh/city_of_nashua.json",
+  "catalog_evidence": "https://github.com/openaddresses/openaddresses/blob/08f2201b00b24894417d7b6c276f8e2c49a8d70a/sources/us/nh/city_of_nashua.json",
+  "layer_type": "addresses",
+  "endpoint": "https://services1.arcgis.com/WwJAqA4K2ienzdKW/arcgis/rest/services/All_Address_Points_with_Ward_Number/FeatureServer/1",
+  "ingestion_status": "discovery-only",
+  "intended_use": "address geocoding only",
+  "publisher_update_frequency": "unknown",
+  "reuse": {
+    "clearance": "pending publisher terms review",
+    "catalog_license": {
+      "attribution": true,
+      "attribution name": "City of Nashua, NH",
+      "presumed": true,
+      "remarks": "https://www.nashuanh.gov/155/GIS"
+    },
+    "terms_url": null,
+    "publisher_terms_present": false
+  },
+  "checked": "2026-12-07",
+  "title": "All Address Points with Ward Number",
+  "format": "ArcGIS REST JSON",
+  "publisher_host": "services1.arcgis.com",
+  "field_mapping": {
+    "number": "HNUM",
+    "street": [
+      "PREDIR",
+      "STREET_NAM",
+      "STREET_TYP"
+    ]
+  },
+  "mapping_evidence": "Publisher layer fields checked against OpenAddresses",
+  "metadata_url": "https://services1.arcgis.com/WwJAqA4K2ienzdKW/arcgis/rest/services/All_Address_Points_with_Ward_Number/FeatureServer/1?f=json",
+  "geometry_type": "esriGeometryPoint",
+  "publisher_credit": null,
+  "publisher_evidence": "https://www.arcgis.com/sharing/rest/portals/WwJAqA4K2ienzdKW?f=json",
+  "publisher_organization": "City of Nashua, NH",
+  "publisher_portal_key": "NashuaMaps",
+  "count_evidence": "https://services1.arcgis.com/WwJAqA4K2ienzdKW/arcgis/rest/services/All_Address_Points_with_Ward_Number/FeatureServer/1/query?f=json&where=1%3D1&returnCountOnly=true",
+  "upstream_rows": 29862,
+  "validation": "Public layer metadata, field mapping and positive count verified.",
+  "publisher_item": "https://www.arcgis.com/home/item.html?id=6e207e2d0a994579b88994a20e2023c1"
+}
