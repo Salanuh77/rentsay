@@ -1,0 +1,50 @@
+{
+  "state": "UT",
+  "catalog_coverage": {
+    "US Census": {
+      "geoid": "49",
+      "state": "Utah"
+    },
+    "country": "us",
+    "state": "ut"
+  },
+  "catalog_area": "statewide",
+  "catalog_layer": "state",
+  "catalog_path": "sources/us/ut/statewide.json",
+  "catalog_evidence": "https://github.com/openaddresses/openaddresses/blob/08f2201b00b24894417d7b6c276f8e2c49a8d70a/sources/us/ut/statewide.json",
+  "layer_type": "parcels",
+  "endpoint": "https://services1.arcgis.com/99lidPhWCzftIe9K/arcgis/rest/services/UtahStatewideParcels/FeatureServer/0",
+  "ingestion_status": "discovery-only",
+  "intended_use": "parcel matching",
+  "publisher_update_frequency": "unknown",
+  "reuse": {
+    "clearance": "pending publisher terms review",
+    "catalog_license": {
+      "text": "CC BY 4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": true,
+      "attribution name": "Utah UGRC"
+    },
+    "terms_url": "https://www.arcgis.com/home/item.html?id=9df536b0835e4ee78e34d7cf6fe132c2",
+    "publisher_terms_present": true,
+    "terms_excerpt": "The data, including but not limited to geographic data, tabular data, and analytical data, are provided \"as is\""
+  },
+  "checked": "2026-12-07",
+  "title": "StateWideParcels",
+  "format": "ArcGIS REST JSON",
+  "publisher_host": "services1.arcgis.com",
+  "field_mapping": {
+    "pid": "PARCEL_ID"
+  },
+  "mapping_evidence": "Publisher layer fields checked against OpenAddresses",
+  "metadata_url": "https://services1.arcgis.com/99lidPhWCzftIe9K/arcgis/rest/services/UtahStatewideParcels/FeatureServer/0?f=json",
+  "geometry_type": "esriGeometryPolygon",
+  "publisher_credit": null,
+  "publisher_evidence": "https://www.arcgis.com/sharing/rest/portals/99lidPhWCzftIe9K?f=json",
+  "publisher_organization": "Utah Automated Geographic Reference Center (AGRC)",
+  "publisher_portal_key": "utah",
+  "count_evidence": "https://services1.arcgis.com/99lidPhWCzftIe9K/arcgis/rest/services/UtahStatewideParcels/FeatureServer/0/query?f=json&where=1%3D1&returnCountOnly=true",
+  "upstream_rows": 1602275,
+  "validation": "Public layer metadata, field mapping and positive count verified.",
+  "publisher_item": "https://www.arcgis.com/home/item.html?id=9df536b0835e4ee78e34d7cf6fe132c2"
+}
