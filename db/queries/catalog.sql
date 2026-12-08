@@ -10,4 +10,4 @@ SELECT account_id FROM sessions WHERE digest=$1 AND expires>now();
 -- name: ListCoverage :many
 SELECT state, count(*)::int AS datasets, sum(upstream_count)::bigint AS upstream_records,
  sum(imported)::bigint AS indexed_records, max(last_success)::timestamptz AS refreshed
-FROM sources GROUP BY state ORDER BY state;
+FROM sources WHERE feed NOT IN ('community','reviewed') GROUP BY state ORDER BY state;

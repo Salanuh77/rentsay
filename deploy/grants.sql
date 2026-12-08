@@ -14,3 +14,7 @@ GRANT SELECT ON staff_mail_route TO atlas_api,atlas_worker;
 GRANT INSERT(kind,target_id,generation) ON staff_mail_outbox TO atlas_api;
 GRANT UPDATE(delivery_key,generation) ON staff_mail_route TO atlas_worker;
 GRANT SELECT,UPDATE,DELETE ON staff_mail_outbox TO atlas_worker;
+
+GRANT SELECT ON property_categories TO atlas_api;
+GRANT SELECT,INSERT ON property_review_scores TO atlas_api;
+GRANT SELECT,INSERT,UPDATE ON directory_submissions TO atlas_api;

@@ -21,6 +21,20 @@ type BusinessEntity struct {
 	LandlordID     int64  `json:"landlord_id"`
 }
 
+type DirectorySubmission struct {
+	ID             int64              `json:"id"`
+	AccountID      int64              `json:"account_id"`
+	Fingerprint    []byte             `json:"fingerprint"`
+	Proposal       []byte             `json:"proposal"`
+	Status         string             `json:"status"`
+	LandlordID     pgtype.Int8        `json:"landlord_id"`
+	PropertyID     pgtype.Int8        `json:"property_id"`
+	RelationshipID pgtype.Int8        `json:"relationship_id"`
+	Reason         pgtype.Text        `json:"reason"`
+	CreatedAt      pgtype.Timestamptz `json:"created_at"`
+	DecidedAt      pgtype.Timestamptz `json:"decided_at"`
+}
+
 type EntityCandidate struct {
 	LeftID     int64   `json:"left_id"`
 	RightID    int64   `json:"right_id"`
@@ -125,6 +139,17 @@ type Property struct {
 	Zip         string             `json:"zip"`
 	Point       interface{}        `json:"point"`
 	UpdatedAt   pgtype.Timestamptz `json:"updated_at"`
+}
+
+type PropertyCategory struct {
+	Slug string `json:"slug"`
+}
+
+type PropertyReviewScore struct {
+	ReviewID   int64  `json:"review_id"`
+	PropertyID int64  `json:"property_id"`
+	Category   string `json:"category"`
+	Score      int16  `json:"score"`
 }
 
 type RateBucket struct {
