@@ -9,3 +9,7 @@
     }
     reverse_proxy web:3000
 }
+
+{$SITE_ALIASES:http://localhost:8081} {
+    redir https://{$SITE_HOST}{uri} 308
+}

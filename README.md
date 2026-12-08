@@ -2,7 +2,7 @@
 
 A landlord and property-manager directory for tenants. Search a name, address, ZIP, city or state to find a person's or organization's sourced rental relationships. A profile combines its property map, role and source history, published tenant reviews, verified replies, official violations and authorized listings when available.
 
-[Open the RentSay pilot](https://rentsay.136-65-97-184.sslip.io)
+[Open the RentSay pilot](https://rentsay.com)
 
 ## Run the app
 

@@ -1,6 +1,6 @@
 # Running local sponsorships
 
-Businesses can [ask about advertising](https://rentsay.136-65-97-184.sslip.io/advertise). An inquiry records private contact details for the operator. The operator agrees the price and dates with the business, issues an invoice and confirms payment before making a placement available. Paid placement dates are inclusive UTC calendar dates. A city-specific campaign appears only on matching city and state searches. A statewide campaign can appear in that state's directory. When campaigns overlap, each matching campaign has an equal chance of filling the single sponsored slot on each search. The landlord results and review scores are calculated independently.
+Businesses can [ask about advertising](https://rentsay.com/advertise). An inquiry records private contact details for the operator. The operator agrees the price and dates with the business, issues an invoice and confirms payment before making a placement available. Paid placement dates are inclusive UTC calendar dates. A city-specific campaign appears only on matching city and state searches. A statewide campaign can appear in that state's directory. When campaigns overlap, each matching campaign has an equal chance of filling the single sponsored slot on each search. The landlord results and review scores are calculated independently.
 
 ## Operator commands
 
