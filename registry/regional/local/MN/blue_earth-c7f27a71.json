@@ -1,0 +1,42 @@
+{
+  "state": "MN",
+  "catalog_coverage": {
+    "US Census": {
+      "geoid": "27013",
+      "name": "Blue Earth County",
+      "state": "Minnesota"
+    },
+    "country": "us",
+    "state": "mn",
+    "county": "Blue Earth"
+  },
+  "catalog_area": "blue_earth",
+  "catalog_layer": "county",
+  "catalog_path": "sources/us/mn/blue_earth.json",
+  "catalog_evidence": "https://github.com/openaddresses/openaddresses/blob/08f2201b00b24894417d7b6c276f8e2c49a8d70a/sources/us/mn/blue_earth.json",
+  "layer_type": "parcels",
+  "endpoint": "https://gis.blueearthcountymn.gov/server/rest/services/LandRecords/TaxParcels/MapServer/0",
+  "ingestion_status": "discovery-only",
+  "intended_use": "parcel matching",
+  "publisher_update_frequency": "unknown",
+  "reuse": {
+    "clearance": "pending publisher terms review",
+    "catalog_license": null,
+    "terms_url": null
+  },
+  "checked": "2026-12-07",
+  "title": "TaxParcels",
+  "format": "ArcGIS REST JSON",
+  "publisher_host": "gis.blueearthcountymn.gov",
+  "field_mapping": {
+    "pid": "ParcelNo"
+  },
+  "mapping_evidence": "Publisher layer fields checked against OpenAddresses",
+  "metadata_url": "https://gis.blueearthcountymn.gov/server/rest/services/LandRecords/TaxParcels/MapServer/0?f=json",
+  "geometry_type": "esriGeometryPolygon",
+  "publisher_credit": null,
+  "publisher_evidence": "https://gis.blueearthcountymn.gov/server/rest/services/LandRecords/TaxParcels/MapServer/0?f=json",
+  "count_evidence": "https://gis.blueearthcountymn.gov/server/rest/services/LandRecords/TaxParcels/MapServer/0/query?f=json&where=1%3D1&returnCountOnly=true",
+  "upstream_rows": 33834,
+  "validation": "Public layer metadata, field mapping and positive count verified."
+}
