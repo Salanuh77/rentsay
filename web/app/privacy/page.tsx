@@ -1,0 +1,18 @@
+import Link from "next/link";
+
+export const metadata = { title: "Reviews and privacy" };
+
+export default function Privacy() {
+  return <article className="frame contentPage">
+    <h1>Reviews and privacy</h1>
+    <h2>What readers see</h2>
+    <p>Your public handle appears with your published review, ratings and whether you would rent from the landlord again. Choose a handle that you are comfortable sharing. Leave names of other tenants, unit numbers, phone numbers and private correspondence out of your review.</p>
+    <h2>What staff review</h2>
+    <p>Staff review submissions before publication. Your tenancy months help associate the review with the right landlord. Those dates stay private. Property ratings appear as category averages and counts on the property's page after publication.</p>
+    <h2>Optional proof of tenancy</h2>
+    <p>A redacted PDF can support a verification request. Remove signatures, account numbers, payments and unrelated household details. Only authorized staff can retrieve an uploaded document through the application. A decision removes staff access and schedules the original object for deletion. Backup snapshots may retain earlier copies until they expire.</p>
+    <h2>Sources and corrections</h2>
+    <p>Public records and tenant submissions can describe different roles at the same address. Each profile shows the source and status of its relationships. You can submit a correction or dispute a review for staff to examine.</p>
+    <p><Link href="/coverage">Explore data sources</Link> · <Link href="/requests?kind=correction">Request a correction</Link></p>
+  </article>;
+}

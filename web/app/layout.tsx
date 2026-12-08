@@ -33,8 +33,10 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             <Brand />
             <div>
               <Link href="/discover">Directory</Link>
+              <Link href="/properties">Property records</Link>
               <Link href="/coverage">Data coverage</Link>
-              <Link href="/requests?kind=profile">Request a profile</Link>
+              <Link href="/contribute">Add a landlord or property</Link>
+              <Link href="/privacy">Reviews and privacy</Link>
             </div>
           </div>
         </footer>
