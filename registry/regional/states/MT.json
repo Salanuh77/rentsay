@@ -1,0 +1,35 @@
+{
+  "state": "MT",
+  "catalog_coverage": {
+    "US Census": {
+      "geoid": "30",
+      "state": "Montana"
+    },
+    "country": "us",
+    "state": "mt"
+  },
+  "catalog_area": "statewide",
+  "catalog_layer": "state",
+  "catalog_path": "sources/us/mt/statewide.json",
+  "catalog_evidence": "https://github.com/openaddresses/openaddresses/blob/08f2201b00b24894417d7b6c276f8e2c49a8d70a/sources/us/mt/statewide.json",
+  "layer_type": "parcels",
+  "endpoint": "https://ftpgeoinfo.msl.mt.gov/Data/Spatial/MSDI/Cadastral/MontanaCadastral_SHP.zip",
+  "ingestion_status": "discovery-only",
+  "intended_use": "parcel matching",
+  "publisher_update_frequency": "unknown",
+  "reuse": {
+    "clearance": "pending publisher terms review",
+    "catalog_license": null,
+    "terms_url": null
+  },
+  "checked": "2026-12-07",
+  "format": "ZIP / shapefile",
+  "publisher_evidence": "https://ftpgeoinfo.msl.mt.gov/Data/Spatial/MSDI/Cadastral/MontanaCadastral_SHP.zip",
+  "publisher_host": "ftpgeoinfo.msl.mt.gov",
+  "field_mapping": {
+    "pid": "PARCELID"
+  },
+  "mapping_evidence": "OpenAddresses catalog",
+  "validation": "Publisher returned ZIP signature; catalog mapping is unverified.",
+  "title": "MontanaCadastral_SHP"
+}
