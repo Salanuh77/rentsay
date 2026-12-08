@@ -1,0 +1,40 @@
+{
+  "state": "ID",
+  "catalog_coverage": {
+    "US Census": {
+      "geoid": "16",
+      "state": "Idaho"
+    },
+    "country": "us",
+    "state": "id"
+  },
+  "catalog_area": "statewide",
+  "catalog_layer": "state",
+  "catalog_path": "sources/us/id/statewide.json",
+  "catalog_evidence": "https://github.com/openaddresses/openaddresses/blob/08f2201b00b24894417d7b6c276f8e2c49a8d70a/sources/us/id/statewide.json",
+  "layer_type": "parcels",
+  "endpoint": "https://gis.idwr.idaho.gov/hosting/rest/services/Reference/Parcels/MapServer/0",
+  "ingestion_status": "discovery-only",
+  "intended_use": "parcel matching",
+  "publisher_update_frequency": "unknown",
+  "reuse": {
+    "clearance": "pending publisher terms review",
+    "catalog_license": null,
+    "terms_url": null
+  },
+  "checked": "2026-12-07",
+  "title": "Parcels",
+  "format": "ArcGIS REST JSON",
+  "publisher_host": "gis.idwr.idaho.gov",
+  "field_mapping": {
+    "pid": "PIN"
+  },
+  "mapping_evidence": "Publisher layer fields checked against OpenAddresses",
+  "metadata_url": "https://gis.idwr.idaho.gov/hosting/rest/services/Reference/Parcels/MapServer/0?f=json",
+  "geometry_type": "esriGeometryPolygon",
+  "publisher_credit": "Ada County, Adams County, Bannock County, Bear Lake County, Benewah County, Bingham County, Blaine County, Boise County, Bonner County, Bonneville County, Boundary County, Butte County, Camas County, Canyon County, Caribou County, Cassia County, Clark County, Clearwater County, Custer County, Elmore County, Franklin County, Fremont County, Gem County, Gooding County, Idaho County, Jefferson County, Jerome County, Kootenai County, Latah County, Lemhi County, Lewis County, Lincoln County, Madison County, Minidoka County, Nez Perce county, Oneida county, Owyhee county, Payette County, Power County, Shoshone County, Teton County, Twin Falls, Valley County, Washington County, IDWR",
+  "publisher_evidence": "https://gis.idwr.idaho.gov/hosting/rest/services/Reference/Parcels/MapServer/0?f=json",
+  "count_evidence": "https://gis.idwr.idaho.gov/hosting/rest/services/Reference/Parcels/MapServer/0/query?f=json&where=1%3D1&returnCountOnly=true",
+  "upstream_rows": 1166865,
+  "validation": "Public layer metadata, field mapping and positive count verified."
+}
