@@ -23,12 +23,12 @@ services:
   objects:
     image: chrislusf/seaweedfs:4.57
     restart: unless-stopped
-    command: ["mini","-dir=/objects","-ip=objects","-ip.bind=0.0.0.0","-master.volumeSizeLimitMB=64","-volume.max=32","-admin.ui=false","-webdav=false"]
+    command: ["mini","-dir=/data","-ip=objects","-ip.bind=0.0.0.0","-master.volumeSizeLimitMB=64","-volume.max=32","-admin.ui=false","-webdav=false"]
     environment:
       AWS_ACCESS_KEY_ID: ${S3_ACCESS_KEY:?Set the private storage key}
       AWS_SECRET_ACCESS_KEY: ${S3_SECRET_KEY:?Set the private storage secret}
       S3_BUCKET: ${S3_BUCKET}
-    volumes: ["/srv/rentsay/data/objects:/objects"]
+    volumes: ["/srv/rentsay/data/objects:/data"]
     networks: [evidence]
 networks:
   default:
