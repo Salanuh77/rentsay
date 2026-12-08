@@ -1,5 +1,9 @@
 pass
 
+The December 8 rental imagery release passed four production Chrome executions, on desktop and mobile. Discover displayed distinct Google street images for the first three individual landlords in New York. Building search displayed a fourth at 1516 S 12th St, Louisville. Each image linked to the rental address tested. The isolated browser suite checked fallback to aerial photography and a missing image. Google enforces a 300-request daily cap for static imagery on the GCP pilot. [Imagery acceptance checks](../../02_build/acceptance/output/check.md)
+
+The production database holds 377,689 rental records, including 310,277 mapped points and 42 credited building photos across 30 addresses. Street views are fetched on demand. The Go/PostGIS acceptance suite, Next.js build and 45 frontend unit tests passed. See the [source and coverage notes](../../../docs/property-photos.md).
+
 On December 8 the GKE renderer passed strict schema validation on all 17 resources in each of its staged and active configurations. An isolated PostgreSQL 18/PostGIS 3.7 database ran all 18 then-current migrations and the embedded privilege grants twice. Runtime role checks passed. The GKE resources remain undeployed. The existing pilot served valid TLS for rentsay.com and www, with the latter redirecting to the canonical host while preserving its path and query. [GKE release](../../../docs/gke.md)
 
 The local Go and PostGIS suite passed 54 Gherkin scenarios with 320 steps, including the lifecycle of a manually invoiced campaign. The private object-store evidence round trip, web production build, 36 web unit checks, and 66 fixture-backed Playwright desktop and mobile executions passed.
