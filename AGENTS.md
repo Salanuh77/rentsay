@@ -1,0 +1,9 @@
+# Landlord Atlas agent directory
+
+Start with the [delivery workflow](CONTEXT.md). Use the [interface contract](work/01_contract/output/http.md) for parallel implementation. Open the lane matching your change.
+
+- [API](work/02_build/api/CONTEXT.md)
+- [Web](work/02_build/web/CONTEXT.md)
+- [Acceptance](work/02_build/acceptance/CONTEXT.md)
+- [Data](work/02_build/data/CONTEXT.md)
+- [Release](work/03_release/CONTEXT.md)
