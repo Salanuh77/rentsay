@@ -1,0 +1,10 @@
+{
+  "state": "NV",
+  "feed": "tax-credit",
+  "publisher_item": "https://www.arcgis.com/home/item.html?id=810ccb34dd464ec4ad4697d35fff21a5",
+  "publisher_modified": "2026-04-20T20:07:36+00:00",
+  "checked": "2026-12-07",
+  "upstream_records": 346,
+  "where": "STD_ST='NV' AND (1=1)",
+  "enabled": true
+}
