@@ -3,6 +3,7 @@ package main
 import (
 	"context"
 	"github.com/Salanuh77/landlord-atlas/internal/ingest"
+	"github.com/Salanuh77/landlord-atlas/internal/privateobjects"
 	"github.com/Salanuh77/landlord-atlas/internal/runtime"
 	"github.com/Salanuh77/landlord-atlas/registry"
 	"log"
@@ -30,5 +31,13 @@ func main() {
 	c := ingest.NewClient()
 	defer c.Close()
 	w := ingest.Worker{DB: p, Client: c, Sources: src}
+	done := make(chan struct{})
+	go func() {
+		defer close(done)
+		if bucket := privateobjects.Configured(); bucket != nil {
+			bucket.Run(ctx, p)
+		}
+	}()
 	w.Run(ctx, 3)
+	<-done
 }
