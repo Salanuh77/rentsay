@@ -1,0 +1,10 @@
+.git
+.env
+.env.*
+.local
+web
+.agents
+**/__pycache__
+work
+node_modules
+*.log
