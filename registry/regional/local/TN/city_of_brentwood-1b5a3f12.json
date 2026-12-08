@@ -1,0 +1,50 @@
+{
+  "state": "TN",
+  "catalog_coverage": {
+    "country": "us",
+    "state": "tn",
+    "city": "Brentwood"
+  },
+  "catalog_area": "city_of_brentwood",
+  "catalog_layer": "city",
+  "catalog_path": "sources/us/tn/city_of_brentwood.json",
+  "catalog_evidence": "https://github.com/openaddresses/openaddresses/blob/08f2201b00b24894417d7b6c276f8e2c49a8d70a/sources/us/tn/city_of_brentwood.json",
+  "layer_type": "addresses",
+  "endpoint": "https://maps.brentwoodtn.gov/arcgis/rest/services/Datasets/Transportation/MapServer/0",
+  "ingestion_status": "discovery-only",
+  "intended_use": "address geocoding only",
+  "publisher_update_frequency": "unknown",
+  "reuse": {
+    "clearance": "pending publisher terms review",
+    "catalog_license": {
+      "attribution": true,
+      "attribution name": "City of Brentwood, TN",
+      "presumed": true,
+      "remarks": "https://www.brentwoodtn.gov/Departments/Information-Technology/GIS"
+    },
+    "terms_url": null
+  },
+  "checked": "2026-12-07",
+  "title": "Address Points",
+  "format": "ArcGIS REST JSON",
+  "publisher_host": "maps.brentwoodtn.gov",
+  "field_mapping": {
+    "number": "STNUM",
+    "street": [
+      "PREDIR",
+      "StreetName"
+    ],
+    "city": "CITY",
+    "district": "COUNTY",
+    "region": "STATE",
+    "postcode": "ZIP"
+  },
+  "mapping_evidence": "Publisher layer fields checked against OpenAddresses",
+  "metadata_url": "https://maps.brentwoodtn.gov/arcgis/rest/services/Datasets/Transportation/MapServer/0?f=json",
+  "geometry_type": "esriGeometryPoint",
+  "publisher_credit": null,
+  "publisher_evidence": "https://maps.brentwoodtn.gov/arcgis/rest/services/Datasets/Transportation/MapServer/0?f=json",
+  "count_evidence": "https://maps.brentwoodtn.gov/arcgis/rest/services/Datasets/Transportation/MapServer/0/query?f=json&where=1%3D1&returnCountOnly=true",
+  "upstream_rows": 17359,
+  "validation": "Public layer metadata, field mapping and positive count verified."
+}
