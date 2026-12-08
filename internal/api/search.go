@@ -111,21 +111,27 @@ func parseSearch(values url.Values) (searchArgs, error) {
 			return a, e
 		}
 	}
-	if values.Has("lat") || values.Has("lon") || values.Has("radius_km") {
-		lat, e1 := strconv.ParseFloat(values.Get("lat"), 64)
-		lon, e2 := strconv.ParseFloat(values.Get("lon"), 64)
-		radius, e3 := strconv.ParseFloat(values.Get("radius_km"), 64)
-		if e1 != nil || e2 != nil || e3 != nil || math.IsNaN(lat) || math.IsNaN(lon) || math.IsNaN(radius) || math.Abs(lat) > 90 || math.Abs(lon) > 180 || radius <= 0 || radius > 1000 {
-			return a, bad("Provide valid lat, lon and radius_km (up to 1000).")
-		}
-		a.Lat = &lat
-		a.Lon = &lon
-		a.Radius = &radius
+	var e error
+	a.Lat, a.Lon, a.Radius, e = parseRadius(values)
+	if e != nil {
+		return a, e
 	}
 	if a.After != nil && a.After.Scope != "" && a.After.Scope != a.scope() {
 		return a, bad("This cursor belongs to another search.")
 	}
 	return a, nil
+}
+func parseRadius(values url.Values) (*float64, *float64, *float64, error) {
+	if values.Has("lat") || values.Has("lon") || values.Has("radius_km") {
+		lat, e1 := strconv.ParseFloat(values.Get("lat"), 64)
+		lon, e2 := strconv.ParseFloat(values.Get("lon"), 64)
+		radius, e3 := strconv.ParseFloat(values.Get("radius_km"), 64)
+		if e1 != nil || e2 != nil || e3 != nil || math.IsNaN(lat) || math.IsNaN(lon) || math.IsNaN(radius) || math.Abs(lat) > 90 || math.Abs(lon) > 180 || radius <= 0 || radius > 1000 {
+			return nil, nil, nil, bad("Provide valid lat, lon and radius_km (up to 1000).")
+		}
+		return &lat, &lon, &radius, nil
+	}
+	return nil, nil, nil, nil
 }
 func like(s string) string {
 	return "%" + strings.NewReplacer(`\`, `\\`, "%", `\%`, "_", `\_`).Replace(strings.ToLower(s)) + "%"

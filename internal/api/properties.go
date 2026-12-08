@@ -79,7 +79,11 @@ func (s *Server) properties(w http.ResponseWriter, r *http.Request) error {
 	if photoFilter != "" && photoFilter != "1" && photoFilter != "0" {
 		return bad("has_photo must be 1 or 0.")
 	}
-	if utf8.RuneCountInString(query) > 180 || (state == "" && photoFilter != "1" && utf8.RuneCountInString(query) < 2) {
+	lat, lon, radius, e := parseRadius(params)
+	if e != nil {
+		return e
+	}
+	if utf8.RuneCountInString(query) > 180 || (state == "" && photoFilter != "1" && lat == nil && utf8.RuneCountInString(query) < 2) {
 		return bad("Enter at least two search characters or choose a state.")
 	}
 	if state != "" && (len(state) != 2 || !strings.Contains(stateCodes, " "+state+" ")) {
@@ -91,6 +95,9 @@ func (s *Server) properties(w http.ResponseWriter, r *http.Request) error {
 			return bad("limit must be between 1 and 100.")
 		}
 		n = v
+	}
+	if lat != nil {
+		return s.nearbyProperties(w, r, searchArgs{Query: query, State: state, Limit: n, Lat: lat, Lon: lon, Radius: radius}, photoFilter)
 	}
 	var after int64
 	if raw := params.Get("cursor"); raw != "" {
@@ -112,7 +119,8 @@ func (s *Server) properties(w http.ResponseWriter, r *http.Request) error {
 		pattern := args.add(like(query))
 		filters = append(filters, "(lower(address) LIKE "+pattern+" OR lower(city) LIKE "+pattern+" OR zip="+args.add(query)+")")
 	}
-	sql := `SELECT jsonb_build_object('id',id,'address',address,'city',city,'state',state,'zip',zip,'photos',` + photoListSQL + `),id FROM properties p WHERE ` + strings.Join(filters, " AND ") + " ORDER BY id LIMIT " + args.add(n+1)
+	sql := "WITH page AS MATERIALIZED (SELECT id FROM properties p WHERE " + strings.Join(filters, " AND ") + " ORDER BY id LIMIT " + args.add(n+1) + ") SELECT " + propertyCardSQL + ",p.id FROM page JOIN properties p USING(id) ORDER BY p.id"
+
 	rows, e := s.DB.Query(r.Context(), sql, args...)
 	if e != nil {
 		return e
