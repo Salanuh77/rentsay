@@ -73,6 +73,8 @@ export function discoverUrl({
   lat = "",
   lon = "",
   radius_km = "",
+  area = "",
+  search = "",
 } = {}) {
   const params = new URLSearchParams();
   for (const [k, v] of Object.entries({
@@ -83,6 +85,8 @@ export function discoverUrl({
     lat,
     lon,
     radius_km,
+    area: lat && lon ? area : "",
+    search: ["address", "landlord"].includes(search) ? search : "",
   }))
     if (String(v).trim()) params.set(k, String(v).trim());
   if (review) params.set("review", "1");

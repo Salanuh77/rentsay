@@ -36,3 +36,73 @@ test("a ZIP with no mapped area leaves the fallback available for retry", async 
   await expect(page.getByRole("status")).toContainText("no mapped area");
   await expect(page.getByRole("button",{name:"Search near ZIP"})).toBeEnabled();
 });
+
+test("a slow device fix succeeds on the second acquisition without changing the radius", async ({ page }) => {
+  await page.addInitScript(() => {
+    let calls = 0;
+    Object.defineProperty(navigator, "geolocation", {value: {
+      getCurrentPosition(ok: PositionCallback, fail: PositionErrorCallback, options: PositionOptions) {
+        calls++;
+        if (calls === 1) fail({code: 3} as GeolocationPositionError);
+        else if (options.enableHighAccuracy) ok({coords: {latitude: 42.3601, longitude: -71.0589}} as GeolocationPosition);
+      },
+    }});
+  });
+  await page.goto("/discover?state=CA");
+  await page.getByLabel("Search radius").selectOption("10");
+  await page.getByRole("button", {name:"Near me", exact:true}).click();
+  await expect(page).toHaveURL(/lat=42.360/);
+  expect(new URL(page.url()).searchParams.get("radius_km")).toBe("10");
+});
+
+test("a silent desktop provider can be replaced by an explicit network city lookup", async ({ page }) => {
+  await page.addInitScript(() => Object.defineProperty(navigator, "geolocation", {value: {getCurrentPosition() {}}}));
+  let requests = 0;
+  await page.route("**/api/location/area", route => {
+    requests++;
+    return route.fulfill({json:{city:"Boston",state:"MA",lat:42.36,lon:-71.06}});
+  });
+  await page.goto("/discover?state=CA");
+  await page.getByRole("button", {name:"Near me", exact:true}).click();
+  expect(requests).toBe(0);
+  await page.getByRole("button", {name:"Use my approximate city"}).click();
+  await expect(page).toHaveURL(/lat=42.360/);
+  await expect(page.getByText("Searching near Boston, MA (approximate).")).toBeVisible();
+  expect(requests).toBe(1);
+});
+
+test("a late device callback cannot replace a renter's ZIP search", async ({page}) => {
+  await page.addInitScript(() => Object.defineProperty(navigator, "geolocation", {value: {
+    getCurrentPosition(ok: PositionCallback) {
+      document.addEventListener("deliver-late-fix", () => ok({coords: {latitude:1, longitude:2}} as GeolocationPosition), {once:true});
+    },
+  }}));
+  await page.goto("/discover?state=CA");
+  await page.getByRole("button",{name:"Near me",exact:true}).click();
+  await page.getByRole("button",{name:"Use a ZIP code"}).click();
+  await page.getByRole("textbox",{name:"ZIP code",exact:true}).fill("21201");
+  await page.getByRole("button",{name:"Search near ZIP"}).click();
+  await expect(page).toHaveURL(/lat=39\./);
+  await page.evaluate(() => document.dispatchEvent(new Event("deliver-late-fix")));
+  expect(new URL(page.url()).searchParams.get("lat")).toMatch(/^39\./);
+});
+
+test("anyone outside the city database can still search a ZIP", async ({page}) => {
+  await page.route("**/api/location/area", route => route.fulfill({status:404,json:{}}));
+  await page.goto("/discover");
+  await page.getByRole("button", {name:"Use my approximate city"}).click();
+  await expect(page.getByRole("status")).toContainText("couldn’t match");
+  await expect(page.getByRole("textbox",{name:"ZIP code",exact:true})).toBeVisible();
+});
+
+test("a browser that never calls back stops its spinner and leaves ZIP usable", async ({page}) => {
+  await page.addInitScript(() => Object.defineProperty(navigator, "geolocation", {value: {getCurrentPosition() {}}}));
+  await page.goto("/discover");
+  await page.clock.install();
+  const near = page.getByRole("button", {name:"Near me", exact:true});
+  await near.click();
+  await expect(near).toBeDisabled();
+  await page.clock.fastForward(25000);
+  await expect(near).toBeEnabled();
+  await expect(page.getByRole("textbox", {name:"ZIP code", exact:true})).toBeVisible();
+});

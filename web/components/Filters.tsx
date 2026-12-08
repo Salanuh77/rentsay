@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { LocateFixed } from "lucide-react";
 import { states } from "@/lib/states.mjs";
 import { discoverUrl } from "@/lib/format.mjs";
@@ -26,16 +26,29 @@ export function Filters({
     [radius, setRadius] = useState(radius_km || "25");
   const [zipOpen, setZipOpen] = useState(false);
   const [zip, setZip] = useState("");
-  const [locating, setLocating] = useState(false);
+  const [busy, setBusy] = useState<"device" | "network" | "zip" | null>(null);
+  const searchParams = useSearchParams();
+  const radiusRef = useRef(radius);
+  const deadline = useRef<ReturnType<typeof setTimeout> | null>(null);
   const attempt = useRef(0);
-  useEffect(
-    () => () => {
-      attempt.current++;
-    },
-    [],
-  );
+  function cancel() {
+    attempt.current++;
+    if (deadline.current !== null) clearTimeout(deadline.current);
+    deadline.current = null;
+  }
   useEffect(() => {
-    setRadius(radius_km || "25");
+    setBusy(null);
+    setError("");
+    return cancel;
+  }, [searchParams]);
+  function start(method: "device" | "network" | "zip") {
+    cancel();
+    setBusy(method);
+    return attempt.current;
+  }
+  useEffect(() => {
+    radiusRef.current = radius_km || "25";
+    setRadius(radiusRef.current);
   }, [radius_km]);
   const go = (loc: string) =>
     router.push(
@@ -44,58 +57,71 @@ export function Filters({
         state: loc,
         group,
         review,
-        lat,
-        lon,
-        radius_km: lat ? radius : "",
+        search: searchParams.get("search") || "",
       }),
     );
-  function searchPoint(latitude: number, longitude: number) {
+  function searchPoint(latitude: number, longitude: number, area?: string) {
+    cancel();
     setError("");
-    setLocating(false);
+    setBusy(null);
     setZipOpen(false);
-    router.push(
-      discoverUrl({
-        q,
-        review,
-        group,
-        lat: latitude.toFixed(3),
-        lon: longitude.toFixed(3),
-        radius_km: radius,
-      }),
-    );
+    router.push(discoverUrl({ q, review, group, lat: latitude.toFixed(3), lon: longitude.toFixed(3), radius_km: radiusRef.current, search: searchParams.get("search") || "", area: area || "" }));
   }
   function showZip(message: string) {
-    setLocating(false);
+    cancel();
+    setBusy(null);
     setError(message);
     setZipOpen(true);
   }
   function nearby() {
-    const ticket = ++attempt.current;
     if (!navigator.geolocation) {
-      showZip(
-        "This browser cannot share a location. Enter a ZIP code to search nearby.",
-      );
+      showZip("This browser cannot share a location. Use your approximate city or a ZIP code.");
       return;
     }
-    setLocating(true);
+    const ticket = start("device");
     setError("Finding your location…");
-    navigator.geolocation.getCurrentPosition(
-      ({ coords }) => {
-        if (ticket === attempt.current)
-          searchPoint(coords.latitude, coords.longitude);
-      },
-      (reason) => {
-        if (ticket !== attempt.current) return;
-        const message =
-          reason?.code === 1
-            ? "Location permission is blocked. Allow location in site settings or enter a ZIP code."
-            : reason?.code === 3
-              ? "The location request timed out. Try again or enter a ZIP code."
-              : "Location could not be accessed. Enter a ZIP code to search nearby.";
-        showZip(message);
-      },
-      { timeout: 10000, maximumAge: 300000, enableHighAccuracy: false },
-    );
+    const expired = () => {
+      if (ticket === attempt.current)
+        showZip("Your device hasn’t returned a location. Use your approximate city or enter a ZIP code.");
+    };
+    // Permission prompts and some desktop providers can outlive the API timeout.
+    deadline.current = setTimeout(expired, 24000);
+    function locate(retry: boolean) {
+      navigator.geolocation.getCurrentPosition(
+        ({ coords }) => {
+          if (ticket === attempt.current) searchPoint(coords.latitude, coords.longitude);
+        },
+        (reason) => {
+          if (ticket !== attempt.current) return;
+          if (!retry && (reason?.code === 2 || reason?.code === 3)) {
+            setError("Still locating you. You can use your approximate city or a ZIP code now.");
+            locate(true);
+          } else if (reason?.code === 1) {
+            showZip("Location permission is blocked. Allow location in site settings, use your approximate city or enter a ZIP code.");
+          } else if (reason?.code === 3) {
+            expired();
+          } else {
+            showZip("Location could not be accessed. Use your approximate city or a ZIP code.");
+          }
+        },
+        { timeout: retry ? 16000 : 6500, maximumAge: retry ? 0 : 300000, enableHighAccuracy: retry },
+      );
+    }
+    locate(false);
+  }
+  async function approximate() {
+    const ticket = start("network");
+    setError("Looking up your approximate city…");
+    try {
+      const response = await fetch("/api/location/area", { cache: "no-store", signal: AbortSignal.timeout(5500) });
+      if (!response.ok) throw Error("unavailable");
+      const area = await response.json();
+      if (ticket !== attempt.current) return;
+      if (!Number.isFinite(area.lat) || !Number.isFinite(area.lon) || !area.city) throw Error("unavailable");
+      searchPoint(area.lat, area.lon, [area.city, area.state].filter(Boolean).join(", "));
+    } catch {
+      if (ticket === attempt.current) showZip("We couldn’t match this network to a US city. Enter a ZIP code to choose your search area.");
+    }
   }
   async function findZip(e: React.FormEvent) {
     e.preventDefault();
@@ -104,11 +130,10 @@ export function Filters({
       showZip("Enter a five-digit ZIP code.");
       return;
     }
-    const ticket = ++attempt.current;
-    setLocating(true);
+    const ticket = start("zip");
     setError("Looking up your ZIP area…");
     try {
-      const res = await fetch("/geography/2026/" + code.slice(0, 2) + ".json");
+      const res = await fetch("/geography/2026/" + code.slice(0, 2) + ".json", { signal: AbortSignal.timeout(6500) });
       if (!res.ok && res.status !== 404) throw Error("lookup");
       const point = res.ok ? (await res.json())[code] : null;
       if (ticket !== attempt.current) return;
@@ -129,7 +154,7 @@ export function Filters({
       <h3>Search area</h3>
       <label>
         State
-        <select value={state} onChange={(e) => go(e.target.value)}>
+        <select value={state} onChange={(e) => { cancel(); setBusy(null); go(e.target.value); }}>
           <option value="">All states</option>
           {states.map(([, code, name]) => (
             <option value={code} key={code}>
@@ -143,6 +168,7 @@ export function Filters({
         <select
           value={radius}
           onChange={(e) => {
+            radiusRef.current = e.target.value;
             setRadius(e.target.value);
             if (lat)
               router.push(
@@ -154,6 +180,8 @@ export function Filters({
                   lat,
                   lon,
                   radius_km: e.target.value,
+                  area: searchParams.get("area") || "",
+                  search: searchParams.get("search") || "",
                 }),
               );
           }}
@@ -165,16 +193,18 @@ export function Filters({
           ))}
         </select>
       </label>
-      <button className="button light" onClick={nearby} disabled={locating}>
+      <button className="button light" onClick={nearby} disabled={busy === "device"}>
         <LocateFixed size={16} />
         Near me
       </button>
+      <button type="button" className="textBtn" onClick={approximate} disabled={busy === "network"}>Use my approximate city</button>
+      <small>City estimate uses your internet address. <a href="https://db-ip.com/" target="_blank" rel="noreferrer">IP geolocation by DB-IP</a>.</small>
+      {lat && searchParams.get("area") && <p>Searching near {searchParams.get("area")?.slice(0, 120)} (approximate).</p>}
       {!zipOpen && (
         <button
           type="button"
           className="textBtn"
           onClick={() => {
-            attempt.current++;
             showZip("");
           }}
         >
@@ -197,7 +227,7 @@ export function Filters({
               placeholder="Five-digit ZIP"
             />
           </label>
-          <button className="button light" disabled={locating}>
+          <button className="button light" disabled={busy === "zip"}>
             Search near ZIP
           </button>
         </form>
@@ -205,7 +235,7 @@ export function Filters({
       {lat && (
         <button
           className="textBtn"
-          onClick={() => router.push(discoverUrl({ q, state, group, review }))}
+          onClick={() => router.push(discoverUrl({ q, state, group, review, search: searchParams.get("search") || "" }))}
         >
           Clear radius search
         </button>
