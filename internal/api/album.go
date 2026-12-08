@@ -27,7 +27,9 @@ const albumPhotoQuery = albumPortfolio + `SELECT jsonb_build_object(` + albumAdd
  'id',ph.id,'url',ph.url,'source_url',ph.source_url,'address_evidence_url',ph.address_evidence_url,'license',ph.license,
  'license_url',ph.license_url,'attribution',ph.attribution,'caption',ph.caption),p.id,ph.id
  FROM portfolio a JOIN sources s ON s.id=a.source_id JOIN properties p ON p.id=a.property_id JOIN property_photos ph ON ` + matchingPhotoSQL + `
- WHERE (p.id,ph.id)>($2::bigint,$3::bigint) AND ($4='all' OR a.relationship_status=$4) ORDER BY p.id,ph.id LIMIT $5`
+ WHERE NOT EXISTS(SELECT FROM property_photos prior WHERE prior.property_id=ph.property_id AND prior.url=ph.url AND prior.id<ph.id AND prior.withdrawn_at IS NULL
+ AND lower(prior.address)=lower(p.address) AND lower(prior.city)=lower(p.city) AND prior.state=p.state AND (prior.zip='' OR left(prior.zip,5)=left(p.zip,5)))
+ AND (p.id,ph.id)>($2::bigint,$3::bigint) AND ($4='all' OR a.relationship_status=$4) ORDER BY p.id,ph.id LIMIT $5`
 const albumLocationQuery = albumPortfolio + `SELECT jsonb_build_object(` + albumAddressFields + `,
  'id',p.id,'lat',ST_Y(p.point::geometry),'lon',ST_X(p.point::geometry),
  'coordinate_precision',CASE WHEN parcel.status='matched' OR p.identity_key LIKE 'boston:parcel:%' THEN 'tax_lot' ELSE 'recorded_point' END,

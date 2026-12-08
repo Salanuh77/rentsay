@@ -15,3 +15,5 @@ The property photo worker reconciles licensed publisher records against exact re
 The NYC HPD job joins individual-owner registration contacts to registered building addresses. PLUTO supplies an optional parcel point keyed by official borough, block and lot. Both jobs run in the background worker. The [API reference](../../../../docs/api.md) includes the manual refresh commands, provenance fields and pagination details.
 
 Migrations 017 and 018, [account endpoints](../../../../docs/api.md) and [mail configuration](../../../../docs/smtp.md) support Google sign-in, explicit linking to a recently authenticated existing account, and configurable private address confirmation. The verification worker shares the TLS SMTP transport with staff notifications and runs its own transactional queue. Existing handle/password accounts remain eligible to contribute.
+
+Landlord photo albums and mapped-property albums use the entire publicly sourced portfolio, with scoped keyset pagination and a dated relationship per property. Nearby building cards sort by spherical distance and include nullable direct album links. [API contract](../../../../docs/api.md)

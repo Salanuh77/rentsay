@@ -24,6 +24,8 @@ func TestFullPortfolioAlbum(t *testing.T) {
  INSERT INTO property_photos(property_id,publisher,external_key,address,city,state,zip,url,source_url,address_evidence_url,license,license_url,attribution,caption,checked_at,withdrawn_at)
  SELECT p.id,'fixture',p.id||'/'||i,CASE WHEN p.id=54 THEN 'Unknown address' ELSE p.address END,p.city,p.state,p.zip,'https://example.org/pic/'||p.id||'/'||i,'https://example.org/source','https://example.org/evidence','CC BY','https://example.org/terms','Fixture photographer','Fixture exterior',now(),CASE WHEN p.id=55 THEN now() END
  FROM properties p CROSS JOIN generate_series(1,8) i WHERE p.id IN(51,52,54,55,58,59,60) AND (p.id=51 OR i=1);
+ INSERT INTO property_photos(property_id,publisher,external_key,address,city,state,zip,url,source_url,address_evidence_url,license,license_url,attribution,caption,checked_at)
+ SELECT property_id,publisher,'duplicate-file',address,city,state,zip,url,source_url,address_evidence_url,license,license_url,attribution,caption,checked_at FROM property_photos WHERE property_id=51 ORDER BY id LIMIT 1;
  UPDATE properties SET point=ST_SetSRID(ST_MakePoint(0,0),4326)::geography WHERE id=56;`)
 	album := func(kind, params string) map[string]any {
 		return fetchFixture(t, h, "/api/landlords/1/"+kind+"?"+params)
