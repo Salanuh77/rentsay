@@ -1,0 +1,47 @@
+{
+  "state": "GA",
+  "catalog_coverage": {
+    "US Census": {
+      "geoid": "13073",
+      "name": "Columbia County",
+      "state": "Georgia"
+    },
+    "country": "us",
+    "state": "ga",
+    "county": "Columbia"
+  },
+  "catalog_area": "columbia",
+  "catalog_layer": "county",
+  "catalog_path": "sources/us/ga/columbia.json",
+  "catalog_evidence": "https://github.com/openaddresses/openaddresses/blob/08f2201b00b24894417d7b6c276f8e2c49a8d70a/sources/us/ga/columbia.json",
+  "layer_type": "parcels",
+  "endpoint": "https://gis.columbiacountyga.gov/host/rest/services/MapsOnline/Parcels_Snapshot/FeatureServer/1003",
+  "ingestion_status": "discovery-only",
+  "intended_use": "parcel matching",
+  "publisher_update_frequency": "unknown",
+  "reuse": {
+    "clearance": "pending publisher terms review",
+    "catalog_license": {
+      "attribution": true,
+      "attribution name": "Columbia County GIS",
+      "presumed": true,
+      "remarks": "https://maps.columbiacountyga.gov/"
+    },
+    "terms_url": null
+  },
+  "checked": "2026-12-07",
+  "title": "Parcels",
+  "format": "ArcGIS REST JSON",
+  "publisher_host": "gis.columbiacountyga.gov",
+  "field_mapping": {
+    "pid": "ParcelNum"
+  },
+  "mapping_evidence": "Publisher layer fields checked against OpenAddresses",
+  "metadata_url": "https://gis.columbiacountyga.gov/host/rest/services/MapsOnline/Parcels_Snapshot/FeatureServer/1003?f=json",
+  "geometry_type": "esriGeometryPolygon",
+  "publisher_credit": null,
+  "publisher_evidence": "https://gis.columbiacountyga.gov/host/rest/services/MapsOnline/Parcels_Snapshot/FeatureServer/1003?f=json",
+  "count_evidence": "https://gis.columbiacountyga.gov/host/rest/services/MapsOnline/Parcels_Snapshot/FeatureServer/1003/query?f=json&where=1%3D1&returnCountOnly=true",
+  "upstream_rows": 68991,
+  "validation": "Public layer metadata, field mapping and positive count verified."
+}
