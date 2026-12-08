@@ -84,6 +84,7 @@ export function discoverUrl({
   area = "",
   search = "",
   has_photo = "",
+  match = "",
 } = {}) {
   const params = new URLSearchParams();
   for (const [k, v] of Object.entries({
@@ -97,6 +98,7 @@ export function discoverUrl({
     area: lat && lon ? area : "",
     search: ["address", "landlord"].includes(search) ? search : "",
     has_photo: has_photo === "1" ? "1" : "",
+      match: search === "address" && match === "contains" ? "contains" : "",
   }))
     if (String(v).trim()) params.set(k, String(v).trim());
   if (review) params.set("review", "1");

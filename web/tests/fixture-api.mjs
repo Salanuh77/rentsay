@@ -192,7 +192,12 @@ http
       };
     else if (/^\/api\/properties\/\d+\/tenant-photos$/.test(u.pathname))
       payload = { items: [] };
-    else if (u.pathname === "/api/properties")
+    else if (u.pathname === "/api/properties" && u.searchParams.get("q") === "12 Arbor") {
+      const prefix = u.searchParams.get("match") === "street";
+      const first = {...property,id:801,address:"12 Arbor Street",city:"Bangor",state:"ME",photos:[]};
+      const second = {...first,id:802,address:"112 Arbor Street"};
+      payload = {items:prefix ? [first] : [first,second],next_cursor:null,...(prefix ? {match:"street"}:{})};
+    } else if (u.pathname === "/api/properties")
       payload = {
         items: u.searchParams.get("state") === "WA" ? [seattleProperty] : u.searchParams.get("lat") ? [{...property, distance_km:1.2}] : u.searchParams.get("q")?.includes("Missing")
           ? []

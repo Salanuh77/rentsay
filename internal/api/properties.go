@@ -1,6 +1,7 @@
 package api
 
 import (
+	"context"
 	"encoding/json"
 	"net/http"
 	"strconv"
@@ -105,14 +106,45 @@ func (s *Server) properties(w http.ResponseWriter, r *http.Request) error {
 	if lat != nil {
 		return s.nearbyProperties(w, r, searchArgs{Query: query, State: state, Limit: n, Lat: lat, Lon: lon, Radius: radius}, photoFilter)
 	}
+	mode := params.Get("match")
+	if mode != "" && mode != "street" && mode != "contains" {
+		return bad("Invalid address search mode.")
+	}
+	prefix := mode == "street" && leadingHouseNumber.MatchString(query)
+	raw := params.Get("cursor")
 	var after int64
-	if raw := params.Get("cursor"); raw != "" {
-		var e error
+	if raw != "" {
+		if prefix && strings.HasPrefix(raw, "p.") {
+			raw = strings.TrimPrefix(raw, "p.")
+		} else {
+			// Numeric cursors always continue the original substring ordering.
+			prefix = false
+		}
 		after, e = idValue(raw)
 		if e != nil {
 			return e
 		}
 	}
+	page, e := s.propertySearchPage(r.Context(), query, state, photoFilter, after, n, prefix)
+	if e != nil {
+		return e
+	}
+	if prefix && len(page.Items) == 0 && raw == "" {
+		page, e = s.propertySearchPage(r.Context(), query, state, photoFilter, 0, n, false)
+		if e != nil {
+			return e
+		}
+	}
+	return send(w, 200, page)
+}
+
+type propertyResults struct {
+	Items []json.RawMessage `json:"items"`
+	Next  *string           `json:"next_cursor"`
+	Match string            `json:"match,omitempty"`
+}
+
+func (s *Server) propertySearchPage(ctx context.Context, query, state, photoFilter string, after int64, n int, prefix bool) (propertyResults, error) {
 	var args bindings
 	filters := []string{"id>" + args.add(after)}
 	if photoFilter == "1" {
@@ -121,15 +153,21 @@ func (s *Server) properties(w http.ResponseWriter, r *http.Request) error {
 	if state != "" {
 		filters = append(filters, "state="+args.add(state))
 	}
-	if query != "" {
+	from := "properties p"
+	with := "WITH "
+	if prefix {
+		// Resolve prefix candidates before ID ordering to avoid a primary-key walk for rare addresses.
+		with += "prefix AS MATERIALIZED (SELECT id FROM properties WHERE lower(address) ^@ " + args.add(strings.ToLower(query)) + "), "
+		from += " JOIN prefix USING(id)"
+	} else if query != "" {
 		pattern := args.add(like(query))
 		filters = append(filters, "(lower(address) LIKE "+pattern+" OR lower(city) LIKE "+pattern+" OR zip="+args.add(query)+")")
 	}
-	sql := "WITH page AS MATERIALIZED (SELECT id FROM properties p WHERE " + strings.Join(filters, " AND ") + " ORDER BY id LIMIT " + args.add(n+1) + ") SELECT " + propertyCardSQL + ",p.id FROM page JOIN properties p USING(id) ORDER BY p.id"
+	sql := with + "page AS MATERIALIZED (SELECT id FROM " + from + " WHERE " + strings.Join(filters, " AND ") + " ORDER BY id LIMIT " + args.add(n+1) + ") SELECT " + propertyCardSQL + ",p.id FROM page JOIN properties p USING(id) ORDER BY p.id"
 
-	rows, e := s.DB.Query(r.Context(), sql, args...)
+	rows, e := s.DB.Query(ctx, sql, args...)
 	if e != nil {
-		return e
+		return propertyResults{}, e
 	}
 	defer rows.Close()
 	items := []json.RawMessage{}
@@ -139,10 +177,13 @@ func (s *Server) properties(w http.ResponseWriter, r *http.Request) error {
 		var data json.RawMessage
 		var id int64
 		if e = rows.Scan(&data, &id); e != nil {
-			return e
+			return propertyResults{}, e
 		}
 		if len(items) == n {
 			v := strconv.FormatInt(last, 10)
+			if prefix {
+				v = "p." + v
+			}
 			next = &v
 			break
 		}
@@ -150,7 +191,11 @@ func (s *Server) properties(w http.ResponseWriter, r *http.Request) error {
 		last = id
 	}
 	if e = rows.Err(); e != nil {
-		return e
+		return propertyResults{}, e
 	}
-	return send(w, 200, obj{"items": items, "next_cursor": next})
+	page := propertyResults{Items: items, Next: next}
+	if prefix {
+		page.Match = "street"
+	}
+	return page, nil
 }

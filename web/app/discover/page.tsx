@@ -30,7 +30,7 @@ type Building = PropertyAddress & {
   album_landlord_id?: number | null;
   distance_km?: number | null;
 };
-type Buildings = { items: Building[]; next_cursor?: string };
+type Buildings = { items: Building[]; next_cursor?: string; match?: string };
 type Params = Record<string, string | string[] | undefined>;
 
 export default async function Discover({
@@ -64,9 +64,11 @@ export default async function Discover({
     search,
     area,
     has_photo: get("has_photo") === "1" ? "1" : "",
+    match: get("match") === "contains" ? "contains" : "",
   };
   const buildings = !review && !group && search === "address";
   const query = new URLSearchParams({ limit: buildings ? "12" : "16" });
+  if (buildings && q && !filters.match && !lat) query.set("match","street");
   for (const [key, value] of Object.entries({
     q,
     state,
@@ -423,6 +425,9 @@ export default async function Discover({
                 );
               })}
             </div>
+          )}
+          {buildings && buildingResponse?.data?.match === "street" && (
+            <Link className="textBtn" href={discoverUrl({...filters,match:"contains",cursor:""})}>Search anywhere in addresses</Link>
           )}
           {nextHref && (
             <Link className="button light next" href={nextHref}>

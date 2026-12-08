@@ -21,6 +21,7 @@ export default async function Page({
     state?: string;
     cursor?: string;
     has_photo?: string;
+    match?: string;
   }>;
 }) {
   const params = await searchParams;
@@ -28,6 +29,8 @@ export default async function Page({
     state = String(params.state || ""),
     cursor = String(params.cursor || "");
   const query = new URLSearchParams({ q, state, limit: "24" });
+  const broad = params.match === "contains";
+  if (q && !broad) query.set("match", "street");
   const photosOnly = params.has_photo === "1";
   const coverageState = states.find(([, code]) => code === state);
   const searchContext = propertySearchContext({
@@ -42,6 +45,7 @@ export default async function Page({
   const response = await read<{
     items: PropertyAddress[];
     next_cursor: string | null;
+    match?: string;
   }>(searching ? "/properties?" + query : "/properties?has_photo=1&limit=4");
   return (
     <div className={"frame contentPage " + styles.page}>
@@ -187,6 +191,11 @@ export default async function Page({
           <PropertySearchCoverage state={state} />
         </>
       )}
+      {response?.data?.match === "street" && (
+        <Link className="textBtn" href={"/properties?" + new URLSearchParams({q,state,match:"contains",...(photosOnly ? {has_photo:"1"} : {})})}>
+          Search anywhere in addresses
+        </Link>
+      )}
       {searching && response?.data?.next_cursor && (
         <Link
           className="button light next"
@@ -196,6 +205,7 @@ export default async function Page({
               q,
               state,
               ...(photosOnly ? { has_photo: "1" } : {}),
+              ...(broad ? {match:"contains"} : {}),
               cursor: response.data.next_cursor,
             })
           }
