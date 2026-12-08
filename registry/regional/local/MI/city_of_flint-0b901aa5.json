@@ -1,0 +1,46 @@
+{
+  "state": "MI",
+  "catalog_coverage": {
+    "US Census": {
+      "geoid": "2629000",
+      "name": "City of Flint",
+      "state": "Michigan"
+    },
+    "country": "us",
+    "state": "mi",
+    "city": "Flint"
+  },
+  "catalog_area": "city_of_flint",
+  "catalog_layer": "city",
+  "catalog_path": "sources/us/mi/city_of_flint.json",
+  "catalog_evidence": "https://github.com/openaddresses/openaddresses/blob/08f2201b00b24894417d7b6c276f8e2c49a8d70a/sources/us/mi/city_of_flint.json",
+  "layer_type": "parcels",
+  "endpoint": "https://services5.arcgis.com/lqqWNtSxx8Akj04A/ArcGIS/rest/services/Main_COF_Parcel_view/FeatureServer/0",
+  "ingestion_status": "discovery-only",
+  "intended_use": "parcel matching",
+  "publisher_update_frequency": "unknown",
+  "reuse": {
+    "clearance": "pending publisher terms review",
+    "catalog_license": null,
+    "terms_url": null,
+    "publisher_terms_present": false
+  },
+  "checked": "2026-12-07",
+  "title": "Main_COF_Parcel",
+  "format": "ArcGIS REST JSON",
+  "publisher_host": "services5.arcgis.com",
+  "field_mapping": {
+    "pid": "PIDdash"
+  },
+  "mapping_evidence": "Publisher layer fields checked against OpenAddresses",
+  "metadata_url": "https://services5.arcgis.com/lqqWNtSxx8Akj04A/ArcGIS/rest/services/Main_COF_Parcel_view/FeatureServer/0?f=json",
+  "geometry_type": "esriGeometryPolygon",
+  "publisher_credit": null,
+  "publisher_evidence": "https://www.arcgis.com/sharing/rest/portals/lqqWNtSxx8Akj04A?f=json",
+  "publisher_organization": "City of Flint - Information Services",
+  "publisher_portal_key": "Flint",
+  "count_evidence": "https://services5.arcgis.com/lqqWNtSxx8Akj04A/ArcGIS/rest/services/Main_COF_Parcel_view/FeatureServer/0/query?f=json&where=1%3D1&returnCountOnly=true",
+  "upstream_rows": 54918,
+  "validation": "Public layer metadata, field mapping and positive count verified.",
+  "publisher_item": "https://www.arcgis.com/home/item.html?id=01bc63b205d34eb98640f00974b2e195"
+}
