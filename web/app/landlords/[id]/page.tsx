@@ -22,6 +22,7 @@ import {
   safeSource,
 } from "@/lib/format.mjs";
 import type { Profile } from "@/lib/models";
+import { propertyCategoryLabel } from "@/lib/submissions.mjs";
 export default async function Page({
   params,
   searchParams,
@@ -98,6 +99,12 @@ export default async function Page({
             </span>
             <h2>Property portfolio</h2>
           </div>
+          <Link
+            className="arrowLink"
+            href={"/contribute?mode=add-rental&landlord=" + id}
+          >
+            Suggest a rental property <ArrowUpRight size={15} />
+          </Link>
         </div>
         {data.properties?.length > 0 ? (
           <>
@@ -107,7 +114,9 @@ export default async function Page({
                 <article key={r.id + "-" + i} className="propertyRow">
                   <MapPin size={19} />
                   <div>
-                    <h3>{r.address}</h3>
+                    <h3>
+                      <Link href={"/properties/" + r.id}>{r.address}</Link>
+                    </h3>
                     <p>
                       {[r.city, r.state, r.zip].filter(Boolean).join(" · ")}
                     </p>
@@ -218,6 +227,23 @@ export default async function Page({
                   </ul>
                 </details>
               )}
+              {r.property_id &&
+                r.property_scores &&
+                Object.keys(r.property_scores).length > 0 && (
+                  <details>
+                    <summary>Rental property ratings</summary>
+                    <ul>
+                      {Object.entries(r.property_scores).map(([key, value]) => (
+                        <li key={key}>
+                          {propertyCategoryLabel(key)} · {value}/5
+                        </li>
+                      ))}
+                    </ul>
+                    <Link href={"/properties/" + r.property_id}>
+                      View rated property
+                    </Link>
+                  </details>
+                )}
               {r.response && (
                 <blockquote>
                   <strong>Landlord response</strong>

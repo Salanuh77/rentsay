@@ -3,16 +3,21 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, Star, LockKeyhole } from "lucide-react";
 import { api, ApiError } from "@/lib/client";
-import { label } from "@/lib/format.mjs";
-import type { Profile } from "@/lib/models";
+import { canRateRelationship, label } from "@/lib/format.mjs";
+import { propertyCategoryLabel } from "@/lib/submissions.mjs";
+import type { Profile, PropertyAddress } from "@/lib/models";
 import { useSession } from "./Session";
 import { EvidenceUpload } from "./EvidenceUpload";
 export function ReviewForm({
   initial,
   categories,
+  propertyCategories,
+  initialProperty,
 }: {
   initial: Profile;
   categories: string[];
+  propertyCategories: string[];
+  initialProperty: PropertyAddress | null;
 }) {
   const session = useSession(),
     [rating, setRating] = useState(0),
@@ -21,12 +26,23 @@ export function ReviewForm({
     [error, setError] = useState(""),
     [sent, setSent] = useState<number | null>(null),
     [start, setStart] = useState(""),
+    [propertyId, setPropertyId] = useState(
+      initialProperty ? String(initialProperty.id) : "",
+    ),
     [profile, setProfile] = useState(initial);
   const alert = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (error) alert.current?.focus();
   }, [error]);
   const path = "/landlords/" + profile.id;
+  const reviewPath =
+    path +
+    "/review" +
+    (initialProperty ? "?property=" + initialProperty.id : "");
+  const choices = new Map<number, PropertyAddress>(
+    profile.properties.filter(canRateRelationship).map((p) => [p.id, p]),
+  );
+  if (initialProperty) choices.set(initialProperty.id, initialProperty);
   const month = new Date().toISOString().slice(0, 7);
   async function more() {
     setBusy(true);
@@ -58,6 +74,11 @@ export function ReviewForm({
     const f = new FormData(e.currentTarget);
     const scores: Record<string, number> = {};
     for (const c of categories) if (f.get(c)) scores[c] = Number(f.get(c));
+    const propertyScores: Record<string, number> = {};
+    if (propertyId)
+      for (const c of propertyCategories)
+        if (f.get("property_" + c))
+          propertyScores[c] = Number(f.get("property_" + c));
     setBusy(true);
     try {
       if (expired) {
@@ -79,6 +100,9 @@ export function ReviewForm({
         end_month: f.get("end_month"),
         would_rent_again: f.get("again") === "yes",
         scores,
+        ...(propertyId && Object.keys(propertyScores).length
+          ? { property_scores: propertyScores }
+          : {}),
       });
       setSent(r.id);
     } catch (err) {
@@ -120,7 +144,7 @@ export function ReviewForm({
           <p>Your alias appears alongside your published review.</p>
           <Link
             className="button dark"
-            href={"/account?next=" + encodeURIComponent(path + "/review")}
+            href={"/account?next=" + encodeURIComponent(reviewPath)}
           >
             Sign in or create an account
           </Link>
@@ -154,11 +178,13 @@ export function ReviewForm({
           </fieldset>
           <label>
             Rental property (optional)
-            <select name="property_id">
+            <select
+              name="property_id"
+              value={propertyId}
+              onChange={(e) => setPropertyId(e.target.value)}
+            >
               <option value="">Review the landlord directly</option>
-              {Array.from(
-                new Map(profile.properties.map((p) => [p.id, p])).values(),
-              ).map((p) => (
+              {Array.from(choices.values()).map((p) => (
                 <option key={p.id} value={p.id}>
                   {p.address}, {p.city}, {p.state}
                 </option>
@@ -246,6 +272,36 @@ export function ReviewForm({
               ))}
             </div>
           </details>
+          {propertyId &&
+            (propertyCategories.length ? (
+              <details key={propertyId} className="categoryDetails">
+                <summary>Property ratings (optional)</summary>
+                <p className="smallNote">
+                  Rate the rental itself from 1 (very poor) to 5 (excellent).
+                  Published scores contribute to this address’s category
+                  averages.
+                </p>
+                <div className="categoryGrid">
+                  {propertyCategories.map((c) => (
+                    <label key={c}>
+                      {propertyCategoryLabel(c)}
+                      <select name={"property_" + c}>
+                        <option value="">Skip category</option>
+                        {[1, 2, 3, 4, 5].map((n) => (
+                          <option key={n} value={n}>
+                            {n} / 5
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                  ))}
+                </div>
+              </details>
+            ) : (
+              <p className="smallNote">
+                Property rating categories are temporarily unavailable.
+              </p>
+            ))}
           <button className="button dark" disabled={busy}>
             {busy ? "Please wait…" : "Submit for moderation"}
           </button>

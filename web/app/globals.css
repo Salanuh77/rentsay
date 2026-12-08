@@ -1370,3 +1370,124 @@ legend svg {
     animation: none !important;
   }
 }
+.contributeStrip,
+.propertyRelation {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  padding: 22px 0;
+}
+.contributeStrip {
+  margin-top: 25px;
+  border-top: 1px solid var(--line);
+}
+.contributeStrip p,
+.propertyRelation p,
+.propertyRelation small {
+  font-size: 14px;
+  color: var(--soft);
+  margin-top: 5px;
+}
+.contributionFields,
+.contributionFields fieldset {
+  display: grid;
+  gap: 14px;
+}
+.contributionFields legend {
+  padding-top: 10px;
+}
+.contributionFields fieldset {
+  min-width: 0;
+}
+.recordMatches ul {
+  list-style: none;
+  padding: 0;
+  margin: 5px 0 0;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  overflow: hidden;
+}
+.recordMatches li + li {
+  border-top: 1px solid var(--line);
+}
+.recordMatches li button,
+.recordMatches li a {
+  background: #f7f7fa;
+  color: var(--ink);
+  text-align: left;
+  padding: 9px 12px;
+  display: block;
+  width: 100%;
+  font-size: 14px;
+}
+.recordMatches li button:hover,
+.recordMatches li a:hover {
+  background: #ececf5;
+}
+.selectedRecord {
+  display: grid;
+  justify-items: start;
+  gap: 4px;
+  border: 1px solid var(--line);
+  padding: 12px;
+  border-radius: 7px;
+}
+.propertySearch {
+  display: grid;
+  grid-template-columns: minmax(170px, 1fr) minmax(120px, 0.4fr) auto;
+  align-items: end;
+  margin-bottom: 20px;
+}
+.propertyRelation {
+  border-bottom: 1px solid var(--line);
+}
+.propertyRelation .button {
+  flex-shrink: 0;
+}
+.propertyScoreGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  margin-top: 20px;
+}
+.propertyScoreGrid > div {
+  padding: 15px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: white;
+}
+.propertyScoreGrid dt {
+  font-weight: 650;
+}
+.propertyScoreGrid dd {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: 7px 0 0;
+  font-size: 14px;
+}
+.propertyScoreGrid svg {
+  color: var(--accent);
+}
+.propertyScoreGrid small {
+  color: var(--soft);
+}
+.footerInner > div {
+  flex-wrap: wrap;
+}
+@media (max-width: 680px) {
+  .contributeStrip,
+  .propertyRelation {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .propertySearch {
+    grid-template-columns: 1fr;
+  }
+  .profileSection .sectionHead {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+}

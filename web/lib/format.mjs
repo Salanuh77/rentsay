@@ -37,12 +37,21 @@ export function safeNext(value) {
   return value;
 }
 export function safeSource(value) {
+  if (typeof value === "string" && /^\/api\/submissions\/[1-9]\d*$/.test(value))
+    return value.slice(4);
   try {
     const u = new URL(value);
     return u.protocol === "https:" || u.protocol === "http:" ? u.href : null;
   } catch {
     return null;
   }
+}
+export function canRateRelationship(r) {
+  return (
+    r.reviewable ??
+    (["documented", "verified"].includes(r.verification) &&
+      ["owner", "manager", "landlord", "housing authority"].includes(r.role))
+  );
 }
 export function discoverUrl({
   q = "",
