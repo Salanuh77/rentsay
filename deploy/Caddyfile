@@ -7,7 +7,28 @@
         Strict-Transport-Security "max-age=604800"
         -Server
     }
-    reverse_proxy web:3000
+    @photoUpload {
+        method PUT
+        path /tenant-upload/{$S3_BUCKET}/photo-inbox/*
+        path_regexp photo ^/tenant-upload/[^/]+/photo-inbox/[a-f0-9]{48}\.upload$
+    }
+    handle @photoUpload {
+        request_body {
+            max_size 5MiB
+        }
+        uri strip_prefix /tenant-upload
+        reverse_proxy {$S3_ENDPOINT:objects:8333} {
+            header_up -*
+            header_up Host {$S3_ENDPOINT:objects:8333}
+            header_up Content-Type {http.request.header.Content-Type}
+        }
+    }
+    handle /tenant-upload/* {
+        respond 404
+    }
+    handle {
+        reverse_proxy web:3000
+    }
 }
 
 {$SITE_ALIASES:http://localhost:8081} {

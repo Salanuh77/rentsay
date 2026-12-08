@@ -4,12 +4,15 @@ services:
     restart: unless-stopped
     environment:
       SITE_HOST: ${SITE_HOST:?Set the public DNS name}
+      S3_BUCKET: ${S3_BUCKET:?Set the private bucket name}
+      S3_ENDPOINT: ${S3_ENDPOINT:-objects:8333}
       SITE_ALIASES: ${SITE_ALIASES:-http://localhost:8081}
     ports: ["80:80","443:443"]
     volumes:
       - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
       - /srv/rentsay/data/caddy:/data
     depends_on: [web]
+    networks: [default, evidence]
   web:
     environment:
       TRUST_EDGE_XFF: "true"
