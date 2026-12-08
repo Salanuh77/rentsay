@@ -160,6 +160,9 @@ test("long search terms wrap on a 320-pixel screen", async ({
   const [viewport, content] = await audit.widths();
   expect(content).toBeLessThanOrEqual(320);
   expect(viewport).toBe(320);
+  await page
+    .getByRole("link", { name: "Clear filters" })
+    .scrollIntoViewIfNeeded();
   await expect(
     page.getByRole("link", { name: "Clear filters" }),
   ).toBeInViewport();

@@ -51,8 +51,95 @@ http
     };
     if (req.method === "GET" && u.pathname === "/api/health")
       payload = { ok: true };
+    else if (u.pathname === "/api/property-categories")
+      payload = {
+        items: [
+          "noise",
+          "pests",
+          "heating_cooling",
+          "plumbing",
+          "safety",
+          "common_areas",
+          "accessibility",
+          "condition",
+        ],
+      };
+    else if (u.pathname === "/api/properties")
+      payload = { items: [property], next_cursor: null };
+    else if (u.pathname === "/api/properties/41")
+      payload = {
+        ...property,
+        relationships: [
+          {
+            landlord_id: 7,
+            name: landlord.name,
+            role: property.role,
+            verification: property.verification,
+            source_title: property.source_title,
+            source_url: property.source_url,
+            withdrawn_at: property.withdrawn_at,
+          },
+        ],
+        scores: [{ category: "noise", average: 4.5, count: 2 }],
+      };
+    else if (u.pathname === "/api/properties/42")
+      payload = {
+        ...property,
+        id: 42,
+        address: "14 Test Lane",
+        community_submitted: true,
+        relationships: [
+          {
+            landlord_id: 7,
+            name: landlord.name,
+            role: "manager",
+            verification: "submitted",
+            reviewable: true,
+            source_title: "Community submission",
+            source_url: "/api/submissions/73",
+          },
+        ],
+        scores: [],
+      };
+    else if (u.pathname === "/api/submissions/73")
+      payload = {
+        id: 73,
+        landlord_id: 7,
+        property_id: 42,
+        role: "manager",
+        approved_at: "2026-01-01T00:00:00Z",
+      };
+    else if (u.pathname === "/api/submissions" && req.method === "POST")
+      write(req.headers.cookie?.includes("fixture_auth=1") ? 201 : 401, {
+        id: 73,
+        status: "pending",
+      });
     else if (u.pathname === "/api/stats")
       payload = { landlords: 10, properties: 55, states: 50, reviews: 1 };
+    else if (u.pathname === "/api/coverage/NY")
+      payload = {
+        state: "NY",
+        directory_sources: [
+          {
+            title: "Fixture rental register",
+            upstream_rows: 21,
+            indexed_rows: 18,
+            last_import: "2024-01-01",
+            publisher_url: "https://example.test/register",
+          },
+        ],
+        research_sources: [
+          {
+            locality: "Test County",
+            title: "Parcel boundaries",
+            purpose: "parcel matching",
+            clearance: "pending publisher terms review",
+            publisher_url: "https://example.test/parcels",
+            terms_url: "https://example.test/terms",
+            checked: "2025-05-01",
+          },
+        ],
+      };
     else if (u.pathname === "/api/coverage")
       payload = {
         items: [

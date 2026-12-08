@@ -131,9 +131,15 @@ try {
     web,
   );
   await ready(site + "/account", server);
-  browser = await chromium.launch();
+  browser = await chromium.launch({
+    channel: process.env.PLAYWRIGHT_CHANNEL || undefined,
+  });
   const page = await browser.newPage();
-  await page.goto(site + "/landlords/" + id + "/review");
+  const rentalId = sql(
+    "SELECT id FROM properties WHERE identity_key='browser-test-rental'",
+    true,
+  );
+  await page.goto(site + "/landlords/" + id + "/review?property=" + rentalId);
   await page
     .getByRole("link", { name: "Sign in or create an account" })
     .click();
@@ -148,6 +154,14 @@ try {
     .getByRole("button", { name: "Create account", exact: true })
     .click();
   await page.getByRole("radio", { name: "4 out of 5" }).check();
+  assert.equal(
+    await page.getByLabel("Rental property (optional)").inputValue(),
+    rentalId,
+  );
+  await page.getByText("Property ratings (optional)").click();
+  await page
+    .getByRole("combobox", { name: "Noise levels", exact: true })
+    .selectOption("3");
   await page.getByLabel("Start month").fill("2023-01");
   await page.getByLabel("End or latest month").fill("2023-12");
   const body =
@@ -176,6 +190,8 @@ try {
   );
   let profile = await (await fetch(site + "/api/landlords/" + id)).json();
   assert.equal(profile.review_count, 0);
+  let rental = await (await fetch(site + "/api/properties/" + rentalId)).json();
+  assert.equal(rental.scores?.length, 0);
   const decision = await fetch(api + "/api/admin/reviews/" + review, {
     method: "PATCH",
     headers: {
@@ -196,8 +212,79 @@ try {
   assert.equal(profile.reviews[0].start_month, undefined);
   await page.goto(site + "/landlords/" + id);
   await page.getByText(body, { exact: true }).waitFor();
+  await page.getByRole("link", { name: "12 Fixture St", exact: true }).click();
+  await page
+    .getByRole("heading", { name: "12 Fixture St", exact: true })
+    .waitFor();
+  assert.match(
+    await page.locator(".propertyScoreGrid").innerText(),
+    /Noise levels/,
+  );
+  rental = await (await fetch(site + "/api/properties/" + rentalId)).json();
+  const noise = rental.scores.find((x) => x.category === "noise");
+  assert.equal(Number(noise.average), 3);
+  assert.equal(noise.count, 1);
+  await page.goto(site + "/contribute?mode=add-rental&landlord=" + id);
+  const street = "34 Browser Fixture Avenue";
+  await page.getByLabel("Rental street address").fill(street);
+  await page.getByLabel("City", { exact: true }).fill("Fixture City");
+  await page
+    .getByRole("combobox", { name: "State", exact: true })
+    .selectOption("NY");
+  await page.getByLabel("ZIP code").fill("12345");
+  await page.getByLabel("Role at this rental").selectOption("manager");
+  await page
+    .getByLabel("Supporting details (optional)")
+    .fill("Isolated end-to-end rental contribution fixture.");
+  const receipt = page.waitForResponse(
+    (r) =>
+      r.url().endsWith("/api/submissions") && r.request().method() === "POST",
+  );
+  await page.getByRole("button", { name: "Submit for review" }).click();
+  const submitted = await (await receipt).json();
+  assert.equal(submitted.status, "pending");
+  await page
+    .getByRole("heading", { name: "Submission pending review" })
+    .waitFor();
+  const lookup = async () =>
+    await (
+      await fetch(
+        site +
+          "/api/properties?" +
+          new URLSearchParams({ q: street, state: "NY" }),
+      )
+    ).json();
+  assert.equal(
+    (await lookup()).items.filter((row) => row.address === street).length,
+    0,
+  );
+  const moderated = await fetch(
+    api + "/api/admin/submissions/" + submitted.id,
+    {
+      method: "PATCH",
+      headers: {
+        authorization: "Bearer " + token,
+        "content-type": "application/json",
+      },
+      body: JSON.stringify({
+        status: "approved",
+        reason: "Verified synthetic record in isolated browser test.",
+      }),
+    },
+  );
+  assert.equal(moderated.status, 200, await moderated.text());
+  const accepted = (await lookup()).items.find((row) => row.address === street);
+  assert.ok(accepted);
+  const approvedProperty = await (
+    await fetch(site + "/api/properties/" + accepted.id)
+  ).json();
+  assert.ok(
+    approvedProperty.relationships.some(
+      (r) => String(r.landlord_id) === id && r.role === "manager",
+    ),
+  );
   console.log(
-    "PASS: real account, session cookie, private tenancy dates, category rating, pending review, moderation and public profile",
+    "PASS: real account, session cookie, private tenancy dates, separate property ratings, moderation, public aggregates, typed rental contribution and approval",
   );
 } finally {
   await browser?.close();
