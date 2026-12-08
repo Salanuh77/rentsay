@@ -10,6 +10,7 @@ import (
 	"github.com/Salanuh77/landlord-atlas/internal/privateobjects"
 	"github.com/Salanuh77/landlord-atlas/internal/propertyphotos"
 	"github.com/Salanuh77/landlord-atlas/internal/runtime"
+	"github.com/Salanuh77/landlord-atlas/internal/usdard"
 	"github.com/Salanuh77/landlord-atlas/registry"
 	"log"
 	"os"
@@ -86,7 +87,10 @@ func main() {
 	}()
 	bostonStopped := make(chan struct{})
 	go func() { defer close(bostonStopped); boston.Run(ctx, p) }()
+	usdaStopped := make(chan struct{})
+	go func() { defer close(usdaStopped); usdard.Run(ctx, p) }()
 	w.Run(ctx, 3)
+	<-usdaStopped
 	<-bostonStopped
 	<-nycStopped
 	<-photosStopped

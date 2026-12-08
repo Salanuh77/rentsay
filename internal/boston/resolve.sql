@@ -1,15 +1,10 @@
--- House numbers, ranges, directional prefixes and unit designators remain significant.
-CREATE OR REPLACE FUNCTION pg_temp.boston_street(v text) RETURNS text LANGUAGE sql IMMUTABLE AS $$
- SELECT regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(
-        regexp_replace(regexp_replace(regexp_replace(lower(btrim(v)), '[[:space:]]+', ' ', 'g'),
-        ' street$',' st'),' avenue$',' ave'),' road$',' rd'),' drive$',' dr'),' place$',' pl'),' lane$',' ln'),' terrace$',' ter')
-$$;
+SELECT pg_advisory_xact_lock(hashtextextended('catalog:site-reconciliation',0));
 
 CREATE TEMP TABLE boston_parcels ON COMMIT DROP AS
-SELECT i.*,pg_temp.boston_street(address) AS street,CASE WHEN shape<>'' THEN ST_PointOnSurface(ST_GeomFromGeoJSON(shape)) END AS marker
+SELECT i.*,atlas_site_street(address) AS street,CASE WHEN shape<>'' THEN ST_PointOnSurface(ST_GeomFromGeoJSON(shape)) END AS marker
 FROM boston_in i;
 CREATE TEMP TABLE boston_existing ON COMMIT DROP AS
-SELECT id, zip,upper(city) AS city,pg_temp.boston_street(address) AS street FROM properties WHERE state='MA';
+SELECT id, zip,upper(city) AS city,atlas_site_street(address) AS street FROM properties WHERE state='MA';
 CREATE INDEX ON boston_existing(zip,street);
 CREATE INDEX ON boston_parcels(zip,street);
 ANALYZE boston_existing;
