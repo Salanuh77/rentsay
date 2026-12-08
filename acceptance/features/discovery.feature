@@ -16,6 +16,13 @@ Feature: Discover a documented landlord before renting
   Scenario: Same display name does not combine portfolios
     When I search for "Cedar Homes" nationwide
     Then both distinct landlord identifiers appear
+    And each directory row identifies its own documented rental address and coordinates for imagery
+
+  Scenario: A former management relationship does not provide a current rental image
+    Given the Maryland management relationship has ended
+    When I search for "Cedar Homes" in "MD"
+    Then the results contain only the Maryland landlord
+    And its directory row has no current representative rental
 
   Scenario: Geographic radius restricts results to nearby properties
     When I search within 3 km of the Maryland property

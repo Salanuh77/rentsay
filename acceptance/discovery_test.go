@@ -25,6 +25,43 @@ func (w *world) discoverySteps(sc *godog.ScenarioContext) {
 		}
 		return w.both(ids)
 	})
+	sc.Step("^each directory row identifies its own documented rental address and coordinates for imagery$", func() error {
+		rows, err := w.list("items")
+		if err != nil {
+			return err
+		}
+		for _, row := range rows {
+			landlord, _ := number(row["id"])
+			id, address, lat, lon := w.mdProperty, "110 Juniper Lane", 39.293, -76.616
+			if landlord == w.oregon {
+				id, address, lat, lon = w.orProperty, "220 Larch Street", 45.524, -122.676
+			}
+			property, _ := row["representative_property"].(map[string]any)
+			propertyID, _ := number(property["id"])
+			if propertyID != id || property["address"] != address || property["lat"] != lat || property["lon"] != lon ||
+				property["relationship_status"] != "current" || property["verification"] != "documented" || property["role"] != "manager" {
+				return fmt.Errorf("landlord %d expected its current documented property %d at %s, got %v", landlord, id, address, property)
+			}
+			if row["photo_property"] != nil || row["album_url"] != nil {
+				return fmt.Errorf("geographic imagery incorrectly advertised as an exact photo for %d", landlord)
+			}
+		}
+		return nil
+	})
+	sc.Step("^the Maryland management relationship has ended$", func() error {
+		_, err := w.pool.Exec(w.ctx, "UPDATE relationships SET effective_to=current_date-1 WHERE landlord_id=$1", w.maryland)
+		return err
+	})
+	sc.Step("^its directory row has no current representative rental$", func() error {
+		rows, err := w.list("items")
+		if err != nil {
+			return err
+		}
+		if len(rows) != 1 || rows[0]["representative_property"] != nil || rows[0]["location_status"] != "historical" {
+			return fmt.Errorf("expected only a historical location, got %v", rows)
+		}
+		return nil
+	})
 	sc.Step("^the results contain only the Maryland landlord$", func() error {
 		rows, e := w.list("items")
 		if e != nil {

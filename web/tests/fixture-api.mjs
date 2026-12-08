@@ -90,6 +90,26 @@ const groups = {
     },
   ],
 };
+function thumbnailLandlords() {
+  const properties = [
+    [41, "12 Test Lane", 40.7501, -73.9911],
+    [44, "44 Harbor Avenue", null, null],
+    [45, "45 Birch Road", 40.7315, -73.9975],
+    [46, "46 Valley Street", null, null],
+  ];
+  return properties.map(([id, address, lat, lon], index) => {
+    const rental = {
+      id, address, city: "Test City", state: "NY", zip: "10001", lat, lon,
+      role: "manager", verification: "documented", relationship_status: "current",
+    };
+    return {
+      ...landlord, id: 501 + index, name: "Thumbnail fixtures " + (index + 1),
+      location_status: "current", representative_property: rental,
+      photo_property: index === 0 ? {...rental, photos: property.photos} : null,
+      album_url: index === 0 ? "/landlords/501/photos" : null,
+    };
+  });
+}
 const review = {
   id: 10,
   handle: "tenant_fixture",
@@ -275,6 +295,7 @@ http
     else if (u.pathname === "/api/landlords")
       payload = {
         items:
+            u.searchParams.get("q") === "Thumbnail fixtures" ? thumbnailLandlords() :
             u.searchParams.get("has_photo") === "1" ? [{...landlord,photo_property:{...seattleProperty,role:"manager",relationship_status:"current"},album_url:"/landlords/7/photos"}] : u.searchParams.get("q") === "no-match"
             ? []
             : groups[u.searchParams.get("group")] ||

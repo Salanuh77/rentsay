@@ -9,6 +9,9 @@ export default defineConfig({
     baseURL: "http://127.0.0.1:4311",
     trace: "retain-on-failure",
     channel: process.env.PLAYWRIGHT_CHANNEL,
+    launchOptions: {
+      args: ["--host-resolver-rules=MAP maps.googleapis.com ~NOTFOUND"],
+    },
   },
   projects: [
     { name: "desktop", use: { ...devices["Desktop Chrome"] } },
@@ -32,6 +35,7 @@ export default defineConfig({
         HOSTNAME: "127.0.0.1",
         API_ORIGIN: "http://127.0.0.1:4312",
         PUBLIC_ORIGIN: "http://127.0.0.1:4311",
+        MAPS_EMBED_BROWSER_KEY: "fixture-only",
       },
     },
   ],
