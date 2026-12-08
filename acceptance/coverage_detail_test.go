@@ -16,6 +16,15 @@ func TestCoverageDetail(t *testing.T) {
 	if e := w.fixture(); e != nil {
 		t.Fatal(e)
 	}
+	// A licensed manual import has no polling job. A tenant assertion can carry
+	// a public source link without becoming a directory feed.
+	_, err := w.pool.Exec(w.ctx, `INSERT INTO sources
+	(id,state,feed,title,url,license_url,upstream_count,enabled,publisher_modified,checked,priority,last_success,imported)
+	VALUES ('fixture/manual','MD','authorized-provider','Manual permit data','https://example.org/data','https://example.org/terms',10,false,now(),current_date,2,now(),5),
+	('fixture/note','MD','community','Community assertion','/api/submissions/1','/api/submissions/1',0,false,now(),current_date,2,now(),0)`)
+	if err != nil {
+		t.Fatal(err)
+	}
 	request := func(state string) {
 		t.Helper()
 		if e := w.call("GET", "/coverage/"+state, nil, false); e != nil {
@@ -27,8 +36,11 @@ func TestCoverageDetail(t *testing.T) {
 	if e != nil {
 		t.Fatal(e)
 	}
-	if len(rows) != 1 || rows[0]["title"] != "Test Maryland Register" || rows[0]["upstream_rows"] != float64(20) || rows[0]["indexed_rows"] != float64(1) || rows[0]["last_import"] == nil {
+	if len(rows) != 2 || rows[1]["title"] != "Test Maryland Register" || rows[1]["upstream_rows"] != float64(20) || rows[1]["indexed_rows"] != float64(1) || rows[1]["last_import"] == nil {
 		t.Fatalf("unexpected active directory feeds: %v", rows)
+	}
+	if rows[0]["title"] != "Manual permit data" || rows[0]["publisher_url"] != "https://example.org/data" || rows[0]["indexed_rows"] != float64(5) {
+		t.Fatalf("missing licensed manual import: %v", rows[0])
 	}
 	candidates, e := w.list("research_sources")
 	if e != nil {

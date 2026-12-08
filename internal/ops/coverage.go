@@ -1,11 +1,12 @@
 package ops
 
 import (
-	"github.com/Salanuh77/landlord-atlas/registry"
-	"github.com/jackc/pgx/v5"
 	"net/http"
 	"strings"
 	"time"
+
+	"github.com/Salanuh77/landlord-atlas/registry"
+	"github.com/jackc/pgx/v5"
 )
 
 type importedSource struct {
@@ -27,7 +28,8 @@ func (s service) stateCoverage(w http.ResponseWriter, r *http.Request) error {
 	}
 	rows, e := s.api.DB.Query(r.Context(), `SELECT title,upstream_count,imported,last_success,
  CASE WHEN feed='authorized-provider' THEN url ELSE license_url END AS publisher_url
- FROM sources WHERE state=$1 AND (enabled OR last_success IS NOT NULL) ORDER BY imported DESC,title,id`, state)
+ FROM sources WHERE state=$1 AND feed NOT IN ('community','reviewed') AND (enabled OR last_success IS NOT NULL)
+ ORDER BY imported DESC,title,id`, state)
 	if e != nil {
 		return e
 	}

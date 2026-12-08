@@ -36,7 +36,7 @@ export default async function Page() {
           <thead>
             <tr>
               <th>State</th>
-              <th>Sources</th>
+              <th>Registered feeds</th>
               <th>Source rows</th>
               <th>Indexed rows</th>
               <th>Last import</th>
@@ -55,7 +55,7 @@ export default async function Page() {
                   </th>
                   <td>
                     <Link className="textBtn" href={"/coverage/" + code} aria-label={name + " data sources"}>
-                      {r ? r.datasets + " sources" : "View sources"}
+                      {r ? r.datasets + (r.datasets === 1 ? " feed" : " feeds") : "View sources"}
                     </Link>
                   </td>
                   <td>{r?.upstream_records.toLocaleString("en-US") ?? "—"}</td>
