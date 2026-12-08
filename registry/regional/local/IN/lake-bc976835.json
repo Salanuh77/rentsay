@@ -1,0 +1,56 @@
+{
+  "state": "IN",
+  "catalog_coverage": {
+    "US Census": {
+      "geoid": "18089",
+      "name": "Lake County",
+      "state": "Indiana"
+    },
+    "country": "us",
+    "state": "in",
+    "county": "Lake"
+  },
+  "catalog_area": "lake",
+  "catalog_layer": "county",
+  "catalog_path": "sources/us/in/lake.json",
+  "catalog_evidence": "https://github.com/openaddresses/openaddresses/blob/08f2201b00b24894417d7b6c276f8e2c49a8d70a/sources/us/in/lake.json",
+  "layer_type": "addresses",
+  "endpoint": "https://services5.arcgis.com/8CXRnvSfSpwdf0R6/arcgis/rest/services/Lake_County_Address_Points/FeatureServer/0",
+  "ingestion_status": "discovery-only",
+  "intended_use": "address geocoding only",
+  "publisher_update_frequency": "unknown",
+  "reuse": {
+    "clearance": "pending publisher terms review",
+    "catalog_license": null,
+    "terms_url": "https://www.arcgis.com/home/item.html?id=669de11237c14fb1b14295e7497387d8",
+    "publisher_terms_present": true,
+    "terms_excerpt": "DISCLAIMER: The data on this website is provided 'as is' without warranty of accuracy, timeliness or completeness. The"
+  },
+  "checked": "2026-12-07",
+  "title": "Address Points",
+  "format": "ArcGIS REST JSON",
+  "publisher_host": "services5.arcgis.com",
+  "field_mapping": {
+    "number": "Add_Number",
+    "street": [
+      "St_PreDir",
+      "St_Name",
+      "St_PosTyp",
+      "St_PosDir"
+    ],
+    "city": "Post_Comm",
+    "region": "State",
+    "postcode": "Post_Code"
+  },
+  "mapping_evidence": "Publisher layer fields checked against OpenAddresses",
+  "metadata_url": "https://services5.arcgis.com/8CXRnvSfSpwdf0R6/arcgis/rest/services/Lake_County_Address_Points/FeatureServer/0?f=json",
+  "geometry_type": "esriGeometryPoint",
+  "publisher_credit": null,
+  "publisher_evidence": "https://www.arcgis.com/sharing/rest/portals/8CXRnvSfSpwdf0R6?f=json",
+  "publisher_organization": "Lake County Indiana GIS",
+  "publisher_portal_key": "lakeingispro",
+  "count_evidence": "https://services5.arcgis.com/8CXRnvSfSpwdf0R6/arcgis/rest/services/Lake_County_Address_Points/FeatureServer/0/query?f=json&where=1%3D1&returnCountOnly=true",
+  "upstream_rows": 201468,
+  "validation": "Public layer metadata, field mapping and positive count verified.",
+  "publisher_item": "https://www.arcgis.com/home/item.html?id=669de11237c14fb1b14295e7497387d8"
+}
