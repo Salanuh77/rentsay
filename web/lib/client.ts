@@ -19,7 +19,14 @@ export async function api<T>(
     cache: "no-store",
     signal,
   });
-  const payload = await res.json().catch(() => ({}));
+  const payload = await res.json().catch(() => {
+    // A response can be cancelled between receiving headers and reading the body.
+    signal?.throwIfAborted();
+    if (res.ok && res.status !== 204 && res.status !== 205)
+      throw new ApiError("The server returned an incomplete response.", res.status);
+    return {};
+  });
+  signal?.throwIfAborted();
   if (!res.ok)
     throw new ApiError(
       payload.error || "Unable to complete the request.",

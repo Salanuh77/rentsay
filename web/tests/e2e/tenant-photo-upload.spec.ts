@@ -1,5 +1,20 @@
 import { expect, test } from "@playwright/test";
 
+test("an incomplete photo response leaves the property and review link usable", async ({ page }) => {
+  const exceptions: string[] = [];
+  page.on("pageerror", error => exceptions.push(error.message));
+  await page.route("**/api/properties/42/tenant-photos*", route =>
+    route.fulfill({ json: {} }),
+  );
+  await page.goto("/properties/42");
+  await expect(page.locator("#tenant-photos").getByRole("alert")).toContainText(
+    "Tenant photos could not be loaded.",
+  );
+  await page.getByRole("link", { name: "Review this rental" }).click();
+  await expect(page).toHaveURL(/\/landlords\/7\/review\?property=42/);
+  expect(exceptions).toEqual([]);
+});
+
 test("a signed-in tenant submits a photo for moderation and can remove it", async ({
   page,
 }) => {

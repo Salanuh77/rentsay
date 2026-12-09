@@ -8,6 +8,12 @@ import { useSession } from "./Session";
 type Photo = { id: number; caption: string; status: string };
 type Page = { items: Photo[] };
 
+async function photoPage(path: string, signal?: AbortSignal) {
+  const page = await api<Page>(path, undefined, signal);
+  if (!Array.isArray(page?.items)) throw new Error("Invalid photo list");
+  return page.items;
+}
+
 export function TenantPhotos({
   property,
   review,
@@ -29,8 +35,9 @@ export function TenantPhotos({
   useEffect(() => {
     const controller = new AbortController();
     if (!review) {
-      api<Page>(path, undefined, controller.signal)
-        .then(({ items }) => {
+      photoPage(path, controller.signal)
+        .then((items) => {
+          if (controller.signal.aborted) return;
           setGallery(items);
           setMore(items.length === 30);
         })
@@ -40,8 +47,9 @@ export function TenantPhotos({
         });
     }
     if (session.handle && !session.account?.verification_required) {
-      api<Page>(path + "?mine=1", undefined, controller.signal)
-        .then(({ items }) => {
+      photoPage(path + "?mine=1", controller.signal)
+        .then((items) => {
+          if (controller.signal.aborted) return;
           setMine(items);
           setMoreMine(items.length === 30);
         })
@@ -67,7 +75,7 @@ export function TenantPhotos({
     setBusy(true);
     setError("");
     try {
-      const { items } = await api<Page>(
+      const items = await photoPage(
         path +
           "?before=" +
           previous[previous.length - 1].id +
