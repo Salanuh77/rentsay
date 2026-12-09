@@ -47,7 +47,7 @@ export default async function Page({
       </div>
     );
   const photos: Photo[] = creditedPhotos(data.photos);
-  const hasReports = !!(data.metrolist_opportunities?.length || data.usda_projects?.length);
+  const hasReports = !!(data.metrolist_opportunities?.length || data.ny_opportunities?.length || data.usda_projects?.length);
   const hasAerial = Boolean(aerialImageURL({state: data.state, lat: data.lat, lon: data.lon}));
   return (
     <div className="frame contentPage profile">

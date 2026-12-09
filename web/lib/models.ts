@@ -107,7 +107,9 @@ export type MetrolistOpportunity = {
   id: string;
   kind: "first" | "lottery" | "waitlist";
   url: string;
-  listed_on: string;
+  source_title?: string;
+  income_restricted?: boolean | null;
+  listed_on: string | null;
   deadline: string | null;
   checked_at: string;
   units: {
@@ -115,6 +117,14 @@ export type MetrolistOpportunity = {
     monthly_usd_cents: number | null;
     ami_percent: number | null;
   }[];
+};
+export type RentalOpportunity = MetrolistOpportunity & {
+  source_title: string;
+  address: string;
+  city: string;
+  state: string;
+  property_id: number | null;
+  landlords: { id: number; name: string; role: string }[];
 };
 export type RuralProject = {
   project_id: string;
@@ -127,6 +137,7 @@ export type RuralProject = {
 };
 export type RentalReports = {
   metrolist_opportunities?: MetrolistOpportunity[];
+  ny_opportunities?: MetrolistOpportunity[];
   usda_projects?: RuralProject[];
 };
 export type RentalAddressReport = Pick<PropertyAddress, "id" | "address" | "city" | "state"> & RentalReports;

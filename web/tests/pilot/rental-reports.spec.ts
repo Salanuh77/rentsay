@@ -1,34 +1,54 @@
 import { expect, test } from "@playwright/test";
-import type { MetrolistOpportunity, RuralProject } from "../../lib/models";
+import type { RentalOpportunity, RuralProject } from "../../lib/models";
 
-test("Boston applications match the publisher link and advertised price", async ({ page, request }) => {
-  const response = await request.get("/api/metrolist");
-  expect(response.ok()).toBeTruthy();
-  const { items } = await response.json();
-  await page.goto("/rentals");
-  const rows = page.getByRole("main").getByRole("article");
-  if (!items.length) {
-    await expect(rows).toHaveCount(0);
-    await expect(page.getByText("No current Metrolist applications match a RentSay address.")).toBeVisible();
-    return;
-  }
-  const first = items[0];
-  const application: MetrolistOpportunity = first.metrolist_opportunities[0];
-  const address = page.locator('a[href="/properties/' + first.id + '"]');
-  const row = rows.filter({ has: address });
-  await expect(address).toHaveText(first.address);
-  const source = new URL(application.url);
-  expect(source.origin).toBe("https://www.boston.gov");
-  await expect(row.getByRole("link", { name: "View on Boston Metrolist" }).first())
-    .toHaveAttribute("href", source.href);
-  const price = application.units.find(unit => unit.monthly_usd_cents)?.monthly_usd_cents;
-  if (price) {
-    const rent = "$" + (price / 100).toLocaleString("en-US") + " / month";
-    await expect(row).toContainText(rent);
-  }
-  await address.click();
-  await expect(page.locator("#rentals")).toContainText("View on Boston Metrolist");
-});
+for (const state of ["MA", "NY"]) {
+  test(state + " applications match publisher records and link verified addresses", async ({ page, request }) => {
+    const response = await request.get("/api/rentals", { params: { state, limit: 24, offset: 0 } });
+    expect(response.ok()).toBeTruthy();
+    const { items, total } = await response.json() as { items: RentalOpportunity[]; total: number };
+    await page.goto("/rentals?state=" + state);
+    const rows = page.getByRole("main").getByRole("article");
+    await expect(rows).toHaveCount(items.length);
+    await expect(page.getByRole("combobox", { name: "State", exact: true })).toHaveValue(state);
+    if (!items.length) {
+      expect(total).toBe(0);
+      await expect(page.getByRole("status")).toContainText("No listings match");
+      return;
+    }
+    expect(total).toBeGreaterThanOrEqual(items.length);
+    for (const [index, item] of items.entries()) {
+      expect(item.state).toBe(state);
+      const row = rows.nth(index);
+      const destination = new URL(item.url);
+      expect(destination.protocol).toBe("https:");
+      const publisher = row.getByRole("link", { name: "View on " + item.source_title, exact: true });
+      await expect(publisher).toHaveAttribute("href", destination.href);
+      if (item.address) await expect(row.getByRole("heading")).toContainText(item.address);
+      if (!item.property_id) {
+        await expect(row.locator('a[href^="/"]')).toHaveCount(0);
+        continue;
+      }
+      await expect(row.getByRole("heading").getByRole("link")).toHaveAttribute("href", "/properties/" + item.property_id);
+      const owner = item.landlords?.[0];
+      if (owner) await expect(row.locator('a[href="/landlords/' + owner.id + '"]').first()).toHaveText(owner.name);
+    }
+    const priced = items.findIndex(item => (item.units?.[0]?.monthly_usd_cents ?? 0) > 0);
+    if (priced >= 0) {
+      const cents = items[priced].units[0].monthly_usd_cents!;
+      const rent = (cents / 100).toLocaleString("en-US", {
+        style: "currency", currency: "USD", minimumFractionDigits: cents % 100 ? 2 : 0,
+      }) + " / month";
+      await expect(rows.nth(priced)).toContainText(rent);
+    }
+    const match = items.findIndex(item => item.property_id);
+    if (match >= 0) {
+      await rows.nth(match).getByRole("heading").getByRole("link").click();
+      await expect(page.locator("#rentals").getByRole("link", {
+        name: "View on " + items[match].source_title,
+      }).first()).toBeVisible();
+    }
+  });
+}
 
 test("USDA reports link the same property and vacancy count from the directory", async ({ page, request }) => {
   const response = await request.get("/api/usda-projects?limit=24");

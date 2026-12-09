@@ -95,6 +95,42 @@ const ruralRental = {
     source_url: "https://www.sc.egov.usda.gov/data/MFH_section_515.html",
   }],
 };
+const nyRental = {
+  id: 63, address: "14 Hudson Way", city: "Albany", state: "NY",
+  ny_opportunities: [{
+    id: "ny-1", kind: "lottery", source_title: "New York Housing",
+    url: "https://example.test/ny/1", listed_on: null, deadline: "2099-01-23",
+    checked_at: "2026-12-09", income_restricted: true,
+    units: [{bedrooms: 1, monthly_usd_cents: 98700, ami_percent: 55}],
+  }],
+};
+function rentalApplications(params) {
+  const landlordLink = [{ id: 61, name: "Sample Homes", role: "manager" }];
+  const opportunities = [
+    ...bostonRental.metrolist_opportunities.map(application => ({
+      address: bostonRental.address, city: "Boston", state: "MA", property_id: 61,
+      landlords: landlordLink, ...application, source_title: "Boston Metrolist",
+    })),
+    { address: nyRental.address, city: "Albany", state: "NY", property_id: 63,
+      landlords: landlordLink, ...nyRental.ny_opportunities[0] },
+    { id: "ma-4", address: "52 Valley Road", city: "Greenfield", state: "MA",
+      property_id: null, landlords: [], kind: "first", source_title: "Boston Metrolist",
+      url: "https://example.test/ma/4", deadline: null, checked_at: "2026-12-09",
+      income_restricted: false, units: [{ bedrooms: 2, monthly_usd_cents: 147500, ami_percent: null }] },
+    ...Array.from({length: 25}, (_, i) => ({
+      id: "ny-wait-" + i, address: (i + 1) + " Canal Street", city: "Buffalo", state: "NY",
+      property_id: null, landlords: [], kind: "waitlist", source_title: "New York Housing",
+      url: "https://example.test/wait/" + i, deadline: null, checked_at: "2026-12-09", units: [],
+    })),
+  ];
+  const matches = opportunities.filter(item =>
+    (!params.get("state") || item.state === params.get("state")) &&
+    (!params.get("kind") || item.kind === params.get("kind")) &&
+    item.city.toLowerCase().includes((params.get("city") || "").toLowerCase()));
+  const offset = Number(params.get("offset") || 0);
+  const end = offset + Number(params.get("limit") || 24);
+  return { items: matches.slice(offset, end), total: matches.length, next_offset: end < matches.length ? end : null };
+}
 const groups = {
   people: [{ ...landlord, id: 17, name: "Zoe Fixture", kind: "individual" }],
   companies: [landlord],
@@ -225,10 +261,14 @@ http
             : [property],
         next_cursor: null,
       };
+    else if (u.pathname === "/api/rentals")
+      payload = rentalApplications(u.searchParams);
     else if (u.pathname === "/api/metrolist")
       payload = { items: [bostonRental] };
     else if (u.pathname === "/api/usda-projects")
       payload = { items: u.searchParams.get("state") === "AK" ? [] : [ruralRental], next_cursor: null };
+    else if (u.pathname === "/api/properties/63")
+      payload = { ...nyRental, photos: [], relationships: [], scores: [] };
     else if (u.pathname === "/api/properties/61" || u.pathname === "/api/properties/62")
       payload = { ...(u.pathname.endsWith("61") ? bostonRental : ruralRental), photos: [], relationships: [], scores: [] };
     else if (u.pathname === "/api/properties/43")
@@ -346,7 +386,7 @@ http
     else if (u.pathname === "/api/landlords/61")
       payload = {
         ...landlord, id: 61, name: "Sample Homes", properties: [], reviews: [],
-        listings: [], violations: [], rental_reports: [bostonRental, ruralRental],
+        listings: [], violations: [], rental_reports: [bostonRental, ruralRental, nyRental],
       };
     else if (u.pathname === "/api/landlords/7")
       payload = {

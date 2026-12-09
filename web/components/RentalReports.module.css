@@ -22,3 +22,5 @@
   text-underline-offset: 3px;
   text-decoration: underline;
 }
+.income { color: var(--soft); font-size: 0.94rem; }
+.report summary { cursor: pointer; color: var(--action); font-weight: 600; }

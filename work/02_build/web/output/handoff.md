@@ -1,5 +1,7 @@
 # Tenant web application handoff
 
+The main navigation links to [Rentals](../../../../web/app/rentals/page.tsx). The directory filters by state, city or town and application type. It counts listings because several addresses can share a lottery. A confirmed address links to the RentSay building and its documented responsible parties. A standalone entry links to the publisher. The same application details also appear in building records and current portfolios. Rural reports retain the USDA observation date and unit mix.
+
 The [Next.js application](../../../../web/app) serves discovery, all-state coverage, landlord portfolios, pseudonymous accounts, reviews and correction requests. Its [shared components](../../../../web/components) include accessible address lists, source attribution, MapLibre portfolios and optional private evidence uploads. The [UX skill](../../../../.agents/skills/landlord-discovery-ux/SKILL.md) records the source research behind those flows.
 
 The server reads `API_ORIGIN` at runtime. Set `PUBLIC_ORIGIN` to the external browser origin on both the web and Go services. The web proxy forwards client IP chains only when `TRUST_EDGE_XFF=true` and the deployment has a trusted edge that replaces incoming forwarding headers. Public map tiles default to OpenFreeMap. Set `NEXT_PUBLIC_MAP_STYLE` when building the frontend to supply another MapLibre style.

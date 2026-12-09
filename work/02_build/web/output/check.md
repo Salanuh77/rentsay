@@ -1,5 +1,7 @@
 pass
 
+On December 9, the unified Massachusetts and New York City rental directory passed the production Next.js build, 45 frontend unit checks, 12 fixture Chrome executions and six desktop/mobile pilot executions against local Go and PostGIS with publisher data. The test database held 100 Massachusetts and 41 New York listings. Browser checks covered unmatched publisher links, matched addresses and managers, pagination, clearing filters and rural reports. At 320, 390, 768 and 1,320 pixels the real listing pages fit the viewport.
+
 The production Next.js build, TypeScript check, 22 unit checks and six desktop/mobile Playwright scenarios passed. A real-browser integration test registered a pseudonymous account, submitted a review and category rating through the web proxy to Go and PostGIS, confirmed it stayed pending, approved it through the staff endpoint, then verified the visible review and updated aggregate. The disposable test schema was removed.
 
 Live browser checks confirmed exact viewport width at 320, 390 and 1,365 pixels. A real Annapolis housing authority profile rendered 50 MapLibre markers and received HTTP 200 basemap responses with OpenStreetMap attribution. Desktop and mobile screenshots were inspected after correcting the mobile header.

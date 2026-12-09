@@ -24,6 +24,12 @@ export function Nav() {
             Find a building
           </Link>
           <Link
+            href="/rentals"
+            aria-current={path.startsWith("/rentals") ? "page" : undefined}
+          >
+            Rentals
+          </Link>
+          <Link
             aria-current={path.startsWith("/coverage") ? "page" : undefined}
             href="/coverage"
           >
