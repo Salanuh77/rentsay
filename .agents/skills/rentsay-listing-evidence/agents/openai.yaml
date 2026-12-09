@@ -1,0 +1,4 @@
+interface:
+  display_name: "RentSay Listing Evidence"
+  short_description: "Check approved rental facts against RentSay"
+  default_prompt: "Use $rentsay-listing-evidence to compare approved listing samples with RentSay."
