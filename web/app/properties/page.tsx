@@ -88,7 +88,7 @@ export default async function Page({
       </div>
       {(!response?.data || response.data.items.length > 0) && (
         <p className="smallNote">
-          Coverage depends on local rental records.{" "}
+          <Link href="/rentals">Rental listings and vacancy reports</Link>{" · "}
           <Link href={coverageState ? "/coverage/" + state : "/coverage"}>
             {coverageState
               ? "View sources for " + coverageState[2]

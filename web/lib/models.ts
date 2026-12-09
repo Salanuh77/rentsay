@@ -102,7 +102,33 @@ export type BuildingReview = Pick<
   landlord_id: number;
   landlord_name: string;
 };
-export type PropertyProfile = PropertyAddress & {
+export type MetrolistOpportunity = {
+  id: string;
+  kind: "first" | "lottery" | "waitlist";
+  url: string;
+  listed_on: string;
+  deadline: string | null;
+  checked_at: string;
+  units: {
+    bedrooms: number | null;
+    monthly_usd_cents: number | null;
+    ami_percent: number | null;
+  }[];
+};
+export type RuralProject = {
+  project_id: string;
+  project_name: string;
+  report_date: string;
+  total_units: number;
+  vacant_units: number | null;
+  unit_mix: { bedrooms: number; units: number }[];
+  source_url: string;
+};
+export type RentalReports = {
+  metrolist_opportunities?: MetrolistOpportunity[];
+  usda_projects?: RuralProject[];
+};
+export type PropertyProfile = PropertyAddress & RentalReports & {
   listings?: RentalListing[];
   assessment?: {fiscal_year: number; parcel: string; year_built: number | null; building_sqft: number | null; units: number | null} | null;
   amenity_facts?: {category: string; detail: string; source_title: string; source_url: string; observed_at: string; date_kind?: "checked" | "publisher_updated" | null}[];

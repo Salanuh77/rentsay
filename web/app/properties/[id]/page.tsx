@@ -18,6 +18,7 @@ import { StreetView } from "@/components/StreetView";
 import { AerialPhoto } from "@/components/AerialPhoto";
 import { RentalImage } from "@/components/RentalImage";
 import { RentalListings } from "@/components/RentalListings";
+import { RentalReportDetails } from "@/components/RentalReports";
 import { aerialImageURL } from "@/lib/aerial.mjs";
 import { creditedPhotos } from "@/lib/photos.mjs";
 import type { PropertyPhoto as Photo } from "@/lib/models";
@@ -46,6 +47,7 @@ export default async function Page({
       </div>
     );
   const photos: Photo[] = creditedPhotos(data.photos);
+  const hasReports = !!(data.metrolist_opportunities?.length || data.usda_projects?.length);
   const hasAerial = Boolean(aerialImageURL({state: data.state, lat: data.lat, lon: data.lon}));
   return (
     <div className="frame contentPage profile">
@@ -60,6 +62,7 @@ export default async function Page({
         {data.community_submitted && <small>Includes an approved community contribution.</small>}
       </header>
       <nav className="buildingLinks" aria-label="On this property page">
+        {hasReports && <a href="#rentals">Rental information</a>}
         <a href="#tenant-experience"><MessageSquare size={16} /> Tenant experience</a>
         <a href="#amenities">Building amenities</a>
         <a href="#ownership"><Users size={16} /> Landlords and managers</a>
@@ -90,6 +93,13 @@ export default async function Page({
       )}
       {photos.length === 0 && <AerialPhoto property={data} />}
       </div>
+      {hasReports && (
+        <section id="rentals" className="profileSection">
+          <h2>Rental information</h2>
+          <RentalReportDetails reports={data} />
+          <p className="muted">Confirm current availability and eligibility with the property manager.</p>
+        </section>
+      )}
       {data.assessment && (
         <section className="profileSection">
           <h2>About the building</h2>

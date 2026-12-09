@@ -78,6 +78,23 @@ const seattleProperty = {
   ...property, id:43,address:"43 Rainier Street",city:"Seattle",state:"WA",zip:"98101",withdrawn_at:null,
   album_landlord_id:7,photos:[{...property.photos[0],id:103,url:"/api/property-photos/43/fixture",caption:"Test façade photographed at 43 Rainier Street"}]
 };
+const bostonRental = {
+  id: 61, address: "25 Sample Street", city: "Boston", state: "MA",
+  metrolist_opportunities: ["first", "waitlist", "lottery"].map((kind) => ({
+    id: kind, kind, url: "https://www.boston.gov/metrolist/" + kind,
+    listed_on: "2026-11-01", deadline: kind === "lottery" ? "2099-03-01" : null,
+    checked_at: "2026-12-09T01:00:00Z",
+    units: kind === "first" ? [{ bedrooms: 0, monthly_usd_cents: 112500, ami_percent: 60 }] : [],
+  })),
+};
+const ruralRental = {
+  id: 62, address: "33 Rural Lane", city: "Orange", state: "MA",
+  usda_projects: [{
+    project_id: "001", project_name: "Sample Grove", total_units: 18, vacant_units: 2,
+    report_date: "2026-11-17", unit_mix: [{ bedrooms: 1, units: 12 }, { bedrooms: 2, units: 6 }],
+    source_url: "https://www.sc.egov.usda.gov/data/MFH_section_515.html",
+  }],
+};
 const groups = {
   people: [{ ...landlord, id: 17, name: "Zoe Fixture", kind: "individual" }],
   companies: [landlord],
@@ -208,6 +225,12 @@ http
             : [property],
         next_cursor: null,
       };
+    else if (u.pathname === "/api/metrolist")
+      payload = { items: [bostonRental] };
+    else if (u.pathname === "/api/usda-projects")
+      payload = { items: u.searchParams.get("state") === "AK" ? [] : [ruralRental], next_cursor: null };
+    else if (u.pathname === "/api/properties/61" || u.pathname === "/api/properties/62")
+      payload = { ...(u.pathname.endsWith("61") ? bostonRental : ruralRental), photos: [], relationships: [], scores: [] };
     else if (u.pathname === "/api/properties/43")
       payload = {...seattleProperty, relationships:[{landlord_id:7,name:landlord.name,role:"manager",verification:"documented",source_url:"https://example.test/register",source_title:"Fixture rental register"}],scores:[]};
     else if (u.pathname === "/api/properties/41")

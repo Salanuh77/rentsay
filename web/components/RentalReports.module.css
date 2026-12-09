@@ -1,0 +1,24 @@
+.report {
+  overflow-wrap: anywhere;
+  line-height: 1.55;
+}
+.report + .report {
+  margin-top: 12px;
+}
+.report p, .report ul {
+  margin: 4px 0;
+}
+.report ul {
+  padding: 0;
+  list-style: none;
+}
+.report small {
+  display: block;
+  margin-top: 6px;
+  color: var(--muted);
+}
+.report a {
+  color: var(--action);
+  text-underline-offset: 3px;
+  text-decoration: underline;
+}

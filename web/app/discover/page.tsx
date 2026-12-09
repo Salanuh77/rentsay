@@ -227,7 +227,7 @@ export default async function Discover({
               </Link>
             )}
             <Link href={photosHref}>Browse properties with photos</Link>
-            <Link href="/coverage#state-openings">
+            <Link href="/rentals">
               Rental openings and waitlists
             </Link>
           </div>
