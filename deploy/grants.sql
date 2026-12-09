@@ -47,3 +47,5 @@ GRANT SELECT,INSERT,UPDATE,DELETE ON census_boundary_sources,census_geographies,
 GRANT SELECT ON ma_apartment_assessments,ma_rental_assessments TO atlas_api;
 GRANT SELECT,INSERT,DELETE ON ma_apartment_assessments,ma_rental_assessments TO atlas_worker;
 GRANT SELECT,INSERT,UPDATE ON tenant_photos TO atlas_api;
+GRANT SELECT ON usda_project_facts TO atlas_api;
+GRANT SELECT,INSERT,UPDATE,DELETE ON usda_project_facts TO atlas_worker;
