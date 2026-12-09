@@ -95,6 +95,10 @@ test("Oakland Street View waits for the renter and then renders Google panorama 
   }
   await trigger.click();
   await expect(iframe).toBeVisible();
+  // The frame opens below the button. On phones the entire panorama can
+  // still be offscreen, where Chrome defers painting cross-origin frames.
+  await iframe.scrollIntoViewIfNeeded();
+  await expect(iframe).toBeInViewport({ ratio: 0.5 });
   await expect
     .poll(() => embeds, {
       timeout: 20000,
