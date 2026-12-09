@@ -3,13 +3,13 @@ import { RentalReportDetails } from "@/components/RentalReports";
 import { ServiceState } from "@/components/ServiceState";
 import { read } from "@/lib/server";
 import { states } from "@/lib/states.mjs";
-import type { RentalReports, PropertyAddress } from "@/lib/models";
+import type { RentalAddressReport } from "@/lib/models";
 import styles from "./rentals.module.css";
 
 export const metadata = { title: "Rental listings and vacancy reports" };
 
 type RentalPage = {
-  items: (Pick<PropertyAddress, "id" | "address" | "city" | "state"> & RentalReports)[];
+  items: RentalAddressReport[];
   next_cursor?: number | null;
 };
 

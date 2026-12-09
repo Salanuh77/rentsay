@@ -343,6 +343,11 @@ http
                 : Object.values(groups).flat()),
         next_cursor: u.searchParams.has("cursor") ? null : "fixture_page_two",
       };
+    else if (u.pathname === "/api/landlords/61")
+      payload = {
+        ...landlord, id: 61, name: "Sample Homes", properties: [], reviews: [],
+        listings: [], violations: [], rental_reports: [bostonRental, ruralRental],
+      };
     else if (u.pathname === "/api/landlords/7")
       payload = {
         ...landlord,

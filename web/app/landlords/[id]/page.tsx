@@ -25,6 +25,7 @@ import {
 import type { Profile } from "@/lib/models";
 import { propertyCategoryLabel } from "@/lib/submissions.mjs";
 import { RentalListings } from "@/components/RentalListings";
+import { RentalReportDetails } from "@/components/RentalReports";
 export default async function Page({
   params,
   searchParams,
@@ -63,6 +64,8 @@ export default async function Page({
     qs.set("back", back);
     return "/landlords/" + id + "?" + qs + "#" + hash;
   };
+  const reports = data.rental_reports ?? [];
+  const hasRentals = reports.length > 0 || !!data.listings?.length;
   return (
     <div className="frame contentPage profile">
       <Link href={back} className="back">
@@ -92,6 +95,7 @@ export default async function Page({
       <nav className="profileTabs" aria-label="Profile sections">
         <a href="#portfolio">Property portfolio</a>
         <a href="#reviews">Tenant reviews</a>
+        {hasRentals && <a href="#rentals">Rental information</a>}
         <a href="#records">Public records</a>
       </nav>
       <section id="portfolio" className="profileSection">
@@ -276,6 +280,22 @@ export default async function Page({
           </Link>
         )}
       </section>
+      {hasRentals && (
+        <section id="rentals" className="profileSection" aria-labelledby="rental-heading">
+          <h2 id="rental-heading">Rental information</h2>
+          {!!data.listings?.length && <RentalListings items={data.listings} />}
+          {reports.map((building) => (
+            <article key={building.id}>
+              <h3>
+                <Link href={"/properties/" + building.id + "#rentals"}>{building.address}</Link>
+                {" · "}{building.city}, {building.state}
+              </h3>
+              <RentalReportDetails reports={building} />
+            </article>
+          ))}
+          <p className="muted">Confirm current availability and eligibility with the property manager.</p>
+        </section>
+      )}
       <section id="records" className="profileSection">
         <h2>Public records</h2>
         <div className="recordsGrid">
@@ -298,12 +318,8 @@ export default async function Page({
             )}
           </div>
           <div>
-            <h3>Authorized listings</h3>
-            {data.listings?.length ? (
-              <RentalListings items={data.listings} />
-            ) : (
-              <p>No current listings are indexed here.</p>
-            )}
+            <h3>Rental programs</h3>
+            <Link href="/rentals">Browse rental applications and vacancy reports</Link>
           </div>
         </div>
         {linked.data?.items?.length ? (

@@ -1,5 +1,16 @@
 import { expect, test } from "@playwright/test";
 
+test("the landlord links each rental report to the matching property", async ({ page }) => {
+  await page.goto("/landlords/61");
+  const section = page.getByRole("region", { name: "Rental information" });
+  await expect(section).toContainText("2 of 18 units reported vacant");
+  await expect(section).toContainText("$1,125 / month");
+  await expect(page.getByText("No current listings are indexed here.")).toHaveCount(0);
+  await section.getByRole("link", { name: "25 Sample Street" }).click();
+  await expect(page).toHaveURL(/properties\/61#rentals$/);
+  await expect(page.locator("#rentals")).toContainText("$1,125 / month");
+});
+
 test("renters can distinguish Boston applications, lotteries and waitlists", async ({ page }) => {
   await page.goto("/discover");
   await page.getByRole("link", { name: "Rental openings and waitlists" }).click();

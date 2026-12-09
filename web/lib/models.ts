@@ -80,6 +80,7 @@ export type Profile = Omit<Summary, "property_count" | "city" | "state"> & {
   reviews: Review[];
   violations: { description: string; issued: string; source_url?: string }[];
   listings: RentalListing[];
+  rental_reports?: RentalAddressReport[];
   next_property_cursor?: string;
   next_review_cursor?: string;
 };
@@ -128,6 +129,7 @@ export type RentalReports = {
   metrolist_opportunities?: MetrolistOpportunity[];
   usda_projects?: RuralProject[];
 };
+export type RentalAddressReport = Pick<PropertyAddress, "id" | "address" | "city" | "state"> & RentalReports;
 export type PropertyProfile = PropertyAddress & RentalReports & {
   listings?: RentalListing[];
   assessment?: {fiscal_year: number; parcel: string; year_built: number | null; building_sqft: number | null; units: number | null} | null;
