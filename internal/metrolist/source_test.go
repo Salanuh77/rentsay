@@ -29,7 +29,7 @@ func TestProjection(t *testing.T) {
 
 func TestEligibility(t *testing.T) {
 	for from, to := range map[string]string{
-		`"rent"`: `"sale"`, `"first"`: `"unknown"`, "true": "false", "123-r-f": "123-r-w",
+		`"rent"`: `"sale"`, `"first"`: `"unknown"`, "true": "null", "123-r-f": "123-r-w",
 		`"example"`: `"../../private"`, "22 Test Street": "Test Street", "2026-05-03": "2025-12-31",
 		"monthly": "once", "2026-01-01": "not-a-date",
 	} {
@@ -42,5 +42,13 @@ func TestEligibility(t *testing.T) {
 		if _, err := decode(strings.NewReader(bad)); err == nil {
 			t.Errorf("accepted invalid snapshot: %s", bad)
 		}
+	}
+}
+
+func TestPublisherAddressAndRestrictionFlag(t *testing.T) {
+	row := strings.NewReplacer("true", "false", "22 Test Street", "22 Test Street, Boston, MA, USA").Replace(example)
+	rows, err := decode(strings.NewReader("[" + row + "]"))
+	if err != nil || len(rows) != 1 || rows[0].IncomeRestricted || rows[0].Address != "22 Test Street, Boston, MA, USA" {
+		t.Fatal(rows, err)
 	}
 }

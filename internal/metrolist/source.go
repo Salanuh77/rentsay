@@ -18,12 +18,12 @@ const Source = "https://www.boston.gov/metrolist/api/v1/developments"
 
 var safeSlug = regexp.MustCompile(`^[a-z0-9][a-z0-9-]{0,179}$`)
 var rentalID = regexp.MustCompile(`^[0-9]{1,16}-r-[flw]$`)
-var numberedStreet = regexp.MustCompile(`^[0-9][0-9A-Za-z-]* [^,]+$`)
+var numberedStreet = regexp.MustCompile(`^[0-9][0-9A-Za-z-]* [[:alnum:]][[:alnum:] .,'#&()/-]*$`)
 
 type development struct {
 	ID, Offer, Assignment, StreetAddress, City, ListingDate, ApplicationDueDate string
 	Slug                                                                        json.RawMessage
-	IncomeRestricted                                                            bool
+	IncomeRestricted                                                            *bool
 	Units                                                                       []struct {
 		Bedrooms, Price, AMIQualification *int
 		PriceRate                         string
@@ -37,19 +37,20 @@ type unit struct {
 }
 
 type opportunity struct {
-	ID       string  `json:"id"`
-	Address  string  `json:"street"`
-	City     string  `json:"city"`
-	Kind     string  `json:"kind"`
-	URL      string  `json:"url"`
-	Listed   string  `json:"listed_on"`
-	Deadline *string `json:"deadline"`
-	Units    []unit  `json:"units"`
+	IncomeRestricted bool    `json:"income_restricted"`
+	ID               string  `json:"id"`
+	Address          string  `json:"street"`
+	City             string  `json:"city"`
+	Kind             string  `json:"kind"`
+	URL              string  `json:"url"`
+	Listed           string  `json:"listed_on"`
+	Deadline         *string `json:"deadline"`
+	Units            []unit  `json:"units"`
 }
 
 func (d development) rental() (opportunity, bool) {
 	var o opportunity
-	if d.Offer != "rent" || !d.IncomeRestricted || !rentalID.MatchString(d.ID) {
+	if d.Offer != "rent" || d.IncomeRestricted == nil || !rentalID.MatchString(d.ID) {
 		return o, false
 	}
 	switch d.Assignment {
@@ -71,7 +72,7 @@ func (d development) rental() (opportunity, bool) {
 	if err != nil {
 		return o, false
 	}
-	o = opportunity{ID: d.ID, Address: street, City: d.City, Kind: d.Assignment, Listed: listed.Format(time.DateOnly),
+	o = opportunity{ID: d.ID, Address: street, City: d.City, Kind: d.Assignment, IncomeRestricted: *d.IncomeRestricted, Listed: listed.Format(time.DateOnly),
 		URL: "https://www.boston.gov/metrolist/search/housing/" + slug + "/?type=rent&assignment=" + d.Assignment}
 	if d.ApplicationDueDate != "" {
 		if _, err = time.Parse(time.DateOnly, d.ApplicationDueDate); err != nil || d.ApplicationDueDate < o.Listed {

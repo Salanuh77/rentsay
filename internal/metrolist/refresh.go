@@ -12,25 +12,29 @@ import (
 )
 
 type Result struct {
-	Skipped           bool
-	Eligible, Matched int
+	Skipped                      bool
+	Eligible, Published, Matched int
 }
 
 // A single MA property must match the entire published street and city.
 // Compare against Boston-local calendar dates even on a UTC database host.
 const insertMatches = `WITH inputs AS (
-  SELECT id,metrolist_street(street) street,upper(btrim(city)) city,kind,url,listed_on,deadline,units
-  FROM jsonb_to_recordset($1::jsonb) AS raw(id text,street text,city text,kind text,url text,listed_on date,deadline date,units jsonb)
+  SELECT id,street display_address,city display_city,metrolist_street(street) street,upper(btrim(city)) city,
+         kind,url,listed_on,deadline,units,income_restricted
+  FROM jsonb_to_recordset($1::jsonb) AS raw(id text,street text,city text,kind text,url text,listed_on date,deadline date,units jsonb,income_restricted boolean)
   WHERE listed_on <= (now() AT TIME ZONE 'America/New_York')::date
     AND (deadline IS NULL OR deadline >= (now() AT TIME ZONE 'America/New_York')::date)
-)
-INSERT INTO metrolist_opportunities (id,property_id,street,city,kind,url,listed_on,deadline,units)
-SELECT i.id,matched.property_id,i.street,i.city,i.kind,i.url,i.listed_on,i.deadline,i.units
-FROM inputs i CROSS JOIN LATERAL (
+), inserted AS (
+INSERT INTO metrolist_opportunities (id,property_id,street,city,kind,url,listed_on,deadline,units,display_address,display_city,income_restricted)
+SELECT i.id,matched.property_id,i.street,i.city,i.kind,i.url,i.listed_on,i.deadline,i.units,i.display_address,i.display_city,i.income_restricted
+FROM inputs i LEFT JOIN LATERAL (
     SELECT min(p.id) property_id FROM properties p WHERE p.state='MA'
         AND upper(btrim(p.city))=i.city AND metrolist_street(p.address)=i.street
     HAVING count(*)=1
-) matched`
+) matched ON true
+RETURNING property_id
+)
+SELECT count(*),count(property_id) FROM inserted`
 
 // Refresh coordinates manual imports and multiple worker replicas with one row lock.
 func Refresh(ctx context.Context, pool *pgxpool.Pool, force bool) (Result, error) {
@@ -68,11 +72,9 @@ func refresh(ctx context.Context, pool *pgxpool.Pool, force bool, load func(cont
 	if _, err = tx.Exec(ctx, `DELETE FROM metrolist_opportunities`); err != nil {
 		return result, err
 	}
-	tag, err := tx.Exec(ctx, insertMatches, data)
-	if err != nil {
+	if err = tx.QueryRow(ctx, insertMatches, data).Scan(&result.Published, &result.Matched); err != nil {
 		return result, err
 	}
-	result.Matched = int(tag.RowsAffected())
 	if _, err = tx.Exec(ctx, `UPDATE metrolist_refresh SET next_due=now()+interval '6 hours'`); err != nil {
 		return result, err
 	}

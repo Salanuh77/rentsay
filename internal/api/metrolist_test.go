@@ -34,7 +34,15 @@ func TestMetrolistOpportunities(t *testing.T) {
     ('d','23 Test St','Boston','MA','02118'),
     ('e','23 Test Street','Boston','MA','02119'),
     ('f','24 Test St','Elsewhere','MA','02118'),
-    ('g','25 Test St','Boston','MA','02118')`)
+    ('g','25 Test St','Boston','MA','02118');
+    INSERT INTO sources(id,state,feed,title,url,license_url,upstream_count,enabled,publisher_modified,checked,priority)
+    VALUES ('fixture','MA','fixture','Test register','https://example.org/register','https://example.org/terms',3,true,now(),current_date,1);
+    INSERT INTO landlords(identity_key,name,kind) VALUES ('one','Test Rentals','LLC'), ('two','Former Role','LLC');
+    INSERT INTO relationships(landlord_id,property_id,source_id,external_id,role,verification,confidence,effective_from,effective_to)
+    VALUES (1,1,'fixture','a','manager','documented',1,'2020-01-01',NULL),
+    (2,1,'fixture','b','manager','documented',1,'2020-01-01','2021-01-01'),
+    (2,1,'fixture','c','owner','documented',1,current_date+1,NULL),
+    (2,1,'fixture','d','manager','submitted',1,'2020-01-01',NULL)`)
 	// Serial fixture isolates the source HTTP exchange. No public network is used.
 	old := http.DefaultTransport
 	mock := &metrolistTransport{}
@@ -56,7 +64,7 @@ func TestMetrolistOpportunities(t *testing.T) {
 		row(8, "waitlist", "22 Test St Unit 3", "2020-01-01", ""),
 	}, ",") + "]"
 	r, err := metrolist.Refresh(ctx, p, false)
-	if err != nil || r.Matched != 3 || r.Eligible != 8 {
+	if err != nil || r.Matched != 3 || r.Eligible != 8 || r.Published != 6 {
 		t.Fatalf("%+v %v", r, err)
 	}
 	r, err = metrolist.Refresh(ctx, p, false)
@@ -65,8 +73,31 @@ func TestMetrolistOpportunities(t *testing.T) {
 	}
 	index := func() []any { return fetchFixture(t, h, "/api/metrolist")["items"].([]any) }
 	current := index()
-	if len(current) != 2 || current[0].(obj)["id"] != float64(1) || current[1].(obj)["id"] != float64(6) {
+	if len(current) != 5 || current[0].(obj)["id"] != float64(1) {
 		t.Fatal(current)
+	}
+	roles := current[0].(obj)["landlords"].([]any)
+	if len(roles) != 1 || roles[0].(obj)["name"] != "Test Rentals" || roles[0].(obj)["role"] != "manager" || roles[0].(obj)["id"] != float64(1) {
+		t.Fatal(roles)
+	}
+	unlinked := map[string]bool{}
+	for _, entry := range current {
+		v := entry.(obj)
+		if v["id"] == nil {
+			apps := v["metrolist_opportunities"].([]any)
+			if len(v["landlords"].([]any)) != 0 || len(apps) != 1 || apps[0].(obj)["url"] == "" {
+				t.Fatal(v)
+			}
+			unlinked[v["address"].(string)] = true
+		}
+	}
+	if len(unlinked) != 3 || !unlinked["23 Test St"] || !unlinked["24 Test St"] || !unlinked["22 Test St Unit 3"] {
+		t.Fatal(unlinked)
+	}
+	page := fetchFixture(t, h, "/api/metrolist?limit=3")
+	tail := fetchFixture(t, h, "/api/metrolist?limit=3&cursor=3")
+	if page["next_cursor"] != float64(3) || tail["next_cursor"] != nil || len(tail["items"].([]any)) != 2 {
+		t.Fatal(page, tail)
 	}
 	detail := fetchFixture(t, h, "/api/properties/1")
 	card := fetchFixture(t, h, "/api/properties?q=22+Test&state=MA")["items"].([]any)[0].(obj)
@@ -77,12 +108,18 @@ func TestMetrolistOpportunities(t *testing.T) {
 		}
 	}
 	mock.body = "["
-	if _, err = metrolist.Refresh(ctx, p, true); err == nil || len(index()) != 2 {
+	if _, err = metrolist.Refresh(ctx, p, true); err == nil || len(index()) != 5 {
 		t.Fatal("invalid snapshot replaced publication")
 	}
 	sqlFixture(t, p, `INSERT INTO properties(identity_key,address,city,state,zip) VALUES ('duplicate','22 Test Street','Boston','MA','02118')`)
-	if len(index()) != 1 {
-		t.Fatal("new duplicate address did not suppress publication")
+	if len(index()) != 6 || len(fetchFixture(t, h, "/api/properties/1")["metrolist_opportunities"].([]any)) != 0 {
+		t.Fatal("new duplicate address must detach both applications and keep them in the source directory")
+	}
+	sqlFixture(t, p, `DELETE FROM properties WHERE id=6`)
+	for _, entry := range index() {
+		if entry.(obj)["id"] != nil || len(entry.(obj)["landlords"].([]any)) != 0 {
+			t.Fatal(entry)
+		}
 	}
 	sqlFixture(t, p, `UPDATE metrolist_opportunities SET checked_at=now()-interval '31 hours'`)
 	if len(index()) != 0 {

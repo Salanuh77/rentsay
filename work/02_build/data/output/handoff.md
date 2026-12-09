@@ -12,4 +12,4 @@ City of Boston FY2026 qualifying apartment assessments and USDA Rural Developmen
 
 The [Census loader and rollout](../../../../docs/census-geographies.md) refreshes bounded publisher snapshots transactionally. The public geography explorer links to source ZIPs and individual GeoJSON features. Geographic memberships use PostGIS against existing rental points across independently published layers and vintages.
 
-The [City of Boston Metrolist importer](../../../../docs/boston-metrolist.md) requires migration 030 and updated grants. A worker polls the feed every six hours and publishes only uniquely matched, in-date Massachusetts rental applications. The public API groups first-come, lottery and waitlist opportunities by property.
+The [City of Boston Metrolist importer](../../../../docs/boston-metrolist.md) requires migrations 030 and 031 and the worker grants. A worker refreshes every six hours. All in-date rental applications retain their own publisher links. Only unique Massachusetts property matches can expose current documented or verified directory roles.

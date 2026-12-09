@@ -1,6 +1,6 @@
 pass
 
-On December 9, 2026, the City of Boston Metrolist import matched four first-come rental opportunities and five waitlists to unique local properties. Chrome confirmed the official first-come application pages, street addresses and advertised rents at 860 Harrison Avenue and 451 Norfolk Street. The isolated PostgreSQL test exercised successful refresh, duplicate suppression, deadline filtering, stale publication, conflicting addresses, withdrawal, and the three API projections. The source parser, ingest and registry tests passed.
+On December 9, 2026, the City of Boston Metrolist verification compared all 100 distinct current rental applications and 221 advertised unit groups to the real search page through Chrome. Nine matched local properties with ten current public roles. The remaining 91 retained their publisher links. Isolated PostgreSQL tests verified duplicate suppression, standalone applications, pagination, stale data, conflicting addresses, property removal, withdrawal and all three API projections.
 
 The Go ingest, municipal and registry packages passed, including the integration run with PostgreSQL and PostGIS. Four regional registry tests passed. The registry contains 251 scheduled state/feed combinations and 220 additional regional discovery records. Source coverage and actual property and profile totals can be read from the running pilot at /api/coverage and /api/stats.
 
