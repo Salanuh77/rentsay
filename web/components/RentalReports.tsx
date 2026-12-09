@@ -1,14 +1,15 @@
 import { dateText, safeSource } from "@/lib/format.mjs";
-import type { RentalReports, MetrolistOpportunity } from "@/lib/models";
+import type { RentalReports, MetrolistOpportunity, RentalOpportunity } from "@/lib/models";
 import styles from "./RentalReports.module.css";
 
-export const applicationTypes = {
+export const listingTypes = {
+  advertised: "Advertised rentals",
   first: "First come, first served",
   lottery: "Rental lottery",
   waitlist: "Waitlist",
 };
 
-function unitDescription(unit: MetrolistOpportunity["units"][number]) {
+function unitDescription(unit: RentalOpportunity["units"][number]) {
   const { bedrooms, monthly_usd_cents: cents, ami_percent: ami } = unit;
   const rent = cents != null && cents > 0
     ? (cents / 100).toLocaleString("en-US", {
@@ -16,20 +17,25 @@ function unitDescription(unit: MetrolistOpportunity["units"][number]) {
       }) + " / month"
     : null;
   return [
+    unit.unit_label,
     bedrooms === 0 ? "Studio" : bedrooms != null && bedrooms + " bed",
+    unit.bathrooms != null && unit.bathrooms + " bath",
     rent,
     ami != null && ami + "% of area median income",
   ].filter(Boolean).join(" · ");
 }
 
-export function ApplicationDetails({ item }: { item: MetrolistOpportunity }) {
+export function ListingDetails({ item }: { item: MetrolistOpportunity | RentalOpportunity }) {
   const url = safeSource(item.url);
   const descriptions = [...new Set((item.units ?? []).map(unitDescription).filter(Boolean))];
-  const source = item.source_title || "Boston Metrolist";
+  const advertised = item.kind === "advertised";
+  const source = item.source_title || (advertised ? "the property manager" : "Boston Metrolist");
+  const terms = advertised && safeSource(item.source_terms_url);
   return (
     <div className={styles.report}>
-      <strong>{applicationTypes[item.kind]}</strong>
-      {item.deadline && <span> · Apply by {dateText(item.deadline)}</span>}
+      <strong>{advertised ? "Advertised rental" : listingTypes[item.kind]}</strong>
+      {advertised && item.expires && <span> · Listing expires {dateText(item.expires)}</span>}
+      {!advertised && item.deadline && <span> · Apply by {dateText(item.deadline)}</span>}
       {item.income_restricted != null && (
         <p className={styles.income}>{item.income_restricted ? "Income limits apply" : "No income restrictions"}</p>
       )}
@@ -46,7 +52,8 @@ export function ApplicationDetails({ item }: { item: MetrolistOpportunity }) {
         <p className={styles.income}>Check the listing for rent details.</p>
       )}
       <small>
-        {url && <a href={url} target="_blank" rel="noreferrer">View on {source}</a>}
+        {url && <a href={url} target="_blank" rel="noreferrer">{advertised ? "View listing from " : "View on "}{source}</a>}
+        {terms && <> · <a href={terms} target="_blank" rel="noreferrer">Source terms</a></>}
         {item.checked_at && <> · Checked {dateText(item.checked_at)}</>}
       </small>
     </div>
@@ -55,8 +62,8 @@ export function ApplicationDetails({ item }: { item: MetrolistOpportunity }) {
 
 export function RentalReportDetails({ reports }: { reports: RentalReports }) {
   return <>
-    {reports.metrolist_opportunities?.map(item => <ApplicationDetails key={item.id} item={item} />)}
-    {reports.ny_opportunities?.map(item => <ApplicationDetails key={item.id} item={item} />)}
+    {reports.metrolist_opportunities?.map(item => <ListingDetails key={item.id} item={item} />)}
+    {reports.ny_opportunities?.map(item => <ListingDetails key={item.id} item={item} />)}
     {reports.usda_projects?.map((project) => {
       const url = safeSource(project.source_url);
       const count = project.vacant_units;

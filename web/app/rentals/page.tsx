@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
-import { ApplicationDetails, applicationTypes, RentalReportDetails } from "@/components/RentalReports";
+import { ListingDetails, listingTypes, RentalReportDetails } from "@/components/RentalReports";
 import { ServiceState } from "@/components/ServiceState";
 import { label, safeSource } from "@/lib/format.mjs";
 import { read } from "@/lib/server";
@@ -13,14 +13,14 @@ export const metadata = { title: "Rental listings and vacancy reports" };
 type Filters = { state?: string; city?: string; kind?: string; offset?: string; cursor?: string; source?: string };
 type Opportunities = { items: RentalOpportunity[]; total: number; next_offset: number | null };
 const pageSize = 24;
-const applicationStates = states.filter(([, code]) => code === "MA" || code === "NY");
+const listingStates = states.filter(([, code]) => code === "MA" || code === "NY");
 
 function StateField({ state, rural = false }: { state: string; rural?: boolean }) {
   return (
     <label>State
       <select name="state" defaultValue={state}>
         <option value="">{rural ? "All states" : "Both states"}</option>
-        {(rural ? states : applicationStates).map(([, code, name]) => <option key={code} value={code}>{name}</option>)}
+        {(rural ? states : listingStates).map(([, code, name]) => <option key={code} value={code}>{name}</option>)}
       </select>
     </label>
   );
@@ -75,15 +75,15 @@ function Opportunity({ item }: { item: RentalOpportunity }) {
           </p>
         ))}
       </header>
-      <ApplicationDetails item={item} />
+      <ListingDetails item={item} />
     </article>
   );
 }
 
-async function Applications({ filters }: { filters: Filters }) {
-  const state = applicationStates.find(([, code]) => code === filters.state)?.[1] || "";
+async function Listings({ filters }: { filters: Filters }) {
+  const state = listingStates.find(([, code]) => code === filters.state)?.[1] || "";
   const city = typeof filters.city === "string" ? filters.city.trim().slice(0, 100) : "";
-  const kind = filters.kind && Object.hasOwn(applicationTypes, filters.kind) ? filters.kind : "";
+  const kind = filters.kind && Object.hasOwn(listingTypes, filters.kind) ? filters.kind : "";
   const offset = /^\d{1,8}$/.test(filters.offset || "") ? Number(filters.offset) : 0;
   const query = new URLSearchParams();
   if (state) query.set("state", state);
@@ -100,16 +100,16 @@ async function Applications({ filters }: { filters: Filters }) {
   }
   return (
     <>
-      <p>Browse Massachusetts and New York City rentals. Check eligibility and apply with the publisher.</p>
+      <p>Browse rentals in Massachusetts and New York. Check availability and eligibility with the manager or housing program.</p>
       <form key={query.toString()} action="/rentals" className={styles.filters}>
         <StateField state={state} />
         <label>City or town
           <input name="city" type="search" maxLength={100} defaultValue={city} placeholder="Any city or town" />
         </label>
-        <label>Application type
+        <label>Listing type
           <select name="kind" defaultValue={kind}>
             <option value="">All types</option>
-            {Object.entries(applicationTypes).map(([value, name]) => <option key={value} value={value}>{name}</option>)}
+            {Object.entries(listingTypes).map(([value, name]) => <option key={value} value={value}>{name}</option>)}
           </select>
         </label>
         <button className="button dark">Show rentals</button>
@@ -150,11 +150,11 @@ export default async function Page({ searchParams }: { searchParams: Promise<Fil
     <div className={"frame contentPage " + styles.directory}>
       <h1>Rental listings</h1>
       <nav className={styles.tabs} aria-label="Rental sources">
-        <Link href="/rentals" aria-current={!rural ? "page" : undefined}>Applications</Link>
+        <Link href="/rentals" aria-current={!rural ? "page" : undefined}>Listings</Link>
         <Link href="/rentals?source=usda" aria-current={rural ? "page" : undefined}>Rural housing</Link>
         <Link href="/coverage#state-openings">State programs</Link>
       </nav>
-      {rural ? <RuralReports filters={filters} /> : <Applications filters={filters} />}
+      {rural ? <RuralReports filters={filters} /> : <Listings filters={filters} />}
     </div>
   );
 }

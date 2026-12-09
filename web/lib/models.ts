@@ -118,7 +118,14 @@ export type MetrolistOpportunity = {
     ami_percent: number | null;
   }[];
 };
-export type RentalOpportunity = MetrolistOpportunity & {
+export type RentalOpportunity = Omit<MetrolistOpportunity, "kind" | "units"> & {
+  kind: MetrolistOpportunity["kind"] | "advertised";
+  units: (MetrolistOpportunity["units"][number] & {
+    unit_label?: string | null;
+    bathrooms?: number | null;
+  })[];
+  expires?: string | null;
+  source_terms_url?: string | null;
   source_title: string;
   address: string;
   city: string;

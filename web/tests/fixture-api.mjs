@@ -104,9 +104,21 @@ const nyRental = {
     units: [{bedrooms: 1, monthly_usd_cents: 98700, ami_percent: 55}],
   }],
 };
+const managerListing = {
+  id: 19, address: property.address, url: "https://listing.example.test/unit/14",
+  unit_label: "Unit 14", bedrooms: 0, bathrooms: 1, monthly_usd_cents: 120050,
+  expires: "2099-01-01", source_title: "Fixture licensed partner",
+  source_url: "https://listing.example.test", source_terms_url: "https://listing.example.test/terms",
+};
 function rentalApplications(params) {
   const landlordLink = [{ id: 61, name: "Sample Homes", role: "manager" }];
   const opportunities = [
+    { id: "partner:19", property_id: property.id, address: property.address, city: property.city,
+      state: property.state, landlords: [], kind: "advertised", source_title: managerListing.source_title,
+      source_terms_url: managerListing.source_terms_url, url: managerListing.url,
+      expires: managerListing.expires, listed_on: null, deadline: null, checked_at: "2026-12-09",
+      income_restricted: null, units: [{ unit_label: managerListing.unit_label, bedrooms: managerListing.bedrooms,
+        bathrooms: managerListing.bathrooms, monthly_usd_cents: managerListing.monthly_usd_cents, ami_percent: null }] },
     ...bostonRental.metrolist_opportunities.map(application => ({
       address: bostonRental.address, city: "Boston", state: "MA", property_id: 61,
       landlords: landlordLink, ...application, source_title: "Boston Metrolist",
@@ -287,7 +299,7 @@ http
             withdrawn_at: property.withdrawn_at,
           },
         ],
-        listings: [{id:19,address:"12 Test Lane",url:"https://listing.example.test/unit/14",unit_label:"Unit 14",bedrooms:0,bathrooms:1,monthly_usd_cents:120050,expires:"2099-01-01",source_title:"Fixture licensed partner",source_url:"https://listing.example.test",source_terms_url:"https://listing.example.test/terms"}],
+        listings: [managerListing],
         amenity_facts: [
           {category:"elevators",detail:"The city classifies this building as an elevator apartment building.",source_title:"Fixture building register",source_url:"https://example.test/building/41",observed_at:"2026-01-01",date_kind:"publisher_updated"},
           {category:"parking",detail:"Limited on-site parking",source_title:"Fixture housing authority",source_url:"https://example.test/authority/41",observed_at:"2026-01-02",date_kind:"checked"}

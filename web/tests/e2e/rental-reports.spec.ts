@@ -35,7 +35,7 @@ test("New York applications link to the matching property, manager and publisher
   await expect(page.getByRole("heading", {name: "Rental listings", level: 1})).toBeVisible();
   await page.getByRole("combobox", { name: "State", exact: true }).selectOption("NY");
   await page.getByLabel("City or town").fill("alb");
-  await page.getByLabel("Application type").selectOption("lottery");
+  await page.getByLabel("Listing type").selectOption("lottery");
   await page.getByRole("button", { name: "Show rentals" }).click();
   await expect(page.getByRole("status")).toContainText("1 listing");
   const result = page.getByRole("article");
@@ -48,6 +48,31 @@ test("New York applications link to the matching property, manager and publisher
   await expect(page.getByLabel("City or town")).toHaveValue("alb");
   await result.getByRole("link", { name: "14 Hudson Way" }).click();
   await expect(page.locator("#rentals")).toContainText("View on New York Housing");
+});
+
+test("advertised rentals link to the manager and property without implying an application deadline or ownership", async ({ page }) => {
+  await page.goto("/rentals");
+  await page.getByLabel("Listing type").selectOption({ label: "Advertised rentals" });
+  await page.getByRole("button", { name: "Show rentals" }).click();
+  await expect(page).toHaveURL(/kind=advertised/);
+  await expect(page.getByRole("status")).toHaveText("1 listing");
+  const row = page.getByRole("article");
+  await expect(row).toContainText("Advertised rental · Listing expires Jan 1, 2099");
+  await expect(row).toContainText("Unit 14 · Studio · 1 bath · $1,200.50 / month");
+  await expect(row).not.toContainText(/Apply by|income restrictions|Income limits/);
+  await expect(row.locator('a[href^="/landlords/"]')).toHaveCount(0);
+  const url = "https://listing.example.test/unit/14";
+  await expect(row.getByRole("link", { name: "View listing from Fixture licensed partner" })).toHaveAttribute("href", url);
+  await expect(row.getByRole("link", { name: "Source terms" })).toHaveAttribute("href", "https://listing.example.test/terms");
+  await row.getByRole("link", { name: "12 Test Lane" }).click();
+  await expect(page).toHaveURL(/properties\/41$/);
+  await expect(page.getByRole("region", { name: "Authorized listings" }).getByRole("link", { name: "12 Test Lane" })).toHaveAttribute("href", url);
+  await page.goBack();
+  await expect(page.getByLabel("Listing type")).toHaveValue("advertised");
+  await page.getByRole("combobox", { name: "State", exact: true }).selectOption("MA");
+  await page.getByRole("button", { name: "Show rentals" }).click();
+  await expect(page.getByRole("status")).toHaveText("No listings match these filters.");
+  await expect(page.getByRole("article")).toHaveCount(0);
 });
 
 test("unmatched statewide applications go directly to the source", async ({ page }) => {
