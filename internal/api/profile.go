@@ -43,6 +43,24 @@ const listingsSQL = `SELECT ` + listingJSON + `
  WHERE expires>=current_date AND EXISTS(SELECT FROM relationships x WHERE x.landlord_id=$1 AND x.property_id=v.property_id AND ` + responsibleRole + ` AND ` + currentRelationship + `)
  ORDER BY v.id DESC LIMIT 50`
 
+// Resolve reports across the whole current portfolio. Apply the address limit
+// before expanding either publisher's data, even on later relationship pages.
+const rentalReportsSQL = `WITH portfolio AS MATERIALIZED (
+ SELECT DISTINCT x.property_id FROM relationships x
+ WHERE x.landlord_id=$1 AND ` + responsibleRole + ` AND ` + currentRelationship + `
+), reports AS (
+ SELECT a.property_id,0 priority FROM portfolio a JOIN current_metrolist_opportunities m USING(property_id)
+ UNION ALL
+ SELECT a.property_id,1 priority FROM portfolio a JOIN usda_project_facts f USING(property_id)
+ JOIN properties site ON site.id=a.property_id AND site.state=f.state
+), selected AS MATERIALIZED (
+ SELECT property_id,min(priority) priority FROM reports GROUP BY property_id
+ ORDER BY priority,property_id LIMIT 50
+)
+SELECT jsonb_build_object('id',p.id,'address',p.address,'city',p.city,'state',p.state,
+ 'usda_projects',` + usdaProjectsSQL + `,'metrolist_opportunities',` + metrolistOpportunitiesSQL + `)
+FROM selected r JOIN properties p ON p.id=r.property_id ORDER BY r.priority,p.id`
+
 func (s *Server) profile(w http.ResponseWriter, r *http.Request) error {
 	id, e := idParam(r)
 	if e != nil {
@@ -88,7 +106,7 @@ func (s *Server) profile(w http.ResponseWriter, r *http.Request) error {
 		return e
 	}
 	out := obj{"id": id, "name": l.Name, "kind": l.Kind, "rating": rating, "reviewable": reviewable, "community_submitted": communitySubmitted, "review_count": l.ReviewCount, "properties": props, "reviews": reviews, "next_property_cursor": pnext, "next_review_cursor": rnext}
-	for key, sql := range map[string]string{"violations": violationsSQL, "listings": listingsSQL} {
+	for key, sql := range map[string]string{"violations": violationsSQL, "listings": listingsSQL, "rental_reports": rentalReportsSQL} {
 		rows, e := tx.Query(ctx, sql, id)
 		if e != nil {
 			return e
