@@ -8,24 +8,43 @@ import (
 	"unicode/utf8"
 )
 
-// Each row represents an application, even when the directory has no matching
-// building. Source-qualified IDs keep identical publisher IDs distinct.
+// Partner feeds use the public view's agreement, withdrawal and field masks.
+// The scheduler's sources.enabled flag applies to relationship evidence only.
 const rentalSearchSQL = `
 WITH opportunities AS (
  SELECT 'ma:'||id AS id, property_id, kind, url, listed_on, deadline, checked_at,
-        units, address, city, state, landlords, income_restricted, 'Boston Metrolist'::text source_title
+        units, address, city, state, landlords, income_restricted, 'Boston Metrolist'::text source_title,
+        NULL::text source_url, NULL::text source_terms_url, NULL::date expires
  FROM current_metrolist_opportunities
  UNION ALL
  SELECT 'ny:'||id, property_id, kind, url, listed_on, deadline, checked_at,
-        units, address, city, state, landlords, income_restricted, source_title
+        units, address, city, state, landlords, income_restricted, source_title, NULL, NULL, NULL
  FROM current_ny_rental_opportunities
+ UNION ALL
+ SELECT 'partner:'||v.id, p.id, 'advertised', v.url, NULL, NULL, s.last_success,
+        jsonb_build_array(jsonb_build_object('bedrooms',v.bedrooms,'bathrooms',v.bathrooms,
+           'unit_label',v.unit_label,'monthly_usd_cents',v.monthly_usd_cents,'ami_percent',NULL)),
+        p.address, p.city, p.state,
+        coalesce((SELECT jsonb_agg(to_jsonb(person) ORDER BY person.name,person.id,person.role)
+          FROM (
+            SELECT DISTINCT l.id,l.name,x.role
+            FROM relationships x JOIN sources evidence ON evidence.id=x.source_id AND evidence.enabled
+            JOIN directory_landlords l ON l.id=x.landlord_id
+            WHERE x.property_id=p.id AND ` + currentRelationship + `
+              AND (` + responsibleRole + ` OR
+                (p.state='MA' AND x.role='recorded owner' AND x.verification IN ('documented','verified')))
+          ) person),'[]'::jsonb),
+        NULL, s.title, s.url, s.license_url, v.expires
+ FROM public_rental_listings v JOIN properties p ON p.id=v.property_id
+ JOIN sources s ON s.id=v.source_id AND s.state=p.state
+ WHERE s.feed IN ('partner-graphql','buildium') AND p.state IN ('MA','NY') AND v.expires>=current_date
 ), filtered AS MATERIALIZED (
  SELECT * FROM opportunities
  WHERE ($1::text='' OR state=$1)
    AND ($2::text='' OR strpos(lower(city),lower($2))>0)
    AND ($3::text='' OR kind=$3)
 ), page AS (
- SELECT *,row_number() OVER (ORDER BY CASE kind WHEN 'first' THEN 0 WHEN 'lottery' THEN 1 ELSE 2 END,
+ SELECT *,row_number() OVER (ORDER BY CASE kind WHEN 'advertised' THEN 0 WHEN 'first' THEN 1 WHEN 'lottery' THEN 2 ELSE 3 END,
     deadline NULLS LAST, listed_on DESC NULLS LAST, id) AS position
  FROM filtered ORDER BY position LIMIT $4 OFFSET $5
 )
@@ -45,9 +64,9 @@ func (s *Server) rentals(w http.ResponseWriter, r *http.Request) error {
 	}
 	kind := q.Get("kind")
 	switch kind {
-	case "", "first", "lottery", "waitlist":
+	case "", "advertised", "first", "lottery", "waitlist":
 	default:
-		return bad("Choose first, lottery or waitlist.")
+		return bad("Choose advertised, first, lottery or waitlist.")
 	}
 	limit, offset := 24, 0
 	var err error
