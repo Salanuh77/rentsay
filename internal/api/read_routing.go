@@ -12,7 +12,9 @@ import (
 // GET alone is insufficient: sponsor redirects increment counters and Google
 // callbacks consume one-time state. New routes stay on the primary until classified.
 var publicReadRoutes = map[string]bool{
-	"GET /api/stats": true, "GET /api/coverage": true, "GET /api/coverage/{state}": true,
+	"GET /api/usda-projects": true,
+	"GET /api/metrolist":     true,
+	"GET /api/stats":         true, "GET /api/coverage": true, "GET /api/coverage/{state}": true,
 	"GET /api/categories": true, "GET /api/property-categories": true, "GET /api/properties": true, "GET /api/properties/{id}": true,
 	"GET /api/landlords": true, "GET /api/landlords/{id}": true, "GET /api/landlords/{id}/linked": true,
 	"GET /api/landlords/{id}/photos": true, "GET /api/landlords/{id}/mapped-properties": true, "POST /api/graphql": true,

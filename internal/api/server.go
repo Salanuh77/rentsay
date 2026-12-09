@@ -60,6 +60,8 @@ func routeMux(pool *pgxpool.Pool, cfg Config) *http.ServeMux {
 		"POST /api/sponsorship-inquiries": s.sponsorInquiry, "GET /api/sponsorships": s.activeSponsors, "GET /api/sponsorships/{id}/visit": s.visitSponsor,
 		"GET /api/admin/sponsorship-inquiries/{id}": s.admin(s.sponsorLeadDetails), "GET /api/admin/sponsorship-inquiries": s.admin(s.sponsorLeads), "GET /api/admin/sponsorships": s.admin(s.listSponsorCampaigns), "POST /api/admin/sponsorships": s.admin(s.recordSponsor), "DELETE /api/admin/sponsorships/{id}": s.admin(s.stopSponsor),
 		"GET /api/health": s.health, "GET /api/stats": s.stats, "GET /api/coverage": s.coverage, "GET /api/categories": s.categories,
+		"GET /api/metrolist":           s.metrolist,
+		"GET /api/usda-projects":       s.usdaProjects,
 		"GET /api/property-categories": s.propertyCategories, "GET /api/properties/{id}": s.propertyProfile, "GET /api/properties": s.properties,
 		"POST /api/submissions": s.submitDirectory, "GET /api/submissions/{id}": s.submissionProof, "GET /api/admin/submissions": s.admin(s.pendingSubmissions), "PATCH /api/admin/submissions/{id}": s.admin(s.decideSubmission),
 		"GET /api/landlords": s.search, "GET /api/landlords/{id}": s.profile,

@@ -51,5 +51,14 @@ ON CONFLICT(source_id,external_id,role) WHERE withdrawn_at IS NULL DO NOTHING;
 INSERT INTO source_records(source_id,external_id,property_id,hash,seen_run)
 SELECT source,project,property_id,md5(concat_ws('|',project,address,city,state,zip,manager_key)),1 FROM usda_resolved
 ON CONFLICT(source_id,external_id) DO UPDATE SET hash=excluded.hash WHERE source_records.hash<>excluded.hash;
+-- Only retain the current dated report at a still-resolved source and address.
+DELETE FROM usda_project_facts f WHERE NOT EXISTS (
+ SELECT 1 FROM usda_resolved x WHERE (x.project,x.source,x.property_id)=(f.project_id,f.source_id,f.property_id));
+INSERT INTO usda_project_facts(project_id,source_id,property_id,state,report_date,project_name,total_units,vacant_units,unit_mix)
+SELECT project,source,property_id,state,report_date,project_name,total_units,vacant_units,unit_mix FROM usda_resolved
+ON CONFLICT(project_id) DO UPDATE SET report_date=excluded.report_date,project_name=excluded.project_name,
+ total_units=excluded.total_units,vacant_units=excluded.vacant_units,unit_mix=excluded.unit_mix
+WHERE (usda_project_facts.report_date,usda_project_facts.project_name,usda_project_facts.total_units,usda_project_facts.vacant_units,usda_project_facts.unit_mix)
+ IS DISTINCT FROM (excluded.report_date,excluded.project_name,excluded.total_units,excluded.vacant_units,excluded.unit_mix);
 UPDATE sources s SET imported=(SELECT count(*) FROM usda_resolved x WHERE x.source=s.id),last_success=now()
 WHERE s.feed='usda-rd-active-rentals';

@@ -16,7 +16,7 @@ const propertyAlbumLandlord = `CASE WHEN EXISTS(SELECT FROM property_photos ph W
  WHERE x.property_id=p.id AND x.verification IN ('verified','documented') AND ` + currentRelationship + `
  ORDER BY CASE x.role WHEN 'owner' THEN 1 WHEN 'landlord' THEN 2 WHEN 'housing authority' THEN 3 WHEN 'manager' THEN 4 WHEN 'recorded owner' THEN 5 ELSE 6 END,x.id LIMIT 1) END`
 const propertyCardSQL = `jsonb_build_object('id',p.id,'address',p.address,'city',p.city,'state',p.state,'zip',p.zip,'photos',` + photoListSQL + `,'album_landlord_id',` + propertyAlbumLandlord + `,
- 'lat',ST_Y(p.point::geometry),'lon',ST_X(p.point::geometry))`
+ 'metrolist_opportunities',` + metrolistOpportunitiesSQL + `,'lat',ST_Y(p.point::geometry),'lon',ST_X(p.point::geometry))`
 
 type nearPosition struct {
 	Meters float64

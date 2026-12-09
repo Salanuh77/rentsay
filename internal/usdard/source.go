@@ -10,6 +10,7 @@ import (
 	"net/url"
 	"path"
 	"regexp"
+	"slices"
 	"strconv"
 	"strings"
 	"time"
@@ -29,7 +30,8 @@ var projectID = regexp.MustCompile(`^[0-9]{9}$`)
 var postal = regexp.MustCompile(`^([0-9]{5})(?:-?[0-9]{4})?$`)
 var street = regexp.MustCompile(`^[0-9]+[A-Za-z0-9/-]* [^0-9].+`)
 var postalBox = regexp.MustCompile(`(?i)\b(?:p\.?\s*o\.?\s*box|post office|rural route|c/o)\b`)
-var required = []string{"Report Date", "Project_Mfis_Id_Key", "Latitude", "Longitude", "Main_Address_Line1", "Main_Address_Line2", "Main_Address_Line3", "City", "State_Abbreviation", "Zip_Code", "Project_Size", "Management_Name"}
+var bedroomColumns = []string{"Total_1_Bedroom_Units", "Total_2_Bedroom_Units", "Total_3_Bedroom_Units", "Total_4_Bedroom_Units", "Total_5_Bedroom_Units", "Total_6_Bedroom_Units"}
+var required = append([]string{"Report Date", "Project_Mfis_Id_Key", "Latitude", "Longitude", "Main_Address_Line1", "Main_Address_Line2", "Main_Address_Line3", "City", "State_Abbreviation", "Zip_Code", "Project_Size", "Management_Name", "Project_Name", "Vacant_Units"}, bedroomColumns...)
 
 type Client struct {
 	HTTP     *http.Client
@@ -45,6 +47,14 @@ type Release struct {
 type Record struct {
 	ID, State, Address, City, ZIP, Manager, Identity, Kind string
 	Lat, Lon                                               *float64
+	ProjectName                                            string
+	TotalUnits                                             int
+	VacantUnits                                            *int
+	Mix                                                    []BedroomGroup
+}
+type BedroomGroup struct {
+	Bedrooms int `json:"bedrooms"`
+	Units    int `json:"units"`
 }
 type Snapshot struct {
 	Release Release
@@ -202,7 +212,31 @@ func parse(b []byte, r Release) (Snapshot, error) {
 }
 func equal(a, b Record) bool {
 	eq := func(x, y *float64) bool { return x == nil && y == nil || x != nil && y != nil && *x == *y }
-	return a.ID == b.ID && a.State == b.State && a.Address == b.Address && a.City == b.City && a.ZIP == b.ZIP && a.Manager == b.Manager && eq(a.Lat, b.Lat) && eq(a.Lon, b.Lon)
+	sameVacancies := a.VacantUnits == nil && b.VacantUnits == nil || a.VacantUnits != nil && b.VacantUnits != nil && *a.VacantUnits == *b.VacantUnits
+	return a.ID == b.ID && a.State == b.State && a.Address == b.Address && a.City == b.City && a.ZIP == b.ZIP && a.Manager == b.Manager && eq(a.Lat, b.Lat) && eq(a.Lon, b.Lon) &&
+		a.ProjectName == b.ProjectName && a.TotalUnits == b.TotalUnits && sameVacancies && slices.Equal(a.Mix, b.Mix)
+}
+
+// A project's bedroom mix describes all units. The workbook provides no
+// bedroom breakdown for vacancies, and some totals exceed the known mix.
+func projectMix(get func(string) string, size int) []BedroomGroup {
+	mix := []BedroomGroup{}
+	remaining := size
+	for i, key := range bedroomColumns {
+		raw := get(key)
+		if raw == "" {
+			continue
+		}
+		units, e := strconv.Atoi(raw)
+		if e != nil || units < 0 || units > remaining {
+			return []BedroomGroup{}
+		}
+		if units > 0 {
+			mix = append(mix, BedroomGroup{i + 1, units})
+			remaining -= units
+		}
+	}
+	return mix
 }
 func entry(get func(string) string, state, id string) (Record, bool) {
 	a := get("Main_Address_Line1")
@@ -212,7 +246,10 @@ func entry(get func(string) string, state, id string) (Record, bool) {
 	if size < 1 || e != nil || len(z) == 0 || z[1] == "00000" || city == "" || get("Main_Address_Line2") != "" || get("Main_Address_Line3") != "" || !street.MatchString(a) || postalBox.MatchString(a) {
 		return Record{}, false
 	}
-	v := Record{ID: id, Address: a, State: state, ZIP: z[1], City: city}
+	v := Record{ID: id, Address: a, State: state, ZIP: z[1], City: city, ProjectName: get("Project_Name"), TotalUnits: size, Mix: projectMix(get, size)}
+	if vacant, err := strconv.Atoi(get("Vacant_Units")); err == nil && vacant >= 0 && vacant <= size {
+		v.VacantUnits = &vacant
+	}
 	lat, e := strconv.ParseFloat(get("Latitude"), 64)
 	lon, e2 := strconv.ParseFloat(get("Longitude"), 64)
 	if e == nil && e2 == nil && lat >= 18 && lat <= 72 && (lon >= -180 && lon <= -65 || state == "AK" && lon >= 170 && lon <= 180) {

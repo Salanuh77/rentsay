@@ -18,3 +18,4 @@ Migrations 017 and 018, [account endpoints](../../../../docs/api.md) and [mail c
 
 Landlord photo albums and mapped-property albums use the entire publicly sourced portfolio, with scoped keyset pagination and a dated relationship per property. Nearby building cards sort by spherical distance and include nullable direct album links. [API contract](../../../../docs/api.md)
 See [physical read replicas](../../../../docs/postgres-replicas.md) and [tenant photos](../../../../docs/tenant-photos.md) for release configuration, API routes and local verification.
+The [USDA statistics contract](../../../../docs/usda-rental-projects.md) covers report dates, matched addresses, pagination, the scheduled backfill and verification. Migration 029 stores project facts, and migration 030 supports the separate Metrolist opportunity arrays.

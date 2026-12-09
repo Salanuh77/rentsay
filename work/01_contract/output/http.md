@@ -23,3 +23,4 @@ The [Census boundary interface](../../../docs/census-geographies.md) exposes pub
 
 Property and landlord responses include current authorized listings with nullable `unit_label`, `bedrooms`, `bathrooms` and `monthly_usd_cents`, plus source, terms and expiration. A partner’s private unit and listing identifiers stay out of public responses. See [partner integration](../../../docs/partner-rental-listings.md).
 - Tenant property photo uploads, moderation, per-property gallery pagination and owner withdrawal use the [tenant photo API](../../../docs/tenant-photos.md). Review-linked images require both published review status and photo approval.
+- Dated federal project counts and bedroom groups are served on property profiles and the [USDA project browser](../../../docs/usda-rental-projects.md).

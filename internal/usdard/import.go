@@ -26,8 +26,8 @@ func Import(ctx context.Context, p *pgxpool.Pool, c Client, force bool) (Result,
 		return Result{}, e
 	}
 	defer tx.Rollback(ctx)
-	var locked, today bool
-	if e = tx.QueryRow(ctx, `SELECT pg_try_advisory_xact_lock(hashtextextended($1,0)),EXISTS(SELECT FROM sources WHERE feed=$1 AND checked>=current_date)`, Feed).Scan(&locked, &today); e != nil || !locked || today && !force {
+	var locked, today, hasFacts bool
+	if e = tx.QueryRow(ctx, `SELECT pg_try_advisory_xact_lock(hashtextextended($1,0)),EXISTS(SELECT FROM sources WHERE feed=$1 AND checked>=current_date),EXISTS(SELECT FROM usda_project_facts)`, Feed).Scan(&locked, &today, &hasFacts); e != nil || !locked || today && hasFacts && !force {
 		return Result{}, e
 	}
 	rel, e := c.Release(ctx)
@@ -43,7 +43,7 @@ func Import(ctx context.Context, p *pgxpool.Pool, c Client, force bool) (Result,
 	if prev != nil && rel.Date.Before(*prev) {
 		return Result{}, fmt.Errorf("USDA index advertises an older release")
 	}
-	if prev != nil && rel.Date.Equal(*prev) && !force {
+	if prev != nil && rel.Date.Equal(*prev) && hasFacts && !force {
 		_, e = tx.Exec(ctx, "UPDATE sources SET checked=current_date,last_success=now() WHERE feed=$1", Feed)
 		if e != nil {
 			return Result{}, e
@@ -76,13 +76,13 @@ func save(ctx context.Context, tx pgx.Tx, s Snapshot) (Result, error) {
 			return r, e
 		}
 	}
-	_, e := tx.Exec(ctx, `CREATE TEMP TABLE usda_in(project text PRIMARY KEY,state text,address text,city text,zip text,manager text,manager_key text,kind text,lat double precision,lon double precision) ON COMMIT DROP`)
+	_, e := tx.Exec(ctx, `CREATE TEMP TABLE usda_in(project text PRIMARY KEY,state text,address text,city text,zip text,manager text,manager_key text,kind text,lat double precision,lon double precision,project_name text,total_units integer,vacant_units integer,unit_mix jsonb,report_date date) ON COMMIT DROP`)
 	if e != nil {
 		return r, e
 	}
-	_, e = tx.CopyFrom(ctx, pgx.Identifier{"usda_in"}, []string{"project", "state", "address", "city", "zip", "manager", "manager_key", "kind", "lat", "lon"}, pgx.CopyFromSlice(len(s.Records), func(i int) ([]any, error) {
+	_, e = tx.CopyFrom(ctx, pgx.Identifier{"usda_in"}, []string{"project", "state", "address", "city", "zip", "manager", "manager_key", "kind", "lat", "lon", "project_name", "total_units", "vacant_units", "unit_mix", "report_date"}, pgx.CopyFromSlice(len(s.Records), func(i int) ([]any, error) {
 		v := s.Records[i]
-		return []any{v.ID, v.State, v.Address, v.City, v.ZIP, v.Manager, v.Identity, v.Kind, v.Lat, v.Lon}, nil
+		return []any{v.ID, v.State, v.Address, v.City, v.ZIP, v.Manager, v.Identity, v.Kind, v.Lat, v.Lon, v.ProjectName, v.TotalUnits, v.VacantUnits, v.Mix, s.Release.Date}, nil
 	}))
 	if e != nil {
 		return r, e

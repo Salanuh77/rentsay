@@ -88,3 +88,41 @@ func TestCurrentIndexChoosesNewestScopedWorkbook(t *testing.T) {
 		t.Fatalf("unexpected release %+v: %v", r, e)
 	}
 }
+
+func TestProjectCountsPreserveZeroAndNeverInferUnreportedBedrooms(t *testing.T) {
+	values := fixture()
+	values["Project_Name"] = "Hillside Apartments"
+	values["Total_1_Bedroom_Units"] = "8"
+	values["Total_2_Bedroom_Units"] = "5"
+	parseCounts := func() Record {
+		t.Helper()
+		r, ok := entry(func(k string) string { return values[k] }, "MA", "000000001")
+		if !ok {
+			t.Fatal("valid project was discarded")
+		}
+		return r
+	}
+	for _, raw := range []string{"", "-1", "unknown", "1.25", "17"} {
+		values["Vacant_Units"] = raw
+		got := parseCounts()
+		if got.VacantUnits != nil || got.TotalUnits != 16 || got.ProjectName != "Hillside Apartments" || len(got.Mix) != 2 || got.Mix[0] != (BedroomGroup{1, 8}) || got.Mix[1] != (BedroomGroup{2, 5}) {
+			t.Fatalf("incorrect counts for %q: %+v", raw, got)
+		}
+	}
+	values["Vacant_Units"] = "0"
+	zero := parseCounts()
+	if zero.VacantUnits == nil || *zero.VacantUnits != 0 {
+		t.Fatal("reported zero became unknown")
+	}
+	values["Vacant_Units"] = "16"
+	full := parseCounts()
+	if full.VacantUnits == nil || *full.VacantUnits != 16 || equal(zero, full) {
+		t.Fatal("vacancy correction was lost")
+	}
+	for _, raw := range []string{"4", "-1", "bad"} {
+		values["Total_6_Bedroom_Units"] = raw
+		if len(parseCounts().Mix) != 0 {
+			t.Fatalf("inconsistent mix with %q extra units was retained", raw)
+		}
+	}
+}
