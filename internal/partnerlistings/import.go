@@ -28,29 +28,37 @@ func configure(ctx context.Context, p *pgxpool.Pool, c Config) (string, string, 
 	if err != nil {
 		return "", "", err
 	}
-	fingerprint := sha256.Sum256([]byte(c.Endpoint))
-	var cursor string
-	err = tx.QueryRow(ctx, `INSERT INTO partner_listing_agreements(source_id,endpoint_hash,listing_host,display_until,fields,active)
- VALUES($1,$2,$3,$4,$5,true) ON CONFLICT(source_id) DO UPDATE SET display_until=excluded.display_until,fields=excluded.fields
- WHERE partner_listing_agreements.active AND partner_listing_agreements.endpoint_hash=excluded.endpoint_hash AND partner_listing_agreements.listing_host=excluded.listing_host RETURNING checkpoint`, source, fingerprint[:], c.ListingHost, c.DisplayUntil, c.Fields).Scan(&cursor)
-	if errors.Is(err, pgx.ErrNoRows) {
-		return "", "", errors.New("partner source revoked or upstream identity changed; a new agreement ID is required")
-	}
+	cursor, err := registerAgreement(ctx, tx, c, source, c.Endpoint)
 	if err != nil {
 		return "", "", err
 	}
+	return source, cursor, tx.Commit(ctx)
+}
+
+func registerAgreement(ctx context.Context, tx pgx.Tx, c Config, source, identity string) (string, error) {
+	fingerprint := sha256.Sum256([]byte(identity))
+	var cursor string
+	err := tx.QueryRow(ctx, `INSERT INTO partner_listing_agreements(source_id,endpoint_hash,listing_host,display_until,fields,active)
+ VALUES($1,$2,$3,$4,$5,true) ON CONFLICT(source_id) DO UPDATE SET display_until=excluded.display_until,fields=excluded.fields
+ WHERE partner_listing_agreements.active AND partner_listing_agreements.endpoint_hash=excluded.endpoint_hash AND partner_listing_agreements.listing_host=excluded.listing_host RETURNING checkpoint`, source, fingerprint[:], c.ListingHost, c.DisplayUntil, c.Fields).Scan(&cursor)
+	if errors.Is(err, pgx.ErrNoRows) {
+		return "", errors.New("partner source revoked or upstream identity changed; a new agreement ID is required")
+	}
+	if err != nil {
+		return "", err
+	}
 	if c.Fields&Rent == 0 {
 		if _, err = tx.Exec(ctx, `UPDATE rental_listings SET monthly_usd_cents=NULL WHERE source_id=$1 AND monthly_usd_cents IS NOT NULL`, source); err != nil {
-			return "", "", err
+			return "", err
 		}
 	}
 	if c.Fields&UnitLabel == 0 || c.Fields&Layout == 0 {
 		_, err = tx.Exec(ctx, `UPDATE rental_units SET label=CASE WHEN $2 THEN label END,bedrooms=CASE WHEN $3 THEN bedrooms END,bathrooms=CASE WHEN $3 THEN bathrooms END WHERE source_id=$1 AND ((NOT $2 AND label IS NOT NULL) OR (NOT $3 AND (bedrooms IS NOT NULL OR bathrooms IS NOT NULL)))`, source, c.Fields&UnitLabel != 0, c.Fields&Layout != 0)
 		if err != nil {
-			return "", "", err
+			return "", err
 		}
 	}
-	return source, cursor, tx.Commit(ctx)
+	return cursor, nil
 }
 
 func Pull(ctx context.Context, p *pgxpool.Pool, client *http.Client, c Config, pageBudget int) (Result, error) {
@@ -100,8 +108,15 @@ func commitPage(ctx context.Context, p *pgxpool.Pool, c Config, source, cursor, 
 		return err
 	}
 	defer tx.Rollback(ctx)
+	if err = applyEvents(ctx, tx, c, source, cursor, next, events); err != nil {
+		return err
+	}
+	return tx.Commit(ctx)
+}
+
+func applyEvents(ctx context.Context, tx pgx.Tx, c Config, source, cursor, next string, events []event) error {
 	var allowed bool
-	err = tx.QueryRow(ctx, `SELECT active AND display_until>now() AND checkpoint=$2 AND fields=$3 FROM partner_listing_agreements WHERE source_id=$1 FOR UPDATE`, source, cursor, c.Fields).Scan(&allowed)
+	err := tx.QueryRow(ctx, `SELECT active AND display_until>now() AND checkpoint=$2 AND fields=$3 FROM partner_listing_agreements WHERE source_id=$1 FOR UPDATE`, source, cursor, c.Fields).Scan(&allowed)
 	if err != nil {
 		return err
 	}
@@ -158,7 +173,7 @@ func commitPage(ctx context.Context, p *pgxpool.Pool, c Config, source, cursor, 
 	if err != nil {
 		return err
 	}
-	return tx.Commit(ctx)
+	return nil
 }
 
 // Revoke disables publication and removes the stored listings, units and upstream cursors.
@@ -166,7 +181,10 @@ func Revoke(ctx context.Context, p *pgxpool.Pool, state, id string) error {
 	if !keyPattern.MatchString(id) || len(state) != 2 {
 		return errors.New("invalid partner scope")
 	}
-	source := "partner-graphql/" + state + "/" + id
+	return revokeSource(ctx, p, "partner-graphql/"+state+"/"+id)
+}
+
+func revokeSource(ctx context.Context, p *pgxpool.Pool, source string) error {
 	tx, err := p.Begin(ctx)
 	if err != nil {
 		return err

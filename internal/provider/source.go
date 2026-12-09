@@ -17,6 +17,11 @@ func PrepareGraphQLSource(ctx context.Context, tx pgx.Tx, l License) (string, er
 	return prepareSource(ctx, tx, l, "partner-graphql", "partner-graphql")
 }
 
+// PrepareBuildiumSource isolates manager snapshots from incremental feeds.
+func PrepareBuildiumSource(ctx context.Context, tx pgx.Tx, l License) (string, error) {
+	return prepareSource(ctx, tx, l, "buildium", "buildium")
+}
+
 func prepareSource(ctx context.Context, tx pgx.Tx, l License, namespace, feed string) (string, error) {
 	if l.ID == "" || strings.ContainsAny(l.ID, "/ ") || l.Title == "" || !webURL(l.URL) || !webURL(l.Terms) {
 		return "", fmt.Errorf("supply the authorized provider, source URL and rights URL")

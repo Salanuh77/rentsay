@@ -26,3 +26,5 @@ Property and landlord responses include current authorized listings with nullabl
 - Dated federal project counts and bedroom groups are served on property profiles and the [USDA project browser](../../../docs/usda-rental-projects.md).
 
 - [Rental listing search](../../../docs/api.md#rental-application-search) combines Boston Metrolist and NYC Housing Connect at `GET /api/rentals`. The listing key is per publisher application and address. Never require a local building match to display the publisher link. Keep dated USDA counts separate.
+
+- Active partner ads use `kind=advertised` on the same endpoint, with the manager’s published terms and listing URL. [Buildium](../../../docs/buildium.md) requires a manager agreement. Private unit IDs remain internal.
