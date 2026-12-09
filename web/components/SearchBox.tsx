@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { Search } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { api } from "@/lib/client";
@@ -47,6 +47,7 @@ export function SearchBox({
     [open, setOpen] = useState(false),
     [active, setActive] = useState(-1);
   const listId = useId();
+  const inputRef = useRef<HTMLInputElement>(null);
   const expanded = open && focus && suggestions.length > 0;
   const router = useRouter();
   function target(id: number) {
@@ -72,7 +73,16 @@ export function SearchBox({
       encodeURIComponent(back)
     );
   }
-  useEffect(() => setQ(initial), [initial]);
+  useEffect(() => {
+    // The server-rendered field can already contain a renter's input at hydration.
+    const input = inputRef.current;
+    if (!input) return;
+    setQ(input.value);
+    if (document.activeElement === input) {
+      setFocus(true);
+      setOpen(true);
+    }
+  }, []);
   useEffect(() => {
     if (!focus || q.trim().length < (property ? 2 : 3)) {
       setSuggestions([]);
@@ -175,8 +185,10 @@ export function SearchBox({
           minLength={property ? 2 : undefined}
           autoComplete="off"
           placeholder={placeholder}
-          value={q}
-          onFocus={() => {
+          ref={inputRef}
+          defaultValue={initial}
+          onFocus={(event) => {
+            setQ(event.currentTarget.value);
             setFocus(true);
             setOpen(true);
           }}

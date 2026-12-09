@@ -199,7 +199,7 @@ export default async function Discover({
           )}
           <div className={styles.searchArea}>
             <SearchBox
-              key={String(buildings)}
+              key={JSON.stringify([buildings, q])}
               initial={q}
               cursor={cursor}
               {...filters}

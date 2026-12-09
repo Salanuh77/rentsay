@@ -117,6 +117,29 @@ test("autocomplete supports arrows, Escape, Enter and returning to the typed sea
   await expect(search(page)).toHaveValue("Fixture");
 });
 
+test("a renter can type before hydration and return to that search from a suggestion", async ({ page }) => {
+  let allowScripts!: () => void;
+  const ready = new Promise<void>((resolve) => { allowScripts = resolve; });
+  await page.route("**/_next/static/**/*.js*", async (route) => {
+    await ready;
+    await route.continue();
+  });
+  await page.goto("/discover?q=Housing&state=NY", { waitUntil: "commit" });
+  const field = search(page);
+  try {
+    await field.fill("Fixture");
+  } finally {
+    allowScripts();
+  }
+  const suggestion = page.getByRole("option", { name: /Fixture Housing Cooperative/ });
+  await expect(suggestion).toHaveAttribute("href", /back=%2Fdiscover%3Fq%3DFixture%26state%3DNY/);
+  await field.press("ArrowDown");
+  await field.press("Enter");
+  await page.locator("a.back").click();
+  await expect(page).toHaveURL(/q=Fixture&state=NY/);
+  await expect(search(page)).toHaveValue("Fixture");
+});
+
 test("cursor and state survive a profile round trip and changing state starts at the first page", async ({
   page,
 }) => {
