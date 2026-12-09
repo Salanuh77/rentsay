@@ -35,7 +35,7 @@ test("a Louisville rental resolves to its Census state, county and place with of
   const county = page
     .getByRole("row")
     .filter({
-      has: page.getByRole("rowheader", { name: "Jefferson County, KY" }),
+      has: page.getByRole("rowheader", { name: "Jefferson County, KY", exact: true }),
     });
   await expect(county).toContainText("21111");
   await expect(
