@@ -14,6 +14,7 @@ import (
 var publicReadRoutes = map[string]bool{
 	"GET /api/usda-projects": true,
 	"GET /api/metrolist":     true,
+	"GET /api/rentals":       true,
 	"GET /api/stats":         true, "GET /api/coverage": true, "GET /api/coverage/{state}": true,
 	"GET /api/categories": true, "GET /api/property-categories": true, "GET /api/properties": true, "GET /api/properties/{id}": true,
 	"GET /api/landlords": true, "GET /api/landlords/{id}": true, "GET /api/landlords/{id}/linked": true,
