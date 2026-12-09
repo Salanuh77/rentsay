@@ -61,7 +61,7 @@ func TestBuildiumSnapshotLifecycle(t *testing.T) {
 		t.Fatal(rows)
 	}
 	entry := rows[0].(obj)
-	if entry["source_record_id"] != nil || entry["unit_label"] != nil || entry["bedrooms"] != float64(0) || entry["monthly_usd_cents"] != float64(184025) {
+	if entry["expires"] != nil || entry["source_record_id"] != nil || entry["unit_label"] != nil || entry["bedrooms"] != float64(0) || entry["monthly_usd_cents"] != float64(184025) {
 		t.Fatal(entry)
 	}
 	transport.body = "null"

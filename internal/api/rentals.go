@@ -34,7 +34,7 @@ WITH opportunities AS (
               AND (` + responsibleRole + ` OR
                 (p.state='MA' AND x.role='recorded owner' AND x.verification IN ('documented','verified')))
           ) person),'[]'::jsonb),
-        NULL, s.title, s.url, s.license_url, v.expires
+        NULL, s.title, s.url, s.license_url, CASE WHEN s.feed<>'buildium' THEN v.expires END
  FROM public_rental_listings v JOIN properties p ON p.id=v.property_id
  JOIN sources s ON s.id=v.source_id AND s.state=p.state
  WHERE s.feed IN ('partner-graphql','buildium') AND p.state IN ('MA','NY') AND v.expires>=current_date

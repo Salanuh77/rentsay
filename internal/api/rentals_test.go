@@ -138,7 +138,7 @@ func TestRentalAdvertisements(t *testing.T) {
 	if ny["id"] != "partner:2" || ny["property_id"] != float64(2) || ny["source_title"] != "Example management office" ||
 		ny["url"] != "https://publisher.example.org/rental/2" || ny["source_url"] != "https://publisher.example.org/ny" ||
 		ny["source_terms_url"] != "https://publisher.example.org/terms/ny" || ny["listed_on"] != nil || ny["deadline"] != nil ||
-		ny["income_restricted"] != nil || ny["expires"] == nil || strings.Contains(fmt.Sprint(ny), "private-") {
+		ny["income_restricted"] != nil || ny["expires"] != nil || strings.Contains(fmt.Sprint(ny), "private-") {
 		t.Fatal(ny)
 	}
 	var observed time.Time
