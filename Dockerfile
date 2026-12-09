@@ -9,6 +9,7 @@ RUN --mount=type=cache,target=/root/.cache/go-build CGO_ENABLED=0 go build -trim
     CGO_ENABLED=0 go build -trimpath -o /out/import-feed ./cmd/import-feed && \
     CGO_ENABLED=0 go build -trimpath -o /out/import-usda-rentals ./cmd/import-usda-rentals && \
     CGO_ENABLED=0 go build -trimpath -o /out/import-boston-apartments ./cmd/import-boston-apartments && \
+    CGO_ENABLED=0 go build -trimpath -o /out/import-metrolist ./cmd/import-metrolist && \
     CGO_ENABLED=0 go build -trimpath -o /out/import-nyc-owners ./cmd/import-nyc-owners && \
     CGO_ENABLED=0 go build -trimpath -o /out/import-property-photos ./cmd/import-property-photos && \
     CGO_ENABLED=0 go build -trimpath -o /out/import-property-amenities ./cmd/import-property-amenities && \

@@ -49,3 +49,6 @@ GRANT SELECT,INSERT,DELETE ON ma_apartment_assessments,ma_rental_assessments TO 
 GRANT SELECT,INSERT,UPDATE ON tenant_photos TO atlas_api;
 GRANT SELECT ON usda_project_facts TO atlas_api;
 GRANT SELECT,INSERT,UPDATE,DELETE ON usda_project_facts TO atlas_worker;
+GRANT SELECT ON current_metrolist_opportunities TO atlas_api;
+GRANT SELECT,INSERT,DELETE ON metrolist_opportunities TO atlas_worker;
+GRANT SELECT,UPDATE ON metrolist_refresh TO atlas_worker;
