@@ -22,3 +22,5 @@ The local validation on December 9 found 41 rental application URLs. Forty passe
     FROM current_ny_rental_opportunities;
 
 [New York State HCR](https://hcr.ny.gov/lotteries) separately directs applicants to [NYS Housing Search](https://housingsearch.hcr.ny.gov/housing/s/). Its guest portal mixes rentals, cooperatives, lotteries and waitlists. It is a referral only. No statewide feed with verified building-level monthly rental terms was established.
+
+For a live source check with the web dependencies installed, run `node web/scripts/verify-ny-housing-connect.mjs` from the repository root. Supply a currently active numeric lottery ID as the last argument to choose a specific advertisement. The script opens the anonymous public search and one detail page in Chrome, then prints only the count, official link, deadline and building rent facts.
