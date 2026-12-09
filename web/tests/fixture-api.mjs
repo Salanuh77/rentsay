@@ -107,7 +107,7 @@ const nyRental = {
 const managerListing = {
   id: 19, address: property.address, url: "https://listing.example.test/unit/14",
   unit_label: "Unit 14", bedrooms: 0, bathrooms: 1, monthly_usd_cents: 120050,
-  expires: "2099-01-01", source_title: "Fixture licensed partner",
+  expires: null, source_title: "Fixture licensed partner",
   source_url: "https://listing.example.test", source_terms_url: "https://listing.example.test/terms",
 };
 function rentalApplications(params) {

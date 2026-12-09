@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-test("a renter sees authorized monthly rent, unit details, expiration and publisher attribution", async ({
+test("a renter sees authorized rent and publisher details without an invented expiration", async ({
   page,
 }) => {
   await page.goto("/properties/41");
@@ -15,6 +15,7 @@ test("a renter sees authorized monthly rent, unit details, expiration and publis
     listings.getByRole("link", { name: "Source terms" }),
   ).toHaveAttribute("href", "https://listing.example.test/terms");
   await expect(listings).toContainText("Fixture licensed partner");
+  await expect(listings).not.toContainText(/expires|Invalid Date/i);
   await page.goto("/properties/42");
   await expect(
     page.getByRole("region", { name: "Authorized listings" }),

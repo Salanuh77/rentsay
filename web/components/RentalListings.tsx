@@ -55,8 +55,8 @@ export function RentalListings({ items }: { items: RentalListing[] }) {
                     Source terms
                   </a>
                 </>
-              )}{" "}
-              · Expires {dateText(listing.expires)}
+              )}
+              {listing.expires && <> · Expires {dateText(listing.expires)}</>}
             </small>
           </li>
         );

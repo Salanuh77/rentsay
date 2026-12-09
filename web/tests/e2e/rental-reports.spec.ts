@@ -57,7 +57,8 @@ test("advertised rentals link to the manager and property without implying an ap
   await expect(page).toHaveURL(/kind=advertised/);
   await expect(page.getByRole("status")).toHaveText("1 listing");
   const row = page.getByRole("article");
-  await expect(row).toContainText("Advertised rental · Listing expires Jan 1, 2099");
+  await expect(row).toContainText("Advertised rental");
+  await expect(row).not.toContainText(/expires|Invalid Date/i);
   await expect(row).toContainText("Unit 14 · Studio · 1 bath · $1,200.50 / month");
   await expect(row).not.toContainText(/Apply by|income restrictions|Income limits/);
   await expect(row.locator('a[href^="/landlords/"]')).toHaveCount(0);

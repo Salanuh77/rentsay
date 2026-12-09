@@ -72,7 +72,7 @@ export type Review = {
   verified: boolean;
   response: string | null;
 };
-export type RentalListing = { id: number; url: string; expires: string; address?: string; source_title?: string; source_url?: string; source_terms_url?: string; unit_label?: string | null; bedrooms?: number | null; bathrooms?: number | null; monthly_usd_cents?: number | null };
+export type RentalListing = { id: number; url: string; expires?: string | null; address?: string; source_title?: string; source_url?: string; source_terms_url?: string; unit_label?: string | null; bedrooms?: number | null; bathrooms?: number | null; monthly_usd_cents?: number | null };
 export type Profile = Omit<Summary, "property_count" | "city" | "state"> & {
   community_submitted?: boolean;
   reviewable?: boolean;
