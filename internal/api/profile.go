@@ -44,12 +44,14 @@ const listingsSQL = `SELECT ` + listingJSON + `
  ORDER BY v.id DESC LIMIT 50`
 
 // Resolve reports across the whole current portfolio. Apply the address limit
-// before expanding either publisher's data, even on later relationship pages.
+// before expanding publishers' data, even on later relationship pages.
 const rentalReportsSQL = `WITH portfolio AS MATERIALIZED (
- SELECT DISTINCT x.property_id FROM relationships x
+ SELECT DISTINCT x.property_id FROM relationships x JOIN sources s ON s.id=x.source_id AND s.enabled
  WHERE x.landlord_id=$1 AND ` + responsibleRole + ` AND ` + currentRelationship + `
 ), reports AS (
  SELECT a.property_id,0 priority FROM portfolio a JOIN current_metrolist_opportunities m USING(property_id)
+ UNION ALL
+ SELECT a.property_id,0 priority FROM portfolio a JOIN current_ny_rental_opportunities n USING(property_id)
  UNION ALL
  SELECT a.property_id,1 priority FROM portfolio a JOIN usda_project_facts f USING(property_id)
  JOIN properties site ON site.id=a.property_id AND site.state=f.state
@@ -58,7 +60,7 @@ const rentalReportsSQL = `WITH portfolio AS MATERIALIZED (
  ORDER BY priority,property_id LIMIT 50
 )
 SELECT jsonb_build_object('id',p.id,'address',p.address,'city',p.city,'state',p.state,
- 'usda_projects',` + usdaProjectsSQL + `,'metrolist_opportunities',` + metrolistOpportunitiesSQL + `)
+ 'usda_projects',` + usdaProjectsSQL + `,'metrolist_opportunities',` + metrolistOpportunitiesSQL + `,'ny_opportunities',` + nyOpportunitiesSQL + `)
 FROM selected r JOIN properties p ON p.id=r.property_id ORDER BY r.priority,p.id`
 
 func (s *Server) profile(w http.ResponseWriter, r *http.Request) error {

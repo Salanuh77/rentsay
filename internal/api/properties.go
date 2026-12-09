@@ -50,7 +50,7 @@ const propertyProfileSQL = `SELECT jsonb_build_object('id',p.id,'address',p.addr
  'date_kind',CASE f.source_key WHEN 'seattle-sha' THEN 'checked' WHEN 'nyc-pluto' THEN 'publisher_updated' END) ORDER BY f.category,f.source_key)
  FROM property_amenity_facts f WHERE f.property_id=p.id AND (f.source_key<>'nyc-pluto' OR f.source_record=parcel.bbl::text AND parcel.pluto_updated=parcel.amenities_updated AND parcel.pluto_updated>0)),'[]'),
  'listings',coalesce((SELECT jsonb_agg(item ORDER BY id DESC) FROM (SELECT v.id,` + listingJSON + ` item FROM public_rental_listings v JOIN sources s ON s.id=v.source_id WHERE v.property_id=p.id AND v.expires>=current_date ORDER BY v.id DESC LIMIT 50) active_list),'[]'),
- 'metrolist_opportunities',` + metrolistOpportunitiesSQL + `,
+ 'metrolist_opportunities',` + metrolistOpportunitiesSQL + `,'ny_opportunities',` + nyOpportunitiesSQL + `,
  'community_submitted',EXISTS(SELECT FROM directory_submissions sub WHERE sub.property_id=p.id AND sub.status='approved'))
  FROM properties p LEFT JOIN nyc_hpd_parcels parcel ON parcel.property_id=p.id WHERE p.id=$1`
 
