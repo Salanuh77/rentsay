@@ -80,6 +80,15 @@ func TestMetrolistOpportunities(t *testing.T) {
 	if len(roles) != 1 || roles[0].(obj)["name"] != "Test Rentals" || roles[0].(obj)["role"] != "manager" || roles[0].(obj)["id"] != float64(1) {
 		t.Fatal(roles)
 	}
+	sqlFixture(t, p, `UPDATE sources SET enabled=false WHERE id='fixture'`)
+	detached := index()[0].(obj)
+	if detached["id"] != float64(1) || len(detached["landlords"].([]any)) != 0 {
+		t.Fatal("disabled relationship source still visible", detached)
+	}
+	sqlFixture(t, p, `UPDATE sources SET enabled=true WHERE id='fixture'`)
+	if len(index()[0].(obj)["landlords"].([]any)) != 1 {
+		t.Fatal("restored role is missing")
+	}
 	unlinked := map[string]bool{}
 	for _, entry := range current {
 		v := entry.(obj)
@@ -120,6 +129,10 @@ func TestMetrolistOpportunities(t *testing.T) {
 		if entry.(obj)["id"] != nil || len(entry.(obj)["landlords"].([]any)) != 0 {
 			t.Fatal(entry)
 		}
+	}
+	sqlFixture(t, p, `UPDATE metrolist_opportunities SET checked_at=now()+interval '1 hour'`)
+	if len(index()) != 0 {
+		t.Fatal("future observation remained visible")
 	}
 	sqlFixture(t, p, `UPDATE metrolist_opportunities SET checked_at=now()-interval '31 hours'`)
 	if len(index()) != 0 {

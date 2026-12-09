@@ -22,7 +22,7 @@ Local development uses `go run ./cmd/import-metrolist` with `DATABASE_URL` set t
 
 ## Public interface
 
-`GET /api/metrolist` returns up to 150 groups under `items`. Supply `limit` and pass `next_cursor` as `cursor` to continue. Each group includes the publisher address, city, state, nullable property `id`, `landlords` and `metrolist_opportunities`. Each unmatched or ambiguous application keeps its own group with a null property ID and an empty landlord list. Current documented or verified roles include directory ID, name and role. Link each ID to `/landlords/{id}`.
+`GET /api/metrolist` returns up to 150 groups under `items`. Supply `limit` and pass `next_cursor` as `cursor` to continue. Each group includes the publisher address, city, state, nullable property `id`, `landlords` and `metrolist_opportunities`. Each unmatched or ambiguous application keeps its own group with a null property ID and an empty landlord list. Current documented or verified roles from enabled sources include directory ID, name and role. Link each ID to `/landlords/{id}`.
 
 Property detail and search expose opportunities linked to their address. Each entry contains an official ID, application method (`first`, `lottery` or `waitlist`), direct City URL, listing date, optional deadline, observation timestamp, `income_restricted` flag and unit groups. Groups carry bedroom count, advertised monthly rent in US cents and area median income percentage.
 
@@ -34,6 +34,6 @@ On December 9, 2026, Chrome observed 118 City records. Seventeen were sales and 
 
 ## Other Massachusetts sources
 
-The state directs renters to Housing Navigator Massachusetts. Its public terms refer readers to the organization for full intellectual property and use conditions. Commercial republication permission remains unverified. [State guide](https://www.mass.gov/info-details/private-affordable-housing-income-restricted-rental-housing) · [Housing Navigator terms](https://housingnavigatorma.org/terms-of-service/)
+The state directs renters to Housing Navigator Massachusetts. Its public terms refer readers to the organization for full intellectual property and use conditions. Its Data Exchange Network offers controlled partner access. Commercial republication permission remains unverified. [Partner data access](https://housingnavigatorma.org/our-services/data-exchange-network/) [State guide](https://www.mass.gov/info-details/private-affordable-housing-income-restricted-rental-housing) · [Housing Navigator terms](https://housingnavigatorma.org/terms-of-service/)
 
 Somerville requires prior written consent for commercial republication. Cambridge accepts a common application to a citywide pool, with referrals when individual units become available. [Somerville terms](https://www.somervillema.gov/disclaimer) · [Cambridge Rental Applicant Pool](https://www.cambridgema.gov/cdd/housing/forapplicants/rentalapplicantpool)
