@@ -8,6 +8,7 @@ import (
 	"github.com/Salanuh77/landlord-atlas/internal/mailnotify"
 	"github.com/Salanuh77/landlord-atlas/internal/metrolist"
 	"github.com/Salanuh77/landlord-atlas/internal/nychpd"
+	"github.com/Salanuh77/landlord-atlas/internal/nyrentals"
 	"github.com/Salanuh77/landlord-atlas/internal/privateobjects"
 	"github.com/Salanuh77/landlord-atlas/internal/propertyphotos"
 	"github.com/Salanuh77/landlord-atlas/internal/runtime"
@@ -91,6 +92,8 @@ func main() {
 	go func() { defer close(bostonStopped); boston.Run(ctx, p) }()
 	metrolistStopped := make(chan struct{})
 	go func() { defer close(metrolistStopped); metrolist.Run(ctx, p) }()
+	nyRentalsStopped := make(chan struct{})
+	go func() { defer close(nyRentalsStopped); nyrentals.Run(ctx, p) }()
 	usdaStopped := make(chan struct{})
 	go func() { defer close(usdaStopped); usdard.Run(ctx, p) }()
 	amenitiesStopped := make(chan struct{})
@@ -100,6 +103,7 @@ func main() {
 	<-usdaStopped
 	<-bostonStopped
 	<-metrolistStopped
+	<-nyRentalsStopped
 	<-nycStopped
 	<-photosStopped
 	<-mailStopped

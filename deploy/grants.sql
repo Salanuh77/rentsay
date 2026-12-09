@@ -52,3 +52,5 @@ GRANT SELECT,INSERT,UPDATE,DELETE ON usda_project_facts TO atlas_worker;
 GRANT SELECT ON current_metrolist_opportunities TO atlas_api;
 GRANT SELECT,INSERT,DELETE ON metrolist_opportunities TO atlas_worker;
 GRANT SELECT,UPDATE ON metrolist_refresh TO atlas_worker;
+GRANT SELECT ON current_ny_rental_opportunities TO atlas_api;
+GRANT SELECT,INSERT,UPDATE,DELETE ON ny_rental_opportunities,ny_rental_refresh TO atlas_worker;
