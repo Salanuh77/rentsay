@@ -1,5 +1,9 @@
 pass
 
+On December 9, the public pilot at `75ff1a1` preserved a renter's typed search and state after entering a query before JavaScript finished loading, selecting Seattle Housing Authority and following the return link. Headed Chrome passed the desktop and iPhone 13 checks. Jackson Park House displayed all four source-check dates. Direct SQL verified migration 028 and its valid index, 434,488 Census areas and four Seattle facts on the primary and both streaming standbys. Replay lag measured zero bytes at the check.
+
+The next candidate addresses two issues found in those cloud runs. Incomplete photo responses could remove the property page during sign-in. The isolated upload, incomplete response and community review tests passed 18 times across desktop and mobile after the fix. On mobile, the Oakland Street View test now scrolls the embedded panorama into the viewport before checking the provider's tiles and canvas. All four repeated live browser checks passed.
+
 The December 8 rental imagery release passed four production Chrome executions, on desktop and mobile. Discover displayed distinct Google street images for the first three individual landlords in New York. Building search displayed a fourth at 1516 S 12th St, Louisville. Each image linked to the rental address tested. The isolated browser suite checked fallback to aerial photography and a missing image. Google enforces a 300-request daily cap for static imagery on the GCP pilot. [Imagery acceptance checks](../../02_build/acceptance/output/check.md)
 
 The production database holds 377,689 rental records, including 310,277 mapped points and 42 credited building photos across 30 addresses. Street views are fetched on demand. The Go/PostGIS acceptance suite, Next.js build and 45 frontend unit tests passed. See the [source and coverage notes](../../../docs/property-photos.md).
